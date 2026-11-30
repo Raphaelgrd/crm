@@ -1,0 +1,5482 @@
+{
+ "collected_at": "2026-11-30T08:51:22Z",
+ "user_agent": "Mozilla/5.0 (compatible; SEO-audit-script/1.0)",
+ "host_scheme_variants": {
+  "http://netforce-defense.com/": {
+   "chain": [
+    {
+     "url": "http://netforce-defense.com/",
+     "status": 200
+    }
+   ],
+   "final_status": 200,
+   "all_headers_last": {
+    "date": "Mon, 30 Nov 2026 08:51:21 GMT",
+    "content-type": "text/html; charset=UTF-8",
+    "vary": "Accept-Encoding",
+    "cache-control": "public, max-age=0",
+    "access-control-allow-origin": "*",
+    "last-modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "etag": "W/\"64453-1a1a6e94189\"",
+    "status": "200 OK",
+    "server": "o2switch-PowerBoost-v3",
+    "content-encoding": "gzip",
+    "transfer-encoding": "chunked"
+   },
+   "bytes": 410707,
+   "title": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "first_hop": {
+    "status": 200,
+    "location": null,
+    "headers": {
+     "date": "Mon, 30 Nov 2026 08:51:21 GMT",
+     "content-type": "text/html; charset=UTF-8",
+     "vary": "Accept-Encoding",
+     "cache-control": "public, max-age=0",
+     "access-control-allow-origin": "*",
+     "last-modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+     "etag": "W/\"64453-1a1a6e94189\"",
+     "status": "200 OK",
+     "server": "o2switch-PowerBoost-v3",
+     "content-encoding": "gzip",
+     "transfer-encoding": "chunked"
+    }
+   }
+  },
+  "https://netforce-defense.com/": {
+   "chain": [
+    {
+     "url": "https://netforce-defense.com/",
+     "status": 200
+    }
+   ],
+   "final_status": 200,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:22 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Vary": "Accept-Encoding",
+    "Cache-Control": "public, max-age=0",
+    "Access-Control-Allow-Origin": "*",
+    "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "ETag": "W/\"64453-1a1a6e94189\"",
+    "Status": "200 OK",
+    "Server": "o2switch-PowerBoost-v3",
+    "Content-Encoding": "gzip"
+   },
+   "bytes": 410707,
+   "title": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "first_hop": {
+    "status": 200,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:22 GMT",
+     "Content-Type": "text/html; charset=UTF-8",
+     "Transfer-Encoding": "chunked",
+     "Connection": "keep-alive",
+     "Vary": "Accept-Encoding",
+     "Cache-Control": "public, max-age=0",
+     "Access-Control-Allow-Origin": "*",
+     "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+     "ETag": "W/\"64453-1a1a6e94189\"",
+     "Status": "200 OK",
+     "Server": "o2switch-PowerBoost-v3",
+     "Content-Encoding": "gzip"
+    }
+   }
+  },
+  "http://www.netforce-defense.com/": {
+   "chain": [
+    {
+     "url": "http://www.netforce-defense.com/",
+     "status": 200
+    }
+   ],
+   "final_status": 200,
+   "all_headers_last": {
+    "date": "Mon, 30 Nov 2026 08:51:23 GMT",
+    "content-type": "text/html; charset=UTF-8",
+    "vary": "Accept-Encoding",
+    "cache-control": "public, max-age=0",
+    "access-control-allow-origin": "*",
+    "last-modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "etag": "W/\"64453-1a1a6e94189\"",
+    "status": "200 OK",
+    "server": "o2switch-PowerBoost-v3",
+    "content-encoding": "gzip",
+    "transfer-encoding": "chunked"
+   },
+   "bytes": 410707,
+   "title": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "first_hop": {
+    "status": 200,
+    "location": null,
+    "headers": {
+     "date": "Mon, 30 Nov 2026 08:51:23 GMT",
+     "content-type": "text/html; charset=UTF-8",
+     "vary": "Accept-Encoding",
+     "cache-control": "public, max-age=0",
+     "access-control-allow-origin": "*",
+     "last-modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+     "etag": "W/\"64453-1a1a6e94189\"",
+     "status": "200 OK",
+     "server": "o2switch-PowerBoost-v3",
+     "content-encoding": "gzip",
+     "transfer-encoding": "chunked"
+    }
+   }
+  },
+  "https://www.netforce-defense.com/": {
+   "chain": [
+    {
+     "url": "https://www.netforce-defense.com/",
+     "status": 200
+    }
+   ],
+   "final_status": 200,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:24 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Vary": "Accept-Encoding",
+    "Cache-Control": "public, max-age=0",
+    "Access-Control-Allow-Origin": "*",
+    "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "ETag": "W/\"64453-1a1a6e94189\"",
+    "Status": "200 OK",
+    "Server": "o2switch-PowerBoost-v3",
+    "Content-Encoding": "gzip"
+   },
+   "bytes": 410707,
+   "title": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "first_hop": {
+    "status": 200,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:24 GMT",
+     "Content-Type": "text/html; charset=UTF-8",
+     "Transfer-Encoding": "chunked",
+     "Connection": "keep-alive",
+     "Vary": "Accept-Encoding",
+     "Cache-Control": "public, max-age=0",
+     "Access-Control-Allow-Origin": "*",
+     "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+     "ETag": "W/\"64453-1a1a6e94189\"",
+     "Status": "200 OK",
+     "Server": "o2switch-PowerBoost-v3",
+     "Content-Encoding": "gzip"
+    }
+   }
+  },
+  "https://netforce-defense.com/index.html": {
+   "chain": [
+    {
+     "url": "https://netforce-defense.com/index.html",
+     "status": 200
+    }
+   ],
+   "final_status": 200,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:24 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Vary": "Accept-Encoding",
+    "Cache-Control": "public, max-age=0",
+    "Access-Control-Allow-Origin": "*",
+    "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "ETag": "W/\"64453-1a1a6e94189\"",
+    "Status": "200 OK",
+    "Server": "o2switch-PowerBoost-v3",
+    "Content-Encoding": "gzip"
+   },
+   "bytes": 410707,
+   "title": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "first_hop": {
+    "status": 200,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+     "Content-Type": "text/html; charset=UTF-8",
+     "Transfer-Encoding": "chunked",
+     "Connection": "keep-alive",
+     "Vary": "Accept-Encoding",
+     "Cache-Control": "public, max-age=0",
+     "Access-Control-Allow-Origin": "*",
+     "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+     "ETag": "W/\"64453-1a1a6e94189\"",
+     "Status": "200 OK",
+     "Server": "o2switch-PowerBoost-v3",
+     "Content-Encoding": "gzip"
+    }
+   }
+  },
+  "https://netforce-defense.com/contact": {
+   "chain": [
+    {
+     "url": "https://netforce-defense.com/contact",
+     "status": 404
+    }
+   ],
+   "final_status": 404,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "146",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'",
+    "Status": "404 Not Found",
+    "Server": "o2switch-PowerBoost-v3"
+   },
+   "bytes": 146,
+   "title": "Error",
+   "canonical": [],
+   "first_hop": {
+    "status": 404,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+     "Content-Type": "text/html; charset=utf-8",
+     "Content-Length": "146",
+     "Connection": "keep-alive",
+     "Access-Control-Allow-Origin": "*",
+     "X-Content-Type-Options": "nosniff",
+     "Content-Security-Policy": "default-src 'none'",
+     "Status": "404 Not Found",
+     "Server": "o2switch-PowerBoost-v3"
+    }
+   }
+  },
+  "https://netforce-defense.com/contact.html/": {
+   "chain": [
+    {
+     "url": "https://netforce-defense.com/contact.html/",
+     "status": 404
+    }
+   ],
+   "final_status": 404,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "606",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Origin": "*",
+    "ETag": "W/\"25e-nRwAwers7bzEEyG9dF+kDXPTUuY\"",
+    "Status": "404 Not Found",
+    "Server": "o2switch-PowerBoost-v3"
+   },
+   "bytes": 606,
+   "title": "404 — Page introuvable",
+   "canonical": [],
+   "first_hop": {
+    "status": 404,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+     "Content-Type": "text/html; charset=utf-8",
+     "Content-Length": "606",
+     "Connection": "keep-alive",
+     "Access-Control-Allow-Origin": "*",
+     "ETag": "W/\"25e-nRwAwers7bzEEyG9dF+kDXPTUuY\"",
+     "Status": "404 Not Found",
+     "Server": "o2switch-PowerBoost-v3"
+    }
+   }
+  },
+  "https://NETFORCE-DEFENSE.com/?utm_source=test": {
+   "chain": [
+    {
+     "url": "https://netforce-defense.com/?utm_source=test",
+     "status": 200
+    }
+   ],
+   "final_status": 200,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Vary": "Accept-Encoding",
+    "Cache-Control": "public, max-age=0",
+    "Access-Control-Allow-Origin": "*",
+    "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "ETag": "W/\"64453-1a1a6e94189\"",
+    "Status": "200 OK",
+    "Server": "o2switch-PowerBoost-v3",
+    "Content-Encoding": "gzip"
+   },
+   "bytes": 410707,
+   "title": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "first_hop": {
+    "status": 200,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:25 GMT",
+     "Content-Type": "text/html; charset=UTF-8",
+     "Transfer-Encoding": "chunked",
+     "Connection": "keep-alive",
+     "Vary": "Accept-Encoding",
+     "Cache-Control": "public, max-age=0",
+     "Access-Control-Allow-Origin": "*",
+     "Last-Modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+     "ETag": "W/\"64453-1a1a6e94189\"",
+     "Status": "200 OK",
+     "Server": "o2switch-PowerBoost-v3",
+     "Content-Encoding": "gzip"
+    }
+   }
+  },
+  "https://netforce-defense.com/page-inexistante-audit-404": {
+   "chain": [
+    {
+     "url": "https://netforce-defense.com/page-inexistante-audit-404",
+     "status": 404
+    }
+   ],
+   "final_status": 404,
+   "all_headers_last": {
+    "Date": "Mon, 30 Nov 2026 08:51:26 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "165",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'",
+    "Status": "404 Not Found",
+    "Server": "o2switch-PowerBoost-v3"
+   },
+   "bytes": 165,
+   "title": "Error",
+   "canonical": [],
+   "first_hop": {
+    "status": 404,
+    "location": null,
+    "headers": {
+     "Date": "Mon, 30 Nov 2026 08:51:26 GMT",
+     "Content-Type": "text/html; charset=utf-8",
+     "Content-Length": "165",
+     "Connection": "keep-alive",
+     "Access-Control-Allow-Origin": "*",
+     "X-Content-Type-Options": "nosniff",
+     "Content-Security-Policy": "default-src 'none'",
+     "Status": "404 Not Found",
+     "Server": "o2switch-PowerBoost-v3"
+    }
+   }
+  }
+ },
+ "compression_home": {
+  "identity": {
+   "content-encoding": null,
+   "transfer_bytes": 410707,
+   "content-length": "410707"
+  },
+  "gzip": {
+   "content-encoding": "gzip",
+   "transfer_bytes": 123317,
+   "content-length": null
+  },
+  "br": {
+   "content-encoding": "br",
+   "transfer_bytes": 99606,
+   "content-length": null
+  },
+  "gzip, deflate, br": {
+   "content-encoding": "br",
+   "transfer_bytes": 99606,
+   "content-length": null
+  }
+ },
+ "robots_txt": {
+  "status": 200,
+  "content_type": "text/plain; charset=utf-8",
+  "body": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /investisseur/\nDisallow: /limova/\n\nSitemap: https://netforce-defense.com/sitemap.xml\n"
+ },
+ "sitemaps": {
+  "sitemap.xml": {
+   "status": 200,
+   "content_type": "application/xml; charset=utf-8",
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://netforce-defense.com/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n  <url><loc>https://netforce-defense.com/investisseurs.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n  <url><loc>https://netforce-defense.com/formation.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n  <url><loc>https://netforce-defense.com/contact.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n  <url><loc>https://netforce-defense.com/distributeur.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n  <url><loc>https://netforce-defense.com/mentions-legales.html</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n  <url><loc>https://netforce-defense.com/politique-de-confidentialite.html</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>\n</urlset>\n",
+   "locs": [
+    "https://netforce-defense.com/",
+    "https://netforce-defense.com/investisseurs.html",
+    "https://netforce-defense.com/formation.html",
+    "https://netforce-defense.com/contact.html",
+    "https://netforce-defense.com/distributeur.html",
+    "https://netforce-defense.com/mentions-legales.html",
+    "https://netforce-defense.com/politique-de-confidentialite.html"
+   ],
+   "lastmods": [
+    "2026-11-30",
+    "2026-11-30",
+    "2026-11-30",
+    "2026-11-30",
+    "2026-11-30",
+    "2026-11-30",
+    "2026-11-30"
+   ],
+   "has_xhtml_link_alternates": false
+  },
+  "sitemap_index.xml": {
+   "status": 404,
+   "content_type": "text/html; charset=utf-8"
+  },
+  "wp-sitemap.xml": {
+   "status": 404,
+   "content_type": "text/html; charset=utf-8"
+  },
+  "sitemap-index.xml": {
+   "status": 404,
+   "content_type": "text/html; charset=utf-8"
+  }
+ },
+ "crawl_queue_remaining": [],
+ "internal_link_status": {
+  "https://netforce-defense.com/contact.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/contact.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "https://netforce-defense.com/distributeur.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/distributeur.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "https://netforce-defense.com/formation.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/formation.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "https://netforce-defense.com/index.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/index.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "https://netforce-defense.com/investisseurs.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/investisseurs.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "https://netforce-defense.com/mentions-legales.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/mentions-legales.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "https://netforce-defense.com/politique-de-confidentialite.html": {
+   "status": 200,
+   "final_url": "https://netforce-defense.com/politique-de-confidentialite.html",
+   "redirects": 0,
+   "content_length": null,
+   "content_type": "text/html; charset=UTF-8"
+  }
+ },
+ "pages": {
+  "https://netforce-defense.com/": {
+   "requested_url": "https://netforce-defense.com/",
+   "final_url": "https://netforce-defense.com/",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.124,
+   "total_fetch_time_s": 0.128,
+   "html_bytes_decoded": 410707,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"64453-1a1a6e94189\"",
+    "last-modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+    "length": 56
+   },
+   "meta_description": {
+    "text": "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays.",
+    "length": 165,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "NETFORCE — Gant à impulsion électrique non létal (G.I.E)"
+    ],
+    "og:description": [
+     "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "NETFORCE — Gant à impulsion électrique non létal (G.I.E)"
+    ],
+    "twitter:description": [
+     "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "NETFORCE"
+    ],
+    "h2": [
+     "Une doctrine d’emploi graduée et proportionnée.",
+     "Le G.I.E Gant à Impulsion électrique",
+     "G.I.E Version Militaire",
+     "Une innovation éprouvée, prête pour le terrain",
+     "Une technologie souveraine française",
+     "Cas d'usage",
+     "Nos partenaires",
+     "Devenez distributeur officiel NETFORCE",
+     "Notre salle de presse",
+     "Notre salle de presse",
+     "NETFORCE en action"
+    ],
+    "h3": [
+     "Dialoguer",
+     "Dissuader",
+     "Agir seulement si nécessaire"
+    ]
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 11,
+    "h3": 3,
+    "h4": 3,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 1256,
+   "visible_text_excerpt": "Haute technologie tactique NETFORCE NETFORCE conçoit une technologie française de maîtrise au contact, graduée et proportionnée, intégrée au geste de l'agent. DIALOGUER. DISSUADER. AGIR SEULEMENT SI NÉCESSAIRE. Ouverture du capital Devenir distributeur Découvrir les produits NETFORCE Une doctrine d’emploi graduée et proportionnée. 01 Dialoguer Échanger Désamorcer la tension et rechercher une résol",
+   "images": {
+    "total": 45,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [
+     "Norme EN",
+     "EUIPO",
+     "French Tech",
+     "ISO 9001",
+     "RoHS",
+     "OMPI / WIPO",
+     "Le gant G.I.E NETFORCE",
+     "Accélérateur Neo",
+     "Alvevm",
+     "AXA"
+    ],
+    "formats": {
+     "webp": 40,
+     "jpg": 4,
+     "svg": 1
+    },
+    "lazy_loading": 45,
+    "with_width_height": 1,
+    "list": [
+     {
+      "src": "assets/img/certification/en-color.webp",
+      "alt": "Norme EN",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/en-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/en-color.webp",
+       "redirects": 0,
+       "content_length": "15416",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/euipo-color.webp",
+      "alt": "EUIPO",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/euipo-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/euipo-color.webp",
+       "redirects": 0,
+       "content_length": "21664",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/frenchtech-color.webp",
+      "alt": "French Tech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/frenchtech-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/frenchtech-color.webp",
+       "redirects": 0,
+       "content_length": "17646",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/iso-color.webp",
+      "alt": "ISO 9001",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/iso-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/iso-color.webp",
+       "redirects": 0,
+       "content_length": "38550",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/rohs-color.webp",
+      "alt": "RoHS",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/rohs-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/rohs-color.webp",
+       "redirects": 0,
+       "content_length": "20966",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/wipo-color.webp",
+      "alt": "OMPI / WIPO",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/wipo-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/wipo-color.webp",
+       "redirects": 0,
+       "content_length": "33776",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/frames/frame-base/frame_0148-removebg-preview.webp",
+      "alt": "Le gant G.I.E NETFORCE",
+      "loading": "lazy",
+      "width": "431",
+      "height": "578",
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/frames/frame-base/frame_0148-removebg-preview.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/frames/frame-base/frame_0148-removebg-preview.webp",
+       "redirects": 0,
+       "content_length": "18020",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/accelerateurneo.webp",
+      "alt": "Accélérateur Neo",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/accelerateurneo.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/accelerateurneo.webp",
+       "redirects": 0,
+       "content_length": "39836",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/alvevm.webp",
+      "alt": "Alvevm",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/alvevm.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/alvevm.webp",
+       "redirects": 0,
+       "content_length": "28010",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/axa.webp",
+      "alt": "AXA",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/axa.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/axa.webp",
+       "redirects": 0,
+       "content_length": "24432",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/banquepopulaire.webp",
+      "alt": "Banque Populaire",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/banquepopulaire.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/banquepopulaire.webp",
+       "redirects": 0,
+       "content_length": "27272",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/bnp.webp",
+      "alt": "BNP Paribas",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/bnp.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/bnp.webp",
+       "redirects": 0,
+       "content_length": "11008",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/bpifrance.webp",
+      "alt": "Bpifrance",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/bpifrance.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/bpifrance.webp",
+       "redirects": 0,
+       "content_length": "11896",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/cabinet.webp",
+      "alt": "Cabinet",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/cabinet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/cabinet.webp",
+       "redirects": 0,
+       "content_length": "20696",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/dgapr.webp",
+      "alt": "DGAPR",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/dgapr.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/dgapr.webp",
+       "redirects": 0,
+       "content_length": "37570",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/douane.webp",
+      "alt": "Douane",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/douane.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/douane.webp",
+       "redirects": 0,
+       "content_length": "24612",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/ey.webp",
+      "alt": "EY",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/ey.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/ey.webp",
+       "redirects": 0,
+       "content_length": "11078",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/frenchfab.webp",
+      "alt": "French Fab",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/frenchfab.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/frenchfab.webp",
+       "redirects": 0,
+       "content_length": "21120",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/gicat.webp",
+      "alt": "GICAT",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/gicat.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/gicat.webp",
+       "redirects": 0,
+       "content_length": "25088",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/gmtech.webp",
+      "alt": "GM Tech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/gmtech.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/gmtech.webp",
+       "redirects": 0,
+       "content_length": "22442",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/hallia.webp",
+      "alt": "Hallia",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/hallia.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/hallia.webp",
+       "redirects": 0,
+       "content_length": "32824",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/inovatek.webp",
+      "alt": "Inovatek",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/inovatek.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/inovatek.webp",
+       "redirects": 0,
+       "content_length": "15030",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/inovelec.webp",
+      "alt": "Inovelec",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/inovelec.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/inovelec.webp",
+       "redirects": 0,
+       "content_length": "12268",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/itlink.webp",
+      "alt": "IT Link",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/itlink.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/itlink.webp",
+       "redirects": 0,
+       "content_length": "12434",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/jeantet.webp",
+      "alt": "Jeantet",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/jeantet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/jeantet.webp",
+       "redirects": 0,
+       "content_length": "7914",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/natixis.webp",
+      "alt": "Natixis",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/natixis.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/natixis.webp",
+       "redirects": 0,
+       "content_length": "15154",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/nfm.webp",
+      "alt": "NFM",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/nfm.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/nfm.webp",
+       "redirects": 0,
+       "content_length": "9842",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/paulboye.webp",
+      "alt": "Paul Boyé",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/paulboye.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/paulboye.webp",
+       "redirects": 0,
+       "content_length": "21688",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/placestrategie.webp",
+      "alt": "Place Stratégie",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/placestrategie.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/placestrategie.webp",
+       "redirects": 0,
+       "content_length": "17304",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/rsm.webp",
+      "alt": "RSM",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/rsm.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/rsm.webp",
+       "redirects": 0,
+       "content_length": "9694",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/ymp.webp",
+      "alt": "YMP",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/ymp.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/ymp.webp",
+       "redirects": 0,
+       "content_length": "16376",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/yousign.webp",
+      "alt": "YouSign",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/yousign.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/yousign.webp",
+       "redirects": 0,
+       "content_length": "14936",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/gant-estunglove/situation.webp",
+      "alt": "NETFORCE - Expansion industrielle aux États-Unis",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+       "redirects": 0,
+       "content_length": "111984",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/laurent-mollinari.jpg",
+      "alt": "Laurent Mollinari - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+       "redirects": 0,
+       "content_length": "33676",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/img/soutien/souvtechpaysage.webp",
+      "alt": "SouvTech Invest",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+       "redirects": 0,
+       "content_length": "28614",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/brevet.webp",
+      "alt": "La Tribune - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+       "redirects": 0,
+       "content_length": "57010",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/gant-simple.webp",
+      "alt": "L'Essor - Gant électrique",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+       "redirects": 0,
+       "content_length": "46738",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/souvtech.jpg",
+      "alt": "Les Echos - SouvTech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+       "redirects": 0,
+       "content_length": "74659",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/img/gant-estunglove/situation.webp",
+      "alt": "NETFORCE - Expansion industrielle aux États-Unis",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+       "redirects": 0,
+       "content_length": "111984",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/laurent-mollinari.jpg",
+      "alt": "Laurent Mollinari - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+       "redirects": 0,
+       "content_length": "33676",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/img/soutien/souvtechpaysage.webp",
+      "alt": "SouvTech Invest",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+       "redirects": 0,
+       "content_length": "28614",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/brevet.webp",
+      "alt": "La Tribune - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+       "redirects": 0,
+       "content_length": "57010",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/gant-simple.webp",
+      "alt": "L'Essor - Gant électrique",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+       "redirects": 0,
+       "content_length": "46738",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/souvtech.jpg",
+      "alt": "Les Echos - SouvTech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+       "redirects": 0,
+       "content_length": "74659",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/logo/LOGO NETFORCE BLANC avec drapeau copie (1).svg",
+      "alt": "Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/logo/LOGO NETFORCE BLANC avec drapeau copie (1).svg",
+      "format": "svg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/logo/LOGO%20NETFORCE%20BLANC%20avec%20drapeau%20copie%20(1).svg",
+       "redirects": 0,
+       "content_length": null,
+       "content_type": "image/svg+xml"
+      }
+     }
+    ],
+    "picture_sources": 11,
+    "css_url_refs": 30,
+    "data_uri_images_in_html": 1,
+    "top5_heaviest_bytes": [
+     {
+      "bytes": 111984,
+      "url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "type": "image/webp"
+     },
+     {
+      "bytes": 111984,
+      "url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "type": "image/webp"
+     },
+     {
+      "bytes": 74659,
+      "url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "type": "image/jpeg"
+     },
+     {
+      "bytes": 74659,
+      "url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "type": "image/jpeg"
+     },
+     {
+      "bytes": 57010,
+      "url": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+      "type": "image/webp"
+     }
+    ],
+    "total_known_bytes": 1361924,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "investisseurs.html",
+     "abs": "https://netforce-defense.com/investisseurs.html",
+     "text": "Ouverture du capital",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "distributeur.html",
+     "abs": "https://netforce-defense.com/distributeur.html",
+     "text": "Devenir distributeur",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Découvrir l'opportunité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "investisseurs.html",
+     "abs": "https://netforce-defense.com/investisseurs.html",
+     "text": "Investisseurs",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "formation.html",
+     "abs": "https://netforce-defense.com/formation.html",
+     "text": "Formation",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Contact",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "distributeur.html",
+     "abs": "https://netforce-defense.com/distributeur.html",
+     "text": "Devenir distributeur →",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "abs": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "text": "International 20 août 2026 · Business Wire NETFORCE Accelerates Its U.S. Industr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "abs": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "text": "Financement 4 Mars 2025 · Business Wire Netforce obtient un engagement d'investi",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "abs": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "text": "Défense GIFAS Lancement de SouvTech Invest, plateforme de crowdfunding pour la d",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "abs": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "text": "Investissement La Tribune Netforce obtient un second brevet délivré aux États-Un",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "abs": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "text": "Le Figaro Presse 2025 Le crowdfunding, une nouvelle façon de financer les start-",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "abs": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "text": "Innovation L'Essor des Forces de sécurité / Forces d’intervention Une société fr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "abs": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "text": "Financement Les Echos Une plateforme de crowdfunding se lance dans la défense Li",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "abs": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "text": "International 20 août 2026 · Business Wire NETFORCE Accelerates Its U.S. Industr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "abs": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "text": "Financement 4 Mars 2025 · Business Wire Netforce obtient un engagement d'investi",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "abs": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "text": "Défense GIFAS Lancement de SouvTech Invest, plateforme de crowdfunding pour la d",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "abs": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "text": "Investissement La Tribune Engagement de 45 millions d'euros pour Netforce Lire →",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "abs": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "text": "Le Figaro Presse 2025 Le crowdfunding, une nouvelle façon de financer les start-",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "abs": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "text": "Innovation L'Essor des Forces de sécurité / Forces d’intervention Une société fr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "abs": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "text": "Financement Les Echos Une plateforme de crowdfunding se lance dans la défense Li",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.instagram.com/netforce_defense/",
+     "abs": "https://www.instagram.com/netforce_defense/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.youtube.com/@netforcedefense",
+     "abs": "https://www.youtube.com/@netforcedefense",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.linkedin.com/company/nexstun/",
+     "abs": "https://www.linkedin.com/company/nexstun/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.linkedin.com/in/laurent-mollinari-36710487/",
+     "abs": "https://www.linkedin.com/in/laurent-mollinari-36710487/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.facebook.com/profile.php?id=61590775440000",
+     "abs": "https://www.facebook.com/profile.php?id=61590775440000",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.tiktok.com/@netforce7",
+     "abs": "https://www.tiktok.com/@netforce7",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    },
+    {
+     "href": "https://hallia.ai",
+     "abs": "https://hallia.ai",
+     "text": "HALL-IA",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    }
+   ],
+   "links_counts": {
+    "internal": 9,
+    "internal_unique": 6,
+    "external": 22,
+    "external_unique": 15
+   },
+   "nav_present": false,
+   "footer_present": true,
+   "json_ld": [],
+   "scripts": {
+    "total": 36,
+    "inline": 18,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/netforce-i18n-en.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-es.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-pt.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-ar.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-vi.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n.js",
+     "https://netforce-defense.com/assets/js/topojson.min.js",
+     "https://netforce-defense.com/assets/js/world-data.js",
+     "https://netforce-defense.com/assets/js/d-globe.js",
+     "https://netforce-defense.com/assets/js/navbar.js",
+     "https://netforce-defense.com/assets/js/navbar-loader.js",
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {
+     "unpkg.com": 1,
+     "cdnjs.cloudflare.com": 3
+    }
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+    "https://netforce-defense.com/assets/css/lang-ar.css",
+    "https://netforce-defense.com/assets/css/lang-vi.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css",
+    "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap",
+    "https://netforce-defense.com/assets/css/global.css",
+    "https://netforce-defense.com/assets/css/navbar.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+   ],
+   "stylesheet_third_party_domains": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com",
+    "unpkg.com"
+   ],
+   "preconnect_dns_prefetch": [],
+   "iframes": [],
+   "inline_style_bytes": 179716,
+   "inline_script_bytes": 110033,
+   "cms_hints": {
+    "vue": true
+   },
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [],
+   "contact_form_present": false,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [
+    {
+     "text": "International 20 août 2026 · B",
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "hreflang": null
+    },
+    {
+     "text": "Financement 4 Mars 2025 · Busi",
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "hreflang": null
+    },
+    {
+     "text": "Investissement La Tribune Netf",
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "hreflang": null
+    },
+    {
+     "text": "International 20 août 2026 · B",
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "hreflang": null
+    },
+    {
+     "text": "Financement 4 Mars 2025 · Busi",
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "hreflang": null
+    },
+    {
+     "text": "Investissement La Tribune Enga",
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "hreflang": null
+    }
+   ],
+   "data_i18n_attrs": 221,
+   "external_link_status": {
+    "https://hallia.ai": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='hallia.ai', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='lessor.org', port=443): Max retries exceeded with url: /operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.businesswire.com/news/home/20250304359861/fr": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.businesswire.com', port=443): Max retries exceeded with url: /news/home/20250304359861/fr (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.businesswire.com/news/home/20250326488698/fr": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.businesswire.com', port=443): Max retries exceeded with url: /news/home/20250326488698/fr (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.businesswire.com', port=443): Max retries exceeded with url: /news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.facebook.com/profile.php?id=61590775440000": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.facebook.com', port=443): Max retries exceeded with url: /profile.php?id=61590775440000 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.gifas.fr', port=443): Max retries exceeded with url: /press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.instagram.com/netforce_defense/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.instagram.com', port=443): Max retries exceeded with url: /netforce_defense/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.lefigaro.fr', port=443): Max retries exceeded with url: /economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.lesechos.fr', port=443): Max retries exceeded with url: /finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.linkedin.com/company/nexstun/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /company/nexstun/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.linkedin.com/in/laurent-mollinari-36710487/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /in/laurent-mollinari-36710487/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.tiktok.com/@netforce7": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.tiktok.com', port=443): Max retries exceeded with url: /@netforce7 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.youtube.com/@netforcedefense": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /@netforcedefense (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    }
+   }
+  },
+  "https://netforce-defense.com/investisseurs.html": {
+   "requested_url": "https://netforce-defense.com/investisseurs.html",
+   "final_url": "https://netforce-defense.com/investisseurs.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/investisseurs.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.124,
+   "total_fetch_time_s": 0.128,
+   "html_bytes_decoded": 127209,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"1f0e9-1a1a626d4a3\"",
+    "last-modified": "Wed, 04 Nov 2026 10:42:05 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "Investir dans NETFORCE — Ouverture du capital",
+    "length": 45
+   },
+   "meta_description": {
+    "text": "Ouverture du capital de NETFORCE : investissez dans le gant à impulsion électrique non létal, une technologie française de défense brevetée dans 107 pays.",
+    "length": 154,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/investisseurs.html"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "Investir dans NETFORCE — Ouverture du capital"
+    ],
+    "og:description": [
+     "Ouverture du capital de NETFORCE : investissez dans le gant à impulsion électrique non létal, une technologie française de défense brevetée dans 107 pays."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/investisseurs.html"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "Investir dans NETFORCE — Ouverture du capital"
+    ],
+    "twitter:description": [
+     "Ouverture du capital de NETFORCE : investissez dans le gant à impulsion électrique non létal, une technologie française de défense brevetée dans 107 pays."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "Ouverture du capital de NETFORCE"
+    ],
+    "h2": [
+     "Nos partenaires de la levée de fonds",
+     "Ils nous accompagnent",
+     "Ils structurent la levée",
+     "NETFORCE en action"
+    ],
+    "h3": [
+     "SouvTech Invest",
+     "Vauban",
+     "Entrepreneurs"
+    ]
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 4,
+    "h3": 3,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 437,
+   "visible_text_excerpt": "00 · Ouverture NETFORCE · LEVÉE SÉRIE A Ouverture du capital de NETFORCE Portefeuille de brevets couvrant 107 pays . Technologie de force intermédiaire, fabriquée en France. Espace levée de fonds Tout investissement comporte des risques, y compris la perte partielle ou totale du capital investi. Les informations de ce site ne constituent pas un conseil en investissement. La force intermédiaire int",
+   "images": {
+    "total": 4,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [
+     "SouvTech Invest",
+     "Vauban",
+     "Entrepreneurs",
+     "Netforce"
+    ],
+    "formats": {
+     "webp": 2,
+     "png": 1,
+     "svg": 1
+    },
+    "lazy_loading": 4,
+    "with_width_height": 0,
+    "list": [
+     {
+      "src": "assets/img/soutien/souvtechpaysage.webp",
+      "alt": "SouvTech Invest",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+       "redirects": 0,
+       "content_length": "28614",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/soutien/vauban-finance.webp",
+      "alt": "Vauban",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/vauban-finance.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/vauban-finance.webp",
+       "redirects": 0,
+       "content_length": "18586",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/soutien/les-entrepreteurs.png",
+      "alt": "Entrepreneurs",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/les-entrepreteurs.png",
+      "format": "png",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/les-entrepreteurs.png",
+       "redirects": 0,
+       "content_length": "148388",
+       "content_type": "image/png"
+      }
+     },
+     {
+      "src": "assets/logo/LOGO NETFORCE BLANC avec drapeau copie (1).svg",
+      "alt": "Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/logo/LOGO NETFORCE BLANC avec drapeau copie (1).svg",
+      "format": "svg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/logo/LOGO%20NETFORCE%20BLANC%20avec%20drapeau%20copie%20(1).svg",
+       "redirects": 0,
+       "content_length": null,
+       "content_type": "image/svg+xml"
+      }
+     }
+    ],
+    "picture_sources": 3,
+    "css_url_refs": 0,
+    "data_uri_images_in_html": 2,
+    "top5_heaviest_bytes": [
+     {
+      "bytes": 148388,
+      "url": "https://netforce-defense.com/assets/img/soutien/les-entrepreteurs.png",
+      "type": "image/png"
+     },
+     {
+      "bytes": 28614,
+      "url": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+      "type": "image/webp"
+     },
+     {
+      "bytes": 18586,
+      "url": "https://netforce-defense.com/assets/img/soutien/vauban-finance.webp",
+      "type": "image/webp"
+     }
+    ],
+    "total_known_bytes": 195588,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Espace levée de fonds",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Contactez notre chargé de relations investisseurs",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Espace investisseur",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html#ssWrapper",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Le produit",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html#technologie",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Technologie",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "formation.html",
+     "abs": "https://netforce-defense.com/formation.html",
+     "text": "Formation",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html#presse",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Presse",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Contact",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Devenir investisseur →",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "https://www.instagram.com/netforce_defense/",
+     "abs": "https://www.instagram.com/netforce_defense/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.youtube.com/@netforcedefense",
+     "abs": "https://www.youtube.com/@netforcedefense",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.linkedin.com/company/nexstun/",
+     "abs": "https://www.linkedin.com/company/nexstun/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.linkedin.com/in/laurent-mollinari-36710487/",
+     "abs": "https://www.linkedin.com/in/laurent-mollinari-36710487/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.facebook.com/profile.php?id=61590775440000",
+     "abs": "https://www.facebook.com/profile.php?id=61590775440000",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.tiktok.com/@netforce7",
+     "abs": "https://www.tiktok.com/@netforce7",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    },
+    {
+     "href": "https://hallia.ai",
+     "abs": "https://hallia.ai",
+     "text": "HALL-IA",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    }
+   ],
+   "links_counts": {
+    "internal": 11,
+    "internal_unique": 5,
+    "external": 8,
+    "external_unique": 8
+   },
+   "nav_present": false,
+   "footer_present": true,
+   "json_ld": [],
+   "scripts": {
+    "total": 28,
+    "inline": 10,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/netforce-i18n-en.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-es.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-pt.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-ar.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-vi.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n.js",
+     "https://netforce-defense.com/assets/js/navbar.js",
+     "https://netforce-defense.com/assets/js/navbar-loader.js",
+     "https://netforce-defense.com/assets/js/topojson.min.js",
+     "https://netforce-defense.com/assets/js/world-data.js",
+     "https://netforce-defense.com/assets/js/d-globe.js",
+     "https://netforce-defense.com/assets/js/nf-tally-form.js",
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {
+     "cdnjs.cloudflare.com": 3
+    }
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+    "https://netforce-defense.com/assets/css/lang-ar.css",
+    "https://netforce-defense.com/assets/css/lang-vi.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css",
+    "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap",
+    "https://netforce-defense.com/assets/css/global.css",
+    "https://netforce-defense.com/assets/css/navbar.css"
+   ],
+   "stylesheet_third_party_domains": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com"
+   ],
+   "preconnect_dns_prefetch": [],
+   "iframes": [],
+   "inline_style_bytes": 60438,
+   "inline_script_bytes": 26292,
+   "cms_hints": {
+    "vue": true
+   },
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [],
+   "contact_form_present": false,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [],
+   "data_i18n_attrs": 62,
+   "external_link_status": {
+    "https://hallia.ai": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='hallia.ai', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.facebook.com/profile.php?id=61590775440000": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.facebook.com', port=443): Max retries exceeded with url: /profile.php?id=61590775440000 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.instagram.com/netforce_defense/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.instagram.com', port=443): Max retries exceeded with url: /netforce_defense/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.linkedin.com/company/nexstun/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /company/nexstun/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.linkedin.com/in/laurent-mollinari-36710487/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /in/laurent-mollinari-36710487/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.tiktok.com/@netforce7": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.tiktok.com', port=443): Max retries exceeded with url: /@netforce7 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.youtube.com/@netforcedefense": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /@netforcedefense (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    }
+   }
+  },
+  "https://netforce-defense.com/formation.html": {
+   "requested_url": "https://netforce-defense.com/formation.html",
+   "final_url": "https://netforce-defense.com/formation.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/formation.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.125,
+   "total_fetch_time_s": 0.126,
+   "html_bytes_decoded": 11876,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"2e64-1a1a626d4a0\"",
+    "last-modified": "Wed, 04 Nov 2026 10:42:05 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "Formation au G.I.E — NETFORCE",
+    "length": 29
+   },
+   "meta_description": {
+    "text": "Le G.I.E n'est jamais remis sans formation. Chaque agent autorisé est formé par NETFORCE avant toute utilisation opérationnelle, puis suit un rappel chaque année.",
+    "length": 162,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/formation.html"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "Formation au G.I.E — NETFORCE"
+    ],
+    "og:description": [
+     "Le G.I.E n'est jamais remis sans formation. Chaque agent autorisé est formé par NETFORCE avant toute utilisation opérationnelle, puis suit un rappel chaque année."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/formation.html"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "Formation au G.I.E — NETFORCE"
+    ],
+    "twitter:description": [
+     "Le G.I.E n'est jamais remis sans formation. Chaque agent autorisé est formé par NETFORCE avant toute utilisation opérationnelle, puis suit un rappel chaque année."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "Former avant d'équiper"
+    ],
+    "h2": [
+     "Le parcours de formation"
+    ],
+    "h3": [
+     "Une formation obligatoire",
+     "Un rappel chaque année",
+     "Un parcours suivi",
+     "Une certification anonyme"
+    ]
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 1,
+    "h3": 4,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 212,
+   "visible_text_excerpt": "Formation Former avant d'équiper Le G.I.E n'est jamais remis sans formation. Chaque agent autorisé est formé par NETFORCE avant toute utilisation opérationnelle, puis suit un rappel chaque année. La formation, le suivi et l'autorisation d'emploi font partie de l'équipement. Le parcours de formation 01 Une formation obligatoire Aucun agent n'utilise le G.I.E sans avoir été formé. La formation couvr",
+   "images": {
+    "total": 0,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [],
+    "formats": {},
+    "lazy_loading": 0,
+    "with_width_height": 0,
+    "list": [],
+    "picture_sources": 0,
+    "css_url_refs": 1,
+    "data_uri_images_in_html": 0,
+    "top5_heaviest_bytes": [],
+    "total_known_bytes": 0,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Nous contacter",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html#ssWrapper",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Découvrir les produits",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [],
+   "links_counts": {
+    "internal": 4,
+    "internal_unique": 4,
+    "external": 0,
+    "external_unique": 0
+   },
+   "nav_present": false,
+   "footer_present": true,
+   "json_ld": [],
+   "scripts": {
+    "total": 14,
+    "inline": 3,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/netforce-i18n-en.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-es.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-pt.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-ar.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-vi.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n.js",
+     "https://netforce-defense.com/assets/js/navbar.js",
+     "https://netforce-defense.com/assets/js/navbar-loader.js",
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {}
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+    "https://netforce-defense.com/assets/css/lang-ar.css",
+    "https://netforce-defense.com/assets/css/lang-vi.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css",
+    "https://netforce-defense.com/assets/css/navbar.css"
+   ],
+   "stylesheet_third_party_domains": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com"
+   ],
+   "preconnect_dns_prefetch": [],
+   "iframes": [],
+   "inline_style_bytes": 4441,
+   "inline_script_bytes": 609,
+   "cms_hints": {},
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [],
+   "contact_form_present": false,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [],
+   "data_i18n_attrs": 17,
+   "external_link_status": {}
+  },
+  "https://netforce-defense.com/contact.html": {
+   "requested_url": "https://netforce-defense.com/contact.html",
+   "final_url": "https://netforce-defense.com/contact.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/contact.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.14,
+   "total_fetch_time_s": 0.141,
+   "html_bytes_decoded": 39308,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"998c-1a1a626d49f\"",
+    "last-modified": "Wed, 04 Nov 2026 10:42:05 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "Contact — NETFORCE",
+    "length": 18
+   },
+   "meta_description": {
+    "text": "Contactez NETFORCE pour la distribution, un partenariat institutionnel, la presse ou l'investissement autour du G.I.E, gant à impulsion électrique non létal.",
+    "length": 157,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/contact.html"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "Contact — NETFORCE"
+    ],
+    "og:description": [
+     "Contactez NETFORCE pour la distribution, un partenariat institutionnel, la presse ou l'investissement autour du G.I.E, gant à impulsion électrique non létal."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/contact.html"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "Contact — NETFORCE"
+    ],
+    "twitter:description": [
+     "Contactez NETFORCE pour la distribution, un partenariat institutionnel, la presse ou l'investissement autour du G.I.E, gant à impulsion électrique non létal."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "Parlons de votre projet"
+    ],
+    "h2": [],
+    "h3": []
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 0,
+    "h3": 0,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 202,
+   "visible_text_excerpt": "Nous contacter Parlons de votre projet Distributeur, investisseur, partenaire institutionnel — quelle que soit votre démarche, notre équipe vous répond sous 72 heures ouvrées. Email contact@netforce.fr Siège social NETFORCE SAS France Sujets fréquents Devenir distributeur officiel Devenir ambassadeur Investissement & financement Presse & médias Partenariat institutionnel Autre demande Formulaire d",
+   "images": {
+    "total": 0,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [],
+    "formats": {},
+    "lazy_loading": 0,
+    "with_width_height": 0,
+    "list": [],
+    "picture_sources": 0,
+    "css_url_refs": 0,
+    "data_uri_images_in_html": 0,
+    "top5_heaviest_bytes": [],
+    "total_known_bytes": 0,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "politique de confidentialité",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank",
+     "status": 200
+    },
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "← Retour à l'accueil",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Accueil",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Investisseurs",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "mailto:contact@netforce.fr",
+     "text": "contact@netforce.fr",
+     "rel": null,
+     "scheme_link": true
+    }
+   ],
+   "links_counts": {
+    "internal": 6,
+    "internal_unique": 4,
+    "external": 1,
+    "external_unique": 1
+   },
+   "nav_present": false,
+   "footer_present": false,
+   "json_ld": [],
+   "scripts": {
+    "total": 14,
+    "inline": 3,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/netforce-i18n-en.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-es.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-pt.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-ar.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-vi.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n.js",
+     "https://netforce-defense.com/assets/js/navbar.js",
+     "https://netforce-defense.com/assets/js/navbar-loader.js",
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {}
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+    "https://netforce-defense.com/assets/css/lang-ar.css",
+    "https://netforce-defense.com/assets/css/lang-vi.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css",
+    "https://netforce-defense.com/assets/css/navbar.css"
+   ],
+   "stylesheet_third_party_domains": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com"
+   ],
+   "preconnect_dns_prefetch": [],
+   "iframes": [],
+   "inline_style_bytes": 12429,
+   "inline_script_bytes": 11034,
+   "cms_hints": {},
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [
+    {
+     "action": null,
+     "method": null,
+     "id": "contactForm",
+     "fields": [
+      [
+       "text",
+       null
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "email",
+       null
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "tel",
+       null
+      ],
+      [
+       "checkbox",
+       null
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "textarea",
+       null
+      ],
+      [
+       "checkbox",
+       null
+      ]
+     ]
+    }
+   ],
+   "contact_form_present": true,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [],
+   "data_i18n_attrs": 41,
+   "external_link_status": {}
+  },
+  "https://netforce-defense.com/distributeur.html": {
+   "requested_url": "https://netforce-defense.com/distributeur.html",
+   "final_url": "https://netforce-defense.com/distributeur.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/distributeur.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.123,
+   "total_fetch_time_s": 0.124,
+   "html_bytes_decoded": 35854,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"8c0e-1a1a626d4a0\"",
+    "last-modified": "Wed, 04 Nov 2026 10:42:05 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "Devenir distributeur — NETFORCE",
+    "length": 31
+   },
+   "meta_description": {
+    "text": "Devenez distributeur officiel du G.I.E, gant à impulsion électrique non létal de NETFORCE. Présentez votre structure et votre territoire : réponse sous 72 heures ouvrées.",
+    "length": 170,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/distributeur.html"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "Devenir distributeur — NETFORCE"
+    ],
+    "og:description": [
+     "Devenez distributeur officiel du G.I.E, gant à impulsion électrique non létal de NETFORCE."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/distributeur.html"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "Devenir distributeur — NETFORCE"
+    ],
+    "twitter:description": [
+     "Devenez distributeur officiel du G.I.E, gant à impulsion électrique non létal de NETFORCE."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "Devenir distributeur"
+    ],
+    "h2": [],
+    "h3": []
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 0,
+    "h3": 0,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 189,
+   "visible_text_excerpt": "Réseau de distribution Devenir distributeur Vous souhaitez distribuer le G.I.E dans votre pays ? Présentez votre structure, notre équipe vous répond sous 72 heures ouvrées. Email contact@netforce.fr Siège social NETFORCE SAS France Candidature distributeur Ce formulaire est réservé aux sociétés agréées et autorisées à commercialiser des équipements de catégorie D/c, conformément à la réglementatio",
+   "images": {
+    "total": 0,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [],
+    "formats": {},
+    "lazy_loading": 0,
+    "with_width_height": 0,
+    "list": [],
+    "picture_sources": 0,
+    "css_url_refs": 0,
+    "data_uri_images_in_html": 1,
+    "top5_heaviest_bytes": [],
+    "total_known_bytes": 0,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "politique de confidentialité",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank",
+     "status": 200
+    },
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "← Retour à l'accueil",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Accueil",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Investisseurs",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "mailto:contact@netforce.fr",
+     "text": "contact@netforce.fr",
+     "rel": null,
+     "scheme_link": true
+    }
+   ],
+   "links_counts": {
+    "internal": 6,
+    "internal_unique": 4,
+    "external": 1,
+    "external_unique": 1
+   },
+   "nav_present": false,
+   "footer_present": false,
+   "json_ld": [],
+   "scripts": {
+    "total": 14,
+    "inline": 3,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/netforce-i18n-en.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-es.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-pt.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-ar.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-vi.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n.js",
+     "https://netforce-defense.com/assets/js/navbar.js",
+     "https://netforce-defense.com/assets/js/navbar-loader.js",
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {}
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+    "https://netforce-defense.com/assets/css/lang-ar.css",
+    "https://netforce-defense.com/assets/css/lang-vi.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css",
+    "https://netforce-defense.com/assets/css/navbar.css"
+   ],
+   "stylesheet_third_party_domains": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com"
+   ],
+   "preconnect_dns_prefetch": [],
+   "iframes": [],
+   "inline_style_bytes": 13141,
+   "inline_script_bytes": 10170,
+   "cms_hints": {},
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [
+    {
+     "action": null,
+     "method": null,
+     "id": "contactForm",
+     "fields": [
+      [
+       "text",
+       null
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "email",
+       null
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "tel",
+       null
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "text",
+       null
+      ],
+      [
+       "select",
+       null
+      ],
+      [
+       "checkbox",
+       null
+      ],
+      [
+       "checkbox",
+       "sujet"
+      ],
+      [
+       "checkbox",
+       null
+      ],
+      [
+       "checkbox",
+       null
+      ],
+      [
+       "hidden",
+       null
+      ],
+      [
+       "textarea",
+       null
+      ],
+      [
+       "checkbox",
+       null
+      ]
+     ]
+    }
+   ],
+   "contact_form_present": true,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [],
+   "data_i18n_attrs": 35,
+   "external_link_status": {}
+  },
+  "https://netforce-defense.com/mentions-legales.html": {
+   "requested_url": "https://netforce-defense.com/mentions-legales.html",
+   "final_url": "https://netforce-defense.com/mentions-legales.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/mentions-legales.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.123,
+   "total_fetch_time_s": 0.124,
+   "html_bytes_decoded": 13902,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"364e-1a1832a8606\"",
+    "last-modified": "Wed, 28 Oct 2026 15:39:24 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "Mentions légales — NETFORCE",
+    "length": 27
+   },
+   "meta_description": {
+    "text": "Mentions légales du site NETFORCE : éditeur, hébergement et propriété intellectuelle.",
+    "length": 85,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/mentions-legales.html"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "Mentions légales — NETFORCE"
+    ],
+    "og:description": [
+     "Mentions légales du site NETFORCE : éditeur, hébergement et propriété intellectuelle."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/mentions-legales.html"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "Mentions légales — NETFORCE"
+    ],
+    "twitter:description": [
+     "Mentions légales du site NETFORCE : éditeur, hébergement et propriété intellectuelle."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "Mentions légales"
+    ],
+    "h2": [
+     "Éditeur du site",
+     "Directeur de la publication",
+     "Hébergeur",
+     "Propriété intellectuelle",
+     "Limitation de responsabilité",
+     "Droit applicable et juridiction"
+    ],
+    "h3": []
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 6,
+    "h3": 0,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 438,
+   "visible_text_excerpt": "Netforce ← Retour au site Informations légales · Conformité LCEN Mentions légales Dernière mise à jour : mai 2025 01 Éditeur du site Raison sociale NETFORCE Forme juridique Société par actions simplifiée (SAS) Siège social Centre Commercial Carrefour Balaruc, 34540 Balaruc-le-Vieux, France SIRET 897 655 197 00027 RCS 897 655 197 R.C.S. Montpellier Code NAF / APE 7112B — Ingénierie, études techniqu",
+   "images": {
+    "total": 0,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [],
+    "formats": {},
+    "lazy_loading": 0,
+    "with_width_height": 0,
+    "list": [],
+    "picture_sources": 0,
+    "css_url_refs": 0,
+    "data_uri_images_in_html": 0,
+    "top5_heaviest_bytes": [],
+    "total_known_bytes": 0,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Netforce",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "← Retour au site",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    },
+    {
+     "href": "https://www.o2switch.fr",
+     "abs": "https://www.o2switch.fr",
+     "text": "www.o2switch.fr",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    }
+   ],
+   "links_counts": {
+    "internal": 4,
+    "internal_unique": 3,
+    "external": 2,
+    "external_unique": 2
+   },
+   "nav_present": false,
+   "footer_present": true,
+   "json_ld": [],
+   "scripts": {
+    "total": 5,
+    "inline": 2,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {}
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap"
+   ],
+   "stylesheet_third_party_domains": [
+    "fonts.googleapis.com"
+   ],
+   "preconnect_dns_prefetch": [
+    {
+     "rel": [
+      "preconnect"
+     ],
+     "href": "https://fonts.googleapis.com"
+    }
+   ],
+   "iframes": [],
+   "inline_style_bytes": 5169,
+   "inline_script_bytes": 72,
+   "cms_hints": {
+    "o2switch": true
+   },
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [],
+   "contact_form_present": false,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [],
+   "data_i18n_attrs": 1,
+   "external_link_status": {
+    "https://www.o2switch.fr": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.o2switch.fr', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    }
+   }
+  },
+  "https://netforce-defense.com/politique-de-confidentialite.html": {
+   "requested_url": "https://netforce-defense.com/politique-de-confidentialite.html",
+   "final_url": "https://netforce-defense.com/politique-de-confidentialite.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.129,
+   "total_fetch_time_s": 0.13,
+   "html_bytes_decoded": 21598,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"545e-1a1a626d4a3\"",
+    "last-modified": "Wed, 04 Nov 2026 10:42:05 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "Politique de confidentialité — NETFORCE",
+    "length": 39
+   },
+   "meta_description": {
+    "text": "Politique de confidentialité de NETFORCE : données collectées, finalités, cookies et droits des utilisateurs (RGPD).",
+    "length": 116,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/politique-de-confidentialite.html"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "Politique de confidentialité — NETFORCE"
+    ],
+    "og:description": [
+     "Politique de confidentialité de NETFORCE : données collectées, finalités, cookies et droits des utilisateurs (RGPD)."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/politique-de-confidentialite.html"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "Politique de confidentialité — NETFORCE"
+    ],
+    "twitter:description": [
+     "Politique de confidentialité de NETFORCE : données collectées, finalités, cookies et droits des utilisateurs (RGPD)."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "Politique de confidentialité"
+    ],
+    "h2": [
+     "Responsable du traitement",
+     "Données collectées",
+     "Finalités et bases légales",
+     "Durée de conservation",
+     "Destinataires des données",
+     "Vos droits",
+     "Cookies et traceurs",
+     "Contact & modifications"
+    ],
+    "h3": []
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 8,
+    "h3": 0,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 853,
+   "visible_text_excerpt": "Netforce ← Retour au site Protection des données · Conformité RGPD Politique de confidentialité Dernière mise à jour : 26 octobre 2026 — Applicable à netforce-defense.com Sommaire 01 Responsable 02 Données collectées 03 Finalités 04 Conservation 05 Destinataires 06 Vos droits 07 Cookies et traceurs 08 Contact DPO NETFORCE s'engage à protéger la vie privée des personnes qui utilisent le site netfor",
+   "images": {
+    "total": 0,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [],
+    "formats": {},
+    "lazy_loading": 0,
+    "with_width_height": 0,
+    "list": [],
+    "picture_sources": 0,
+    "css_url_refs": 0,
+    "data_uri_images_in_html": 0,
+    "top5_heaviest_bytes": [],
+    "total_known_bytes": 0,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "Netforce",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "index.html",
+     "abs": "https://netforce-defense.com/index.html",
+     "text": "← Retour au site",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    },
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    },
+    {
+     "href": "https://www.cnil.fr",
+     "abs": "https://www.cnil.fr",
+     "text": "www.cnil.fr",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    }
+   ],
+   "links_counts": {
+    "internal": 4,
+    "internal_unique": 3,
+    "external": 4,
+    "external_unique": 2
+   },
+   "nav_present": true,
+   "footer_present": true,
+   "json_ld": [],
+   "scripts": {
+    "total": 5,
+    "inline": 2,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {}
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap"
+   ],
+   "stylesheet_third_party_domains": [
+    "fonts.googleapis.com"
+   ],
+   "preconnect_dns_prefetch": [
+    {
+     "rel": [
+      "preconnect"
+     ],
+     "href": "https://fonts.googleapis.com"
+    }
+   ],
+   "iframes": [],
+   "inline_style_bytes": 7287,
+   "inline_script_bytes": 72,
+   "cms_hints": {},
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [],
+   "contact_form_present": false,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "07 Cookies et traceurs",
+     "href": "#cookies"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    },
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [],
+   "data_i18n_attrs": 1,
+   "external_link_status": {
+    "https://www.cnil.fr": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.cnil.fr', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    }
+   }
+  },
+  "https://netforce-defense.com/index.html": {
+   "requested_url": "https://netforce-defense.com/index.html",
+   "final_url": "https://netforce-defense.com/index.html",
+   "status": 200,
+   "redirect_chain": [
+    {
+     "url": "https://netforce-defense.com/index.html",
+     "status": 200
+    }
+   ],
+   "response_time_s": 0.126,
+   "total_fetch_time_s": 0.128,
+   "html_bytes_decoded": 410707,
+   "headers_cache_compression": {
+    "cache-control": "public, max-age=0",
+    "etag": "W/\"64453-1a1a6e94189\"",
+    "last-modified": "Wed, 04 Nov 2026 14:14:26 GMT",
+    "vary": "Accept-Encoding",
+    "content-encoding": "gzip",
+    "server": "o2switch-PowerBoost-v3",
+    "content-type": "text/html; charset=UTF-8"
+   },
+   "headers_security": {},
+   "html_lang": "fr",
+   "titles_count": 1,
+   "title": {
+    "text": "NETFORCE — Gant à impulsion électrique non létal (G.I.E)",
+    "length": 56
+   },
+   "meta_description": {
+    "text": "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays.",
+    "length": 165,
+    "count": 1
+   },
+   "meta_robots": [],
+   "meta_googlebot": [],
+   "x_robots_tag": null,
+   "meta_viewport": [
+    "width=device-width, initial-scale=1.0"
+   ],
+   "meta_charset": [
+    "UTF-8"
+   ],
+   "generator": [],
+   "canonical": [
+    "https://netforce-defense.com/"
+   ],
+   "hreflang": [],
+   "open_graph": {
+    "og:type": [
+     "website"
+    ],
+    "og:site_name": [
+     "NETFORCE"
+    ],
+    "og:locale": [
+     "fr_FR"
+    ],
+    "og:title": [
+     "NETFORCE — Gant à impulsion électrique non létal (G.I.E)"
+    ],
+    "og:description": [
+     "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays."
+    ],
+    "og:url": [
+     "https://netforce-defense.com/"
+    ],
+    "og:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ],
+    "og:image:width": [
+     "1200"
+    ],
+    "og:image:height": [
+     "630"
+    ],
+    "og:image:alt": [
+     "NETFORCE — Gant à impulsion électrique non létal, technologie française"
+    ]
+   },
+   "twitter": {
+    "twitter:card": [
+     "summary_large_image"
+    ],
+    "twitter:title": [
+     "NETFORCE — Gant à impulsion électrique non létal (G.I.E)"
+    ],
+    "twitter:description": [
+     "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays."
+    ],
+    "twitter:image": [
+     "https://netforce-defense.com/assets/img/og/netforce-og.jpg"
+    ]
+   },
+   "headings": {
+    "h1": [
+     "NETFORCE"
+    ],
+    "h2": [
+     "Une doctrine d’emploi graduée et proportionnée.",
+     "Le G.I.E Gant à Impulsion électrique",
+     "G.I.E Version Militaire",
+     "Une innovation éprouvée, prête pour le terrain",
+     "Une technologie souveraine française",
+     "Cas d'usage",
+     "Nos partenaires",
+     "Devenez distributeur officiel NETFORCE",
+     "Notre salle de presse",
+     "Notre salle de presse",
+     "NETFORCE en action"
+    ],
+    "h3": [
+     "Dialoguer",
+     "Dissuader",
+     "Agir seulement si nécessaire"
+    ]
+   },
+   "headings_count": {
+    "h1": 1,
+    "h2": 11,
+    "h3": 3,
+    "h4": 3,
+    "h5": 0,
+    "h6": 0
+   },
+   "visible_word_count": 1256,
+   "visible_text_excerpt": "Haute technologie tactique NETFORCE NETFORCE conçoit une technologie française de maîtrise au contact, graduée et proportionnée, intégrée au geste de l'agent. DIALOGUER. DISSUADER. AGIR SEULEMENT SI NÉCESSAIRE. Ouverture du capital Devenir distributeur Découvrir les produits NETFORCE Une doctrine d’emploi graduée et proportionnée. 01 Dialoguer Échanger Désamorcer la tension et rechercher une résol",
+   "images": {
+    "total": 45,
+    "without_alt_attr": 0,
+    "empty_alt": 0,
+    "alt_examples": [
+     "Norme EN",
+     "EUIPO",
+     "French Tech",
+     "ISO 9001",
+     "RoHS",
+     "OMPI / WIPO",
+     "Le gant G.I.E NETFORCE",
+     "Accélérateur Neo",
+     "Alvevm",
+     "AXA"
+    ],
+    "formats": {
+     "webp": 40,
+     "jpg": 4,
+     "svg": 1
+    },
+    "lazy_loading": 45,
+    "with_width_height": 1,
+    "list": [
+     {
+      "src": "assets/img/certification/en-color.webp",
+      "alt": "Norme EN",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/en-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/en-color.webp",
+       "redirects": 0,
+       "content_length": "15416",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/euipo-color.webp",
+      "alt": "EUIPO",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/euipo-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/euipo-color.webp",
+       "redirects": 0,
+       "content_length": "21664",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/frenchtech-color.webp",
+      "alt": "French Tech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/frenchtech-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/frenchtech-color.webp",
+       "redirects": 0,
+       "content_length": "17646",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/iso-color.webp",
+      "alt": "ISO 9001",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/iso-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/iso-color.webp",
+       "redirects": 0,
+       "content_length": "38550",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/rohs-color.webp",
+      "alt": "RoHS",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/rohs-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/rohs-color.webp",
+       "redirects": 0,
+       "content_length": "20966",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/certification/wipo-color.webp",
+      "alt": "OMPI / WIPO",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/certification/wipo-color.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/certification/wipo-color.webp",
+       "redirects": 0,
+       "content_length": "33776",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/frames/frame-base/frame_0148-removebg-preview.webp",
+      "alt": "Le gant G.I.E NETFORCE",
+      "loading": "lazy",
+      "width": "431",
+      "height": "578",
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/frames/frame-base/frame_0148-removebg-preview.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/frames/frame-base/frame_0148-removebg-preview.webp",
+       "redirects": 0,
+       "content_length": "18020",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/accelerateurneo.webp",
+      "alt": "Accélérateur Neo",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/accelerateurneo.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/accelerateurneo.webp",
+       "redirects": 0,
+       "content_length": "39836",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/alvevm.webp",
+      "alt": "Alvevm",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/alvevm.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/alvevm.webp",
+       "redirects": 0,
+       "content_length": "28010",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/axa.webp",
+      "alt": "AXA",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/axa.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/axa.webp",
+       "redirects": 0,
+       "content_length": "24432",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/banquepopulaire.webp",
+      "alt": "Banque Populaire",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/banquepopulaire.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/banquepopulaire.webp",
+       "redirects": 0,
+       "content_length": "27272",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/bnp.webp",
+      "alt": "BNP Paribas",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/bnp.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/bnp.webp",
+       "redirects": 0,
+       "content_length": "11008",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/bpifrance.webp",
+      "alt": "Bpifrance",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/bpifrance.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/bpifrance.webp",
+       "redirects": 0,
+       "content_length": "11896",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/cabinet.webp",
+      "alt": "Cabinet",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/cabinet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/cabinet.webp",
+       "redirects": 0,
+       "content_length": "20696",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/dgapr.webp",
+      "alt": "DGAPR",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/dgapr.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/dgapr.webp",
+       "redirects": 0,
+       "content_length": "37570",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/douane.webp",
+      "alt": "Douane",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/douane.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/douane.webp",
+       "redirects": 0,
+       "content_length": "24612",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/ey.webp",
+      "alt": "EY",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/ey.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/ey.webp",
+       "redirects": 0,
+       "content_length": "11078",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/frenchfab.webp",
+      "alt": "French Fab",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/frenchfab.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/frenchfab.webp",
+       "redirects": 0,
+       "content_length": "21120",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/gicat.webp",
+      "alt": "GICAT",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/gicat.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/gicat.webp",
+       "redirects": 0,
+       "content_length": "25088",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/gmtech.webp",
+      "alt": "GM Tech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/gmtech.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/gmtech.webp",
+       "redirects": 0,
+       "content_length": "22442",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/hallia.webp",
+      "alt": "Hallia",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/hallia.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/hallia.webp",
+       "redirects": 0,
+       "content_length": "32824",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/inovatek.webp",
+      "alt": "Inovatek",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/inovatek.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/inovatek.webp",
+       "redirects": 0,
+       "content_length": "15030",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/inovelec.webp",
+      "alt": "Inovelec",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/inovelec.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/inovelec.webp",
+       "redirects": 0,
+       "content_length": "12268",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/itlink.webp",
+      "alt": "IT Link",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/itlink.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/itlink.webp",
+       "redirects": 0,
+       "content_length": "12434",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/jeantet.webp",
+      "alt": "Jeantet",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/jeantet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/jeantet.webp",
+       "redirects": 0,
+       "content_length": "7914",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/natixis.webp",
+      "alt": "Natixis",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/natixis.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/natixis.webp",
+       "redirects": 0,
+       "content_length": "15154",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/nfm.webp",
+      "alt": "NFM",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/nfm.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/nfm.webp",
+       "redirects": 0,
+       "content_length": "9842",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/paulboye.webp",
+      "alt": "Paul Boyé",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/paulboye.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/paulboye.webp",
+       "redirects": 0,
+       "content_length": "21688",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/placestrategie.webp",
+      "alt": "Place Stratégie",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/placestrategie.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/placestrategie.webp",
+       "redirects": 0,
+       "content_length": "17304",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/rsm.webp",
+      "alt": "RSM",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/rsm.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/rsm.webp",
+       "redirects": 0,
+       "content_length": "9694",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/ymp.webp",
+      "alt": "YMP",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/ymp.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/ymp.webp",
+       "redirects": 0,
+       "content_length": "16376",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/slider-partenaires/yousign.webp",
+      "alt": "YouSign",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/slider-partenaires/yousign.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/slider-partenaires/yousign.webp",
+       "redirects": 0,
+       "content_length": "14936",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/gant-estunglove/situation.webp",
+      "alt": "NETFORCE - Expansion industrielle aux États-Unis",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+       "redirects": 0,
+       "content_length": "111984",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/laurent-mollinari.jpg",
+      "alt": "Laurent Mollinari - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+       "redirects": 0,
+       "content_length": "33676",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/img/soutien/souvtechpaysage.webp",
+      "alt": "SouvTech Invest",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+       "redirects": 0,
+       "content_length": "28614",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/brevet.webp",
+      "alt": "La Tribune - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+       "redirects": 0,
+       "content_length": "57010",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/gant-simple.webp",
+      "alt": "L'Essor - Gant électrique",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+       "redirects": 0,
+       "content_length": "46738",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/souvtech.jpg",
+      "alt": "Les Echos - SouvTech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+       "redirects": 0,
+       "content_length": "74659",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/img/gant-estunglove/situation.webp",
+      "alt": "NETFORCE - Expansion industrielle aux États-Unis",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+       "redirects": 0,
+       "content_length": "111984",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/laurent-mollinari.jpg",
+      "alt": "Laurent Mollinari - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/laurent-mollinari.jpg",
+       "redirects": 0,
+       "content_length": "33676",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/img/soutien/souvtechpaysage.webp",
+      "alt": "SouvTech Invest",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/soutien/souvtechpaysage.webp",
+       "redirects": 0,
+       "content_length": "28614",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/brevet.webp",
+      "alt": "La Tribune - Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+       "redirects": 0,
+       "content_length": "57010",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/gant-simple.webp",
+      "alt": "L'Essor - Gant électrique",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+      "format": "webp",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/gant-simple.webp",
+       "redirects": 0,
+       "content_length": "46738",
+       "content_type": "image/webp"
+      }
+     },
+     {
+      "src": "assets/img/article-images/souvtech.jpg",
+      "alt": "Les Echos - SouvTech",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "format": "jpg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+       "redirects": 0,
+       "content_length": "74659",
+       "content_type": "image/jpeg"
+      }
+     },
+     {
+      "src": "assets/logo/LOGO NETFORCE BLANC avec drapeau copie (1).svg",
+      "alt": "Netforce",
+      "loading": "lazy",
+      "width": null,
+      "height": null,
+      "srcset": false,
+      "abs": "https://netforce-defense.com/assets/logo/LOGO NETFORCE BLANC avec drapeau copie (1).svg",
+      "format": "svg",
+      "head": {
+       "status": 200,
+       "final_url": "https://netforce-defense.com/assets/logo/LOGO%20NETFORCE%20BLANC%20avec%20drapeau%20copie%20(1).svg",
+       "redirects": 0,
+       "content_length": null,
+       "content_type": "image/svg+xml"
+      }
+     }
+    ],
+    "picture_sources": 11,
+    "css_url_refs": 30,
+    "data_uri_images_in_html": 1,
+    "top5_heaviest_bytes": [
+     {
+      "bytes": 111984,
+      "url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "type": "image/webp"
+     },
+     {
+      "bytes": 111984,
+      "url": "https://netforce-defense.com/assets/img/gant-estunglove/situation.webp",
+      "type": "image/webp"
+     },
+     {
+      "bytes": 74659,
+      "url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "type": "image/jpeg"
+     },
+     {
+      "bytes": 74659,
+      "url": "https://netforce-defense.com/assets/img/article-images/souvtech.jpg",
+      "type": "image/jpeg"
+     },
+     {
+      "bytes": 57010,
+      "url": "https://netforce-defense.com/assets/img/article-images/brevet.webp",
+      "type": "image/webp"
+     }
+    ],
+    "total_known_bytes": 1361924,
+    "broken": []
+   },
+   "links_internal": [
+    {
+     "href": "investisseurs.html",
+     "abs": "https://netforce-defense.com/investisseurs.html",
+     "text": "Ouverture du capital",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "distributeur.html",
+     "abs": "https://netforce-defense.com/distributeur.html",
+     "text": "Devenir distributeur",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Découvrir l'opportunité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "investisseurs.html",
+     "abs": "https://netforce-defense.com/investisseurs.html",
+     "text": "Investisseurs",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "formation.html",
+     "abs": "https://netforce-defense.com/formation.html",
+     "text": "Formation",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "contact.html",
+     "abs": "https://netforce-defense.com/contact.html",
+     "text": "Contact",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "distributeur.html",
+     "abs": "https://netforce-defense.com/distributeur.html",
+     "text": "Devenir distributeur →",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "mentions-legales.html",
+     "abs": "https://netforce-defense.com/mentions-legales.html",
+     "text": "Mentions légales",
+     "rel": null,
+     "target": null,
+     "status": 200
+    },
+    {
+     "href": "politique-de-confidentialite.html",
+     "abs": "https://netforce-defense.com/politique-de-confidentialite.html",
+     "text": "Politique de confidentialité",
+     "rel": null,
+     "target": null,
+     "status": 200
+    }
+   ],
+   "links_external": [
+    {
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "abs": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "text": "International 20 août 2026 · Business Wire NETFORCE Accelerates Its U.S. Industr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "abs": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "text": "Financement 4 Mars 2025 · Business Wire Netforce obtient un engagement d'investi",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "abs": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "text": "Défense GIFAS Lancement de SouvTech Invest, plateforme de crowdfunding pour la d",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "abs": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "text": "Investissement La Tribune Netforce obtient un second brevet délivré aux États-Un",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "abs": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "text": "Le Figaro Presse 2025 Le crowdfunding, une nouvelle façon de financer les start-",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "abs": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "text": "Innovation L'Essor des Forces de sécurité / Forces d’intervention Une société fr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "abs": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "text": "Financement Les Echos Une plateforme de crowdfunding se lance dans la défense Li",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "abs": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "text": "International 20 août 2026 · Business Wire NETFORCE Accelerates Its U.S. Industr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "abs": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "text": "Financement 4 Mars 2025 · Business Wire Netforce obtient un engagement d'investi",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "abs": "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense",
+     "text": "Défense GIFAS Lancement de SouvTech Invest, plateforme de crowdfunding pour la d",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "abs": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "text": "Investissement La Tribune Engagement de 45 millions d'euros pour Netforce Lire →",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "abs": "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407",
+     "text": "Le Figaro Presse 2025 Le crowdfunding, une nouvelle façon de financer les start-",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "abs": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/",
+     "text": "Innovation L'Essor des Forces de sécurité / Forces d’intervention Une société fr",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "abs": "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342",
+     "text": "Financement Les Echos Une plateforme de crowdfunding se lance dans la défense Li",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.instagram.com/netforce_defense/",
+     "abs": "https://www.instagram.com/netforce_defense/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.youtube.com/@netforcedefense",
+     "abs": "https://www.youtube.com/@netforcedefense",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.linkedin.com/company/nexstun/",
+     "abs": "https://www.linkedin.com/company/nexstun/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.linkedin.com/in/laurent-mollinari-36710487/",
+     "abs": "https://www.linkedin.com/in/laurent-mollinari-36710487/",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.facebook.com/profile.php?id=61590775440000",
+     "abs": "https://www.facebook.com/profile.php?id=61590775440000",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "https://www.tiktok.com/@netforce7",
+     "abs": "https://www.tiktok.com/@netforce7",
+     "text": "",
+     "rel": [
+      "noopener"
+     ],
+     "target": "_blank"
+    },
+    {
+     "href": "mailto:contact@netforce-defense.com",
+     "text": "contact@netforce-defense.com",
+     "rel": null,
+     "scheme_link": true
+    },
+    {
+     "href": "https://hallia.ai",
+     "abs": "https://hallia.ai",
+     "text": "HALL-IA",
+     "rel": [
+      "noopener",
+      "noreferrer"
+     ],
+     "target": "_blank"
+    }
+   ],
+   "links_counts": {
+    "internal": 9,
+    "internal_unique": 6,
+    "external": 22,
+    "external_unique": 15
+   },
+   "nav_present": false,
+   "footer_present": true,
+   "json_ld": [],
+   "scripts": {
+    "total": 36,
+    "inline": 18,
+    "internal_src": [
+     "https://netforce-defense.com/assets/js/netforce-i18n-en.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-es.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-pt.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-ar.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n-vi.js",
+     "https://netforce-defense.com/assets/js/netforce-i18n.js",
+     "https://netforce-defense.com/assets/js/topojson.min.js",
+     "https://netforce-defense.com/assets/js/world-data.js",
+     "https://netforce-defense.com/assets/js/d-globe.js",
+     "https://netforce-defense.com/assets/js/navbar.js",
+     "https://netforce-defense.com/assets/js/navbar-loader.js",
+     "https://netforce-defense.com/assets/js/nf-tracking.js",
+     "https://netforce-defense.com/assets/js/cookie-consent.js",
+     "https://netforce-defense.com/assets/js/nf-cookie-consent-init.js"
+    ],
+    "third_party_domains": {
+     "unpkg.com": 1,
+     "cdnjs.cloudflare.com": 3
+    }
+   },
+   "stylesheets": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+    "https://netforce-defense.com/assets/css/lang-ar.css",
+    "https://netforce-defense.com/assets/css/lang-vi.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css",
+    "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap",
+    "https://netforce-defense.com/assets/css/global.css",
+    "https://netforce-defense.com/assets/css/navbar.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+   ],
+   "stylesheet_third_party_domains": [
+    "cdn.jsdelivr.net",
+    "fonts.googleapis.com",
+    "unpkg.com"
+   ],
+   "preconnect_dns_prefetch": [],
+   "iframes": [],
+   "inline_style_bytes": 179716,
+   "inline_script_bytes": 110033,
+   "cms_hints": {
+    "vue": true
+   },
+   "server_header": "o2switch-PowerBoost-v3",
+   "x_powered_by": null,
+   "forms": [],
+   "contact_form_present": false,
+   "cookie_banner_hints": [
+    "cookie-consent",
+    "cookieconsent",
+    "cookies"
+   ],
+   "favicon": [],
+   "manifest": [],
+   "legal_links": [
+    {
+     "text": "Mentions légales",
+     "href": "mentions-legales.html"
+    },
+    {
+     "text": "Politique de confidentialité",
+     "href": "politique-de-confidentialite.html"
+    },
+    {
+     "text": "Gérer mes cookies",
+     "href": "#"
+    }
+   ],
+   "analytics_hints": [],
+   "lang_switch_links": [
+    {
+     "text": "International 20 août 2026 · B",
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "hreflang": null
+    },
+    {
+     "text": "Financement 4 Mars 2025 · Busi",
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "hreflang": null
+    },
+    {
+     "text": "Investissement La Tribune Netf",
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "hreflang": null
+    },
+    {
+     "text": "International 20 août 2026 · B",
+     "href": "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape",
+     "hreflang": null
+    },
+    {
+     "text": "Financement 4 Mars 2025 · Busi",
+     "href": "https://www.businesswire.com/news/home/20250304359861/fr",
+     "hreflang": null
+    },
+    {
+     "text": "Investissement La Tribune Enga",
+     "href": "https://www.businesswire.com/news/home/20250326488698/fr",
+     "hreflang": null
+    }
+   ],
+   "data_i18n_attrs": 221,
+   "external_link_status": {
+    "https://hallia.ai": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='hallia.ai', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='lessor.org', port=443): Max retries exceeded with url: /operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.businesswire.com/news/home/20250304359861/fr": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.businesswire.com', port=443): Max retries exceeded with url: /news/home/20250304359861/fr (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.businesswire.com/news/home/20250326488698/fr": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.businesswire.com', port=443): Max retries exceeded with url: /news/home/20250326488698/fr (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.businesswire.com/news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.businesswire.com', port=443): Max retries exceeded with url: /news/home/20260820951658/en/NETFORCE-Accelerates-Its-U.S.-Industrial-Expansion-as-a-New-Intermediate-Force-Market-Takes-Shape (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.facebook.com/profile.php?id=61590775440000": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.facebook.com', port=443): Max retries exceeded with url: /profile.php?id=61590775440000 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.gifas.fr/press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.gifas.fr', port=443): Max retries exceeded with url: /press-summary/lancement-de-souvtech-invest-une-plateforme-de-crowdfunding-pour-la-defense (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.instagram.com/netforce_defense/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.instagram.com', port=443): Max retries exceeded with url: /netforce_defense/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.lefigaro.fr/economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.lefigaro.fr', port=443): Max retries exceeded with url: /economie/nous-avons-deja-recu-40-dossiers-le-crowdfunding-une-nouvelle-facon-de-financer-les-start-up-et-pme-de-la-defense-20250407 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.lesechos.fr/finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.lesechos.fr', port=443): Max retries exceeded with url: /finance-marches/banque-assurances/une-plateforme-de-crowdfunding-se-lance-dans-la-defense-2102342 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.linkedin.com/company/nexstun/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /company/nexstun/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.linkedin.com/in/laurent-mollinari-36710487/": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: /in/laurent-mollinari-36710487/ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.tiktok.com/@netforce7": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.tiktok.com', port=443): Max retries exceeded with url: /@netforce7 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    },
+    "https://www.youtube.com/@netforcedefense": {
+     "status": null,
+     "error": "ProxyError(MaxRetryError(\"HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /@netforcedefense (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))\"))"
+    }
+   }
+  }
+ },
+ "transverse": {
+  "duplicate_titles": {
+   "NETFORCE — Gant à impulsion électrique non létal (G.I.E)": [
+    "https://netforce-defense.com/",
+    "https://netforce-defense.com/index.html"
+   ]
+  },
+  "duplicate_descriptions": {
+   "NETFORCE conçoit le G.I.E, gant à impulsion électrique non létal pour les forces de l'ordre, la sécurité et la défense. Technologie française brevetée dans 107 pays.": [
+    "https://netforce-defense.com/",
+    "https://netforce-defense.com/index.html"
+   ]
+  },
+  "duplicate_h1": {
+   "NETFORCE": [
+    "https://netforce-defense.com/",
+    "https://netforce-defense.com/index.html"
+   ]
+  },
+  "canonical_vs_sitemap": {
+   "https://netforce-defense.com/": {
+    "canonical": [
+     "https://netforce-defense.com/"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/investisseurs.html": {
+    "canonical": [
+     "https://netforce-defense.com/investisseurs.html"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/formation.html": {
+    "canonical": [
+     "https://netforce-defense.com/formation.html"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/contact.html": {
+    "canonical": [
+     "https://netforce-defense.com/contact.html"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/distributeur.html": {
+    "canonical": [
+     "https://netforce-defense.com/distributeur.html"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/mentions-legales.html": {
+    "canonical": [
+     "https://netforce-defense.com/mentions-legales.html"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/politique-de-confidentialite.html": {
+    "canonical": [
+     "https://netforce-defense.com/politique-de-confidentialite.html"
+    ],
+    "self_referencing": true,
+    "in_sitemap": true,
+    "canonical_in_sitemap": true
+   },
+   "https://netforce-defense.com/index.html": {
+    "canonical": [
+     "https://netforce-defense.com/"
+    ],
+    "self_referencing": false,
+    "in_sitemap": false,
+    "canonical_in_sitemap": true
+   }
+  },
+  "sitemap_urls_status": {
+   "https://netforce-defense.com/": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   },
+   "https://netforce-defense.com/investisseurs.html": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/investisseurs.html",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   },
+   "https://netforce-defense.com/formation.html": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/formation.html",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   },
+   "https://netforce-defense.com/contact.html": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/contact.html",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   },
+   "https://netforce-defense.com/distributeur.html": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/distributeur.html",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   },
+   "https://netforce-defense.com/mentions-legales.html": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/mentions-legales.html",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   },
+   "https://netforce-defense.com/politique-de-confidentialite.html": {
+    "status": 200,
+    "final_url": "https://netforce-defense.com/politique-de-confidentialite.html",
+    "redirects": 0,
+    "content_length": null,
+    "content_type": "text/html; charset=UTF-8"
+   }
+  },
+  "sitemap_urls_not_linked_from_crawled_pages": [],
+  "crawled_pages_not_in_sitemap": [
+   "https://netforce-defense.com/index.html"
+  ],
+  "inbound_internal_links_count": {
+   "https://netforce-defense.com/": 0,
+   "https://netforce-defense.com/investisseurs.html": 2,
+   "https://netforce-defense.com/formation.html": 3,
+   "https://netforce-defense.com/contact.html": 6,
+   "https://netforce-defense.com/distributeur.html": 2,
+   "https://netforce-defense.com/mentions-legales.html": 8,
+   "https://netforce-defense.com/politique-de-confidentialite.html": 8,
+   "https://netforce-defense.com/index.html": 6
+  },
+  "broken_internal_links": {},
+  "robots_disallowed_but_linked": []
+ },
+ "methodologie": {
+  "outil": "Python 3 (requests + BeautifulSoup) et curl, HTML statique tel que servi par le serveur (aucune exécution JavaScript).",
+  "accept_encoding_pour_analyse": "gzip, deflate (le module brotli n'étant pas installé, la mesure br est faite séparément dans compression_home)",
+  "limite_pages": 25,
+  "pages_trouvees": 8,
+  "liens_externes": "Les codes HTTP des liens externes n'ont pas pu être vérifiés : le proxy réseau de l'environnement n'autorise que netforce-defense.com et www.netforce-defense.com (erreur 403 'no rule or network setting allows this host').",
+  "response_time_s": "temps jusqu'aux en-têtes de réponse (requests elapsed), mesuré depuis un conteneur cloud via proxy"
+ },
+ "verifications_complementaires": {
+  "ressources": {
+   "/favicon.ico": "404 text/html",
+   "/apple-touch-icon.png": "404",
+   "/site.webmanifest": "404",
+   "/investisseur/ (Disallow robots)": "404",
+   "/limova/ (Disallow robots)": "404",
+   "/api/ (Disallow robots)": "404",
+   "/en/": "404",
+   "/components/navbar.html": "200 (fragment injecté par assets/js/navbar-loader.js)",
+   "/assets/img/og/netforce-og.jpg": "200 image/jpeg 77890 octets",
+   "/assets/img/gant-estunglove/situation.webp": "200 image/webp 111984 octets, Cache-Control: public, max-age=0",
+   "/assets/js/navbar.js": "200, Cache-Control: public, max-age=0, Content-Encoding: br"
+  },
+  "navbar_component_links": [
+   "index.html",
+   "index.html#technologie",
+   "index.html#missionsSection",
+   "index.html#presse",
+   "index.html#ssWrapper",
+   "distributeur.html",
+   "investisseurs.html",
+   "contact.html"
+  ],
+  "selecteur_langues_navbar": [
+   "fr",
+   "en",
+   "es",
+   "pt",
+   "ar",
+   "vi"
+  ],
+  "mecanisme_i18n": "assets/js/netforce-i18n.js : langue stockée dans localStorage, document.documentElement.lang modifié côté client ; traductions dans netforce-i18n-{en,es,pt,ar,vi}.js ; même URL pour toutes les langues.",
+  "tracking": "assets/js/nf-tracking.js : GA4 G-BP4RZTRH8D configuré, Meta Pixel et LinkedIn vides ; chargement conditionné au consentement selon le commentaire du fichier.",
+  "certificat_tls": {
+   "subject": "CN=netforce-defense.com",
+   "san_inclut_www": true,
+   "issuer": "Let's Encrypt YR2",
+   "expire": "2027-02-03"
+  },
+  "pages_404": {
+   "/contact et /page-inexistante": "404 page Express par défaut 'Cannot GET …' (title 'Error'), en-têtes CSP default-src 'none' et X-Content-Type-Options",
+   "/contact.html/": "404 page personnalisée '404 — Page introuvable'"
+  },
+  "mentions_legales_extrait": "Éditeur NETFORCE SAS, Balaruc-le-Vieux ; SIRET 897 655 197 00027 ; directeur de publication Laurent MOLLINARI ; hébergeur O2Switch ; 'Dernière mise à jour : mai 2025' ; brevets 'protégés dans plus de 110 pays'."
+ }
+}
