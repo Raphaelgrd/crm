@@ -17,6 +17,7 @@ import { FileStorage } from "@/components/settings/FileStorage";
 import { DuplicateFiles } from "@/components/settings/DuplicateFiles";
 import { RulesRepair } from "@/components/settings/RulesRepair";
 import { AiCheck } from "@/components/settings/AiCheck";
+import { WhatsAppAccess } from "@/components/settings/WhatsAppAccess";
 
 // Page Paramètres / Admin du CRM : équipe et accès, état des données,
 // sauvegarde JSON, intégrations, zone de danger.
@@ -123,6 +124,8 @@ export default function SettingsPage() {
         <RulesRepair />
 
         <AiCheck />
+
+        <WhatsAppAccess />
 
         <FileStorage />
 

@@ -50,6 +50,7 @@ const FEATURES: Record<string, string> = {
   "siege-echange": "Siège · question entre agents",
   siege: "Siège",
   assistant: "Assistant IA",
+  whatsapp: "WhatsApp",
   "carte-de-visite": "Carte de visite",
   "resume-activite": "Résumé d'activité",
   "resume-quotidien": "Résumé quotidien",

@@ -4,10 +4,12 @@ rules_version = '2';
 // (/api/auth/crm-token, jeton portant crm: true) peuvent lire ou écrire.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Tout le CRM : membres de l'équipe connectés, sauf les tâches privées du Siège IA.
+    // Tout le CRM : membres de l'équipe connectés, sauf les tâches privées du Siège IA
+    // et les données lues uniquement par le serveur (conversations WhatsApp, numéros autorisés, plafond de l'IA).
     match /{collection}/{document=**} {
       allow read, write: if request.auth != null && request.auth.token.crm == true
-        && collection != 'siegeTasksPrivate';
+        && collection != 'siegeTasksPrivate'
+        && !(collection in ['whatsappUsers', 'whatsappChats', 'whatsappSeen', 'aiSettings']);
     }
     // Tâches privées du Siège IA : admins seulement.
     match /siegeTasksPrivate/{task} {
