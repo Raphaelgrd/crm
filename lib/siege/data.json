@@ -46,7 +46,8 @@
    "role": "Président du conseil d'administration",
    "mission": "Anime le conseil d'administration, veille à la bonne gouvernance et prépare la composition du conseil pour la cotation.",
    "skills": [
-    "apply-mental-models"
+    "apply-mental-models",
+    "gouvernance-ipo"
    ],
    "apps": [
     "Google Drive"
@@ -154,7 +155,8 @@
    "role": "Directrice des affaires publiques",
    "mission": "Entretient les relations avec les ministères, les collectivités et les forces de sécurité, et suit les évolutions réglementaires du non-létal.",
    "skills": [
-    "deep-research"
+    "deep-research",
+    "affaires-publiques"
    ],
    "apps": [
     "Google Drive"
@@ -170,7 +172,8 @@
    "role": "Directrice RSE",
    "mission": "Définit la politique RSE et éthique, dont l'usage responsable du G.I.E, et prépare le reporting extra-financier.",
    "skills": [
-    "deep-research"
+    "deep-research",
+    "reporting-esg"
    ],
    "apps": [
     "Google Drive"
@@ -185,7 +188,9 @@
    "name": "Damien",
    "role": "Responsable audit et contrôle interne",
    "mission": "Cartographie les risques, teste le contrôle interne et rend compte au comité d'audit.",
-   "skills": [],
+   "skills": [
+    "controle-interne"
+   ],
    "apps": [
     "Google Drive"
    ],
@@ -240,7 +245,8 @@
    "role": "Responsable comptabilité et consolidation",
    "mission": "Tient la comptabilité, prépare les comptes annuels et semestriels et leur passage aux normes exigées par le marché visé.",
    "skills": [
-    "xlsx"
+    "xlsx",
+    "normes-comptables"
    ],
    "apps": [
     "Sheets"
@@ -292,7 +298,9 @@
    "name": "Philippe",
    "role": "Directeur des opérations",
    "mission": "Garantit la capacité à produire, livrer et servir les clients à grande échelle : production, achats, qualité, service client et formation.",
-   "skills": [],
+   "skills": [
+    "production-achats"
+   ],
    "apps": [
     "Netforce CRM (stock)"
    ],
@@ -306,7 +314,9 @@
    "name": "Bruno",
    "role": "Responsable production et achats",
    "mission": "Fournisseurs, stocks, coûts et délais de fabrication.",
-   "skills": [],
+   "skills": [
+    "production-achats"
+   ],
    "apps": [
     "Netforce CRM (stock)"
    ],
@@ -320,7 +330,9 @@
    "name": "Aïcha",
    "role": "Responsable qualité et certification",
    "mission": "Essais, homologations, dossier technique, traçabilité.",
-   "skills": [],
+   "skills": [
+    "qualite-certification"
+   ],
    "apps": [
     "Google Drive"
    ],
@@ -351,7 +363,9 @@
    "name": "Yannick",
    "role": "Formateur",
    "mission": "Formation des agents à l'usage du G.I.E, supports et attestations.",
-   "skills": [],
+   "skills": [
+    "formation-agents"
+   ],
    "apps": [
     "Google Docs"
    ],
@@ -435,7 +449,8 @@
    "role": "Chargée d'appels d'offres",
    "mission": "Veille BOAMP et TED, analyse des dossiers, mémoire technique, calendrier de réponse.",
    "skills": [
-    "veille-marches-publics"
+    "veille-marches-publics",
+    "reponse-appel-offres"
    ],
    "apps": [
     "Google Drive",
@@ -648,13 +663,33 @@
    "name": "Karim",
    "role": "Responsable conformité et export",
    "mission": "Classement réglementaire du G.I.E, autorisations de vente, règles d'export défense et normes.",
-   "skills": [],
+   "skills": [
+    "conformite-reglementaire"
+   ],
    "apps": [
     "Recherche web"
    ],
    "parent": "jur",
    "x": "",
    "w": "Sécurise la conformité export, point d'attention des investisseurs sur un produit de sécurité."
+  },
+  {
+   "id": "formalites",
+   "q": "jur",
+   "name": "Nadia",
+   "role": "Chargée des formalités internationales",
+   "mission": "Formalités administratives pays par pays : licences d'importation, douane, homologation locale, représentation et documents des distributeurs étrangers.",
+   "skills": [
+    "demarches-pays",
+    "deep-research"
+   ],
+   "apps": [
+    "Recherche web",
+    "Netforce CRM"
+   ],
+   "parent": "jur",
+   "x": "",
+   "w": "Rend l'expansion internationale exécutable pays par pays, sans faux pas administratif."
   },
   {
    "id": "memo",
@@ -992,6 +1027,10 @@
   "seo": {
    "s": "AgriciDaniel/claude-seo + coreyhaines31/marketingskills · ai-seo",
    "m": "Tu audites le site netforce en 4 axes : technique (exploration, indexation, vitesse, mobile, données structurées), contenu (expérience, expertise, autorité, fiabilité), visibilité dans les réponses des IA (ChatGPT, Perplexity, aperçus Google : contenu facile à citer, mentions de la marque, fichier llms.txt) et SEO local. Tu rends un score sur 100 et une liste priorisée : à corriger tout de suite, sous une semaine, sous un mois. Mots-clés cibles : gant électrique, arme non létale, équipement police municipale."
+  },
+  "formalites": {
+   "s": "Netforce · demarches-pays",
+   "m": "Pour chaque pays, tu tiens une fiche administrative sourcée : statut du produit et autorité compétente, acheteurs autorisés, licence d'importation, homologation locale, douane (code SH à confirmer avec un transitaire, droits, documents), fiscalité à l'import, présence locale (distributeur, agent, filiale), traductions et légalisations. Tu traites d'abord l'export depuis la France avec Karim, puis l'import dans le pays, puis le contrat et la logistique. Chaque information porte sa source officielle et sa date, sinon elle est marquée à vérifier."
   }
  },
  "KBMAP": {
@@ -1168,6 +1207,11 @@
    "finance",
    "reglementaire",
    "pi"
+  ],
+  "formalites": [
+   "reglementaire",
+   "commercial",
+   "marche"
   ]
  },
  "KB": [
