@@ -1,13 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BellRing, CheckCircle2, FileText, Globe2, Loader2, Search, Send, Trash2, Upload } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BellRing, CheckCircle2, FileText, Globe2, Loader2, Search, Send, Sparkles, Trash2, Upload } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
 import { applyContactPatch, contactFullName, useContacts } from "@/lib/contacts";
 import { logActivity } from "@/lib/activities";
 import { PROPOSAL_STATUSES, RELANCE_DAYS, dayIn, relanceState, type DistributorProposal, type ProposalStatus } from "@/lib/distributorTracking";
 import {
+  DATA_FIELDS,
   DEFAULT_SETTINGS,
+  groupUpdates,
+  parseUpdateSheet,
+  type DataChange,
+  type DataField,
   computeProposal,
   countryName,
   fmtEuro,
@@ -28,7 +33,36 @@ interface Data {
   importedAt: string | null;
   importedBy: string | null;
   isAdmin: boolean;
+  updates?: MarketUpdate[];
 }
+
+interface MarketUpdate {
+  id: string;
+  at: string;
+  by: string;
+  source: string;
+  changes: DataChange[];
+  added: string[];
+  removed: string[];
+}
+
+interface Research {
+  countryId: string;
+  changes: { field: DataField; old: number | null; new: number; source: string }[];
+  notes: string;
+  forces: { old: number; new: number };
+}
+
+const FIELD_LABEL: Record<string, string> = { ...Object.fromEntries(DATA_FIELDS.map((f) => [f.key, f.label])), forces: "Forces de sûreté (total)" };
+const isIndex = (f: string) => f === "crimeIndex" || f === "safetyIndex";
+const fmtVal = (f: string, v: number | null) => (v === null ? "—" : isIndex(f) ? `${v.toLocaleString("fr-FR")} / 100` : fmtNumber(v, "fr"));
+/** Écart en % (ou en points pour un indice). */
+const delta = (c: { field: string; old: number | null; new: number | null }) => {
+  if (c.old === null || c.new === null) return null;
+  if (isIndex(c.field)) return { v: Math.round((c.new - c.old) * 10) / 10, unit: " pt" };
+  if (!c.old) return null;
+  return { v: Math.round(((c.new - c.old) / c.old) * 1000) / 10, unit: " %" };
+};
 
 const pct = (x: number) => Math.round(x * 1000) / 10;
 
@@ -73,6 +107,11 @@ export default function CountriesPage() {
   const [contactId, setContactId] = useState("");
   const [proposals, setProposals] = useState<DistributorProposal[]>([]);
   const [suiviFilter, setSuiviFilter] = useState<"actifs" | "tous">("actifs");
+  const [updIdx, setUpdIdx] = useState(0);
+  const [evoField, setEvoField] = useState<string>("forces");
+  const [evoDir, setEvoDir] = useState<"tout" | "hausse" | "baisse">("tout");
+  const [research, setResearch] = useState<Research | null>(null);
+  const [researchPick, setResearchPick] = useState<Set<string>>(new Set());
 
   const load = useCallback(async () => {
     setError("");
@@ -136,13 +175,37 @@ export default function CountriesPage() {
     try {
       const readXlsxFile = (await import("read-excel-file/browser")).default;
       const sheets = (await readXlsxFile(file)) as unknown as { sheet: string; data: unknown[][] }[];
+      // Fichier de mise à jour (feuille « Mise à jour ») : seuls les chiffres listés changent, avec leur source.
+      const upd = sheets.find((s) => /^mise a jour/i.test(s.sheet.normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+      if (upd) {
+        const { updates, skipped } = parseUpdateSheet(upd.data);
+        if (!updates.length) throw new Error("Aucune ligne « Appliquer = Oui » dans la feuille « Mise à jour ».");
+        const r = await authFetch("/api/pays", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ source: file.name.replace(/\.xlsx$/i, ""), updates: groupUpdates(updates) }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { changes?: DataChange[]; error?: string };
+        if (!r.ok) throw new Error(j.error ?? `Erreur ${r.status}`);
+        const n = j.changes?.filter((c) => c.field !== "forces").length ?? 0;
+        setNotice(`Mise à jour appliquée : ${n} chiffre${n > 1 ? "s" : ""} changé${n > 1 ? "s" : ""}${skipped ? `, ${skipped} lignes laissées de côté (Appliquer = Non)` : ""}. Le détail est dans « Évolution des données ».`);
+        await load();
+        return;
+      }
       const sheet = sheets.find((s) => /5 continents/i.test(s.sheet)) ?? sheets[0];
       const { countries, skipped } = parseMarketSheet(sheet.data);
       if (!countries.length) throw new Error("Aucun pays lisible dans la fiche.");
-      const r = await authFetch("/api/pays", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ countries }) });
-      const j = (await r.json().catch(() => ({}))) as { count?: number; error?: string };
+      const r = await authFetch("/api/pays", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ countries, source: file.name.replace(/\.xlsx$/i, "") }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { count?: number; changes?: number; error?: string };
       if (!r.ok) throw new Error(j.error ?? `Erreur ${r.status}`);
-      setNotice(`${j.count} pays importés depuis la feuille « ${sheet.sheet} »${skipped ? ` (${skipped} lignes sans effectifs ignorées)` : ""}.`);
+      setNotice(
+        `${j.count} pays importés depuis la feuille « ${sheet.sheet} »${skipped ? ` (${skipped} lignes sans effectifs ignorées)` : ""}.` +
+          (j.changes ? ` ${j.changes} valeurs ont changé : voir « Évolution des données ».` : ""),
+      );
       await load();
     } catch (e) {
       setError(`Import impossible : ${e instanceof Error ? e.message : String(e)}`);
@@ -240,6 +303,66 @@ export default function CountriesPage() {
   const toRelance = active.filter((p) => relanceState(p, today));
   const signed = proposals.filter((p) => p.status === "signe");
   const shownProposals = suiviFilter === "actifs" ? active : proposals;
+
+  const lastUpdate = data?.updates?.[updIdx] ?? null;
+  // Dernière évolution du total des forces, par pays (flèche dans la liste).
+  const forceTrend = useMemo(() => {
+    const m = new Map<string, DataChange>();
+    for (const c of data?.updates?.[0]?.changes ?? []) if (c.field === "forces") m.set(c.id, c);
+    return m;
+  }, [data]);
+  const evo = useMemo(() => {
+    const list = (lastUpdate?.changes ?? []).filter(
+      (c) => (evoField === "tout" || c.field === evoField) && (evoDir === "tout" || (evoDir === "hausse" ? (c.new ?? 0) > (c.old ?? 0) : (c.new ?? 0) < (c.old ?? 0))),
+    );
+    return list.sort((a, b) => Math.abs(delta(b)?.v ?? 0) - Math.abs(delta(a)?.v ?? 0));
+  }, [lastUpdate, evoField, evoDir]);
+  const evoCount = (dir: "hausse" | "baisse") =>
+    (lastUpdate?.changes ?? []).filter((c) => (evoField === "tout" || c.field === evoField) && (dir === "hausse" ? (c.new ?? 0) > (c.old ?? 0) : (c.new ?? 0) < (c.old ?? 0))).length;
+
+  const askClaude = async () => {
+    if (!selected) return;
+    setBusy("claude");
+    setError("");
+    setResearch(null);
+    try {
+      const r = await authFetch("/api/pays/actualiser", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ countryId: selected.id }) });
+      const j = (await r.json().catch(() => ({}))) as Research & { error?: string };
+      if (!r.ok) throw new Error(j.error ?? `Erreur ${r.status}`);
+      setResearch(j);
+      setResearchPick(new Set(j.changes.map((c) => c.field)));
+    } catch (e) {
+      setError(`Actualisation impossible : ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const applyResearch = async () => {
+    if (!research) return;
+    const picked = research.changes.filter((c) => researchPick.has(c.field));
+    if (!picked.length) return;
+    setBusy("apply");
+    try {
+      const r = await authFetch("/api/pays", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "Claude (recherche web)",
+          updates: [{ id: research.countryId, values: Object.fromEntries(picked.map((c) => [c.field, c.new])), sources: Object.fromEntries(picked.map((c) => [c.field, c.source])) }],
+        }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { error?: string };
+      if (!r.ok) throw new Error(j.error ?? `Erreur ${r.status}`);
+      setNotice(`${picked.length} chiffre${picked.length > 1 ? "s" : ""} mis à jour pour ${selected?.name ?? "ce pays"}.`);
+      setResearch(null);
+      await load();
+    } catch (e) {
+      setError(`Mise à jour impossible : ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy("");
+    }
+  };
 
   const set = <K extends keyof ProposalSettings>(k: K, v: ProposalSettings[K]) => setForm((f) => ({ ...f, [k]: v }));
   const numInput = (label: string, value: number, onChange: (v: number) => void, suffix: string, step = "1") => (
@@ -407,13 +530,31 @@ export default function CountriesPage() {
                     return (
                       <tr
                         key={c.id}
-                        onClick={() => setSelected(c)}
+                        onClick={() => {
+                          setSelected(c);
+                          setResearch(null);
+                        }}
                         className={"cursor-pointer " + (on ? "bg-primary/10" : "hover:bg-muted/60")}
                         aria-selected={on}
                       >
                         <td className="text-foreground px-4 py-2 font-semibold">{c.name}</td>
                         <td className="text-muted-foreground px-4 py-2">{c.continent}</td>
-                        <td className="px-4 py-2 text-right tabular-nums">{fmtNumber(p.forces, "fr")}</td>
+                        <td className="px-4 py-2 text-right tabular-nums">
+                          {fmtNumber(p.forces, "fr")}
+                          {(() => {
+                            const t = forceTrend.get(c.id);
+                            if (!t || t.old === null || t.new === null) return null;
+                            const up = t.new > t.old;
+                            return (
+                              <span
+                                className={"ml-1 inline-block align-middle " + (up ? "text-emerald-600" : "text-red-600")}
+                                title={`Dernière mise à jour : ${fmtNumber(t.old, "fr")} → ${fmtNumber(t.new, "fr")}`}
+                              >
+                                {up ? <ArrowUpRight className="h-3.5 w-3.5" aria-label="en hausse" /> : <ArrowDownRight className="h-3.5 w-3.5" aria-label="en baisse" />}
+                              </span>
+                            );
+                          })()}
+                        </td>
                         <td className="px-4 py-2 text-right tabular-nums">{fmtNumber(p.potential, "fr")}</td>
                         <td className="px-4 py-2 text-right tabular-nums">
                           {fmtNumber(p.contractPairs, "fr")} paires{ready ? ` · ${fmtEuro(p.contractAmount, "fr")}` : ""}
@@ -472,6 +613,73 @@ export default function CountriesPage() {
                   </dl>
                 ) : (
                   <p className="text-sm text-amber-900">Règle d&apos;abord les prix.</p>
+                )}
+                {selected.sources && Object.keys(selected.sources).length > 0 && (
+                  <p className="text-muted-foreground text-xs">
+                    Sources : {[...new Set(Object.values(selected.sources))].join(" · ")}
+                    {selected.updatedAt ? ` (mis à jour le ${new Date(selected.updatedAt).toLocaleDateString("fr-FR")})` : ""}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  disabled={busy === "claude"}
+                  onClick={() => void askClaude()}
+                  className="border-border text-foreground hover:bg-muted inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold disabled:opacity-50"
+                >
+                  {busy === "claude" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
+                  {busy === "claude" ? "Claude cherche les derniers chiffres…" : "Actualiser avec Claude"}
+                </button>
+                {research && (
+                  <div className="border-border space-y-2 rounded-lg border p-3 text-sm">
+                    {research.changes.length === 0 ? (
+                      <p className="text-muted-foreground">Claude n&apos;a trouvé aucun chiffre plus récent.</p>
+                    ) : (
+                      <>
+                        <p className="text-foreground text-xs font-semibold">Ce que Claude a trouvé (coche ce que tu veux garder) :</p>
+                        {research.changes.map((c) => {
+                          const d = delta(c);
+                          return (
+                            <label key={c.field} className="flex items-start gap-2 text-xs">
+                              <input
+                                type="checkbox"
+                                className="mt-0.5"
+                                checked={researchPick.has(c.field)}
+                                onChange={(e) =>
+                                  setResearchPick((p) => {
+                                    const n = new Set(p);
+                                    if (e.target.checked) n.add(c.field);
+                                    else n.delete(c.field);
+                                    return n;
+                                  })
+                                }
+                              />
+                              <span>
+                                <span className="font-semibold">{FIELD_LABEL[c.field]}</span> : {fmtVal(c.field, c.old)} → {fmtVal(c.field, c.new)}
+                                {d && (
+                                  <span className={d.v > 0 ? " text-emerald-700" : " text-red-700"}>
+                                    {" "}
+                                    ({d.v > 0 ? "+" : ""}
+                                    {d.v.toLocaleString("fr-FR")}
+                                    {d.unit})
+                                  </span>
+                                )}
+                                {c.source && <span className="text-muted-foreground block">{c.source}</span>}
+                              </span>
+                            </label>
+                          );
+                        })}
+                        {research.notes && <p className="text-muted-foreground text-xs">{research.notes}</p>}
+                        <button
+                          type="button"
+                          disabled={!researchPick.size || busy === "apply"}
+                          onClick={() => void applyResearch()}
+                          className="bg-primary text-primary-foreground w-full rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50"
+                        >
+                          Appliquer ({researchPick.size})
+                        </button>
+                      </>
+                    )}
+                  </div>
                 )}
                 <label className="text-foreground flex flex-col gap-1 text-xs font-medium">
                   Distributeur (société)
@@ -543,6 +751,99 @@ export default function CountriesPage() {
             )}
           </aside>
         </div>
+      )}
+
+      {data && (data.updates?.length ?? 0) > 0 && lastUpdate && (
+        <section className="border-border bg-card overflow-hidden rounded-2xl border shadow-(--shadow-card)" aria-label="Évolution des données">
+          <div className="border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
+            <div>
+              <h2 className="text-foreground text-base font-bold">Évolution des données</h2>
+              <p className="text-muted-foreground text-xs">
+                Ce qui a augmenté ou baissé à la mise à jour du {new Date(lastUpdate.at).toLocaleDateString("fr-FR")} ({lastUpdate.source}, par {lastUpdate.by}).
+              </p>
+            </div>
+            {(data.updates?.length ?? 0) > 1 && (
+              <select value={updIdx} onChange={(e) => setUpdIdx(Number(e.target.value))} className="border-border bg-card rounded-lg border px-3 py-1.5 text-sm" aria-label="Mise à jour">
+                {data.updates!.map((u, i) => (
+                  <option key={u.id} value={i}>
+                    {new Date(u.at).toLocaleDateString("fr-FR")} · {u.source}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+          <div className="border-border flex flex-wrap items-center gap-2 border-b px-4 py-2">
+            <select value={evoField} onChange={(e) => setEvoField(e.target.value)} className="border-border bg-card rounded-lg border px-2 py-1 text-xs" aria-label="Donnée">
+              <option value="forces">Forces de sûreté (total)</option>
+              {DATA_FIELDS.map((f) => (
+                <option key={f.key} value={f.key}>
+                  {f.label}
+                </option>
+              ))}
+              <option value="tout">Toutes les données</option>
+            </select>
+            {(
+              [
+                ["tout", "Tout"],
+                ["hausse", `Hausses (${evoCount("hausse")})`],
+                ["baisse", `Baisses (${evoCount("baisse")})`],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={evoDir === k}
+                onClick={() => setEvoDir(k)}
+                className={"rounded-lg px-3 py-1 text-xs font-semibold " + (evoDir === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+              >
+                {label}
+              </button>
+            ))}
+            {(lastUpdate.added.length > 0 || lastUpdate.removed.length > 0) && (
+              <span className="text-muted-foreground text-xs">
+                {lastUpdate.added.length ? `Pays ajoutés : ${lastUpdate.added.join(", ")}. ` : ""}
+                {lastUpdate.removed.length ? `Pays retirés : ${lastUpdate.removed.join(", ")}.` : ""}
+              </span>
+            )}
+          </div>
+          {evo.length === 0 ? (
+            <p className="text-muted-foreground px-4 py-6 text-center text-sm">Aucun changement pour ce filtre.</p>
+          ) : (
+            <div className="max-h-[50vh] overflow-auto">
+              <table className="w-full min-w-[640px] text-sm">
+                <thead className="bg-muted text-muted-foreground sticky top-0 text-left text-xs">
+                  <tr>
+                    <th className="px-4 py-2 font-semibold">Pays</th>
+                    <th className="px-4 py-2 font-semibold">Donnée</th>
+                    <th className="px-4 py-2 text-right font-semibold">Avant</th>
+                    <th className="px-4 py-2 text-right font-semibold">Après</th>
+                    <th className="px-4 py-2 text-right font-semibold">Écart</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-border divide-y">
+                  {evo.slice(0, 400).map((c) => {
+                    const d = delta(c);
+                    const up = (c.new ?? 0) > (c.old ?? 0);
+                    return (
+                      <tr key={c.id + c.field}>
+                        <td className="text-foreground px-4 py-2 font-semibold">{c.name}</td>
+                        <td className="text-muted-foreground px-4 py-2">{FIELD_LABEL[c.field]}</td>
+                        <td className="px-4 py-2 text-right tabular-nums">{fmtVal(c.field, c.old)}</td>
+                        <td className="px-4 py-2 text-right tabular-nums">{fmtVal(c.field, c.new)}</td>
+                        <td className={"px-4 py-2 text-right font-semibold tabular-nums " + (up ? "text-emerald-700" : "text-red-700")}>
+                          <span className="inline-flex items-center gap-1">
+                            {up ? <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />}
+                            {d ? `${d.v > 0 ? "+" : ""}${d.v.toLocaleString("fr-FR")}${d.unit}` : up ? "hausse" : "baisse"}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       )}
 
       {data && (

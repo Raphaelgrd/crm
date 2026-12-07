@@ -189,6 +189,14 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
               <div className="v">{c.safetyIndex != null ? `${c.safetyIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
             </div>
           </div>
+          {c.sources && Object.keys(c.sources).length > 0 && (
+            <p className="muted" style={{ fontSize: 11, marginTop: 14 }}>
+              Sources{lang === "fr" ? " :" : ":"}{" "}
+              {[...new Set(Object.values(c.sources))]
+                .map((x) => (lang === "en" ? String(x).replace(/Banque mondiale/g, "World Bank").replace(/édition/g, "edition").replace(/mi-année/g, "mid-year") : x))
+                .join(" · ")}
+            </p>
+          )}
         </div>
         <div className="foot">
           <span>NETFORCE · {t.docTitle} · {name}</span>

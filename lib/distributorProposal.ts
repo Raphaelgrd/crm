@@ -16,6 +16,55 @@ export interface MarketCountry {
   crimeIndex: number | null;
   /** Indice de sécurité (0 à 100). */
   safetyIndex: number | null;
+  /** Source de chaque chiffre mis à jour (ex. « Banque mondiale, 2024 »). Absent : chiffre de la fiche importée. */
+  sources?: Partial<Record<DataField, string>>;
+  /** Dernière mise à jour d'un chiffre de ce pays. */
+  updatedAt?: string;
+}
+
+/** Chiffres de marché suivis d'une version à l'autre. */
+export type DataField = "population" | "police" | "military" | "security" | "crimeIndex" | "safetyIndex";
+export const DATA_FIELDS: { key: DataField; label: string; index?: boolean }[] = [
+  { key: "population", label: "Population" },
+  { key: "police", label: "Forces de l'ordre" },
+  { key: "military", label: "Militaires" },
+  { key: "security", label: "Agents de sécurité" },
+  { key: "crimeIndex", label: "Indice de criminalité", index: true },
+  { key: "safetyIndex", label: "Indice de sécurité", index: true },
+];
+
+/** Une valeur qui a changé entre deux versions des données (« forces » = total des forces de sûreté, recalculé). */
+export interface DataChange {
+  id: string;
+  name: string;
+  field: DataField | "forces";
+  old: number | null;
+  new: number | null;
+}
+
+/** Compare deux versions des données : valeurs changées (y compris le total des forces), pays ajoutés et retirés. */
+export function diffCountries(prev: MarketCountry[], next: MarketCountry[]): { changes: DataChange[]; added: string[]; removed: string[] } {
+  const before = new Map(prev.map((c) => [c.id, c]));
+  const after = new Set(next.map((c) => c.id));
+  const changes: DataChange[] = [];
+  const added: string[] = [];
+  for (const c of next) {
+    const o = before.get(c.id);
+    if (!o) {
+      added.push(c.name);
+      continue;
+    }
+    for (const f of DATA_FIELDS) {
+      const a = o[f.key] ?? null;
+      const b = c[f.key] ?? null;
+      if (a !== b) changes.push({ id: c.id, name: c.name, field: f.key, old: a, new: b });
+    }
+    const fa = totalForces(o);
+    const fb = totalForces(c);
+    if (fa !== fb) changes.push({ id: c.id, name: c.name, field: "forces", old: fa, new: fb });
+  }
+  const removed = prev.filter((c) => !after.has(c.id)).map((c) => c.name);
+  return { changes, added, removed };
 }
 
 export interface ProposalSettings {
@@ -404,13 +453,19 @@ function isoFromFrenchName(name: string): string | null {
       for (const a of A)
         for (const b of A) {
           const code = a + b;
+          // Codes périmés (UK, SU, HV…) : Intl les remplace par le code actuel, on les ignore.
+          try {
+            if (Intl.getCanonicalLocales(`und-${code}`)[0] !== `und-${code}`) continue;
+          } catch {
+            continue;
+          }
           let n: string | undefined;
           try {
             n = fr.of(code);
           } catch {
             continue;
           }
-          if (n && n !== code) frIndex.set(normName(n), code);
+          if (n && n !== code && !frIndex.has(normName(n))) frIndex.set(normName(n), code);
         }
     } catch {
       /* Intl sans noms de pays : on garde le nom de la fiche */
@@ -438,4 +493,52 @@ export function countryName(c: Pick<MarketCountry, "id" | "name">, lang: Lang): 
   } catch {
     return c.name;
   }
+}
+
+// --- Fichier de mise à jour (feuille « Mise à jour ») ---
+// Une ligne par chiffre : Pays | Donnée | Ancienne valeur | Nouvelle valeur | Écart | Source | Appliquer (Oui / Non).
+
+export interface UpdateRow {
+  id: string;
+  field: DataField;
+  value: number;
+  source: string;
+}
+
+/** Lit la feuille « Mise à jour » ; seules les lignes « Appliquer = Oui » sont gardées. */
+export function parseUpdateSheet(rows: unknown[][]): { updates: UpdateRow[]; skipped: number } {
+  const hi = rows.findIndex((r) => r.some((c) => /^pays$/.test(norm(c))) && r.some((c) => /^donnee$/.test(norm(c))));
+  if (hi < 0) throw new Error("Feuille « Mise à jour » : colonnes « Pays » et « Donnée » introuvables.");
+  const head = rows[hi].map(norm);
+  const col = (re: RegExp) => head.findIndex((h) => re.test(h));
+  const c = { name: col(/^pays$/), field: col(/^donnee$/), value: col(/^nouvelle valeur/), source: col(/^source/), apply: col(/^appliquer/) };
+  if (c.value < 0) throw new Error("Feuille « Mise à jour » : colonne « Nouvelle valeur » introuvable.");
+  const byLabel = new Map(DATA_FIELDS.map((f) => [norm(f.label), f]));
+  const updates: UpdateRow[] = [];
+  let skipped = 0;
+  for (const r of rows.slice(hi + 1)) {
+    const name = String(r[c.name] ?? "").replace(/\s+/g, " ").trim();
+    if (!name) continue;
+    const f = byLabel.get(norm(r[c.field]));
+    const value = f?.index ? index100(r[c.value]) : num(r[c.value]);
+    const apply = c.apply < 0 || /^(oui|yes|o|y|x|1)$/.test(norm(r[c.apply]));
+    if (!f || value === null || value < 0 || !apply) {
+      skipped++;
+      continue;
+    }
+    updates.push({ id: slug(name), field: f.key, value, source: String(r[c.source] ?? "").trim().slice(0, 160) });
+  }
+  return { updates, skipped };
+}
+
+/** Regroupe les lignes par pays, au format attendu par PATCH /api/pays. */
+export function groupUpdates(rows: UpdateRow[]) {
+  const m = new Map<string, { id: string; values: Partial<Record<DataField, number>>; sources: Partial<Record<DataField, string>> }>();
+  for (const r of rows) {
+    const g = m.get(r.id) ?? { id: r.id, values: {}, sources: {} };
+    g.values[r.field] = r.value;
+    if (r.source) g.sources[r.field] = r.source;
+    m.set(r.id, g);
+  }
+  return [...m.values()];
 }

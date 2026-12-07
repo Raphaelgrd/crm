@@ -163,3 +163,6 @@ export function claudeErrorText(e: unknown): { text: string; wait?: number } {
   }
   return { text: `Claude: ${e instanceof Error ? e.message : String(e)}` };
 }
+
+/** Client partagé, pour les appels qui ne passent pas par la conversation (ex. recherche web sur un pays). */
+export const claudeClient = () => getClient();
