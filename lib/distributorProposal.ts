@@ -67,6 +67,19 @@ export function diffCountries(prev: MarketCountry[], next: MarketCountry[]): { c
   return { changes, added, removed };
 }
 
+/** Option proposée en plus du contrat (formation, garantie étendue, accessoires…), choisie dossier par dossier. */
+export type OptionUnit = "pair" | "flat" | "included";
+export interface DossierOption {
+  id: string;
+  nameFr: string;
+  nameEn: string;
+  descFr: string;
+  descEn: string;
+  /** Prix en € (par paire, au forfait) ; ignoré si l'option est incluse. */
+  price: number;
+  unit: OptionUnit;
+}
+
 export interface ProposalSettings {
   /** Prix d'achat distributeur, en € par paire. */
   distributorPrice: number;
@@ -88,6 +101,8 @@ export interface ProposalSettings {
   contactName: string;
   contactEmail: string;
   contactPhone: string;
+  /** Options que l'on peut ajouter à un dossier. */
+  options: DossierOption[];
 }
 
 /** Réglages par défaut (pourcentages seulement) ; les prix sont à saisir dans le CRM. */
@@ -103,7 +118,34 @@ export const DEFAULT_SETTINGS: ProposalSettings = {
   contactName: "",
   contactEmail: "",
   contactPhone: "",
+  options: [],
 };
+
+const OPTION_UNITS: OptionUnit[] = ["pair", "flat", "included"];
+/** Options lues en base, nettoyées (12 au plus, textes bornés, prix positifs). */
+export function cleanOptions(raw: unknown): DossierOption[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: DossierOption[] = [];
+  for (const o of raw.slice(0, 50)) {
+    if (out.length >= 12) break;
+    const r = (o && typeof o === "object" ? o : {}) as Record<string, unknown>;
+    const t = (k: string, max: number) => String(r[k] ?? "").trim().slice(0, max);
+    const nameFr = t("nameFr", 80);
+    const nameEn = t("nameEn", 80) || nameFr;
+    if (!nameFr) continue;
+    let id = String(r.id ?? "").replace(/[^a-z0-9-]/gi, "").slice(0, 40) || slug(nameFr).slice(0, 40) || `opt-${out.length + 1}`;
+    while (seen.has(id)) id = `${id}-2`;
+    seen.add(id);
+    const price = Number(r.price);
+    const unit = OPTION_UNITS.includes(r.unit as OptionUnit) ? (r.unit as OptionUnit) : "flat";
+    out.push({ id, nameFr, nameEn, descFr: t("descFr", 240), descEn: t("descEn", 240), price: Number.isFinite(price) && price >= 0 && price <= 10_000_000 ? price : 0, unit });
+  }
+  return out;
+}
+
+/** Montant d'une option sur la durée du contrat (null si incluse). */
+export const optionTotal = (o: DossierOption, contractPairs: number) => (o.unit === "included" ? null : o.unit === "pair" ? o.price * contractPairs : o.price);
 
 /** Réglages lus en base, complétés par les valeurs par défaut et bornés (aucune valeur absurde dans un dossier envoyé). */
 export function cleanSettings(raw: unknown): ProposalSettings {
@@ -130,6 +172,7 @@ export function cleanSettings(raw: unknown): ProposalSettings {
     contactName: t("contactName"),
     contactEmail: t("contactEmail"),
     contactPhone: t("contactPhone"),
+    options: cleanOptions(r.options),
   };
 }
 
@@ -346,6 +389,13 @@ export const TEXTS = {
     disclaimer:
       "Proposition indicative établie à partir de données publiques sur les effectifs du pays. Les conditions définitives (volumes, prix, exclusivité, autorisations d'export et d'import) sont fixées par le contrat de distribution.",
     contact: "Contact",
+    optionsTitle: "Options",
+    optionsLead: "En complément du contrat, les options suivantes vous sont proposées.",
+    option: "Option",
+    price: "Prix",
+    over3: "Sur 3 ans",
+    flat: "forfait",
+    included: "Inclus",
   },
   en: {
     docTitle: "Partnership proposal",
@@ -408,6 +458,13 @@ export const TEXTS = {
     disclaimer:
       "Indicative proposal based on public data on the country's security workforce. Final terms (volumes, prices, exclusivity, export and import authorisations) are set by the distribution agreement.",
     contact: "Contact",
+    optionsTitle: "Options",
+    optionsLead: "In addition to the agreement, the following options are available to you.",
+    option: "Option",
+    price: "Price",
+    over3: "Over 3 years",
+    flat: "one-off",
+    included: "Included",
   },
 };
 

@@ -9,6 +9,7 @@ import {
   countryName,
   fmtEuro,
   fmtNumber,
+  optionTotal,
   settingsReady,
   type Lang,
   type MarketCountry,
@@ -25,7 +26,20 @@ const MUTED = "#5B6680";
 const LINE = "#D9DEEA";
 
 /** Rendu du dossier (3 pages A4) à partir d'un pays et des réglages. */
-export function DossierView({ country: c, settings: s, lang, recipient }: { country: MarketCountry; settings: ProposalSettings; lang: Lang; recipient: string }) {
+export function DossierView({
+  country: c,
+  settings: s,
+  lang,
+  recipient,
+  optionIds = [],
+}: {
+  country: MarketCountry;
+  settings: ProposalSettings;
+  lang: Lang;
+  recipient: string;
+  /** Options choisies pour ce dossier (dans l'ordre des réglages). */
+  optionIds?: string[];
+}) {
   const t = TEXTS[lang];
   const p = useMemo(() => computeProposal(c, s), [c, s]);
   const name = countryName(c, lang);
@@ -35,21 +49,73 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
   if (!settingsReady(s)) {
     return (
       <p style={{ padding: 40, fontFamily: "system-ui, sans-serif" }}>
-        Les prix ne sont pas encore réglés : un admin doit les saisir dans « Pays & distributeurs » → Réglages.
+        Les prix ne sont pas encore réglés : un admin doit les saisir dans «
+        Pays & distributeurs » → Réglages.
       </p>
     );
   }
 
-  const date = new Date().toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const continent = lang === "en" ? (CONTINENT_EN[c.continent] ?? c.continent) : c.continent;
+  const date = new Date().toLocaleDateString(
+    lang === "fr" ? "fr-FR" : "en-GB",
+    { day: "numeric", month: "long", year: "numeric" },
+  );
+  const continent =
+    lang === "en" ? (CONTINENT_EN[c.continent] ?? c.continent) : c.continent;
   const N = (n: number) => fmtNumber(n, lang);
   const E = (n: number) => fmtEuro(n, lang);
+  const options = s.options.filter((o) => optionIds.includes(o.id));
+  const hasOptions = options.length > 0;
+  // Avec des options : elles suivent la proposition (04) ; l'accompagnement et les étapes passent sur une 4e page.
+  const num = (n: number) => String(hasOptions ? n + 1 : n).padStart(2, "0");
+  const optionPrice = (o: (typeof options)[number]) =>
+    o.unit === "included"
+      ? t.included
+      : o.unit === "pair"
+        ? `${E(o.price)} ${t.perPair}`
+        : `${E(o.price)} (${t.flat})`;
   const market: [string, string][] = [
     [t.population, c.population ? N(c.population) : "—"],
     [t.police, c.police ? N(c.police) : "—"],
     [t.military, c.military ? N(c.military) : "—"],
     [t.security, c.security ? N(c.security) : "—"],
   ];
+
+  // Accompagnement, étapes, mention et contact : fin de la page 3, ou page 4 quand il y a des options.
+  const closing = (
+    <>
+      <div className="two" style={{ marginTop: hasOptions ? 0 : "8mm" }}>
+        <div>
+          <div className="eyebrow">{num(4)}</div>
+          <h2>{t.supportTitle}</h2>
+          <ul className="ticks">
+            {t.support.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div className="eyebrow">{num(5)}</div>
+          <h2>{t.stepsTitle}</h2>
+          <ol className="steps">
+            {t.steps.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p className="note">{t.disclaimer}</p>
+      {(s.contactName || s.contactEmail || s.contactPhone) && (
+        <div style={{ marginTop: "5mm", fontSize: "10pt" }}>
+          <span className="eyebrow" style={{ marginRight: "3mm" }}>
+            {t.contact}
+          </span>
+          {[s.contactName, s.contactEmail, s.contactPhone]
+            .filter(Boolean)
+            .join(" · ")}
+        </div>
+      )}
+    </>
+  );
 
   return (
     <div className="dossier">
@@ -114,15 +180,43 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
       {/* 1. Couverture */}
       <section className="page cover">
         <div className="glow" />
-        <div className="in" style={{ position: "relative", height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+        <div
+          className="in"
+          style={{
+            position: "relative",
+            height: "100%",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/netforce-logo.svg" alt="NETFORCE" style={{ width: "62mm", height: "auto" }} />
-          <div style={{ fontSize: "7.5pt", letterSpacing: ".34em", marginTop: "2.5mm", color: "#C3CCEA" }}>HIGH-TECH TACTICAL GLOVE</div>
+          <img
+            src="/netforce-logo.svg"
+            alt="NETFORCE"
+            style={{ width: "62mm", height: "auto" }}
+          />
+          <div
+            style={{
+              fontSize: "7.5pt",
+              letterSpacing: ".34em",
+              marginTop: "2.5mm",
+              color: "#C3CCEA",
+            }}
+          >
+            HIGH-TECH TACTICAL GLOVE
+          </div>
           <div style={{ marginTop: "auto", marginBottom: "22mm" }}>
             <div className="eyebrow">{t.docTitle}</div>
             <h1>{name}</h1>
-            <div style={{ fontSize: "12pt", color: "#C3CCEA", marginTop: "3mm" }}>{continent}</div>
-            <div style={{ marginTop: "14mm", fontSize: "10.5pt", lineHeight: 1.7 }}>
+            <div
+              style={{ fontSize: "12pt", color: "#C3CCEA", marginTop: "3mm" }}
+            >
+              {continent}
+            </div>
+            <div
+              style={{ marginTop: "14mm", fontSize: "10.5pt", lineHeight: 1.7 }}
+            >
               {recipient && (
                 <div>
                   <span style={{ color: "#9FC2FF" }}>{t.preparedFor} : </span>
@@ -135,7 +229,16 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
               </div>
             </div>
           </div>
-          <div style={{ fontSize: "8pt", color: "#9FC2FF", letterSpacing: ".12em", textTransform: "uppercase" }}>{t.confidential}</div>
+          <div
+            style={{
+              fontSize: "8pt",
+              color: "#9FC2FF",
+              letterSpacing: ".12em",
+              textTransform: "uppercase",
+            }}
+          >
+            {t.confidential}
+          </div>
         </div>
       </section>
 
@@ -182,24 +285,41 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
             </div>
             <div className="kpi">
               <div className="l">{t.crime}</div>
-              <div className="v">{c.crimeIndex != null ? `${c.crimeIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
+              <div className="v">
+                {c.crimeIndex != null
+                  ? `${c.crimeIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100`
+                  : "—"}
+              </div>
             </div>
             <div className="kpi">
               <div className="l">{t.safety}</div>
-              <div className="v">{c.safetyIndex != null ? `${c.safetyIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
+              <div className="v">
+                {c.safetyIndex != null
+                  ? `${c.safetyIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100`
+                  : "—"}
+              </div>
             </div>
           </div>
           {c.sources && Object.keys(c.sources).length > 0 && (
             <p className="muted" style={{ fontSize: 11, marginTop: 14 }}>
               Sources{lang === "fr" ? " :" : ":"}{" "}
               {[...new Set(Object.values(c.sources))]
-                .map((x) => (lang === "en" ? String(x).replace(/Banque mondiale/g, "World Bank").replace(/édition/g, "edition").replace(/mi-année/g, "mid-year") : x))
+                .map((x) =>
+                  lang === "en"
+                    ? String(x)
+                        .replace(/Banque mondiale/g, "World Bank")
+                        .replace(/édition/g, "edition")
+                        .replace(/mi-année/g, "mid-year")
+                    : x,
+                )
                 .join(" · ")}
             </p>
           )}
         </div>
         <div className="foot">
-          <span>NETFORCE · {t.docTitle} · {name}</span>
+          <span>
+            NETFORCE · {t.docTitle} · {name}
+          </span>
           <span>{t.confidential}</span>
         </div>
       </section>
@@ -243,7 +363,8 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
               <div className="l">{t.firstOrder}</div>
               <div className="v">{E(p.firstOrderAmount)}</div>
               <div className="n">
-                {N(p.firstOrderPairs)} {t.pairs.toLowerCase()} · {t.deposit(s.depositRate)} : {E(p.deposit)}
+                {N(p.firstOrderPairs)} {t.pairs.toLowerCase()} ·{" "}
+                {t.deposit(s.depositRate)} : {E(p.deposit)}
               </div>
             </div>
             <div className="kpi">
@@ -257,40 +378,63 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
               <div className="l">{t.margin}</div>
               <div className="v">{E(p.distributorMargin)}</div>
               <div className="n">
-                {t.marginRate} {Math.round(p.marginRate * 100)} % · {t.unitPrice} : {E(s.distributorPrice)}
+                {t.marginRate} {Math.round(p.marginRate * 100)} % ·{" "}
+                {t.unitPrice} : {E(s.distributorPrice)}
               </div>
             </div>
           </div>
           <p className="note">{t.basis(s.contractRate)}</p>
 
-          <div className="two" style={{ marginTop: "8mm" }}>
-            <div>
+          {hasOptions ? (
+            <div style={{ marginTop: "9mm" }}>
               <div className="eyebrow">04</div>
-              <h2>{t.supportTitle}</h2>
-              <ul className="ticks">
-                {t.support.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+              <h2>{t.optionsTitle}</h2>
+              <p className="lead muted">{t.optionsLead}</p>
+              <table style={{ marginTop: "3mm" }}>
+                <thead>
+                  <tr>
+                    <th>{t.option}</th>
+                    <th className="r">{t.price}</th>
+                    <th className="r">{t.over3}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {options.map((o) => {
+                    const total = optionTotal(o, p.contractPairs);
+                    const desc =
+                      lang === "en" ? o.descEn || o.descFr : o.descFr;
+                    return (
+                      <tr key={o.id}>
+                        <td>
+                          <b style={{ color: NAVY }}>
+                            {lang === "en" ? o.nameEn : o.nameFr}
+                          </b>
+                          {desc && (
+                            <div
+                              style={{
+                                fontSize: "8.5pt",
+                                color: MUTED,
+                                marginTop: "0.6mm",
+                              }}
+                            >
+                              {desc}
+                            </div>
+                          )}
+                        </td>
+                        <td className="r" style={{ whiteSpace: "nowrap" }}>
+                          {optionPrice(o)}
+                        </td>
+                        <td className="r" style={{ whiteSpace: "nowrap" }}>
+                          {total === null ? "—" : E(total)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-            <div>
-              <div className="eyebrow">05</div>
-              <h2>{t.stepsTitle}</h2>
-              <ol className="steps">
-                {t.steps.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <p className="note">{t.disclaimer}</p>
-          {(s.contactName || s.contactEmail || s.contactPhone) && (
-            <div style={{ marginTop: "5mm", fontSize: "10pt" }}>
-              <span className="eyebrow" style={{ marginRight: "3mm" }}>
-                {t.contact}
-              </span>
-              {[s.contactName, s.contactEmail, s.contactPhone].filter(Boolean).join(" · ")}
-            </div>
+          ) : (
+            <>{closing}</>
           )}
         </div>
         <div className="foot">
@@ -298,7 +442,16 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
           <span>{t.confidential}</span>
         </div>
       </section>
+
+      {hasOptions && (
+        <section className="page">
+          <div className="in">{closing}</div>
+          <div className="foot">
+            <span>NETFORCE · netforce-defense.com</span>
+            <span>{t.confidential}</span>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
-

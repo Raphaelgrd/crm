@@ -27,6 +27,8 @@ export interface DistributorProposal {
   firstOrderPairs: number;
   firstOrderAmount: number;
   distributorPrice: number;
+  /** Options incluses dans le dossier (identifiants et noms, au moment de l'envoi). */
+  options?: { id: string; name: string }[];
   status: ProposalStatus;
   sentAt: string;
   /** Prochaine relance (YYYY-MM-DD), vide si aucune. */

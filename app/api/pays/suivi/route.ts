@@ -63,6 +63,10 @@ export async function POST(req: NextRequest) {
     firstOrderPairs: p.firstOrderPairs,
     firstOrderAmount: p.firstOrderAmount,
     distributorPrice: settings.distributorPrice,
+    // Options cochées : seules celles qui existent dans les réglages sont gardées.
+    options: settings.options
+      .filter((o) => Array.isArray(b?.options) && (b!.options as unknown[]).includes(o.id))
+      .map((o) => ({ id: o.id, name: o.nameFr })),
     status: "envoye",
     sentAt: now,
     followUpAt: b!.followUpAt as string,

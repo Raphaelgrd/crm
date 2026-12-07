@@ -7,7 +7,7 @@ import { cleanSettings, type Lang, type MarketCountry, type ProposalSettings } f
 import { DossierView } from "@/components/pays/DossierView";
 
 // Dossier distributeur d'un pays, prêt à imprimer ou à enregistrer en PDF (3 pages A4).
-// Ouvert depuis « Pays & distributeurs » : /dossier-pays?pays=<id>&lang=fr|en&pour=<distributeur>
+// Ouvert depuis « Pays & distributeurs » : /dossier-pays?pays=<id>&lang=fr|en&pour=<distributeur>&options=<id1,id2>
 
 function Dossier() {
   const q = useSearchParams();
@@ -15,6 +15,7 @@ function Dossier() {
   const id = q.get("pays") ?? "";
   const lang: Lang = q.get("lang") === "en" ? "en" : "fr";
   const recipient = (q.get("pour") ?? "").slice(0, 120);
+  const optionIds = (q.get("options") ?? "").split(",").filter(Boolean).slice(0, 12);
   const [data, setData] = useState<{ country: MarketCountry; settings: ProposalSettings } | null>(null);
   const [error, setError] = useState("");
 
@@ -40,7 +41,7 @@ function Dossier() {
 
   if (error) return <p style={{ padding: 40, fontFamily: "system-ui, sans-serif" }}>{error}</p>;
   if (!data) return <p style={{ padding: 40, fontFamily: "system-ui, sans-serif", color: "#5B6680" }}>Préparation du dossier…</p>;
-  return <DossierView country={data.country} settings={data.settings} lang={lang} recipient={recipient} />;
+  return <DossierView country={data.country} settings={data.settings} lang={lang} recipient={recipient} optionIds={optionIds} />;
 }
 
 export default function DossierPage() {

@@ -12,6 +12,7 @@ import {
   groupUpdates,
   parseUpdateSheet,
   type DataChange,
+  type DossierOption,
   type DataField,
   computeProposal,
   countryName,
@@ -91,6 +92,178 @@ function NumberField({ value, step, onChange }: { value: number; step: string; o
   );
 }
 
+/** Tableau de bord : où en sont les distributeurs, par continent, et les grands marchés encore sans dossier. */
+function DistributorDashboard({
+  countries,
+  settings,
+  proposals,
+  onPick,
+}: {
+  countries: MarketCountry[];
+  settings: ProposalSettings;
+  proposals: DistributorProposal[];
+  onPick: (c: MarketCountry) => void;
+}) {
+  const byId = new Map(countries.map((c) => [c.id, c]));
+  const active = proposals.filter((p) => p.status === "envoye" || p.status === "discussion");
+  const signed = proposals.filter((p) => p.status === "signe");
+  const lost = proposals.filter((p) => p.status === "perdu");
+  const sum = (l: DistributorProposal[]) => l.reduce((t, p) => t + p.contractAmount, 0);
+  const covered = new Set([...active, ...signed].map((p) => p.countryId));
+  const continentOf = (p: DistributorProposal) => byId.get(p.countryId)?.continent || p.continent || "Autre";
+  const rows = [...new Set([...active, ...signed].map(continentOf))]
+    .map((ct) => {
+      const a = active.filter((p) => continentOf(p) === ct);
+      const sg = signed.filter((p) => continentOf(p) === ct);
+      return {
+        ct,
+        countriesActive: [...new Set(a.map((p) => p.countryName))],
+        countriesSigned: [...new Set(sg.map((p) => p.countryName))],
+        atStake: sum(a),
+        signedAmount: sum(sg),
+      };
+    })
+    .sort((x, y) => y.atStake + y.signedAmount - (x.atStake + x.signedAmount));
+  const ready = settingsReady(settings);
+  // Les plus gros contrats possibles sans dossier en cours ni signé.
+  const open = ready
+    ? countries
+        .filter((c) => !covered.has(c.id))
+        .map((c) => ({ c, amount: computeProposal(c, settings).contractAmount }))
+        .sort((a, b) => b.amount - a.amount)
+        .slice(0, 10)
+    : [];
+  const decided = signed.length + lost.length;
+  const kpi = "border-border rounded-xl border p-3";
+  return (
+    <section className="border-border bg-card space-y-4 rounded-2xl border p-4 shadow-(--shadow-card)" aria-label="Tableau de bord distributeurs">
+      <h2 className="text-foreground text-base font-bold">Tableau de bord distributeurs</h2>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <div className={kpi}>
+          <p className="text-muted-foreground text-xs">Pays couverts</p>
+          <p className="text-foreground text-xl font-bold tabular-nums">{covered.size}</p>
+          <p className="text-muted-foreground text-xs">sur {countries.length}</p>
+        </div>
+        <div className={kpi}>
+          <p className="text-muted-foreground text-xs">Dossiers en cours</p>
+          <p className="text-xl font-bold text-blue-700 tabular-nums">{active.length}</p>
+          <p className="text-muted-foreground text-xs">{fmtEuro(sum(active), "fr")} en jeu</p>
+        </div>
+        <div className={kpi}>
+          <p className="text-muted-foreground text-xs">Contrats signés</p>
+          <p className="text-xl font-bold text-emerald-700 tabular-nums">{signed.length}</p>
+          <p className="text-muted-foreground text-xs">{fmtEuro(sum(signed), "fr")} sur 3 ans</p>
+        </div>
+        <div className={kpi}>
+          <p className="text-muted-foreground text-xs">Taux de signature</p>
+          <p className="text-foreground text-xl font-bold tabular-nums">{decided ? `${Math.round((signed.length / decided) * 100)} %` : "—"}</p>
+          <p className="text-muted-foreground text-xs">
+            {signed.length} signé{signed.length > 1 ? "s" : ""} · {lost.length} perdu{lost.length > 1 ? "s" : ""}
+          </p>
+        </div>
+        <div className={kpi}>
+          <p className="text-muted-foreground text-xs">Paires engagées (signées)</p>
+          <p className="text-foreground text-xl font-bold tabular-nums">{fmtNumber(signed.reduce((t, p) => t + p.contractPairs, 0), "fr")}</p>
+          <p className="text-muted-foreground text-xs">sur 3 ans</p>
+        </div>
+      </div>
+      {rows.length > 0 && (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead className="text-muted-foreground text-left text-xs">
+              <tr>
+                <th className="py-1.5 pr-3 font-semibold">Continent</th>
+                <th className="py-1.5 pr-3 font-semibold">En cours</th>
+                <th className="py-1.5 pr-3 font-semibold">Signés</th>
+                <th className="py-1.5 pr-3 text-right font-semibold">En jeu</th>
+                <th className="py-1.5 text-right font-semibold">Signé</th>
+              </tr>
+            </thead>
+            <tbody className="divide-border divide-y">
+              {rows.map((r) => (
+                <tr key={r.ct}>
+                  <td className="text-foreground py-2 pr-3 font-semibold">{r.ct}</td>
+                  <td className="py-2 pr-3 text-xs text-blue-700">{r.countriesActive.join(", ") || "—"}</td>
+                  <td className="py-2 pr-3 text-xs text-emerald-700">{r.countriesSigned.join(", ") || "—"}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums">{fmtEuro(r.atStake, "fr")}</td>
+                  <td className="py-2 text-right tabular-nums">{fmtEuro(r.signedAmount, "fr")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {open.length > 0 && (
+        <div>
+          <p className="text-foreground mb-2 text-xs font-semibold">Plus gros marchés sans distributeur (clique pour préparer un dossier)</p>
+          <div className="flex flex-wrap gap-2">
+            {open.map(({ c, amount }) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => onPick(c)}
+                className="border-border text-foreground hover:bg-muted rounded-full border px-3 py-1 text-xs font-semibold"
+              >
+                {c.name} <span className="text-muted-foreground font-normal">· {fmtEuro(amount, "fr")}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Réglages : options que l'on peut ajouter à un dossier (nom et description en français et en anglais, prix). */
+function OptionsEditor({ options, onChange }: { options: DossierOption[]; onChange: (o: DossierOption[]) => void }) {
+  const upd = (i: number, patch: Partial<DossierOption>) => onChange(options.map((o, j) => (j === i ? { ...o, ...patch } : o)));
+  const field = "border-border bg-card rounded-lg border px-2 py-1.5 text-sm";
+  return (
+    <div className="space-y-3">
+      <div>
+        <h3 className="text-foreground text-sm font-bold">Options du dossier</h3>
+        <p className="text-muted-foreground text-xs">
+          Offres en plus du contrat (formation, garantie étendue, accessoires…). Tu coches celles à inclure dossier par dossier ; elles apparaissent dans la proposition avec leur prix.
+        </p>
+      </div>
+      {options.map((o, i) => (
+        <div key={o.id || i} className="border-border grid gap-2 rounded-xl border p-3 sm:grid-cols-2">
+          <input className={field} placeholder="Nom (français)" value={o.nameFr} onChange={(e) => upd(i, { nameFr: e.target.value })} aria-label="Nom de l'option en français" />
+          <input className={field} placeholder="Name (English)" value={o.nameEn} onChange={(e) => upd(i, { nameEn: e.target.value })} aria-label="Nom de l'option en anglais" />
+          <input className={field} placeholder="Description (français)" value={o.descFr} onChange={(e) => upd(i, { descFr: e.target.value })} aria-label="Description en français" />
+          <input className={field} placeholder="Description (English)" value={o.descEn} onChange={(e) => upd(i, { descEn: e.target.value })} aria-label="Description en anglais" />
+          <div className="flex flex-wrap items-center gap-2">
+            <select className={field} value={o.unit} onChange={(e) => upd(i, { unit: e.target.value as DossierOption["unit"] })} aria-label="Type de prix">
+              <option value="pair">Prix par paire</option>
+              <option value="flat">Forfait</option>
+              <option value="included">Inclus (gratuit)</option>
+            </select>
+            {o.unit !== "included" && (
+              <span className="flex items-center gap-1.5 text-xs">
+                <NumberField value={o.price} step="1" onChange={(v) => upd(i, { price: v })} />€
+              </span>
+            )}
+          </div>
+          <div className="flex justify-end">
+            <button type="button" onClick={() => onChange(options.filter((_, j) => j !== i))} className="text-muted-foreground rounded-lg px-2 py-1 text-xs hover:bg-red-50 hover:text-red-700">
+              Supprimer l&apos;option
+            </button>
+          </div>
+        </div>
+      ))}
+      {options.length < 12 && (
+        <button
+          type="button"
+          onClick={() => onChange([...options, { id: `opt-${Date.now().toString(36)}`, nameFr: "", nameEn: "", descFr: "", descEn: "", price: 0, unit: "flat" }])}
+          className="border-border text-foreground hover:bg-muted rounded-lg border border-dashed px-3 py-1.5 text-sm font-semibold"
+        >
+          + Ajouter une option
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function CountriesPage() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
@@ -111,6 +284,7 @@ export default function CountriesPage() {
   const [evoField, setEvoField] = useState<string>("forces");
   const [evoDir, setEvoDir] = useState<"tout" | "hausse" | "baisse">("tout");
   const [research, setResearch] = useState<Research | null>(null);
+  const [pickedOptions, setPickedOptions] = useState<string[]>([]);
   const [researchPick, setResearchPick] = useState<Set<string>>(new Set());
 
   const load = useCallback(async () => {
@@ -236,7 +410,11 @@ export default function CountriesPage() {
 
   const openDossier = () => {
     if (!selected) return;
-    const u = `/dossier-pays?pays=${encodeURIComponent(selected.id)}&lang=${lang}${recipient.trim() ? `&pour=${encodeURIComponent(recipient.trim())}` : ""}`;
+    const opts = pickedOptions.filter((id) => data?.settings.options.some((o) => o.id === id));
+    const u =
+      `/dossier-pays?pays=${encodeURIComponent(selected.id)}&lang=${lang}` +
+      (recipient.trim() ? `&pour=${encodeURIComponent(recipient.trim())}` : "") +
+      (opts.length ? `&options=${opts.map(encodeURIComponent).join(",")}` : "");
     window.open(u, "_blank", "noopener");
   };
 
@@ -257,6 +435,7 @@ export default function CountriesPage() {
           recipient: recipient.trim(),
           contactId: contact?.id ?? "",
           contactName: contact ? contactFullName(contact) : "",
+          options: pickedOptions,
           followUpAt,
         }),
       });
@@ -429,6 +608,20 @@ export default function CountriesPage() {
         </p>
       )}
 
+      {data && data.countries.length > 0 && (
+        <DistributorDashboard
+          countries={data.countries}
+          settings={data.settings}
+          proposals={proposals}
+          onPick={(c) => {
+            setSelected(c);
+            setResearch(null);
+            setQ(c.name);
+            setContinent("");
+          }}
+        />
+      )}
+
       {showSettings && data?.isAdmin && (
         <section className="border-border bg-card space-y-4 rounded-2xl border p-5 shadow-(--shadow-card)">
           <h2 className="text-foreground text-base font-bold">Réglages de la proposition</h2>
@@ -470,6 +663,7 @@ export default function CountriesPage() {
               </label>
             ))}
           </div>
+          <OptionsEditor options={form.options} onChange={(options) => set("options", options)} />
           <button
             type="button"
             disabled={busy === "settings" || !splitOk}
@@ -711,6 +905,26 @@ export default function CountriesPage() {
                     </select>
                   </label>
                 )}
+                {(data?.settings.options.length ?? 0) > 0 && (
+                  <fieldset className="space-y-1.5">
+                    <legend className="text-foreground mb-1 text-xs font-medium">Options à inclure</legend>
+                    {data!.settings.options.map((o) => (
+                      <label key={o.id} className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={pickedOptions.includes(o.id)}
+                          onChange={(e) => setPickedOptions((cur) => (e.target.checked ? [...cur, o.id] : cur.filter((x) => x !== o.id)))}
+                        />
+                        <span>
+                          {o.nameFr}{" "}
+                          <span className="text-muted-foreground text-xs">
+                            ({o.unit === "included" ? "inclus" : o.unit === "pair" ? `${fmtEuro(o.price, "fr")} / paire` : `${fmtEuro(o.price, "fr")} forfait`})
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
                 <div className="flex gap-2" role="group" aria-label="Langue du dossier">
                   {(["en", "fr"] as const).map((l) => (
                     <button
@@ -912,6 +1126,7 @@ export default function CountriesPage() {
                         </td>
                         <td className="px-4 py-2">
                           {p.countryName} <span className="text-muted-foreground text-xs">· {p.lang.toUpperCase()}</span>
+                          {p.options?.length ? <p className="text-muted-foreground text-xs">+ {p.options.map((o) => o.name).join(", ")}</p> : null}
                         </td>
                         <td className="text-muted-foreground px-4 py-2 tabular-nums">{new Date(p.sentAt).toLocaleDateString("fr-FR")}</td>
                         <td className="px-4 py-2 text-right tabular-nums">
@@ -974,7 +1189,7 @@ export default function CountriesPage() {
                               </button>
                             )}
                             <a
-                              href={`/dossier-pays?pays=${encodeURIComponent(p.countryId)}&lang=${p.lang}&pour=${encodeURIComponent(p.recipient)}`}
+                              href={`/dossier-pays?pays=${encodeURIComponent(p.countryId)}&lang=${p.lang}&pour=${encodeURIComponent(p.recipient)}${p.options?.length ? `&options=${p.options.map((o) => encodeURIComponent(o.id)).join(",")}` : ""}`}
                               target="_blank"
                               rel="noopener"
                               title="Rouvrir le dossier (réglages actuels)"
