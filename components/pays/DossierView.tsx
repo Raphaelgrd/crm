@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import Link from "next/link";
 import {
   CONTINENT_EN,
   TEXTS,
@@ -55,6 +56,9 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
         html, body { background: #E9ECF3; margin: 0; }
         .dossier { font-family: "Helvetica Neue", Arial, system-ui, sans-serif; color: ${INK}; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px; background: ${NAVY}; color: #fff; font-size: 14px; }
+        .bar .back { position: absolute; left: 16px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 12px; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; }
+        .bar .back:hover { background: rgba(255,255,255,.1); }
+        @media (max-width: 760px) { .bar { flex-wrap: wrap; } .bar .back { position: static; } }
         .bar button { background: ${BLUE}; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
         .page { width: 210mm; height: 297mm; margin: 16px auto; background: #fff; box-shadow: 0 6px 30px rgba(11,23,51,.18); position: relative; overflow: hidden; box-sizing: border-box; page-break-after: always; break-after: page; }
         .page:last-child { page-break-after: auto; break-after: auto; }
@@ -93,6 +97,9 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
       `}</style>
 
       <div className="bar">
+        <Link className="back" href="/pays">
+          ← Retour
+        </Link>
         <span>
           {c.name} · {lang.toUpperCase()}
           {recipient ? ` · ${recipient}` : ""}
@@ -173,11 +180,11 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
             </div>
             <div className="kpi">
               <div className="l">{t.crime}</div>
-              <div className="v">{c.crimeIndex !== null ? `${c.crimeIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
+              <div className="v">{c.crimeIndex != null ? `${c.crimeIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
             </div>
             <div className="kpi">
               <div className="l">{t.safety}</div>
-              <div className="v">{c.safetyIndex !== null ? `${c.safetyIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
+              <div className="v">{c.safetyIndex != null ? `${c.safetyIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100` : "—"}</div>
             </div>
           </div>
         </div>
