@@ -5,6 +5,7 @@ import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { initials, signOutRapport, useCrmUser } from "@/lib/rapport";
+import { isOwnerEmail } from "@/lib/owners";
 import {
   LayoutDashboard,
   Users,
@@ -42,7 +43,7 @@ import { TodoBadge } from "@/components/todos/TodoBadge";
 
 const NAV_GROUPS: {
   label: string | null;
-  items: { href: string; label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; adminOnly?: boolean }[];
+  items: { href: string; label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; adminOnly?: boolean; ownerOnly?: boolean }[];
 }[] = [
   {
     label: null,
@@ -75,7 +76,7 @@ const NAV_GROUPS: {
     items: [
       { href: "/stock", label: "Stock", icon: Package },
       { href: "/prets", label: "Prêts & Envois", icon: Handshake },
-      { href: "/pays", label: "Pays & distributeurs", icon: Globe2 },
+      { href: "/pays", label: "Pays & distributeurs", icon: Globe2, ownerOnly: true },
       { href: "/conformite", label: "Conformité export", icon: ShieldCheck },
       { href: "/data-room", label: "Data Room", icon: FolderLock, adminOnly: true },
     ],
@@ -99,8 +100,10 @@ const NAV_GROUPS: {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { loading, name, isAdmin: admin } = useCrmUser();
+  const { loading, name, isAdmin: admin, user } = useCrmUser();
   const isAdmin = !loading && admin;
+  // Pages cachées : visibles seulement des propriétaires du CRM (Gérard et Laurent).
+  const isOwner = !loading && isOwnerEmail(user?.email);
   const userInitial = initials(name) || "?";
   const [expanded, setExpanded] = useState(true);
 
@@ -139,7 +142,7 @@ export function Sidebar() {
               {group.label && !expanded && gi > 0 && (
                 <div className="my-2 mx-2 border-t border-sidebar-border/50" />
               )}
-              {group.items.filter((item) => !item.adminOnly || isAdmin).map(({ href, label, icon: Icon }) => {
+              {group.items.filter((item) => (!item.adminOnly || isAdmin) && (!item.ownerOnly || isOwner)).map(({ href, label, icon: Icon }) => {
                 const active = pathname === href || pathname.startsWith(href + "/");
                 return (
                   <Link

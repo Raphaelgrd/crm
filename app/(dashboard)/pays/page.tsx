@@ -48,6 +48,10 @@ export default function CountriesPage() {
     try {
       const r = await authFetch("/api/pays", { cache: "no-store" });
       const j = (await r.json()) as Data & { error?: string };
+      if (r.status === 403) {
+        setError("Cette page est réservée.");
+        return;
+      }
       if (!r.ok || !j.countries) throw new Error(j.error ?? `Erreur ${r.status}`);
       setData(j);
       setForm(j.settings);
