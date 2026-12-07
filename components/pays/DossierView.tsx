@@ -6,6 +6,7 @@ import {
   CONTINENT_EN,
   TEXTS,
   computeProposal,
+  countryName,
   fmtEuro,
   fmtNumber,
   settingsReady,
@@ -27,9 +28,10 @@ const LINE = "#D9DEEA";
 export function DossierView({ country: c, settings: s, lang, recipient }: { country: MarketCountry; settings: ProposalSettings; lang: Lang; recipient: string }) {
   const t = TEXTS[lang];
   const p = useMemo(() => computeProposal(c, s), [c, s]);
+  const name = countryName(c, lang);
   useEffect(() => {
-    document.title = `${t.docTitle} — ${c.name} — NETFORCE`;
-  }, [t, c]);
+    document.title = `${t.docTitle} — ${name} — NETFORCE`;
+  }, [t, name]);
   if (!settingsReady(s)) {
     return (
       <p style={{ padding: 40, fontFamily: "system-ui, sans-serif" }}>
@@ -101,7 +103,7 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
           ← Retour
         </Link>
         <span>
-          {c.name} · {lang.toUpperCase()}
+          {name} · {lang.toUpperCase()}
           {recipient ? ` · ${recipient}` : ""}
         </span>
         <button type="button" onClick={() => window.print()}>
@@ -118,7 +120,7 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
           <div style={{ fontSize: "7.5pt", letterSpacing: ".34em", marginTop: "2.5mm", color: "#C3CCEA" }}>HIGH-TECH TACTICAL GLOVE</div>
           <div style={{ marginTop: "auto", marginBottom: "22mm" }}>
             <div className="eyebrow">{t.docTitle}</div>
-            <h1>{c.name}</h1>
+            <h1>{name}</h1>
             <div style={{ fontSize: "12pt", color: "#C3CCEA", marginTop: "3mm" }}>{continent}</div>
             <div style={{ marginTop: "14mm", fontSize: "10.5pt", lineHeight: 1.7 }}>
               {recipient && (
@@ -157,7 +159,7 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
 
           <div className="eyebrow">02</div>
           <h2>{t.marketTitle}</h2>
-          <p className="lead muted">{t.marketLead(c.name)}</p>
+          <p className="lead muted">{t.marketLead(name)}</p>
           <table style={{ marginTop: "3mm" }}>
             <tbody>
               {market.map(([k, v]) => (
@@ -189,7 +191,7 @@ export function DossierView({ country: c, settings: s, lang, recipient }: { coun
           </div>
         </div>
         <div className="foot">
-          <span>NETFORCE · {t.docTitle} · {c.name}</span>
+          <span>NETFORCE · {t.docTitle} · {name}</span>
           <span>{t.confidential}</span>
         </div>
       </section>

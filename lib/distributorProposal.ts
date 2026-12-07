@@ -361,3 +361,81 @@ export const TEXTS = {
     contact: "Contact",
   },
 };
+
+// --- Nom du pays dans la langue du dossier ---
+// La fiche est en français (avec quelques noms anglais) : on retrouve le code ISO du pays pour l'écrire
+// correctement en anglais (« China ») comme en français (« Inde » pour « India »).
+
+/** Pays que la reconnaissance automatique ne trouve pas (orthographe de la fiche). */
+const ISO_BY_ID: Record<string, string> = {
+  "brunei-darussalam": "BN",
+  "cabo-verde": "CV",
+  centrafrique: "CF",
+  congo: "CG",
+  "congo-rdc": "CD",
+  "el-salvador": "SV",
+  india: "IN",
+  iraq: "IQ",
+  kirghizistan: "KG",
+  "republique-arabe-syrienne": "SY",
+  "republique-tcheque": "CZ",
+  "saint-siege-vatican": "VA",
+  "south-korea": "KR",
+  tawain: "TW",
+  usa: "US",
+};
+
+/** Noms retenus quand celui d'Intl ne convient pas à un document commercial. */
+const NAME_OVERRIDE: Record<Lang, Record<string, string>> = {
+  en: { CD: "DR Congo", CG: "Republic of the Congo", MM: "Myanmar", US: "United States", CZ: "Czech Republic" },
+  fr: { CD: "République démocratique du Congo", CG: "République du Congo", US: "États-Unis", CZ: "République tchèque", VA: "Vatican" },
+};
+
+const normName = (s: string) =>
+  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+
+let frIndex: Map<string, string> | null = null;
+function isoFromFrenchName(name: string): string | null {
+  if (!frIndex) {
+    frIndex = new Map();
+    try {
+      const fr = new Intl.DisplayNames("fr", { type: "region" });
+      const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      for (const a of A)
+        for (const b of A) {
+          const code = a + b;
+          let n: string | undefined;
+          try {
+            n = fr.of(code);
+          } catch {
+            continue;
+          }
+          if (n && n !== code) frIndex.set(normName(n), code);
+        }
+    } catch {
+      /* Intl sans noms de pays : on garde le nom de la fiche */
+    }
+  }
+  return frIndex.get(normName(name)) ?? null;
+}
+
+/** Code ISO 3166 du pays de la fiche, ou null s'il n'est pas reconnu (ex. « USA Weapon Store market »). */
+export function countryIso(c: Pick<MarketCountry, "id" | "name">): string | null {
+  return ISO_BY_ID[c.id] ?? isoFromFrenchName(c.name);
+}
+
+/** Nom du pays dans la langue du dossier (celui de la fiche si le pays n'est pas reconnu). */
+export function countryName(c: Pick<MarketCountry, "id" | "name">, lang: Lang): string {
+  const iso = countryIso(c);
+  if (!iso) return c.name;
+  const o = NAME_OVERRIDE[lang][iso];
+  if (o) return o;
+  // En français, la fiche fait foi sauf pour les noms écrits en anglais (India, Iraq, South Korea…).
+  if (lang === "fr" && !ISO_BY_ID[c.id]) return c.name;
+  try {
+    const n = new Intl.DisplayNames(lang, { type: "region" }).of(iso);
+    return n && n !== iso ? n.replace(/ & /g, " and ") : c.name;
+  } catch {
+    return c.name;
+  }
+}
