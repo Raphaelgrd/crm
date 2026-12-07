@@ -4,17 +4,32 @@ rules_version = '2';
 // (/api/auth/crm-token, jeton portant crm: true) peuvent lire ou écrire.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Tout le CRM : membres de l'équipe connectés, sauf les tâches privées du Siège IA
-    // et les données lues uniquement par le serveur (conversations WhatsApp, numéros autorisés, plafond de l'IA).
-    match /{collection}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.token.crm == true
-        && collection != 'siegeTasksPrivate'
-        && !(collection in ['whatsappUsers', 'whatsappChats', 'whatsappSeen', 'aiSettings', 'marketCountries', 'distributorSettings', 'distributorProposals', 'marketUpdates']);
+    function member() {
+      return request.auth != null && request.auth.token.crm == true;
     }
+
+    // Tout le CRM : membres de l'équipe connectés, SAUF les collections ci-dessous.
+    // Data Room, historique IA, WhatsApp, pays & distributeurs : lus et écrits uniquement par le serveur,
+    // qui vérifie les droits de chacun (dossiers partagés, admins, propriétaires). Aucun accès direct depuis un navigateur.
+    match /{collection}/{document=**} {
+      allow read, write: if member()
+        && !(collection in [
+          'siegeTasksPrivate', 'trash',
+          'dataroom_files', 'dataroom_folders', 'dataroom_chunks', 'dataroom_shares',
+          'aiUsage', 'aiUsageMonth', 'aiSettings',
+          'whatsappUsers', 'whatsappChats', 'whatsappSeen',
+          'marketCountries', 'distributorSettings', 'distributorProposals', 'marketUpdates'
+        ]);
+    }
+
+    // Corbeille : un membre y dépose ce qu'il supprime (création seulement). La lire, la vider ou restaurer passe par le serveur (admins).
+    match /trash/{id} {
+      allow create: if member();
+    }
+
     // Tâches privées du Siège IA : admins seulement.
     match /siegeTasksPrivate/{task} {
-      allow read, write: if request.auth != null && request.auth.token.crm == true
-        && request.auth.token.admin == true;
+      allow read, write: if member() && request.auth.token.admin == true;
     }
   }
 }

@@ -17,13 +17,24 @@ export function RulesRepair() {
     setMsg(null);
     try {
       const res = await authFetch("/api/admin/firestore-rules", { method: "POST" });
-      const j = (await res.json().catch(() => ({}))) as { ok?: boolean; already?: boolean; error?: string };
+      const j = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        already?: boolean;
+        error?: string;
+        crm?: { ok: boolean; error?: string };
+        rapport?: { ok: boolean; error?: string; members?: number };
+      };
+      // Une base a pu être publiée et l'autre non : on dit précisément laquelle.
+      if (j.crm && j.rapport && j.crm.ok !== j.rapport.ok) {
+        throw new Error(j.crm.ok ? `CRM publié, mais pas la base des comptes : ${j.rapport.error}` : `Base des comptes publiée, mais pas le CRM : ${j.crm.error}`);
+      }
       if (!res.ok || !j.ok) throw new Error(j.error ?? `Erreur ${res.status}`);
+      const members = j.rapport?.members ? ` ${j.rapport.members} compte${j.rapport.members > 1 ? "s" : ""} de l'équipe validé${j.rapport.members > 1 ? "s" : ""}.` : "";
       setMsg({
         ok: true,
         text: j.already
-          ? "Les bonnes règles étaient déjà publiées."
-          : "Règles publiées. Attends une minute puis recharge le CRM (Cmd+Maj+R).",
+          ? "Les bonnes règles étaient déjà publiées sur les deux bases."
+          : `Règles publiées sur les deux bases (CRM et comptes).${members} Attends une minute puis recharge le CRM (Cmd+Maj+R).`,
       });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof Error ? e.message : String(e) });
@@ -41,8 +52,8 @@ export function RulesRepair() {
             Règles de sécurité de la base
           </h2>
           <p className="text-muted-foreground mt-1 text-xs">
-            À utiliser si l&apos;écran affiche « Synchronisation interrompue (permission-denied) » : publie les règles du CRM
-            sur Firebase, sans passer par la console.
+            Publie les règles de sécurité du CRM et de la base des comptes sur Firebase, sans passer par la console. À refaire
+            après chaque mise à jour de sécurité, ou si l&apos;écran affiche « Synchronisation interrompue (permission-denied) ».
           </p>
         </div>
         <button
