@@ -29,6 +29,31 @@ interface Data {
 
 const pct = (x: number) => Math.round(x * 1000) / 10;
 
+/** Champ nombre qu'on peut vider : le texte tapé est gardé tel quel (pas de 0 forcé), et cliquer dedans sélectionne la valeur pour la remplacer. */
+function NumberField({ value, step, onChange }: { value: number; step: string; onChange: (v: number) => void }) {
+  const [draft, setDraft] = useState(Number.isFinite(value) ? String(value) : "");
+  useEffect(() => {
+    // Valeur changée ailleurs (chargement des réglages) : on l'affiche, sauf si c'est déjà ce qui est tapé.
+    setDraft((d) => (Number(d.replace(",", ".") || 0) === value ? d : Number.isFinite(value) ? String(value) : ""));
+  }, [value]);
+  return (
+    <input
+      type="text"
+      inputMode="decimal"
+      data-step={step}
+      value={draft}
+      onFocus={(e) => e.currentTarget.select()}
+      onChange={(e) => {
+        const t = e.target.value.replace(/[^\d.,]/g, "");
+        setDraft(t);
+        const n = Number(t.replace(",", ".") || 0);
+        if (Number.isFinite(n)) onChange(n);
+      }}
+      className="border-border bg-card w-24 rounded-lg border px-2 py-1.5 text-sm tabular-nums"
+    />
+  );
+}
+
 export default function CountriesPage() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
@@ -125,14 +150,7 @@ export default function CountriesPage() {
     <label className="text-foreground flex flex-col gap-1 text-xs font-medium">
       {label}
       <span className="flex items-center gap-1.5">
-        <input
-          type="number"
-          step={step}
-          min="0"
-          value={Number.isFinite(value) ? value : 0}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="border-border bg-card w-24 rounded-lg border px-2 py-1.5 text-sm tabular-nums"
-        />
+        <NumberField value={value} step={step} onChange={onChange} />
         <span className="text-muted-foreground">{suffix}</span>
       </span>
     </label>
