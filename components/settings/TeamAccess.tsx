@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ownerTitle } from "@/lib/owners";
 import { Bot, ShieldCheck, UserPlus, X } from "lucide-react";
 import {
   createTeamAccount,
@@ -110,7 +111,7 @@ function RoleBadge({ m }: { m: TeamMember }) {
   if (m.isOwner) {
     return (
       <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[10px] font-bold uppercase">
-        Propriétaire
+        {ownerTitle(m.email)}
       </span>
     );
   }
