@@ -36,6 +36,7 @@ import {
   ScanLine,
   Trash2,
   History,
+  Globe2,
 } from "lucide-react";
 import { TodoBadge } from "@/components/todos/TodoBadge";
 
@@ -74,6 +75,7 @@ const NAV_GROUPS: {
     items: [
       { href: "/stock", label: "Stock", icon: Package },
       { href: "/prets", label: "Prêts & Envois", icon: Handshake },
+      { href: "/pays", label: "Pays & distributeurs", icon: Globe2 },
       { href: "/conformite", label: "Conformité export", icon: ShieldCheck },
       { href: "/data-room", label: "Data Room", icon: FolderLock, adminOnly: true },
     ],
