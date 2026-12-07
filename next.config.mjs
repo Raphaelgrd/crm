@@ -23,6 +23,8 @@ const siegeHeaders = securityHeaders.map((h) =>
 
 const nextConfig = {
   poweredByHeader: false,
+  // Lecture des PDF (pdf.js) : chargée telle quelle par Node plutôt que regroupée par Next (sinon le worker est introuvable).
+  serverExternalPackages: ["pdf-parse"],
   async headers() {
     return [
       { source: "/((?!siege/|apercu-pptx).*)", headers: securityHeaders },

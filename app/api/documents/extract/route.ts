@@ -30,14 +30,16 @@ export async function POST(req: NextRequest) {
       return Response.json({ text: result.value.trim() });
     }
 
-    // PDF — import from lib path to avoid Next.js test-file issue
+    // PDF (pdf-parse v2 : classe PDFParse ; la bibliothèque reste hors du bundle, voir next.config.mjs)
     if (mimeType === "application/pdf") {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const pdfParse = require("pdf-parse/lib/pdf-parse.js") as (
-        buf: Buffer,
-      ) => Promise<{ text: string }>;
-      const result = await pdfParse(buffer);
-      return Response.json({ text: result.text.trim() });
+      const { PDFParse } = await import("pdf-parse");
+      const parser = new PDFParse({ data: new Uint8Array(buffer) });
+      try {
+        const result = await parser.getText();
+        return Response.json({ text: result.text.trim() });
+      } finally {
+        await parser.destroy();
+      }
     }
 
     return Response.json({ error: "Format non supporté (DOCX ou PDF uniquement)." }, { status: 400 });
