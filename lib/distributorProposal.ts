@@ -173,7 +173,7 @@ const norm = (s: unknown) =>
  */
 export function parseMarketSheet(rows: unknown[][]): { countries: MarketCountry[]; skipped: number } {
   const hi = rows.findIndex((r) => r.some((c) => /^(country|pays)$/.test(norm(c))));
-  if (hi < 0) throw new Error("Colonne « COUNTRY » ou « PAYS » introuvable : importe la fiche « 5 continents ».");
+  if (hi < 0) throw new Error("Colonne « COUNTRY » ou « PAYS » introuvable : importe la fiche « 5 continents » ou un fichier de mise à jour (feuille « Mise à jour »). Si tu viens d’importer un fichier de mise à jour, recharge la page (Cmd+Maj+R) puis réessaie.");
   const head = rows[hi].map(norm);
   const col = (...keys: RegExp[]) => head.findIndex((h) => keys.some((k) => k.test(h)));
   const c = {

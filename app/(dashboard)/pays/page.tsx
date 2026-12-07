@@ -176,7 +176,9 @@ export default function CountriesPage() {
       const readXlsxFile = (await import("read-excel-file/browser")).default;
       const sheets = (await readXlsxFile(file)) as unknown as { sheet: string; data: unknown[][] }[];
       // Fichier de mise à jour (feuille « Mise à jour ») : seuls les chiffres listés changent, avec leur source.
-      const upd = sheets.find((s) => /^mise a jour/i.test(s.sheet.normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+      const plain = (v: unknown) => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+      const hasHeader = (sh: { data: unknown[][] }, ...cols: string[]) => sh.data.slice(0, 15).some((r) => cols.every((c) => r.some((x) => plain(x) === c)));
+      const upd = sheets.find((s) => /^mise a jour/.test(plain(s.sheet))) ?? sheets.find((s) => hasHeader(s, "pays", "donnee", "nouvelle valeur"));
       if (upd) {
         const { updates, skipped } = parseUpdateSheet(upd.data);
         if (!updates.length) throw new Error("Aucune ligne « Appliquer = Oui » dans la feuille « Mise à jour ».");
@@ -192,7 +194,7 @@ export default function CountriesPage() {
         await load();
         return;
       }
-      const sheet = sheets.find((s) => /5 continents/i.test(s.sheet)) ?? sheets[0];
+      const sheet = sheets.find((s) => /5 continents/i.test(s.sheet)) ?? sheets.find((s) => hasHeader(s, "country") || hasHeader(s, "pays")) ?? sheets[0];
       const { countries, skipped } = parseMarketSheet(sheet.data);
       if (!countries.length) throw new Error("Aucun pays lisible dans la fiche.");
       const r = await authFetch("/api/pays", {
