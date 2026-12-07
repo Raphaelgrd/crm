@@ -4,6 +4,8 @@ Collecte du 30/11/2026 (≈ 08:51 UTC). Données complètes dans `docs/seo-donne
 
 **Méthode.** Le HTML a été récupéré avec curl et un script Python (requests + BeautifulSoup) tel que le serveur le renvoie, sans exécuter le JavaScript. Le crawl part de l'accueil et du sitemap, avec une limite de 25 pages : **8 URL HTML** ont été trouvées (7 dans le sitemap, plus `/index.html`). Les temps de réponse ont été mesurés depuis un conteneur cloud passant par un proxy. Ils indiquent un ordre de grandeur et ne représentent pas ce que vit un visiteur.
 
+**Erratum (07/12/2026).** La première version de ce document indiquait à tort qu'aucune page ne déclarait de favicon : le filtre du script était erroné. Les constats sur le favicon ci-dessous sont corrigés.
+
 **Limite.** Je n'ai pas pu vérifier les codes HTTP des liens externes. Le proxy de l'environnement n'autorise que `netforce-defense.com` et `www.netforce-defense.com` : toutes les autres requêtes ont reçu `403 no rule or network setting allows this host`.
 
 ---
@@ -37,7 +39,7 @@ Collecte du 30/11/2026 (≈ 08:51 UTC). Données complètes dans `docs/seo-donne
 | CMS / générateur | aucune meta generator. Site statique en `.html`, servi par `o2switch-PowerBoost-v3`. Les pages 404 « Cannot GET » sont celles d'Express (Node.js). Le mot « vue » apparaît dans le HTML |
 | Formulaire de contact | non |
 | Bannière cookies | `cookie-consent.js` et `nf-cookie-consent-init.js`, plus un lien « Gérer mes cookies » |
-| Favicon | aucune balise `<link rel="icon">` ; `/favicon.ico` répond 404 |
+| Favicon | `<link rel="icon">` et `apple-touch-icon` vers `assets/logo/favicon.png` (200, PNG, 24 487 o) ; `/favicon.ico` répond 404 |
 | Mentions légales | liens « Mentions légales » et « Politique de confidentialité » en pied de page |
 | Navigation | le menu n'est pas dans le HTML : `navbar-loader.js` l'injecte depuis `/components/navbar.html` |
 | Langues | sélecteur FR / EN / ES / PT / AR / VI (dans le composant navbar), traduction faite par JavaScript (221 attributs `data-i18n`) sur la même URL |
@@ -59,7 +61,7 @@ Collecte du 30/11/2026 (≈ 08:51 UTC). Données complètes dans `docs/seo-donne
 | Liens | 11 internes (5 uniques, dont des ancres `index.html#…`) ; 8 externes (réseaux sociaux, `mailto:contact@netforce-defense.com`, hallia.ai) |
 | JSON-LD | aucun |
 | Scripts tiers | cdnjs.cloudflare.com (3). Le script `nf-tally-form.js` est chargé, mais le HTML statique ne contient aucun `<form>` |
-| Favicon | aucun |
+| Favicon | `assets/logo/favicon.png` (icon et apple-touch-icon) |
 
 ### 1.3 `/formation.html`
 | Élément | Valeur |
@@ -206,7 +208,7 @@ Collecte du 30/11/2026 (≈ 08:51 UTC). Données complètes dans `docs/seo-donne
 - Bannière cookies : présente sur les 8 pages (scripts `cookie-consent.js` et `nf-cookie-consent-init.js`, lien « Gérer mes cookies »).
 
 ### 2.12 Éléments globaux
-- **Favicon** : aucune balise `<link rel="icon">` sur les 8 pages. `/favicon.ico`, `/apple-touch-icon.png` et `/site.webmanifest` répondent 404.
+- **Favicon** : déclaré (`assets/logo/favicon.png`, icon et apple-touch-icon) sur l'accueil, investisseurs, formation, contact et distributeur ; **absent** de `mentions-legales.html` et `politique-de-confidentialite.html`. `/favicon.ico`, `/apple-touch-icon.png` et `/site.webmanifest` répondent 404.
 - **Mentions légales et confidentialité** : liées en pied de page de toutes les pages.
 - **Formulaires** : présents sur `contact.html` et `distributeur.html`, sans attribut `action` (envoi en JS).
 - **Rendu JS** : la navigation principale (`/components/navbar.html`) et les traductions sont injectées par JavaScript. Le HTML statique des pages de contenu contient tout de même des liens internes, dans le corps et le pied de page.

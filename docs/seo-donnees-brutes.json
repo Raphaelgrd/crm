@@ -1805,7 +1805,22 @@
     "cookieconsent",
     "cookies"
    ],
-   "favicon": [],
+   "favicon": [
+    {
+     "rel": [
+      "icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": "image/png"
+    },
+    {
+     "rel": [
+      "apple-touch-icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": null
+    }
+   ],
    "manifest": [],
    "legal_links": [
     {
@@ -2368,7 +2383,22 @@
     "cookieconsent",
     "cookies"
    ],
-   "favicon": [],
+   "favicon": [
+    {
+     "rel": [
+      "icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": "image/png"
+    },
+    {
+     "rel": [
+      "apple-touch-icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": null
+    }
+   ],
    "manifest": [],
    "legal_links": [
     {
@@ -2639,7 +2669,22 @@
     "cookieconsent",
     "cookies"
    ],
-   "favicon": [],
+   "favicon": [
+    {
+     "rel": [
+      "icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": "image/png"
+    },
+    {
+     "rel": [
+      "apple-touch-icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": null
+    }
+   ],
    "manifest": [],
    "legal_links": [
     {
@@ -2967,7 +3012,22 @@
     "cookieconsent",
     "cookies"
    ],
-   "favicon": [],
+   "favicon": [
+    {
+     "rel": [
+      "icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": "image/png"
+    },
+    {
+     "rel": [
+      "apple-touch-icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": null
+    }
+   ],
    "manifest": [],
    "legal_links": [
     {
@@ -3299,7 +3359,22 @@
     "cookieconsent",
     "cookies"
    ],
-   "favicon": [],
+   "favicon": [
+    {
+     "rel": [
+      "icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": "image/png"
+    },
+    {
+     "rel": [
+      "apple-touch-icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": null
+    }
+   ],
    "manifest": [],
    "legal_links": [
     {
@@ -5162,7 +5237,22 @@
     "cookieconsent",
     "cookies"
    ],
-   "favicon": [],
+   "favicon": [
+    {
+     "rel": [
+      "icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": "image/png"
+    },
+    {
+     "rel": [
+      "apple-touch-icon"
+     ],
+     "href": "assets/logo/favicon.png",
+     "type": null
+    }
+   ],
    "manifest": [],
    "legal_links": [
     {
@@ -5431,7 +5521,8 @@
   "limite_pages": 25,
   "pages_trouvees": 8,
   "liens_externes": "Les codes HTTP des liens externes n'ont pas pu être vérifiés : le proxy réseau de l'environnement n'autorise que netforce-defense.com et www.netforce-defense.com (erreur 403 'no rule or network setting allows this host').",
-  "response_time_s": "temps jusqu'aux en-têtes de réponse (requests elapsed), mesuré depuis un conteneur cloud via proxy"
+  "response_time_s": "temps jusqu'aux en-têtes de réponse (requests elapsed), mesuré depuis un conteneur cloud via proxy",
+  "erratum_2026_12_07": "Correction des champs favicon et preconnect_dns_prefetch : le filtre BeautifulSoup initial testait les caractères au lieu des valeurs de l'attribut rel. Valeurs recalculées à partir des fichiers HTML du dépôt du site, identiques octet pour octet aux pages servies."
  },
  "verifications_complementaires": {
   "ressources": {
