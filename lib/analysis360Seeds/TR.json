@@ -1,0 +1,492 @@
+{
+  "iso": "TR",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Turquie",
+    "territory": "République de Turquie",
+    "baseLabel": "Police nationale (EGM)",
+    "segments": [
+      {
+        "name": "Direction générale de la sûreté (Emniyet, EGM)",
+        "headcount": 340481,
+        "qualifier": "",
+        "source": "Ministre de l'Intérieur, cité par 24 Saat (2026) : 340 481 personnels de la classe des services de police [1]",
+        "accessible": true
+      },
+      {
+        "name": "Gendarmerie (Jandarma)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Effectif non publié",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "La police nationale compte 340 481 personnels [1] ; la gendarmerie ne publie pas son effectif. La Turquie dispose d'une industrie de défense et de sécurité très développée (salon IDEF) [3].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "EGM : unités d'intervention (Çevik Kuvvet)",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Gendarmerie",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire, polices municipales",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Industrie turque de défense et de sécurité",
+        "presence": "Très développée ; IDEF 2027 [3]",
+        "price": "Compétitif",
+        "positioning": "Préférence nationale"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      },
+      {
+        "argument": "Union douanière UE-Turquie",
+        "detail": "⚠ Traitement des produits du chapitre 93 à vérifier",
+        "impact": "Prix"
+      }
+    ],
+    "complementarity": "Le G.I.E complète les moyens de maintien de l'ordre collectifs par un outil individuel de contact.",
+    "regulatory": {
+      "classification": "La loi n° 6136 sur les armes à feu, couteaux et autres instruments et son règlement d'application encadrent la détention et le commerce des armes [2]. ⚠ Le statut des dispositifs à électrochocs n'est pas fixé clairement par les textes trouvés. Au départ de la France, une autorisation d'exportation est nécessaire [5].",
+      "qa": [
+        {
+          "question": "L'importation en Turquie est-elle légale ?",
+          "answer": "OUI pour les forces de sécurité, sous réserve du régime de la loi 6136 [2] ⚠ et de l'autorisation française [5]."
+        },
+        {
+          "question": "La police peut-elle l'utiliser ?",
+          "answer": "OUI, sur décision de la direction générale (EGM)."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "La police nationale relève du ministère de l'Intérieur [1] ; l'EGM fixe sa stratégie dans son plan stratégique 2024-2028 [4].",
+      "keyPoint": "Grand marché unifié (une police nationale) mais forte préférence pour l'industrie turque [3] : il faut un partenaire local.",
+      "access": [
+        {
+          "segment": "Police nationale (EGM)",
+          "status": "conditional",
+          "conditions": "Décision EGM, régime loi 6136 [2]"
+        },
+        {
+          "segment": "Gendarmerie",
+          "status": "conditional",
+          "conditions": "Commandement général de la gendarmerie"
+        },
+        {
+          "segment": "Forces armées",
+          "status": "evaluate",
+          "conditions": "Présidence des industries de défense"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [5]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Partenaire et autorisations turcs",
+          "content": "Loi 6136 [2] ⚠",
+          "timeline": "2 à 4 mois"
+        },
+        {
+          "step": "3. Essai",
+          "content": "Unités d'intervention de l'EGM",
+          "timeline": "3 à 6 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Turquie et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [5]"
+      },
+      {
+        "parameter": "Droits de douane",
+        "analysis": "⚠ Union douanière UE-Turquie : à vérifier pour le chapitre 93"
+      },
+      {
+        "parameter": "TVA",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Direction générale de la sûreté (EGM)",
+        "role": "Équipement de la police [1][4]",
+        "access": "Démonstration, dossier technique"
+      },
+      {
+        "stakeholder": "Ministère de l'Intérieur",
+        "role": "Tutelle [1]",
+        "access": "Via l'EGM"
+      }
+    ],
+    "procurement": "Marchés publics de l'EGM ; préférence pour l'industrie nationale. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "IDEF (Istanbul Expo Center) : 18e édition du 3 au 9 mai 2027 [3].",
+    "attention": [
+      {
+        "point": "Préférence nationale",
+        "nature": "Commercial",
+        "action": "Partenariat ou assemblage local"
+      },
+      {
+        "point": "Statut juridique des dispositifs à électrochocs",
+        "nature": "Réglementaire",
+        "action": "Avis juridique turc [2]"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [5]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Police nationale unique de 340 481 personnels [1]",
+        "impact": "Décision centralisée"
+      },
+      {
+        "factor": "IDEF 2027 [3]",
+        "impact": "Visibilité"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.0,
+        "rationale": "340 481 policiers, gendarmerie en plus [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Loi 6136, statut à préciser [2]"
+      },
+      "commercial": {
+        "score": 2.0,
+        "rationale": "Industrie nationale dominante [3]"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Modernisation continue [4]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Inflation élevée"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — partenaire turc",
+    "conclusion": [
+      "La Turquie a une police nationale de 340 481 personnels [1], gérée de façon centralisée.",
+      "L'industrie turque de sécurité est forte [3] : un partenaire local est indispensable.",
+      "Recommandation : trouver un partenaire turc et présenter le produit à IDEF 2027 [3]."
+    ],
+    "sources": [
+      {
+        "text": "24 Saat — le ministre annonce l'effectif de la police (2026)",
+        "url": "https://www.24saatgazetesi.com/bakan-ciftci-acikladi-2026da-62-polis-intihar-etti"
+      },
+      {
+        "text": "EGM — loi n° 6136 sur les armes à feu, couteaux et autres instruments",
+        "url": "https://egm.gov.tr/kurumlar/egm.gov.tr/IcSite/ozelguvenlik/Mevzuat/silah-2025/6136-sayili-Kanun-2024.pdf"
+      },
+      {
+        "text": "IDEF — salon international de l'industrie de défense 2027",
+        "url": "https://idef.com.tr/"
+      },
+      {
+        "text": "EGM — plan stratégique 2024-2028",
+        "url": "https://egm.gov.tr/kurumlar/egm.gov.tr/IcSite/strateji/Planlama/EGM-2024_2028-STRATEJIK-PLANI.pdf"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Türkiye",
+    "territory": "Republic of Türkiye",
+    "baseLabel": "National police (EGM)",
+    "segments": [
+      {
+        "name": "General Directorate of Security (Emniyet, EGM)",
+        "headcount": 340481,
+        "qualifier": "",
+        "source": "Interior Minister, cited by 24 Saat (2026): 340,481 police service personnel [1]",
+        "accessible": true
+      },
+      {
+        "name": "Gendarmerie (Jandarma)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Headcount not published",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "The national police has 340,481 personnel [1]; the gendarmerie does not publish its headcount. Türkiye has a highly developed defence and security industry (IDEF exhibition) [3].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "EGM: riot and intervention units (Çevik Kuvvet)",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Gendarmerie",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons, municipal police",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Turkish defence and security industry",
+        "presence": "Highly developed; IDEF 2027 [3]",
+        "price": "Competitive",
+        "positioning": "National preference"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      },
+      {
+        "argument": "EU-Türkiye customs union",
+        "detail": "⚠ Treatment of chapter 93 goods to be checked",
+        "impact": "Price"
+      }
+    ],
+    "complementarity": "The IEG complements collective public order means with an individual contact tool.",
+    "regulatory": {
+      "classification": "Law No. 6136 on firearms, knives and other instruments and its implementing regulation govern possession and trade of weapons [2]. ⚠ The status of electric-shock devices is not clearly set by the texts found. Shipping from France requires an export authorisation [5].",
+      "qa": [
+        {
+          "question": "Is import into Türkiye lawful?",
+          "answer": "YES for security forces, subject to the Law 6136 regime [2] ⚠ and the French authorisation [5]."
+        },
+        {
+          "question": "Can the police use it?",
+          "answer": "YES, by decision of the General Directorate (EGM)."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "The national police reports to the Ministry of Interior [1]; EGM sets its strategy in its 2024-2028 strategic plan [4].",
+      "keyPoint": "Large unified market (one national police) but strong preference for Turkish industry [3]: a local partner is needed.",
+      "access": [
+        {
+          "segment": "National police (EGM)",
+          "status": "conditional",
+          "conditions": "EGM decision, Law 6136 regime [2]"
+        },
+        {
+          "segment": "Gendarmerie",
+          "status": "conditional",
+          "conditions": "Gendarmerie General Command"
+        },
+        {
+          "segment": "Armed forces",
+          "status": "evaluate",
+          "conditions": "Presidency of Defence Industries"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [5]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Turkish partner and authorisations",
+          "content": "Law 6136 [2] ⚠",
+          "timeline": "2–4 months"
+        },
+        {
+          "step": "3. Trial",
+          "content": "EGM intervention units",
+          "timeline": "3–6 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Türkiye and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [5]"
+      },
+      {
+        "parameter": "Import Duty",
+        "analysis": "⚠ EU-Türkiye customs union: to check for chapter 93"
+      },
+      {
+        "parameter": "VAT",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "General Directorate of Security (EGM)",
+        "role": "Police equipment [1][4]",
+        "access": "Demonstration, technical dossier"
+      },
+      {
+        "stakeholder": "Ministry of Interior",
+        "role": "Oversight [1]",
+        "access": "Via EGM"
+      }
+    ],
+    "procurement": "EGM public procurement; preference for domestic industry. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "IDEF (Istanbul Expo Center): 18th edition 3–9 May 2027 [3].",
+    "attention": [
+      {
+        "point": "National preference",
+        "nature": "Commercial",
+        "action": "Partnership or local assembly"
+      },
+      {
+        "point": "Legal status of electric-shock devices",
+        "nature": "Regulatory",
+        "action": "Turkish legal opinion [2]"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [5]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Single national police of 340,481 personnel [1]",
+        "impact": "Centralised decision"
+      },
+      {
+        "factor": "IDEF 2027 [3]",
+        "impact": "Visibility"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.0,
+        "rationale": "340,481 police, plus the gendarmerie [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Law 6136, status to clarify [2]"
+      },
+      "commercial": {
+        "score": 2.0,
+        "rationale": "Dominant domestic industry [3]"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Continuous modernisation [4]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "High inflation"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — Turkish partner",
+    "conclusion": [
+      "Türkiye has a national police of 340,481 personnel [1], managed centrally.",
+      "The Turkish security industry is strong [3]: a local partner is essential.",
+      "Recommendation: find a Turkish partner and present the product at IDEF 2027 [3]."
+    ],
+    "sources": [
+      {
+        "text": "24 Saat — the minister gives police headcount (2026)",
+        "url": "https://www.24saatgazetesi.com/bakan-ciftci-acikladi-2026da-62-polis-intihar-etti"
+      },
+      {
+        "text": "EGM — Law No. 6136 on firearms, knives and other instruments",
+        "url": "https://egm.gov.tr/kurumlar/egm.gov.tr/IcSite/ozelguvenlik/Mevzuat/silah-2025/6136-sayili-Kanun-2024.pdf"
+      },
+      {
+        "text": "IDEF — International Defence Industry Fair 2027",
+        "url": "https://idef.com.tr/"
+      },
+      {
+        "text": "EGM — 2024-2028 strategic plan",
+        "url": "https://egm.gov.tr/kurumlar/egm.gov.tr/IcSite/strateji/Planlama/EGM-2024_2028-STRATEJIK-PLANI.pdf"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

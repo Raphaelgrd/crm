@@ -6,6 +6,7 @@ import c_AE from "./AE.json";
 import c_BR from "./BR.json";
 import c_CN from "./CN.json";
 import c_DE from "./DE.json";
+import c_EG from "./EG.json";
 import c_ES from "./ES.json";
 import c_FR from "./FR.json";
 import c_GA from "./GA.json";
@@ -15,11 +16,14 @@ import c_IR from "./IR.json";
 import c_IT from "./IT.json";
 import c_KP from "./KP.json";
 import c_MA from "./MA.json";
+import c_MX from "./MX.json";
+import c_NG from "./NG.json";
 import c_PK from "./PK.json";
 import c_RU from "./RU.json";
 import c_SA from "./SA.json";
 import c_SG from "./SG.json";
 import c_SN from "./SN.json";
+import c_TR from "./TR.json";
 import c_US from "./US.json";
 import c_VN from "./VN.json";
 import c_ZA from "./ZA.json";
@@ -31,4 +35,4 @@ export interface Analysis360Seed {
   en: Analysis360;
 }
 
-export const SEEDS = { AE: c_AE, BR: c_BR, CN: c_CN, DE: c_DE, ES: c_ES, FR: c_FR, GA: c_GA, ID: c_ID, IN: c_IN, IR: c_IR, IT: c_IT, KP: c_KP, MA: c_MA, PK: c_PK, RU: c_RU, SA: c_SA, SG: c_SG, SN: c_SN, US: c_US, VN: c_VN, ZA: c_ZA } as unknown as Record<string, Analysis360Seed>;
+export const SEEDS = { AE: c_AE, BR: c_BR, CN: c_CN, DE: c_DE, EG: c_EG, ES: c_ES, FR: c_FR, GA: c_GA, ID: c_ID, IN: c_IN, IR: c_IR, IT: c_IT, KP: c_KP, MA: c_MA, MX: c_MX, NG: c_NG, PK: c_PK, RU: c_RU, SA: c_SA, SG: c_SG, SN: c_SN, TR: c_TR, US: c_US, VN: c_VN, ZA: c_ZA } as unknown as Record<string, Analysis360Seed>;
