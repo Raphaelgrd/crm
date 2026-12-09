@@ -1,0 +1,454 @@
+{
+  "iso": "CO",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Colombie",
+    "territory": "République de Colombie",
+    "baseLabel": "Police nationale",
+    "segments": [
+      {
+        "name": "Police nationale de Colombie",
+        "headcount": 144000,
+        "qualifier": "≈",
+        "source": "Près de 144 000 policiers actifs en 2025 (La Silla Vacía) [1] ; l'EUAA cite environ 180 000 personnels [2]",
+        "accessible": true
+      },
+      {
+        "name": "INPEC (pénitentiaire)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "La police nationale, unique, dépend du ministère de la Défense ; près de 144 000 policiers actifs en 2025 [1]. Les experts estiment le besoin à environ 200 000 [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police de Bogotá, unités anti-émeutes (UNDMO)",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Grandes villes (Medellín, Cali)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "INPEC",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Armes à létalité réduite importées",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Maintien de l'ordre"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "Le décret-loi 2535 de 1993 régit les armes, munitions et explosifs [3]. L'industrie militaire d'État INDUMIL détient l'exclusivité de l'importation des armes, qu'elle réalise pour le compte des demandeurs [3][4]. ⚠ Le classement d'un dispositif électrique de contact est à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [5].",
+      "qa": [
+        {
+          "question": "L'importation en Colombie est-elle légale ?",
+          "answer": "OUI, via INDUMIL si le produit est classé comme arme [3][4] ⚠, avec l'autorisation française [5]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "La police nationale manque d'effectifs ; le maintien de l'ordre est assuré par l'UNDMO (ex-ESMAD) [1].",
+      "keyPoint": "INDUMIL est le passage obligé de l'importation [4] : c'est le premier partenaire à convaincre.",
+      "access": [
+        {
+          "segment": "Police nationale",
+          "status": "conditional",
+          "conditions": "Importation via INDUMIL [4], décision de la direction"
+        },
+        {
+          "segment": "INPEC",
+          "status": "evaluate",
+          "conditions": "Ministère de la Justice"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [5]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Importation via INDUMIL",
+          "content": "Décret 1070 de 2015 [4]",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Colombie et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [5]"
+      },
+      {
+        "parameter": "Importation",
+        "analysis": "Exclusivité d'INDUMIL pour les armes [3][4]"
+      },
+      {
+        "parameter": "Droits",
+        "analysis": "⚠ Accord commercial UE-Colombie : à vérifier"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Direction de la police nationale",
+        "role": "Équipement [1]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "INDUMIL",
+        "role": "Importateur d'État [4]",
+        "access": "Partenariat"
+      },
+      {
+        "stakeholder": "Ministère de la Défense",
+        "role": "Tutelle de la police",
+        "access": "Dossier"
+      }
+    ],
+    "procurement": "Achats publics de la police via le ministère de la Défense, importation par INDUMIL [4].",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Passage obligé par INDUMIL",
+        "nature": "Réglementaire",
+        "action": "Approcher INDUMIL tôt [4]"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [5]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Sous-effectif et besoin de 200 000 policiers [1]",
+        "impact": "Outils qui renforcent l'agent seul"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "Environ 144 000 policiers [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Importation via INDUMIL [4]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Décideur unique"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Violence armée, sous-effectif [1]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Budget correct"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — via INDUMIL",
+    "conclusion": [
+      "La Colombie a une police nationale unique d'environ 144 000 policiers [1].",
+      "L'importation des armes passe par INDUMIL, industrie d'État [3][4].",
+      "Recommandation : présenter le produit à INDUMIL et à la police de Bogotá."
+    ],
+    "sources": [
+      {
+        "text": "La Silla Vacía — la police compte près de 144 000 policiers actifs en 2025",
+        "url": "https://www.lasillavacia.com/?p=356832"
+      },
+      {
+        "text": "EUAA — Colombie : forces de sécurité de l'État",
+        "url": "https://www.euaa.europa.eu/colombia-country-focus/222-state-security-forces"
+      },
+      {
+        "text": "Décret-loi 2535 de 1993 (Función Pública)",
+        "url": "https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1540"
+      },
+      {
+        "text": "OMC — notification du décret 2535 (exclusivité d'INDUMIL)",
+        "url": "https://importlicensing.wto.org/content/decree-no2535-weapons-ammunition-and-explosive-standards"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Colombia",
+    "territory": "Republic of Colombia",
+    "baseLabel": "National Police",
+    "segments": [
+      {
+        "name": "Colombian National Police",
+        "headcount": 144000,
+        "qualifier": "≈",
+        "source": "Nearly 144,000 active police in 2025 (La Silla Vacía) [1]; EUAA cites about 180,000 personnel [2]",
+        "accessible": true
+      },
+      {
+        "name": "INPEC (prisons)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "The single national police reports to the Ministry of Defence; nearly 144,000 active police in 2025 [1]. Experts estimate the need at about 200,000 [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Bogotá police, riot units (UNDMO)",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Large cities (Medellín, Cali)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "INPEC",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Imported less-lethal weapons",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Public order"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "Decree-Law 2535 of 1993 governs arms, ammunition and explosives [3]. The state military industry INDUMIL holds the exclusive right to import arms, which it does on behalf of applicants [3][4]. ⚠ The classification of an electric contact device is to be confirmed. Shipping from France requires an export authorisation [5].",
+      "qa": [
+        {
+          "question": "Is import into Colombia lawful?",
+          "answer": "YES, via INDUMIL if classed as a weapon [3][4] ⚠, with the French authorisation [5]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "The national police is understaffed; public order is handled by UNDMO (former ESMAD) [1].",
+      "keyPoint": "INDUMIL is the mandatory import channel [4]: it is the first partner to convince.",
+      "access": [
+        {
+          "segment": "National Police",
+          "status": "conditional",
+          "conditions": "Import via INDUMIL [4], leadership decision"
+        },
+        {
+          "segment": "INPEC",
+          "status": "evaluate",
+          "conditions": "Ministry of Justice"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [5]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import via INDUMIL",
+          "content": "Decree 1070 of 2015 [4]",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Colombia and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [5]"
+      },
+      {
+        "parameter": "Import",
+        "analysis": "INDUMIL exclusive right for arms [3][4]"
+      },
+      {
+        "parameter": "Duties",
+        "analysis": "⚠ EU-Colombia trade agreement: to check"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "National Police headquarters",
+        "role": "Equipment [1]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "INDUMIL",
+        "role": "State importer [4]",
+        "access": "Partnership"
+      },
+      {
+        "stakeholder": "Ministry of Defence",
+        "role": "Police oversight",
+        "access": "File"
+      }
+    ],
+    "procurement": "Police public procurement via the Ministry of Defence, import through INDUMIL [4].",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Mandatory INDUMIL channel",
+        "nature": "Regulatory",
+        "action": "Approach INDUMIL early [4]"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [5]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Understaffing and need for 200,000 police [1]",
+        "impact": "Tools that strengthen the lone officer"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "About 144,000 police [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Import via INDUMIL [4]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Single decision maker"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Armed violence, understaffing [1]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Fair budget"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — via INDUMIL",
+    "conclusion": [
+      "Colombia has a single national police of about 144,000 officers [1].",
+      "Arms import goes through INDUMIL, the state industry [3][4].",
+      "Recommendation: present the product to INDUMIL and Bogotá police."
+    ],
+    "sources": [
+      {
+        "text": "La Silla Vacía — the police has nearly 144,000 active officers in 2025",
+        "url": "https://www.lasillavacia.com/?p=356832"
+      },
+      {
+        "text": "EUAA — Colombia: state security forces",
+        "url": "https://www.euaa.europa.eu/colombia-country-focus/222-state-security-forces"
+      },
+      {
+        "text": "Decree-Law 2535 of 1993 (Función Pública)",
+        "url": "https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1540"
+      },
+      {
+        "text": "WTO — Decree 2535 notification (INDUMIL exclusivity)",
+        "url": "https://importlicensing.wto.org/content/decree-no2535-weapons-ammunition-and-explosive-standards"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
