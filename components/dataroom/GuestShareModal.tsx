@@ -329,7 +329,7 @@ export function GuestShareModal({
 }
 
 /** Choix des dossiers et fichiers à partager. Cocher un dossier partage tout son contenu, sous-dossiers compris. */
-function ScopePicker({
+export function ScopePicker({
   files,
   paths,
   fileIds,

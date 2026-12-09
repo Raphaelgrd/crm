@@ -51,6 +51,27 @@ export default function GuestDataRoom({ token }: { token: string }) {
       .catch((e) => setError(e instanceof Error ? e.message : "Lien invalide."));
   }, [token]);
 
+  // Les droits peuvent changer pendant la visite (accès limité, élargi ou retiré) : la liste est relue toutes les 30 s.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      fetch(`/api/partage/${encodeURIComponent(token)}?refresh=1`, { cache: "no-store" })
+        .then(async (r) => {
+          const d = (await r.json()) as ShareData & { error?: string };
+          if (!r.ok) {
+            setError(d.error || "Accès indisponible.");
+            setPreview(null);
+            return;
+          }
+          setData(d);
+          // Document retiré du partage : son aperçu se ferme.
+          setPreview((cur) => (cur && !d.files.some((f) => f.id === cur.id) ? null : cur));
+        })
+        .catch(() => {});
+    }, 30_000);
+    return () => clearInterval(id);
+  }, [token]);
+
   const groups = useMemo(() => {
     const map = new Map<string, SharedFile[]>();
     for (const f of data?.files ?? []) map.set(f.path, [...(map.get(f.path) ?? []), f]);

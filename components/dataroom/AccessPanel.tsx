@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Clock, Globe, Lock, Trash2, UserPlus } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Check, Clock, Globe, Loader2, Lock, Trash2, UserPlus } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
 import { useContacts, contactFullName } from "@/lib/contacts";
-import { scopeText, type RoomFile } from "./GuestShareModal";
+import { ScopePicker, scopeText, type RoomFile } from "./GuestShareModal";
 
 // Panneau « Utilisateurs ayant accès » d'une Data Room (admins) : invités extérieurs regroupés par échéance,
 // durée modifiable, accès retirable, et membres de l'équipe qui voient la Data Room.
@@ -31,6 +31,138 @@ interface Member {
 }
 
 const DURATIONS = [1, 3, 7, 14, 30, 90];
+
+/**
+ * Ce que l'invité peut voir : « Accès à tout » ou « Accès limité » (dossiers et fichiers cochés).
+ * Chaque changement est enregistré tout de suite (après une courte pause) et s'applique aussitôt à son lien.
+ */
+function AccessScopeEditor({ share, files, onSaved }: { share: Share; files: RoomFile[]; onSaved: (scope: { paths: string[]; fileIds: string[] }) => void }) {
+  const partial = !!(share.paths?.length || share.fileIds?.length);
+  const [mode, setMode] = useState<"all" | "some">(partial ? "some" : "all");
+  const [open, setOpen] = useState(false);
+  const [paths, setPaths] = useState<string[]>(share.paths ?? []);
+  const [fileIds, setFileIds] = useState<string[]>(share.fileIds ?? []);
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [err, setErr] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Dernière sélection complète : un clic sur un dossier change à la fois les dossiers et les fichiers cochés.
+  const latest = useRef({ paths: share.paths ?? [], fileIds: share.fileIds ?? [] });
+  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
+
+  const save = useCallback(
+    async (scope: { paths: string[]; fileIds: string[] }) => {
+      setState("saving");
+      setErr("");
+      try {
+        const r = await authFetch(`/api/dataroom/shares/${share.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scope }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { paths?: string[]; fileIds?: string[]; error?: string };
+        if (!r.ok) throw new Error(j.error ?? `Erreur ${r.status}`);
+        onSaved({ paths: j.paths ?? [], fileIds: j.fileIds ?? [] });
+        setState("saved");
+      } catch (e) {
+        setErr(e instanceof Error ? e.message : String(e));
+        setState("error");
+      }
+    },
+    [share.id, onSaved],
+  );
+  /** Sélection modifiée : enregistrée 0,6 s après le dernier clic (une case cochée = un seul envoi). */
+  const schedule = () => {
+    if (timer.current) clearTimeout(timer.current);
+    const { paths: p, fileIds: f } = latest.current;
+    if (!p.length && !f.length) {
+      setState("idle");
+      return;
+    }
+    setState("saving");
+    timer.current = setTimeout(() => void save({ ...latest.current }), 600);
+  };
+
+  const chooseAll = () => {
+    if (timer.current) clearTimeout(timer.current);
+    setMode("all");
+    setOpen(false);
+    setPaths([]);
+    setFileIds([]);
+    latest.current = { paths: [], fileIds: [] };
+    if (partial) void save({ paths: [], fileIds: [] });
+  };
+  const chooseSome = () => {
+    setMode("some");
+    setOpen(true);
+  };
+  const empty = mode === "some" && !paths.length && !fileIds.length;
+  const btn = (on: boolean) =>
+    "flex-1 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors " + (on ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground");
+
+  return (
+    <div className="mt-2">
+      <div className="bg-muted flex gap-1 rounded-lg p-0.5" role="group" aria-label={`Ce que ${share.email} peut voir`}>
+        <button type="button" aria-pressed={mode === "all"} onClick={chooseAll} className={btn(mode === "all")}>
+          Accès à tout
+        </button>
+        <button type="button" aria-pressed={mode === "some"} onClick={chooseSome} className={btn(mode === "some")}>
+          Accès limité
+        </button>
+      </div>
+      <div className="mt-1.5 flex items-center justify-between gap-2">
+        <p className="text-foreground min-w-0 truncate text-[11px] font-medium" title={scopeText(share, files)}>
+          Voit : {scopeText(share, files)}
+        </p>
+        <span className="shrink-0 text-[11px]" aria-live="polite">
+          {state === "saving" && (
+            <span className="text-muted-foreground inline-flex items-center gap-1">
+              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" /> Enregistrement…
+            </span>
+          )}
+          {state === "saved" && (
+            <span className="inline-flex items-center gap-1 text-emerald-700">
+              <Check className="h-3 w-3" aria-hidden="true" /> Enregistré
+            </span>
+          )}
+        </span>
+      </div>
+      {mode === "some" && !open && (
+        <button type="button" onClick={() => setOpen(true)} className="text-primary mt-1 text-[11px] font-semibold hover:underline">
+          Choisir ce qu&apos;il peut voir
+        </button>
+      )}
+      {mode === "some" && open && (
+        <div className="mt-2 space-y-1.5">
+          <ScopePicker
+            files={files}
+            paths={paths}
+            fileIds={fileIds}
+            onPaths={(p) => {
+              setPaths(p);
+              latest.current = { ...latest.current, paths: p };
+              schedule();
+            }}
+            onFiles={(f) => {
+              setFileIds(f);
+              latest.current = { ...latest.current, fileIds: f };
+              schedule();
+            }}
+          />
+          {empty && (
+            <p className="text-[11px] text-amber-800">
+              Coche au moins un dossier ou un fichier.{" "}
+              {partial ? "Rien n'est changé tant que rien n'est coché : il garde l'accès indiqué ci-dessus." : "En attendant, il garde l'accès à toute la Data Room."}
+            </p>
+          )}
+          <button type="button" onClick={() => setOpen(false)} className="text-muted-foreground text-[11px] font-semibold hover:underline">
+            Replier
+          </button>
+        </div>
+      )}
+      {state === "error" && <p className="mt-1 text-[11px] font-medium text-red-700">Non enregistré : {err}</p>}
+    </div>
+  );
+}
 const DAY = 86_400_000;
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 const daysLeft = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / DAY);
@@ -210,9 +342,17 @@ export function AccessPanel({
                             </option>
                           ))}
                         </select>
-                        <p className="text-foreground mt-2 truncate text-[11px] font-medium" title={scopeText(s, files)}>
-                          Accès : {scopeText(s, files)}
-                        </p>
+                        {s.status === "active" ? (
+                          <AccessScopeEditor
+                            share={s}
+                            files={files}
+                            onSaved={(scope) => setShares((list) => list && list.map((x) => (x.id === s.id ? { ...x, ...scope } : x)))}
+                          />
+                        ) : (
+                          <p className="text-foreground mt-2 truncate text-[11px] font-medium" title={scopeText(s, files)}>
+                            Accès : {scopeText(s, files)}
+                          </p>
+                        )}
                         <p className="text-muted-foreground mt-1 text-[11px]">
                           Partagé par {s.createdBy || "?"} le {fmt(s.createdAt)} ·{" "}
                           {s.opens ? `ouvert ${s.opens} fois, dernière fois le ${fmt(s.lastOpenedAt ?? s.createdAt)}` : "jamais ouvert"}

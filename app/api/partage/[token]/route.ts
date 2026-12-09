@@ -13,9 +13,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
     const access = await checkShareToken((await params).token);
     if ("error" in access) return Response.json({ error: access.error }, { status: access.status });
     const { share, folder } = access;
-    await recordOpen(share);
-    // Journal : chaque ouverture de l'espace invité, avec l'appareil utilisé.
-    await recordEvent({ shareId: share.id, folderId: folder.id, email: share.email, type: "open", ...clientInfo(req) });
+    // ?refresh=1 : la page de l'invité relit la liste (droits modifiés en direct) ; ce n'est pas une nouvelle ouverture.
+    if (req.nextUrl.searchParams.get("refresh") !== "1") {
+      await recordOpen(share);
+      // Journal : chaque ouverture de l'espace invité, avec l'appareil utilisé.
+      await recordEvent({ shareId: share.id, folderId: folder.id, email: share.email, type: "open", ...clientInfo(req) });
+    }
     const files = (await sharedFiles(folder, share)).map((f) => ({
       id: f.id,
       name: f.name,
