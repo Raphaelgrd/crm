@@ -1,0 +1,444 @@
+{
+  "iso": "GB",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Royaume-Uni",
+    "territory": "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+    "baseLabel": "Polices d'Angleterre et du pays de Galles (43 forces)",
+    "segments": [
+      {
+        "name": "Polices d'Angleterre et du pays de Galles",
+        "headcount": 145886,
+        "qualifier": "",
+        "source": "Home Office : 145 886 policiers (équivalent temps plein) au 31 mars 2026 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Police Scotland, PSNI",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "145 886 policiers (ETP) en Angleterre et au pays de Galles au 31 mars 2026, répartis en 43 forces territoriales [1]. 9 240 policiers ont quitté les forces dans l'année [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Metropolitan Police, une grande force régionale",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Autres forces d'Angleterre et du pays de Galles",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Écosse, Irlande du Nord, prisons",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER",
+        "presence": "⚠ Largement déployé (statistiques d'usage de la force du Home Office)",
+        "price": "Non public",
+        "positioning": "Arme à distance"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Complément du TASER",
+        "detail": "Agit au contact, sans visée",
+        "impact": "Couvre le corps-à-corps"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "Les pistolets à impulsion électrique sont des armes prohibées au sens de la section 5 du Firearms Act 1968 [2][3] ; leur détention demande une autorisation écrite du ministre de l'Intérieur (ou des ministres écossais) [2], obtenue par les marchands via la section armes du Home Office [4]. Le Royaume-Uni ne fait plus partie de l'UE : une autorisation d'exportation est nécessaire [5].",
+      "qa": [
+        {
+          "question": "L'importation au Royaume-Uni est-elle légale ?",
+          "answer": "OUI, avec une autorisation section 5 du Home Office [2][4] et l'autorisation française [5]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Les forces sont autonomes pour leurs achats ; les nouveaux équipements de force doivent être validés au niveau national. ⚠ Procédure d'homologation nationale à confirmer.",
+      "keyPoint": "Marché mature et solvable, déjà équipé de TASER : l'enjeu est l'homologation nationale et l'autorisation section 5 [2].",
+      "access": [
+        {
+          "segment": "Polices territoriales",
+          "status": "conditional",
+          "conditions": "Autorisation section 5, homologation nationale ⚠ [2]"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [5]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation section 5",
+          "content": "Home Office [2][4]",
+          "timeline": "2 à 4 mois"
+        },
+        {
+          "step": "3. Évaluation nationale et essai",
+          "content": "⚠ À confirmer",
+          "timeline": "6 à 18 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Royaume-Uni et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [5]"
+      },
+      {
+        "parameter": "Autorisation",
+        "analysis": "Section 5 du Firearms Act 1968 [2]"
+      },
+      {
+        "parameter": "Droits",
+        "analysis": "⚠ Accord de commerce et de coopération UE-Royaume-Uni : à vérifier"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Home Office",
+        "role": "Autorisations section 5, politique [2][4]",
+        "access": "Dossier"
+      },
+      {
+        "stakeholder": "Forces territoriales (Metropolitan Police…)",
+        "role": "Achats [1]",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats des forces, souvent via des accords-cadres nationaux. ⚠ À confirmer.",
+    "budgetCycle": "Exercice du 1er avril au 31 mars.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Arme prohibée (section 5)",
+        "nature": "Réglementaire",
+        "action": "Distributeur titulaire de l'autorisation [2]"
+      },
+      {
+        "point": "Homologation nationale longue",
+        "nature": "Commercial",
+        "action": "Prévoir 12 à 18 mois"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Départs nombreux et jeunes recrues (43 525 policiers de moins de 5 ans d'ancienneté) [1]",
+        "impact": "Besoin d'outils simples"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "145 886 policiers (ETP) [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Arme prohibée, autorisation section 5 [2]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "43 forces, accords-cadres"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Marché mature"
+      },
+      "differentiation": {
+        "score": 3.5,
+        "rationale": "Complément du TASER"
+      },
+      "solvency": {
+        "score": 5.0,
+        "rationale": "Très solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — homologation nationale",
+    "conclusion": [
+      "Le Royaume-Uni compte 145 886 policiers en Angleterre et au pays de Galles [1].",
+      "Les dispositifs à électrochocs y sont des armes prohibées : il faut une autorisation section 5 [2].",
+      "Recommandation : un distributeur britannique titulaire de l'autorisation et un essai avec une grande force."
+    ],
+    "sources": [
+      {
+        "text": "Home Office — effectifs de la police, Angleterre et pays de Galles, 31 mars 2026",
+        "url": "https://www.gov.uk/government/statistics/police-workforce-england-and-wales-31-march-2026/police-workforce-england-and-wales-31-march-2026"
+      },
+      {
+        "text": "Firearms Act 1968, section 5 (legislation.gov.uk)",
+        "url": "https://www.legislation.gov.uk/ukpga/1968/27/section/5"
+      },
+      {
+        "text": "CPS — guide des poursuites : armes à feu (pistolets électriques)",
+        "url": "https://www.cps.gov.uk/index%2Ephp/node/5725"
+      },
+      {
+        "text": "Police de Devon et Cornouailles — armes prohibées (autorisation du Home Office)",
+        "url": "https://firearms.devon-cornwall.police.uk/registered-firearms-dealers/prohibited-weapons/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "United Kingdom",
+    "territory": "United Kingdom of Great Britain and Northern Ireland",
+    "baseLabel": "Police in England and Wales (43 forces)",
+    "segments": [
+      {
+        "name": "Police in England and Wales",
+        "headcount": 145886,
+        "qualifier": "",
+        "source": "Home Office: 145,886 police officers (FTE) at 31 March 2026 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Police Scotland, PSNI",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "145,886 police officers (FTE) in England and Wales at 31 March 2026, across 43 territorial forces [1]. 9,240 officers left the forces during the year [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Metropolitan Police, one large regional force",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Other forces in England and Wales",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Scotland, Northern Ireland, prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER",
+        "presence": "⚠ Widely deployed (Home Office use-of-force statistics)",
+        "price": "Not public",
+        "positioning": "Distance weapon"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "TASER complement",
+        "detail": "Works on contact, without aiming",
+        "impact": "Covers close quarters"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "Stun guns are prohibited weapons under section 5 of the Firearms Act 1968 [2][3]; possession requires written authority from the Home Secretary (or Scottish Ministers) [2], which dealers obtain via the Home Office firearms section [4]. The UK is no longer in the EU: an export authorisation is required [5].",
+      "qa": [
+        {
+          "question": "Is import into the UK lawful?",
+          "answer": "YES, with a Home Office section 5 authority [2][4] and the French authorisation [5]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Forces buy independently; new use-of-force equipment must be validated nationally. ⚠ National approval process to be confirmed.",
+      "keyPoint": "Mature, solvent market already equipped with TASER: the issue is national approval and the section 5 authority [2].",
+      "access": [
+        {
+          "segment": "Territorial police",
+          "status": "conditional",
+          "conditions": "Section 5 authority, national approval ⚠ [2]"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [5]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Section 5 authority",
+          "content": "Home Office [2][4]",
+          "timeline": "2–4 months"
+        },
+        {
+          "step": "3. National evaluation and trial",
+          "content": "⚠ To confirm",
+          "timeline": "6–18 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into the United Kingdom and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [5]"
+      },
+      {
+        "parameter": "Authority",
+        "analysis": "Firearms Act 1968 section 5 [2]"
+      },
+      {
+        "parameter": "Duties",
+        "analysis": "⚠ EU-UK Trade and Cooperation Agreement: to check"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Home Office",
+        "role": "Section 5 authorities, policy [2][4]",
+        "access": "File"
+      },
+      {
+        "stakeholder": "Territorial forces (Metropolitan Police…)",
+        "role": "Purchasing [1]",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "Force purchasing, often through national frameworks. ⚠ To confirm.",
+    "budgetCycle": "Fiscal year 1 April – 31 March.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Prohibited weapon (section 5)",
+        "nature": "Regulatory",
+        "action": "Distributor holding the authority [2]"
+      },
+      {
+        "point": "Long national approval",
+        "nature": "Commercial",
+        "action": "Allow 12–18 months"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "High turnover and young recruits (43,525 officers with under 5 years' service) [1]",
+        "impact": "Need for simple tools"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "145,886 police (FTE) [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Prohibited weapon, section 5 authority [2]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "43 forces, frameworks"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Mature market"
+      },
+      "differentiation": {
+        "score": 3.5,
+        "rationale": "TASER complement"
+      },
+      "solvency": {
+        "score": 5.0,
+        "rationale": "Highly solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — national approval",
+    "conclusion": [
+      "The UK has 145,886 police officers in England and Wales [1].",
+      "Electric-shock devices are prohibited weapons there: a section 5 authority is required [2].",
+      "Recommendation: a UK distributor holding the authority and a trial with a large force."
+    ],
+    "sources": [
+      {
+        "text": "Home Office — Police workforce, England and Wales, 31 March 2026",
+        "url": "https://www.gov.uk/government/statistics/police-workforce-england-and-wales-31-march-2026/police-workforce-england-and-wales-31-march-2026"
+      },
+      {
+        "text": "Firearms Act 1968, section 5 (legislation.gov.uk)",
+        "url": "https://www.legislation.gov.uk/ukpga/1968/27/section/5"
+      },
+      {
+        "text": "CPS — prosecution guidance: firearms (stun guns)",
+        "url": "https://www.cps.gov.uk/index%2Ephp/node/5725"
+      },
+      {
+        "text": "Devon and Cornwall Police — prohibited weapons (Home Office authority)",
+        "url": "https://firearms.devon-cornwall.police.uk/registered-firearms-dealers/prohibited-weapons/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

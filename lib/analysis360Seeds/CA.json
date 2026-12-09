@@ -1,0 +1,402 @@
+{
+  "iso": "CA",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Canada",
+    "territory": "Canada",
+    "baseLabel": "Policiers (toutes forces)",
+    "segments": [
+      {
+        "name": "Policiers (GRC, polices provinciales et municipales)",
+        "headcount": 75107,
+        "qualifier": "",
+        "source": "Statistique Canada : 75 107 policiers au 15 mai 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Services correctionnels",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "75 107 policiers au 15 mai 2025, 3 641 de plus qu'en 2023 ; 180 policiers pour 100 000 habitants [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Grandes polices municipales (Toronto, Montréal), GRC",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Polices provinciales (OPP, Sûreté du Québec)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Services correctionnels",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Arme à distance"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Documentation en français",
+        "detail": "Utile au Québec",
+        "impact": "Formation facilitée"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le statut des dispositifs à électrochocs (armes prohibées au sens du Code criminel) et les règles d'importation pour les services de police sont à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [2].",
+      "qa": [
+        {
+          "question": "L'importation au Canada est-elle légale ?",
+          "answer": "Probablement pour les services de police, régime à confirmer ⚠, avec l'autorisation française [2]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Les services de police sont fédéraux (GRC), provinciaux et municipaux, chacun avec ses achats [1].",
+      "keyPoint": "Marché solvable mais fragmenté ; le Québec est une porte d'entrée naturelle pour un produit français.",
+      "access": [
+        {
+          "segment": "Polices municipales et provinciales",
+          "status": "conditional",
+          "conditions": "Régime d'importation à confirmer ⚠"
+        },
+        {
+          "segment": "GRC",
+          "status": "conditional",
+          "conditions": "Achat fédéral"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [2]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "1 à 3 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Canada et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [2]"
+      },
+      {
+        "parameter": "Droits",
+        "analysis": "⚠ AECG (CETA) : à vérifier"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Services de police municipaux et provinciaux",
+        "role": "Achats [1]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "Gendarmerie royale du Canada",
+        "role": "Police fédérale",
+        "access": "Dossier technique"
+      }
+    ],
+    "procurement": "Appels d'offres publics par service. ⚠ À confirmer.",
+    "budgetCycle": "Exercice du 1er avril au 31 mars (fédéral).",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Statut juridique au Code criminel",
+        "nature": "Réglementaire",
+        "action": "Avis juridique canadien"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Hausse des effectifs (+3 641 depuis 2023) [1]",
+        "impact": "Nouveaux agents à équiper"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.0,
+        "rationale": "75 107 policiers [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Marché fragmenté"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Marché mature"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 5.0,
+        "rationale": "Très solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — entrée par le Québec",
+    "conclusion": [
+      "Le Canada compte 75 107 policiers [1], dans des services fédéraux, provinciaux et municipaux.",
+      "Le statut juridique des dispositifs à électrochocs est à confirmer.",
+      "Recommandation : commencer par le Québec avec un distributeur francophone."
+    ],
+    "sources": [
+      {
+        "text": "Statistique Canada — personnel et dépenses des services de police au Canada, 2025",
+        "url": "https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2026024-eng.htm"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Canada",
+    "territory": "Canada",
+    "baseLabel": "Police officers (all forces)",
+    "segments": [
+      {
+        "name": "Police officers (RCMP, provincial and municipal police)",
+        "headcount": 75107,
+        "qualifier": "",
+        "source": "Statistics Canada: 75,107 police officers at 15 May 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Correctional services",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "75,107 police officers at 15 May 2025, 3,641 more than in 2023; 180 per 100,000 population [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Large municipal police (Toronto, Montreal), RCMP",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Provincial police (OPP, Sûreté du Québec)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Correctional services",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Distance weapon"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "French-language documentation",
+        "detail": "Useful in Quebec",
+        "impact": "Easier training"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The status of electric-shock devices (prohibited weapons under the Criminal Code) and import rules for police services are to be confirmed. Shipping from France requires an export authorisation [2].",
+      "qa": [
+        {
+          "question": "Is import into Canada lawful?",
+          "answer": "Probably for police services, regime to confirm ⚠, with the French authorisation [2]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Police services are federal (RCMP), provincial and municipal, each with its own purchasing [1].",
+      "keyPoint": "Solvent but fragmented market; Quebec is a natural entry point for a French product.",
+      "access": [
+        {
+          "segment": "Municipal and provincial police",
+          "status": "conditional",
+          "conditions": "Import regime to confirm ⚠"
+        },
+        {
+          "segment": "RCMP",
+          "status": "conditional",
+          "conditions": "Federal purchase"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [2]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "1–3 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Canada and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [2]"
+      },
+      {
+        "parameter": "Duties",
+        "analysis": "⚠ CETA: to check"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Municipal and provincial police services",
+        "role": "Purchasing [1]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "Royal Canadian Mounted Police",
+        "role": "Federal police",
+        "access": "Technical dossier"
+      }
+    ],
+    "procurement": "Public tenders per service. ⚠ To confirm.",
+    "budgetCycle": "Fiscal year 1 April – 31 March (federal).",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Legal status under the Criminal Code",
+        "nature": "Regulatory",
+        "action": "Canadian legal opinion"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Rising headcount (+3,641 since 2023) [1]",
+        "impact": "New officers to equip"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.0,
+        "rationale": "75,107 police [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Fragmented market"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Mature market"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 5.0,
+        "rationale": "Highly solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — entry through Quebec",
+    "conclusion": [
+      "Canada has 75,107 police officers [1], in federal, provincial and municipal services.",
+      "The legal status of electric-shock devices is to be confirmed.",
+      "Recommendation: start with Quebec through a French-speaking distributor."
+    ],
+    "sources": [
+      {
+        "text": "Statistics Canada — Police personnel and expenditures in Canada, 2025",
+        "url": "https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2026024-eng.htm"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
