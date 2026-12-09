@@ -57,6 +57,57 @@ export default function GuestDataRoom({ token }: { token: string }) {
     return [...map.entries()].sort(([a], [b]) => a.localeCompare(b, "fr"));
   }, [data]);
 
+  // Journal d'activité : documents ouverts (avec le temps passé) et téléchargements, visibles par Netforce.
+  const track = useCallback(
+    async (body: Record<string, unknown>): Promise<string | null> => {
+      try {
+        const r = await fetch(`/api/partage/${encodeURIComponent(token)}/events`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+          keepalive: true,
+        });
+        return r.ok ? (((await r.json()) as { eventId?: string | null }).eventId ?? null) : null;
+      } catch {
+        return null;
+      }
+    },
+    [token],
+  );
+  const viewing = useRef<{ fileId: string; start: number; eventId: Promise<string | null> } | null>(null);
+  /** Envoie le temps passé sur le document ouvert (aussi quand l'onglet se ferme : sendBeacon). */
+  const flushTime = useCallback(
+    (beacon = false) => {
+      const v = viewing.current;
+      if (!v) return;
+      const seconds = Math.round((Date.now() - v.start) / 1000);
+      void v.eventId.then((eventId) => {
+        if (!eventId) return;
+        const body = JSON.stringify({ type: "time", eventId, seconds });
+        const url = `/api/partage/${encodeURIComponent(token)}/events`;
+        if (beacon && navigator.sendBeacon) navigator.sendBeacon(url, body);
+        else void fetch(url, { method: "POST", body, keepalive: true }).catch(() => {});
+      });
+    },
+    [token],
+  );
+  useEffect(() => {
+    if (!preview) return;
+    viewing.current = { fileId: preview.id, start: Date.now(), eventId: track({ type: "view", fileId: preview.id }) };
+    const tick = setInterval(() => flushTime(), 30_000);
+    const hide = () => document.visibilityState === "hidden" && flushTime(true);
+    const leave = () => flushTime(true);
+    document.addEventListener("visibilitychange", hide);
+    window.addEventListener("pagehide", leave);
+    return () => {
+      clearInterval(tick);
+      document.removeEventListener("visibilitychange", hide);
+      window.removeEventListener("pagehide", leave);
+      flushTime();
+      viewing.current = null;
+    };
+  }, [preview, track, flushTime]);
+
   const memory = useRef(new BlobMemory());
   const blobOf = useCallback(
     (f: SharedFile): Promise<Blob> =>
@@ -112,6 +163,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
   const downloadAll = () =>
     run("zip", async () => {
       if (!data) return;
+      void track({ type: "download_all" });
       const zip = new JSZip();
       for (const f of data.files) zip.file(f.path ? `${f.path}/${f.name}` : f.name, await blobOf(f));
       save(await zip.generateAsync({ type: "blob" }), `${data.folder}.zip`);
@@ -197,7 +249,12 @@ export default function GuestDataRoom({ token }: { token: string }) {
                           </button>
                           <button
                             type="button"
-                            onClick={() => void run(`dl:${f.id}`, async () => save(await blobOf(f), f.name))}
+                            onClick={() =>
+                              void run(`dl:${f.id}`, async () => {
+                                void track({ type: "download", fileId: f.id });
+                                save(await blobOf(f), f.name);
+                              })
+                            }
                             disabled={!!busy}
                             className="hover:bg-muted rounded-lg p-2 disabled:opacity-40"
                             aria-label={`Télécharger ${f.name}`}
@@ -212,7 +269,9 @@ export default function GuestDataRoom({ token }: { token: string }) {
                 ))}
               </div>
             )}
-            <p className="text-muted-foreground mt-8 text-center text-xs">Documents confidentiels — merci de ne pas transférer ce lien.</p>
+            <p className="text-muted-foreground mt-8 text-center text-xs">
+              Documents confidentiels — merci de ne pas transférer ce lien. Les consultations et téléchargements sont enregistrés.
+            </p>
           </>
         )}
       </main>
@@ -223,7 +282,12 @@ export default function GuestDataRoom({ token }: { token: string }) {
           mime={preview.mime}
           load={loadPreview}
           streamUrl={streamPreview}
-          onDownload={() => void run(`dl:${preview.id}`, async () => save(await blobOf(preview), preview.name))}
+          onDownload={() =>
+            void run(`dl:${preview.id}`, async () => {
+              void track({ type: "download", fileId: preview.id });
+              save(await blobOf(preview), preview.name);
+            })
+          }
           onClose={closePreview}
         />
       )}
