@@ -27,6 +27,7 @@ import { GuestShareModal, type RoomFile, type ShareScope } from "@/components/da
 import { FilePreview, usePreviewPrefetch } from "@/components/dataroom/FilePreview";
 import { AccessPanel } from "@/components/dataroom/AccessPanel";
 import { DataRoomJournal } from "@/components/dataroom/DataRoomJournal";
+import { fileState, folderState, toggleFile, toggleFolder, useScopeEdit } from "@/components/dataroom/scopeSelection";
 
 const ACCENT_GRADIENTS = [
   "from-red-400 to-rose-500",
@@ -248,6 +249,14 @@ export default function DataRoomPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [files, pathSegments[0]]);
   const relToRoom = (path: string) => path.split("/").slice(1).join("/");
+  // Accès limité d'un invité réglé en direct : cases à cocher sur les dossiers et fichiers de la grille.
+  const scopeEdit = useScopeEdit(() => setAccessRefresh((n) => n + 1));
+  const selecting = isAdmin && !!scopeEdit.editing;
+  const stopScopeEdit = scopeEdit.stop;
+  useEffect(() => {
+    // Changement de Data Room : on arrête le réglage en cours (il est enregistré).
+    stopScopeEdit();
+  }, [pathSegments[0], stopScopeEdit]); // eslint-disable-line react-hooks/exhaustive-deps
   const shareScoped = (scope: ShareScope) => {
     if (!currentRoomMeta) return;
     setGuestShareScope(scope);
@@ -621,6 +630,21 @@ export default function DataRoomPage() {
         {!isAtRoot && (
           <div className={isAdmin && currentRoomMeta ? "grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="min-w-0 space-y-6">
+            {selecting && (
+              <div className="border-primary/40 bg-primary/5 sticky top-2 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-sm backdrop-blur">
+                <p className="text-foreground text-sm">
+                  <strong>Accès limité de {scopeEdit.editing!.email}</strong> : coche les dossiers et fichiers qu&apos;il peut voir. C&apos;est
+                  enregistré tout de suite.
+                  <span className="text-muted-foreground ml-2 text-xs">
+                    {scopeEdit.sel.paths.length + scopeEdit.sel.fileIds.length} sélectionné{scopeEdit.sel.paths.length + scopeEdit.sel.fileIds.length > 1 ? "s" : ""}
+                    {scopeEdit.state === "saving" ? " · enregistrement…" : scopeEdit.state === "saved" ? " · ✓ enregistré" : scopeEdit.state === "error" ? ` · non enregistré : ${scopeEdit.error}` : ""}
+                  </span>
+                </p>
+                <button type="button" onClick={scopeEdit.stop} className="bg-primary text-primary-foreground rounded-lg px-3 py-1.5 text-xs font-semibold hover:opacity-90">
+                  Terminé
+                </button>
+              </div>
+            )}
             {/* Subfolders */}
             {subfolders.length > 0 && (
               <div>
@@ -632,9 +656,27 @@ export default function DataRoomPage() {
                     return (
                       <div
                         key={name}
-                        className="group bg-card border-border flex cursor-pointer items-center gap-3 rounded-xl border p-3 shadow-sm transition-shadow hover:shadow-md"
+                        className={
+                          "group bg-card flex cursor-pointer items-center gap-3 rounded-xl border p-3 shadow-sm transition-shadow hover:shadow-md " +
+                          (selecting && folderState(relToRoom(subPath), scopeEdit.sel).checked ? "border-primary ring-primary/30 ring-2" : "border-border")
+                        }
                         onClick={() => navigate(subPath)}
                       >
+                        {selecting && (() => {
+                          const st = folderState(relToRoom(subPath), scopeEdit.sel);
+                          return (
+                            <input
+                              type="checkbox"
+                              checked={st.checked}
+                              disabled={st.inherited}
+                              onClick={(e) => e.stopPropagation()}
+                              onChange={() => scopeEdit.change(toggleFolder(relToRoom(subPath), scopeEdit.sel, roomFiles))}
+                              className="h-4 w-4 shrink-0 accent-blue-600"
+                              aria-label={`Accès de ${scopeEdit.editing!.email} au dossier ${name}`}
+                              title={st.inherited ? "Inclus : le dossier parent est coché" : "Peut voir ce dossier (et tout son contenu)"}
+                            />
+                          );
+                        })()}
                         <div className="shrink-0 rounded-lg bg-blue-50 p-2 dark:bg-blue-950/30">
                           <FolderOpen className="h-5 w-5 text-blue-500" aria-hidden="true" />
                         </div>
@@ -685,7 +727,32 @@ export default function DataRoomPage() {
                 {filesAtPath.map((f) => {
                   const Icon = fileIcon(f.mime);
                   return (
-                    <div key={f.id} {...hoverPrefetch(f)} className="group border-border bg-card relative overflow-hidden rounded-xl border shadow-(--shadow-card)">
+                    <div
+                      key={f.id}
+                      {...hoverPrefetch(f)}
+                      className={
+                        "group bg-card relative overflow-hidden rounded-xl border shadow-(--shadow-card) " +
+                        (selecting && !f.local && fileState({ id: f.id, path: relToRoom(f.folder) }, scopeEdit.sel).checked ? "border-primary ring-primary/30 ring-2" : "border-border")
+                      }
+                    >
+                      {selecting && !f.local && (() => {
+                        const st = fileState({ id: f.id, path: relToRoom(f.folder) }, scopeEdit.sel);
+                        return (
+                          <label
+                            className="bg-card/95 absolute top-2 left-2 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border shadow-sm"
+                            title={st.inherited ? "Inclus : son dossier est coché" : "Peut voir ce fichier"}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={st.checked}
+                              disabled={st.inherited}
+                              onChange={() => scopeEdit.change(toggleFile(f.id, scopeEdit.sel))}
+                              className="h-4 w-4 accent-blue-600"
+                              aria-label={`Accès de ${scopeEdit.editing!.email} au fichier ${f.name}`}
+                            />
+                          </label>
+                        );
+                      })()}
                       <div
                         className="bg-muted flex h-28 cursor-pointer items-center justify-center overflow-hidden"
                         onClick={() => openPreview(f)}
@@ -730,6 +797,7 @@ export default function DataRoomPage() {
                 setGuestShareFolder(currentRoomMeta);
               }}
               refreshKey={accessRefresh}
+              scopeEdit={scopeEdit}
             />
           )}
           {isAdmin && currentRoomMeta && <DataRoomJournal folder={currentRoomMeta} totalFiles={roomFiles.length} refreshKey={accessRefresh} />}
