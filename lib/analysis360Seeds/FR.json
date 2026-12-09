@@ -1,0 +1,294 @@
+{
+  "iso": "FR",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "France",
+    "territory": "France (métropole et outre-mer)",
+    "baseLabel": "Forces de l'ordre + pénitentiaire + armées",
+    "segments": [
+      { "name": "Police nationale", "headcount": 152000, "qualifier": "≈", "source": "Sénat, question écrite 2024 [1]", "accessible": true },
+      { "name": "Gendarmerie nationale (militaires d'active)", "headcount": 97071, "qualifier": "", "source": "Gendarmerie, Livret GN 2025 [2]", "accessible": true },
+      { "name": "Polices municipales et gardes champêtres", "headcount": 28764, "qualifier": "", "source": "Sénat, projet de loi polices municipales 2026 [3]", "accessible": false },
+      { "name": "Administration pénitentiaire (surveillance)", "headcount": 30000, "qualifier": ">", "source": "Sénat, question écrite 2025 [4]", "accessible": true },
+      { "name": "Douane, branche surveillance (armée)", "headcount": 7945, "qualifier": "≈", "source": "DGDDI, bilan 2023 : 16 546 agents, dont 48 % en surveillance [5]", "accessible": true },
+      { "name": "Sûreté ferroviaire SNCF et GPSR RATP", "headcount": 4000, "qualifier": ">", "source": "Banque des Territoires, décret de la loi Tabarot, 2026 [6]", "accessible": false },
+      { "name": "Forces armées (militaires d'active)", "headcount": 200000, "qualifier": "≈", "source": "Ministère des Armées, chiffres clés 2025 [7]", "accessible": false }
+    ],
+    "baseNote": "Hors réserves opérationnelles (≈ 38 600 gendarmerie [2] et ≈ 11 750 police), hors ASVP (8 095, non policiers [8]) et hors sécurité privée, qui n'est pas autorisée à porter le G.I.E [9]. Les chiffres datent de 2022 à 2026 ; celui de la douane est calculé à partir d'un pourcentage publié [5].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Police nationale et gendarmerie (via le SAILMI), administration pénitentiaire (ERIS), pilote SNCF/RATP si le cadre le permet", "objective": "Évaluation technique, expérimentation en unités, première commande pilote" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Déploiement police et gendarmerie, douane, polices municipales si l'article R511-12 est modifié", "objective": "Accord-cadre ministériel, premiers marchés communaux" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Généralisation aux polices municipales (3 812 employeurs [3]), armées (DGA)", "objective": "Volume national, marché municipal structuré" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER 7 et 10 (catégorie B)", "presence": "Déployé en police nationale, gendarmerie et polices municipales [10] ; expérimentation SNCF/RATP [6]", "price": "≈ 1 529 $ la poignée TASER 7 et 32,90 $ la cartouche (tarif public américain [11]) ; marché communal estimé à 114 686 € HT sur 12 mois [12]", "positioning": "Arme à distance, base installée, référence du marché" },
+      { "name": "BolaWrap (Wrap)", "presence": "Distribué en France via Scopex", "price": "Non public", "positioning": "Entrave à distance" },
+      { "name": "Byrna et lanceurs", "presence": "Marginal", "price": "Non trouvé", "positioning": "Projectiles" },
+      { "name": "Bâtons, tonfas, aérosols (catégorie D)", "presence": "91 % des polices municipales ont au moins une arme de catégorie D [8]", "price": "Faible", "positioning": "Équipement standard à compléter" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept ; les deux mains restent opérationnelles", "impact": "Différenciation absolue, pas de substitut direct" },
+      { "argument": "Catégorie D (le TASER est en B)", "detail": "Formalités d'acquisition et de détention allégées [13]", "impact": "Argument fort auprès des acheteurs publics" },
+      { "argument": "Ni projectile ni cartouche", "detail": "Pas de consommable à racheter", "impact": "Coût d'usage inférieur au TASER" },
+      { "argument": "Le « dernier mètre »", "detail": "Conçu pour le contact à moins de 2 m", "impact": "Couvre ce que les armes à distance ne couvrent pas" },
+      { "argument": "Fabriqué en France, 2 brevets PCT", "detail": "Souveraineté industrielle", "impact": "Atout majeur dans l'achat public français" },
+      { "argument": "Prix", "detail": "À partir de 990 € annoncés dans la presse [14]", "impact": "Nettement inférieur à une dotation TASER complète" }
+    ],
+    "complementarity": "Le TASER et le G.I.E sont complémentaires : le TASER couvre la distance, le G.I.E le contact. Un agent équipé des deux dispose d'une réponse proportionnée pour chaque situation.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être vendu aux forces de l'ordre françaises et utilisé par elles, et quel parcours suivre pour chaque segment.",
+      "classification": "Le G.I.E est classé arme de catégorie D c) : « armes à impulsion électrique de contact » (article R311-2 du code de la sécurité intérieure) [13]. Ce classement a été approuvé et certifié par le SCAE et le ministère de l'Intérieur le 30/08/2022 [15]. Le produit étant fabriqué en France, aucune licence d'importation n'est nécessaire.",
+      "qa": [
+        { "question": "La vente du G.I.E est-elle légale en France ?", "answer": "OUI. En catégorie D, l'acquisition et la détention sont libres pour les majeurs ; le port est interdit sans motif légitime [13]." },
+        { "question": "La police nationale et la gendarmerie peuvent-elles l'utiliser ?", "answer": "OUI SOUS CONDITION. Il faut une décision de dotation du ministère et une habilitation préalable des agents, avec recyclage tous les 3 ans (instruction police-gendarmerie de 2017) [16]. Aucune dotation n'est décidée à ce jour." },
+        { "question": "La police municipale peut-elle l'utiliser ?", "answer": "NON EN L'ÉTAT. L'article R511-12, qui fixe les armes qu'un préfet peut autoriser, ne cite pas les armes à impulsion électrique de contact. En catégorie D, il ne cite que matraques, tonfas, aérosols et projecteurs hypodermiques [17]. Un décret modificatif est nécessaire. ⚠ À confirmer par un avis juridique." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Juridiquement possible en catégorie D [13], mais EXCLUE par Netforce (modèle B2B2G)." }
+      ],
+      "operationalUse": "L'usage de la force est encadré par la nécessité et la proportionnalité (légitime défense, article 122-5 du code pénal ; article 3 de la Convention européenne des droits de l'homme). Le Défenseur des droits contrôle la déontologie des forces de sécurité. En détention, le Comité européen pour la prévention de la torture (CPT) demande que les armes électriques restent exceptionnelles et émet des réserves sur le mode contact.",
+      "keyPoint": "Le classement français est favorable : catégorie D, moins contraignante que le TASER en catégorie B. En revanche, l'accès au segment municipal ne passe pas par une homologation mais par une modification de l'article R511-12 par décret [17]. La réforme des polices municipales en cours (projet de loi n° 2464) est la fenêtre pour l'obtenir [18].",
+      "access": [
+        { "segment": "Police nationale", "status": "conditional", "conditions": "Décision ministérielle et habilitation des agents [16]" },
+        { "segment": "Gendarmerie nationale", "status": "conditional", "conditions": "Même cadre ; produit déjà présenté à la gendarmerie et au GIGN [14]" },
+        { "segment": "Polices municipales", "status": "closed", "conditions": "Absent de l'article R511-12 ; port nominatif autorisé par le préfet [17]" },
+        { "segment": "Gardes champêtres", "status": "closed", "conditions": "Même régime d'armement que la police municipale [17]" },
+        { "segment": "Administration pénitentiaire", "status": "conditional", "conditions": "Décision de la DAP (équipes ERIS) ; réserves du CPT" },
+        { "segment": "Douane, branche surveillance", "status": "evaluate", "conditions": "DGDDI ; équipement acheté par convention avec le SAILMI [19]" },
+        { "segment": "Sûreté SNCF / RATP", "status": "evaluate", "conditions": "Loi Tabarot (2025) : expérimentation du pistolet à impulsion électrique ; le gant n'est pas prévu [6]" },
+        { "segment": "Forces armées", "status": "evaluate", "conditions": "DGA et doctrine d'emploi non létal" },
+        { "segment": "Sécurité privée", "status": "closed", "conditions": "En catégorie D, seuls matraques et aérosols sont autorisés (décret 2017-1844) [9]" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Choix Netforce (hors périmètre B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Classement SCAE", "content": "Catégorie D c) certifiée [15]", "timeline": "Fait (2022)" },
+        { "step": "2. Avis juridique", "content": "Statut du G.I.E au regard de l'article R511-12 ; position du ministère (DLPAJ / SCAE)", "timeline": "1 à 2 mois" },
+        { "step": "3. Police et gendarmerie", "content": "Dossier technique au SAILMI, à la DGPN et à la DGGN ; évaluation ; expérimentation en unités ; intégration à la doctrine", "timeline": "6 à 18 mois" },
+        { "step": "4. Polices municipales", "content": "Ajout des armes à impulsion électrique de contact dans l'article R511-12 (décret en Conseil d'État)", "timeline": "12 à 24 mois (calendrier politique)" },
+        { "step": "5. Formation", "content": "Module CNFPT (formation préalable et entraînement) [20] ; formation Netforce niveau 1 (4 h 30) et formation de formateurs", "timeline": "Après l'étape 4" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider. Netforce fournit le dossier technique complet et les supports de formation."
+    },
+    "customs": [
+      { "parameter": "Licence d'exportation", "analysis": "Sans objet pour une vente en France. Pour un export hors UE : autorisation au titre du règlement (UE) 2019/125, annexe III [21]." },
+      { "parameter": "Code SH", "analysis": "9304 00 00 : autres armes (utile à l'export)" },
+      { "parameter": "Droits de douane", "analysis": "Néant (fabrication française)" },
+      { "parameter": "TVA", "analysis": "20 %. ⚠ Pour les communes, une compensation partielle via le FCTVA est possible si la dépense est imputée en investissement : à vérifier." },
+      { "parameter": "Délai de paiement", "analysis": "30 jours maximum pour l'État et les collectivités (code de la commande publique)" },
+      { "parameter": "Traçabilité", "analysis": "Numéro de série par gant, agrément armurier Netforce, registre des cessions. ⚠ Obligations exactes à confirmer." }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "DGPN — Direction générale de la police nationale", "role": "Besoins et doctrine de la police", "access": "Démonstration terrain et dossier technique" },
+      { "stakeholder": "DGGN — Direction générale de la gendarmerie nationale", "role": "Besoins et doctrine de la gendarmerie", "access": "Démonstration (produit déjà présenté au GIGN [14])" },
+      { "stakeholder": "SAILMI — service d'achat du ministère de l'Intérieur", "role": "Achat mutualisé police et gendarmerie, accords-cadres [19]", "access": "Veille des consultations (BOAMP, TED) et sourcing" },
+      { "stakeholder": "DLPAJ / SCAE — ministère de l'Intérieur", "role": "Réglementation et classement des armes", "access": "Instruction d'une modification de l'article R511-12" },
+      { "stakeholder": "Maires et directeurs de police municipale", "role": "Acheteurs (la commune détient les armes)", "access": "Après modification de l'article R511-12 ; AMF et syndicats de policiers municipaux pour le plaidoyer" },
+      { "stakeholder": "Préfets", "role": "Autorisation nominative de port", "access": "Via les communes" },
+      { "stakeholder": "CNFPT", "role": "Formation obligatoire des policiers municipaux [20]", "access": "Co-construction d'un module G.I.E" },
+      { "stakeholder": "DAP — administration pénitentiaire", "role": "Équipement des surveillants et des ERIS", "access": "Expérimentation encadrée" },
+      { "stakeholder": "SNCF Sûreté et RATP GPSR", "role": "Sûreté des transports [6]", "access": "Retour d'expérience sur le pistolet à impulsion électrique" },
+      { "stakeholder": "DGDDI et DGA", "role": "Douane et armées", "access": "Phase 2 ou 3" }
+    ],
+    "procurement": "Achat public. Dispense de procédure jusqu'à 60 000 € HT pour les fournitures depuis le 1/04/2026 [22] (⚠ recours en cours devant le Conseil d'État). Procédure adaptée jusqu'à 216 000 € HT pour les collectivités, procédure formalisée au-delà [22]. Les accords-cadres à prix unitaires sont fréquents ; le découpage artificiel d'un achat est interdit.",
+    "budgetCycle": "État : loi de finances votée en décembre et exécutée sur l'année civile. Communes : budget voté avant le 15 avril (30 avril l'année du renouvellement des conseils). Fenêtres d'engagement : septembre à novembre (préparation de N+1) et janvier à mars. Le FIPD ne finance pas les armes [23].",
+    "exhibitions": "Milipol Paris (novembre, années impaires ; prochaine édition en 2027), Eurosatory (juin, années paires), Salon des maires et des collectivités locales (novembre, chaque année). ⚠ Dates à confirmer.",
+    "attention": [
+      { "point": "Article R511-12 (polices municipales)", "nature": "Réglementaire — bloquant", "action": "Avis juridique et plaidoyer dans le cadre de la réforme des polices municipales [17][18]" },
+      { "point": "Aucune dotation police ou gendarmerie", "nature": "Commercial — cycle long", "action": "Dossier au SAILMI, à la DGPN et à la DGGN ; obtenir une expérimentation" },
+      { "point": "Acceptabilité (CPT, Défenseur des droits, presse critique)", "nature": "Image", "action": "Dossier médical et électrique, éléments de langage, traçabilité des usages" },
+      { "point": "Le FIPD ne finance pas les armes", "nature": "Financier", "action": "Achat sur le budget propre des communes [23]" },
+      { "point": "Certification ISO 19443 (expire en 2026)", "nature": "Qualité", "action": "Renouvellement à confirmer" },
+      { "point": "Formation obligatoire", "nature": "Réglementaire", "action": "Formation niveau 1, formation de formateurs et module CNFPT [20]" }
+    ],
+    "accelerators": [
+      { "factor": "Polices municipales : +45 % depuis 2012, 3 812 employeurs [3]", "impact": "Premier relais de croissance une fois l'article R511-12 modifié" },
+      { "factor": "Réforme des polices municipales (projet de loi n° 2464) [18]", "impact": "Fenêtre politique pour élargir la liste des armes autorisées" },
+      { "factor": "11 000 recrutements de policiers municipaux envisagés autour des municipales de 2026 [8]", "impact": "Nouveaux mandats et premiers équipements" },
+      { "factor": "Loi Tabarot (2025) sur la sûreté des transports [6]", "impact": "Arme électrique en cours de test à la SNCF et à la RATP" },
+      { "factor": "Créations de postes dans la police en 2026 ; objectif de 50 000 réservistes de gendarmerie en 2030 [2]", "impact": "Hausse des besoins d'équipement" },
+      { "factor": "Préférence pour le « fabriqué en France » dans l'achat de sécurité", "impact": "Avantage face aux fournisseurs américains" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "Base de ≈ 520 000 agents ; 3 812 employeurs municipaux ; acheteurs publics solvables [1][2][3]" },
+      "regulatory": { "score": 2.5, "rationale": "Catégorie D favorable, mais police municipale fermée en l'état (R511-12) et aucune dotation police ou gendarmerie à ce jour [17]" },
+      "commercial": { "score": 3.5, "rationale": "Commande publique structurée, acheteur central identifié (SAILMI), cycles longs [19][22]" },
+      "context": { "score": 4.0, "rationale": "Polices municipales +45 % depuis 2012, réforme en cours, loi Tabarot [3][6][18]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant du marché ; mais TASER déjà autorisé et installé partout [10]" },
+      "solvency": { "score": 4.0, "rationale": "Payeurs publics, délai légal de 30 jours ; budgets communaux contraints" }
+    },
+    "recommendation": "PROCÉDER PAR ÉTAPES",
+    "conclusion": [
+      "La France est le marché domestique de Netforce, avec une base d'environ 520 000 agents et des acheteurs publics solvables [1][2][3][7].",
+      "Le classement en catégorie D est un atout réel face au TASER. Mais deux verrous conditionnent le volume : l'absence du G.I.E dans la liste des armes des polices municipales (article R511-12) [17], et l'absence de décision de dotation au ministère de l'Intérieur.",
+      "La priorité est double : obtenir une expérimentation police ou gendarmerie via le SAILMI, et faire inscrire les armes à impulsion électrique de contact dans l'article R511-12 à l'occasion de la réforme des polices municipales [18]. Une fois ces verrous levés, la France peut rejoindre la catégorie HIGH VOLUME."
+    ],
+    "sources": [
+      { "text": "Sénat — question écrite sur les effectifs de la police nationale (« plus de 152 000 agents »), 2024", "url": "https://www.senat.fr/questions/base/2024/qSEQ241000363.html" },
+      { "text": "Gendarmerie nationale — Livret GN 2025", "url": "https://www.gendarmerie.interieur.gouv.fr/content/download/57233/file/Livret-GN-2025.pdf" },
+      { "text": "Sénat — L'essentiel du projet de loi relatif aux polices municipales (pjl25-097), 2026", "url": "https://www.senat.fr/lessentiel/pjl25-097.pdf" },
+      { "text": "Sénat — question écrite 2025 sur les personnels de surveillance pénitentiaire", "url": "https://www.senat.fr/questions/base/2025/qSEQ250504444.html" },
+      { "text": "DGDDI — bilan annuel de la douane 2023", "url": "https://Douane.gouv.fr/sites/default/files/2024-05/09/bilan-annuel-de-la-douane-2023.pdf" },
+      { "text": "Banque des Territoires — décret d'application de la loi Tabarot, 2026", "url": "https://www.banquedesterritoires.fr/surete-dans-les-transports-un-nouveau-decret-de-la-loi-tabarot-publie" },
+      { "text": "Armée de Terre — module « Les hommes et les femmes », d'après les chiffres clés de la Défense 2025", "url": "https://www.terre.defense.gouv.fr/sites/default/files/reserve-citoyenne/Module%20d%E2%80%99acculturation%20-%203.%20Les%20hommes%20et%20les%20femmes.pdf" },
+      { "text": "OFGL — Cap sur n° 29, polices municipales, octobre 2025", "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/Cap%20sur/OFGL_Cap_sur_29_Nouveaux_Eclairages_Polices_municipales_13_10_2025.pdf" },
+      { "text": "France Compétences — certification agent de sécurité armé (décret 2017-1844)", "url": "https://www.francecompetences.fr/recherche/rncp/37616/" },
+      { "text": "Assemblée nationale — question écrite n° 1302 sur l'emploi du pistolet à impulsion électrique", "url": "https://questions.assemblee-nationale.fr/q17/17-1302QE.htm" },
+      { "text": "Grille tarifaire TASER 7 — État de Caroline du Sud (États-Unis)", "url": "https://www.procurement.sc.gov/files/attach/Taser%207%20Price%20List%20-%20SC%20DPS.pdf" },
+      { "text": "BOAMP — avis de marché pour des PIE TASER, 2026", "url": "https://www.boamp.fr/telechargements/FILES/PDF/2026/06/26-53714.pdf" },
+      { "text": "Service-public.fr — armes de catégorie D (acquisition et détention libres)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2251" },
+      { "text": "L'Essor de la gendarmerie — « Une société française a mis au point un gant à impulsion électrique »", "url": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/" },
+      { "text": "Certificat de classification SCAE / ministère de l'Intérieur, catégorie D c) — document Netforce, 2022" },
+      { "text": "Instruction commune police-gendarmerie sur les armes de force intermédiaire (juillet-août 2017)", "url": "https://WWW.GENDARMERIE.INTERIEUR.GOUV.FR/content/download/27911/file/INSTRUCTION%20233500%2027%20juillet%202017.pdf" },
+      { "text": "Légifrance — code de la sécurité intérieure, article R511-12", "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042957393/" },
+      { "text": "Assemblée nationale — projet de loi n° 2464 relatif aux polices municipales, 2026", "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b2464_projet-loi" },
+      { "text": "Douane — convention de délégation de gestion DGDDI-SAILMI, 2026", "url": "https://www.douane.gouv.fr/sites/default/files/ba_files/da/2026-11/Convention%20d%C3%A9l%20gestion%20DGDDI%20SAILMI.pdf" },
+      { "text": "CNFPT — offre de formation des polices municipales (armement)", "url": "https://www.cnfpt.fr/sites/default/files/2022_80_plq_formations_police_municipale.pdf" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexes II et III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Marche-public.fr — décrets 2025-1386 et 2025-1383 (seuils 2026)", "url": "https://www.marche-public.fr/contrats-publics/Decret-2025-1386-1383-simplification-seuils.htm" },
+      { "text": "Maire-info — FIPD 2025 (forfaits gilets et caméras)", "url": "https://www.maire-info.com/imprimer2.php?param=29846" }
+    ]
+  },
+  "en": {
+    "country": "France",
+    "territory": "France (mainland and overseas territories)",
+    "baseLabel": "LE + Correctional Services + Armed Forces",
+    "segments": [
+      { "name": "National Police", "headcount": 152000, "qualifier": "≈", "source": "French Senate, written question 2024 [1]", "accessible": true },
+      { "name": "National Gendarmerie (active military)", "headcount": 97071, "qualifier": "", "source": "Gendarmerie, GN 2025 booklet [2]", "accessible": true },
+      { "name": "Municipal police and rural guards", "headcount": 28764, "qualifier": "", "source": "French Senate, municipal police bill 2026 [3]", "accessible": false },
+      { "name": "Prison administration (custodial staff)", "headcount": 30000, "qualifier": ">", "source": "French Senate, written question 2025 [4]", "accessible": true },
+      { "name": "Customs, surveillance branch (armed)", "headcount": 7945, "qualifier": "≈", "source": "DGDDI, 2023 report: 16,546 staff, 48% in surveillance [5]", "accessible": true },
+      { "name": "SNCF rail security and RATP GPSR", "headcount": 4000, "qualifier": ">", "source": "Banque des Territoires, Tabarot law decree, 2026 [6]", "accessible": false },
+      { "name": "Armed Forces (active military)", "headcount": 200000, "qualifier": "≈", "source": "Ministry of the Armed Forces, key figures 2025 [7]", "accessible": false }
+    ],
+    "baseNote": "Excludes operational reserves (≈ 38,600 gendarmerie [2] and ≈ 11,750 police), parking enforcement agents (8,095, not police officers [8]) and private security, which is not authorised to carry the IEG [9]. Figures range from 2022 to 2026; the customs figure is calculated from a published percentage [5].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "National Police and Gendarmerie (via SAILMI), prison administration (ERIS teams), SNCF/RATP pilot if the framework allows", "objective": "Technical evaluation, unit trials, first pilot order" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Police and Gendarmerie rollout, customs, municipal police if article R511-12 is amended", "objective": "Ministerial framework contract, first municipal contracts" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Municipal police nationwide (3,812 employers [3]), Armed Forces (DGA)", "objective": "National volume, structured municipal market" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER 7 and 10 (category B)", "presence": "Deployed in National Police, Gendarmerie and municipal police [10]; SNCF/RATP trial [6]", "price": "≈ $1,529 per TASER 7 handle and $32.90 per cartridge (US public price list [11]); a municipal contract estimated at €114,686 excl. VAT over 12 months [12]", "positioning": "Distance weapon, installed base, market reference" },
+      { "name": "BolaWrap (Wrap)", "presence": "Distributed in France via Scopex", "price": "Not public", "positioning": "Remote restraint" },
+      { "name": "Byrna and launchers", "presence": "Marginal", "price": "Not found", "positioning": "Projectiles" },
+      { "name": "Batons, tonfas, sprays (category D)", "presence": "91% of municipal police services hold at least one category D weapon [8]", "price": "Low", "positioning": "Standard equipment to complement" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept; both hands remain operational", "impact": "Absolute differentiation, no direct substitute" },
+      { "argument": "Category D (TASER is category B)", "detail": "Lighter acquisition and possession formalities [13]", "impact": "Strong argument for public buyers" },
+      { "argument": "No projectile, no cartridge", "detail": "No consumables to buy back", "impact": "Lower running cost than TASER" },
+      { "argument": "The \"last metre\"", "detail": "Designed for contact under 2 m", "impact": "Covers what distance weapons do not" },
+      { "argument": "Made in France, 2 PCT patents", "detail": "Industrial sovereignty", "impact": "Major asset in French public procurement" },
+      { "argument": "Price", "detail": "From €990 according to the press [14]", "impact": "Well below a full TASER allocation" }
+    ],
+    "complementarity": "The IEG and TASER are complementary: TASER covers distance, the IEG covers close contact. An officer equipped with both has a proportionate response for every scenario.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be sold to and used by French law enforcement, and the pathway for each segment.",
+      "classification": "The IEG is classified as a category D c) weapon: \"contact electric impulse weapons\" (article R311-2 of the Internal Security Code) [13]. This classification was approved and certified by the SCAE and the Ministry of the Interior on 30/08/2022 [15]. As the product is made in France, no import licence is required.",
+      "qa": [
+        { "question": "Is the sale of the IEG lawful in France?", "answer": "YES. Category D: acquisition and possession are free for adults; carrying without legitimate reason is prohibited [13]." },
+        { "question": "Can the National Police and Gendarmerie use it?", "answer": "YES, CONDITIONALLY. A ministerial allocation decision and prior officer certification are required, with refresher training every 3 years (joint police-gendarmerie instruction of 2017) [16]. No allocation has been decided to date." },
+        { "question": "Can municipal police use it?", "answer": "NOT AT PRESENT. Article R511-12, which lists the weapons a prefect may authorise, does not mention contact electric impulse weapons. In category D it only lists batons, tonfas, sprays and hypodermic projectors [17]. An amending decree is required. ⚠ To be confirmed by a legal opinion." },
+        { "question": "Is civilian sale permitted?", "answer": "Legally possible in category D [13], but EXCLUDED by Netforce (B2B2G model)." }
+      ],
+      "operationalUse": "Use of force is governed by necessity and proportionality (self-defence, article 122-5 of the Criminal Code; article 3 of the European Convention on Human Rights). The Defender of Rights oversees the conduct of security forces. In custody, the European Committee for the Prevention of Torture (CPT) asks that electrical weapons remain exceptional and has reservations about the contact mode.",
+      "keyPoint": "The French classification is favourable: category D, less restrictive than TASER in category B. However, access to the municipal segment does not go through type-approval: it requires amending article R511-12 by decree [17]. The municipal police reform under way (bill no. 2464) is the window to secure it [18].",
+      "access": [
+        { "segment": "National Police", "status": "conditional", "conditions": "Ministerial decision and officer certification [16]" },
+        { "segment": "National Gendarmerie", "status": "conditional", "conditions": "Same framework; product already presented to the Gendarmerie and GIGN [14]" },
+        { "segment": "Municipal police", "status": "closed", "conditions": "Not listed in article R511-12; individual carry authorised by the prefect [17]" },
+        { "segment": "Rural guards", "status": "closed", "conditions": "Same weapons regime as municipal police [17]" },
+        { "segment": "Prison administration", "status": "conditional", "conditions": "DAP decision (ERIS teams); CPT reservations" },
+        { "segment": "Customs, surveillance branch", "status": "evaluate", "conditions": "DGDDI; equipment purchased via agreement with SAILMI [19]" },
+        { "segment": "SNCF / RATP security", "status": "evaluate", "conditions": "Tabarot law (2025): electric pistol trial; the glove is not covered [6]" },
+        { "segment": "Armed Forces", "status": "evaluate", "conditions": "DGA and non-lethal doctrine" },
+        { "segment": "Private security", "status": "closed", "conditions": "In category D, only batons and sprays are authorised (decree 2017-1844) [9]" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Netforce choice (outside B2B2G scope)" }
+      ],
+      "pathway": [
+        { "step": "1. SCAE classification", "content": "Category D c) certified [15]", "timeline": "Done (2022)" },
+        { "step": "2. Legal opinion", "content": "Status of the IEG under article R511-12; Ministry position (DLPAJ / SCAE)", "timeline": "1–2 months" },
+        { "step": "3. Police and Gendarmerie", "content": "Technical dossier to SAILMI, DGPN and DGGN; evaluation; unit trials; doctrine integration", "timeline": "6–18 months" },
+        { "step": "4. Municipal police", "content": "Addition of contact electric impulse weapons to article R511-12 (Council of State decree)", "timeline": "12–24 months (political calendar)" },
+        { "step": "5. Training", "content": "CNFPT module (initial and refresher training) [20]; Netforce level 1 training (4.5 h) and train-the-trainer", "timeline": "After step 4" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated. Netforce provides the full technical dossier and training materials."
+    },
+    "customs": [
+      { "parameter": "Export licence", "analysis": "Not applicable for sales in France. For non-EU exports: authorisation under Regulation (EU) 2019/125, Annex III [21]." },
+      { "parameter": "HS Code", "analysis": "9304 00 00 — other arms (relevant for export)" },
+      { "parameter": "Import Duty", "analysis": "None (French manufacturing)" },
+      { "parameter": "VAT", "analysis": "20%. ⚠ Municipalities may partly recover it through the FCTVA if booked as investment: to be checked." },
+      { "parameter": "Payment terms", "analysis": "30 days maximum for the State and local authorities (Public Procurement Code)" },
+      { "parameter": "Traceability", "analysis": "Serial number per glove, Netforce arms dealer licence, transfer register. ⚠ Exact obligations to be confirmed." }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "DGPN — National Police Directorate", "role": "Police needs and doctrine", "access": "Field demonstration and technical dossier" },
+      { "stakeholder": "DGGN — National Gendarmerie Directorate", "role": "Gendarmerie needs and doctrine", "access": "Demonstration (already presented to GIGN [14])" },
+      { "stakeholder": "SAILMI — Ministry of the Interior procurement service", "role": "Pooled police and gendarmerie purchasing, framework contracts [19]", "access": "Tender monitoring (BOAMP, TED) and sourcing" },
+      { "stakeholder": "DLPAJ / SCAE — Ministry of the Interior", "role": "Weapons regulation and classification", "access": "Request to amend article R511-12" },
+      { "stakeholder": "Mayors and municipal police chiefs", "role": "Buyers (municipalities own the weapons)", "access": "After amendment of R511-12; mayors' association (AMF) and municipal police unions for advocacy" },
+      { "stakeholder": "Prefects", "role": "Individual carry authorisation", "access": "Through municipalities" },
+      { "stakeholder": "CNFPT", "role": "Mandatory municipal police training [20]", "access": "Co-design an IEG module" },
+      { "stakeholder": "DAP — prison administration", "role": "Custodial staff and ERIS equipment", "access": "Supervised trial" },
+      { "stakeholder": "SNCF Security and RATP GPSR", "role": "Transport security [6]", "access": "Feedback from the electric pistol trial" },
+      { "stakeholder": "DGDDI and DGA", "role": "Customs and Armed Forces", "access": "Phase 2 or 3" }
+    ],
+    "procurement": "Public procurement. No procedure required up to €60,000 excl. VAT for supplies since 1/04/2026 [22] (⚠ challenge pending before the Council of State). Adapted procedure up to €216,000 excl. VAT for local authorities, formal tender above [22]. Unit-price framework agreements are common; artificially splitting a purchase is prohibited.",
+    "budgetCycle": "State: finance law voted in December and executed over the calendar year. Municipalities: budget voted before 15 April (30 April in council election years). Engagement windows: September–November (preparing year N+1) and January–March. The FIPD prevention fund does not finance weapons [23].",
+    "exhibitions": "Milipol Paris (November, odd years; next edition 2027), Eurosatory (June, even years), Salon des maires et des collectivités locales (November, annual). ⚠ Dates to be confirmed.",
+    "attention": [
+      { "point": "Article R511-12 (municipal police)", "nature": "Regulatory — blocking", "action": "Legal opinion and advocacy within the municipal police reform [17][18]" },
+      { "point": "No police or gendarmerie allocation", "nature": "Commercial — long cycle", "action": "Dossier to SAILMI, DGPN and DGGN; secure a trial" },
+      { "point": "Acceptability (CPT, Defender of Rights, critical press)", "nature": "Reputation", "action": "Medical and electrical dossier, key messages, traceability of use" },
+      { "point": "FIPD does not finance weapons", "nature": "Financial", "action": "Purchase from municipal budgets [23]" },
+      { "point": "ISO 19443 certification (expires 2026)", "nature": "Quality", "action": "Renewal to be confirmed" },
+      { "point": "Mandatory training", "nature": "Regulatory", "action": "Level 1 training, train-the-trainer and CNFPT module [20]" }
+    ],
+    "accelerators": [
+      { "factor": "Municipal police: +45% since 2012, 3,812 employers [3]", "impact": "First growth driver once R511-12 is amended" },
+      { "factor": "Municipal police reform (bill no. 2464) [18]", "impact": "Political window to widen the list of authorised weapons" },
+      { "factor": "11,000 municipal police recruitments planned around the 2026 local elections [8]", "impact": "New mandates and first equipment" },
+      { "factor": "Tabarot law (2025) on transport security [6]", "impact": "Electric weapon under trial at SNCF and RATP" },
+      { "factor": "Police job creations in 2026; target of 50,000 gendarmerie reservists by 2030 [2]", "impact": "Growing equipment needs" },
+      { "factor": "Preference for \"Made in France\" in security procurement", "impact": "Advantage over US suppliers" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "Base of ≈ 520,000 personnel; 3,812 municipal employers; solvent public buyers [1][2][3]" },
+      "regulatory": { "score": 2.5, "rationale": "Favourable category D, but municipal police closed at present (R511-12) and no police or gendarmerie allocation yet [17]" },
+      "commercial": { "score": 3.5, "rationale": "Structured public procurement, identified central buyer (SAILMI), long cycles [19][22]" },
+      "context": { "score": 4.0, "rationale": "Municipal police +45% since 2012, reform under way, Tabarot law [3][6][18]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove on the market; but TASER already authorised and installed everywhere [10]" },
+      "solvency": { "score": 4.0, "rationale": "Public payers, 30-day legal payment term; constrained municipal budgets" }
+    },
+    "recommendation": "PROCEED IN STAGES",
+    "conclusion": [
+      "France is Netforce's home market, with a base of about 520,000 personnel and solvent public buyers [1][2][3][7].",
+      "Category D classification is a real advantage over TASER. But two barriers determine volume: the IEG is absent from the municipal police weapons list (article R511-12) [17], and the Ministry of the Interior has made no allocation decision.",
+      "The priority is twofold: secure a police or gendarmerie trial through SAILMI, and have contact electric impulse weapons added to article R511-12 as part of the municipal police reform [18]. Once these barriers are lifted, France can move into the HIGH VOLUME category."
+    ],
+    "sources": [
+      { "text": "French Senate — written question on National Police headcount (\"more than 152,000 staff\"), 2024", "url": "https://www.senat.fr/questions/base/2024/qSEQ241000363.html" },
+      { "text": "National Gendarmerie — GN 2025 booklet", "url": "https://www.gendarmerie.interieur.gouv.fr/content/download/57234/file/Livret-GN-2025-EN.pdf" },
+      { "text": "French Senate — summary of the municipal police bill (pjl25-097), 2026", "url": "https://www.senat.fr/lessentiel/pjl25-097.pdf" },
+      { "text": "French Senate — 2025 written question on prison custodial staff", "url": "https://www.senat.fr/questions/base/2025/qSEQ250504444.html" },
+      { "text": "DGDDI — French customs annual report 2023", "url": "https://Douane.gouv.fr/sites/default/files/2024-05/09/bilan-annuel-de-la-douane-2023.pdf" },
+      { "text": "Banque des Territoires — Tabarot law implementing decree, 2026", "url": "https://www.banquedesterritoires.fr/surete-dans-les-transports-un-nouveau-decret-de-la-loi-tabarot-publie" },
+      { "text": "French Army — \"Men and women\" module, based on Defence key figures 2025", "url": "https://www.terre.defense.gouv.fr/sites/default/files/reserve-citoyenne/Module%20d%E2%80%99acculturation%20-%203.%20Les%20hommes%20et%20les%20femmes.pdf" },
+      { "text": "OFGL — Cap sur no. 29, municipal police, October 2025", "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/Cap%20sur/OFGL_Cap_sur_29_Nouveaux_Eclairages_Polices_municipales_13_10_2025.pdf" },
+      { "text": "France Compétences — armed security agent certification (decree 2017-1844)", "url": "https://www.francecompetences.fr/recherche/rncp/37616/" },
+      { "text": "National Assembly — written question no. 1302 on electric pistol use", "url": "https://questions.assemblee-nationale.fr/q17/17-1302QE.htm" },
+      { "text": "TASER 7 price list — State of South Carolina (USA)", "url": "https://www.procurement.sc.gov/files/attach/Taser%207%20Price%20List%20-%20SC%20DPS.pdf" },
+      { "text": "BOAMP — contract notice for TASER electric pistols, 2026", "url": "https://www.boamp.fr/telechargements/FILES/PDF/2026/06/26-53714.pdf" },
+      { "text": "Service-public.fr — category D weapons (free acquisition and possession)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2251" },
+      { "text": "L'Essor de la gendarmerie — \"A French company has developed an electric impulse glove\"", "url": "https://lessor.org/operationnel/une-societe-francaise-a-mis-au-point-un-gant-a-impulsion-electrique/" },
+      { "text": "SCAE / Ministry of the Interior classification certificate, category D c) — Netforce document, 2022" },
+      { "text": "Joint police-gendarmerie instruction on intermediate force weapons (July–August 2017)", "url": "https://WWW.GENDARMERIE.INTERIEUR.GOUV.FR/content/download/27911/file/INSTRUCTION%20233500%2027%20juillet%202017.pdf" },
+      { "text": "Légifrance — Internal Security Code, article R511-12", "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042957393/" },
+      { "text": "National Assembly — bill no. 2464 on municipal police, 2026", "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b2464_projet-loi" },
+      { "text": "French customs — DGDDI-SAILMI management delegation agreement, 2026", "url": "https://www.douane.gouv.fr/sites/default/files/ba_files/da/2026-11/Convention%20d%C3%A9l%20gestion%20DGDDI%20SAILMI.pdf" },
+      { "text": "CNFPT — municipal police training offer (weapons)", "url": "https://www.cnfpt.fr/sites/default/files/2022_80_plq_formations_police_municipale.pdf" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annexes II and III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Marche-public.fr — decrees 2025-1386 and 2025-1383 (2026 thresholds)", "url": "https://www.marche-public.fr/contrats-publics/Decret-2025-1386-1383-simplification-seuils.htm" },
+      { "text": "Maire-info — FIPD 2025 (flat-rate support for vests and cameras)", "url": "https://www.maire-info.com/imprimer2.php?param=29846" }
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "iso": "SG",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Singapour",
+    "territory": "République de Singapour",
+    "baseLabel": "Singapore Police Force (policiers de carrière)",
+    "segments": [
+      { "name": "Singapore Police Force — policiers de carrière (regulars)", "headcount": 9000, "qualifier": "≈", "source": "Environ 20 % d'un effectif total de 43 600 au 31 mars 2023 (Wikipedia, d'après la SPF) [1] ⚠", "accessible": true },
+      { "name": "SPF — appelés du service national et volontaires", "headcount": 34600, "qualifier": "≈", "source": "Différence entre l'effectif total (43 600) et les policiers de carrière [1] ; 2 200 appelés incorporés par an en moyenne sur 2021-2025 [2]", "accessible": false },
+      { "name": "Singapore Prison Service", "headcount": null, "qualifier": "", "source": "Effectif non retenu", "accessible": true },
+      { "name": "Polices auxiliaires (Certis, AETOS…)", "headcount": null, "qualifier": "", "source": "Effectif non retenu", "accessible": false }
+    ],
+    "baseNote": "⚠ La SPF ne publie pas de ventilation récente facile d'accès : les chiffres viennent d'une synthèse Wikipedia de 2023 [1]. Seuls les policiers de carrière sont retenus ; les appelés et volontaires sont un marché d'extension.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "HTX (agence technologique du ministère de l'Intérieur), unités d'intervention de la SPF", "objective": "Évaluation technique par HTX [3]" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Singapore Prison Service", "objective": "Contrôle des détenus au contact" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Extension SPF, polices auxiliaires", "objective": "Dotation élargie" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "En dotation à la SPF ; cibles d'entraînement développées avec HTX en 2021 [3][4]", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Matraques, aérosols", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Complément du TASER", "detail": "Le TASER demande une bonne précision des sondes [4] ; le gant agit au contact, sans visée", "impact": "Couvre le corps-à-corps" },
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Culture technologique", "detail": "HTX teste et intègre les nouvelles technologies de la SPF [3]", "impact": "Évaluation rigoureuse et rapide" }
+    ],
+    "complementarity": "Le G.I.E complète le TASER déjà en dotation : il agit au contact quand l'arme à distance est inadaptée.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé à Singapour et utilisé par la police.",
+      "classification": "Le Guns, Explosives and Weapons Control Act 2021 (GEWCA), entré en application le 1er juillet 2025, a remplacé l'Arms and Explosives Act 1913 ; il classe les pistolets à impulsion électrique et TASER comme des « guns » [5]. L'importation, l'exportation, la vente et la détention de dispositifs à impulsion électrique demandent une licence de la police [6]. Les permis d'importation passent par TradeNet [7]. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [8].",
+      "qa": [
+        { "question": "L'importation à Singapour est-elle légale ?", "answer": "OUI, avec une licence de la police (GEWCA) [5][6] et l'autorisation d'exportation française [8]." },
+        { "question": "La SPF peut-elle l'utiliser ?", "answer": "OUI, sur décision de la SPF après évaluation par HTX [3]." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : régime de licence du GEWCA [5][6] ; hors périmètre Netforce." }
+      ],
+      "operationalUse": "La SPF forme ses agents à un continuum d'emploi de la force incluant le TASER [4]. HTX conçoit et teste les équipements de la SPF [3].",
+      "keyPoint": "Singapour encadre strictement les dispositifs électriques (classés « guns » par le GEWCA) [5], mais l'usage par la police est prévu : l'accès passe par l'évaluation de HTX et une licence d'importation.",
+      "access": [
+        { "segment": "SPF", "status": "conditional", "conditions": "Évaluation HTX, licence GEWCA [3][5]" },
+        { "segment": "Singapore Prison Service", "status": "conditional", "conditions": "Décision du ministère de l'Intérieur" },
+        { "segment": "Polices auxiliaires", "status": "evaluate", "conditions": "Autorisation spécifique" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "GEWCA [5] ; choix Netforce" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [8]", "timeline": "1 à 3 mois" },
+        { "step": "2. Licence d'importation", "content": "GEWCA, permis via TradeNet [5][7]", "timeline": "1 à 2 mois" },
+        { "step": "3. Évaluation technique", "content": "HTX et unités de la SPF [3]", "timeline": "3 à 6 mois" },
+        { "step": "4. Appel d'offres", "content": "Marché public (GeBIZ)", "timeline": "3 à 9 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [8]" },
+      { "parameter": "Licence d'importation", "analysis": "GEWCA ; permis via TradeNet [5][7]" },
+      { "parameter": "Droits de douane", "analysis": "⚠ Singapour n'applique en principe pas de droits sur les produits industriels (à confirmer)" },
+      { "parameter": "TVA (GST)", "analysis": "⚠ 9 % (à confirmer)" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "HTX — Home Team Science and Technology Agency", "role": "Évaluation et achat des technologies du ministère de l'Intérieur [3]", "access": "Dossier technique, essais" },
+      { "stakeholder": "Singapore Police Force", "role": "Utilisateur, doctrine d'emploi de la force [4]", "access": "Démonstration" },
+      { "stakeholder": "Ministère de l'Intérieur (MHA)", "role": "Politique, budget [6]", "access": "Via HTX" },
+      { "stakeholder": "Police — Guns, Explosives and Weapons Division", "role": "Licences GEWCA [5]", "access": "Dossier de licence" }
+    ],
+    "procurement": "Marchés publics sur le portail GeBIZ, avec évaluation technique par HTX [3]. HTX co-organise le salon Milipol Asia-Pacific [9].",
+    "budgetCycle": "Exercice du 1er avril au 31 mars ; budget présenté en février.",
+    "exhibitions": "Milipol Asia-Pacific (Singapour, biennal, co-organisé par HTX) [9] ; ⚠ prochaine édition à confirmer (2027).",
+    "attention": [
+      { "point": "TASER déjà en dotation", "nature": "Concurrence", "action": "Positionner le gant en complément [4]" },
+      { "point": "Classement « gun » au GEWCA", "nature": "Réglementaire", "action": "Licence d'importation obligatoire [5]" },
+      { "point": "Effectifs de source secondaire", "nature": "Données", "action": "Vérifier dans le rapport annuel de la SPF" },
+      { "point": "Petit marché, exigence élevée", "nature": "Marché", "action": "Viser la référence plutôt que le volume" }
+    ],
+    "accelerators": [
+      { "factor": "HTX, agence d'innovation active [3]", "impact": "Évaluation structurée des nouveautés" },
+      { "factor": "Milipol Asia-Pacific co-organisé par HTX [9]", "impact": "Accès direct aux décideurs" },
+      { "factor": "Référence internationale reconnue", "impact": "Effet vitrine en Asie du Sud-Est" }
+    ],
+    "scores": {
+      "market": { "score": 1.5, "rationale": "Environ 9 000 policiers de carrière [1]" },
+      "regulatory": { "score": 3.5, "rationale": "Licence GEWCA, usage police prévu [5][6]" },
+      "commercial": { "score": 3.5, "rationale": "Processus HTX clair, marchés publics transparents [3]" },
+      "context": { "score": 3.5, "rationale": "Modernisation continue, TASER déjà adopté [4]" },
+      "differentiation": { "score": 3.5, "rationale": "Complément du TASER, pas remplaçant" },
+      "solvency": { "score": 5.0, "rationale": "État très solvable" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — référence régionale",
+    "conclusion": [
+      "Singapour est un petit marché (environ 9 000 policiers de carrière) [1], mais une référence technologique pour l'Asie du Sud-Est.",
+      "Le cadre GEWCA impose une licence d'importation [5] ; la SPF utilise déjà le TASER [4], le G.I.E se positionne en complément au contact.",
+      "Recommandation : présenter le produit à HTX et à Milipol Asia-Pacific [3][9], et viser une référence plutôt qu'un volume."
+    ],
+    "sources": [
+      { "text": "Wikipedia — Singapore Police Force (effectif de 43 600 au 31 mars 2023, environ 20 % de policiers de carrière)", "url": "https://en.wikipedia.org/wiki/Singapore_Police_Force" },
+      { "text": "The Online Citizen — moyennes d'incorporation des appelés 2021-2025 (réponse parlementaire)", "url": "https://theonlinecitizen.com/2026/02/13/nsf-enlistment-averages-fall-to-17-300-in-saf-for-2021-2025-down-from-19-100" },
+      { "text": "HTX — cibles d'entraînement TASER mobiles testées avec la SPF", "url": "https://www.htx.gov.sg/news/featured-news-tasering-crime-away-with-mobile-robots" },
+      { "text": "SPF — formation à l'emploi de la force (janvier 2025)", "url": "https://www.police.gov.sg/Media-Hub/Police-Life/2025/01/A-Force-for-Good-Undergoing-the-SPFs-Use-of-Force-Training" },
+      { "text": "SPF — présentation des licences armes, explosifs et armes (GEWCA)", "url": "https://www.police.gov.sg/business-e-services/apply-for-gun-licence/overview-of-gun-explosive-weapon-licences" },
+      { "text": "MHA — réponse écrite sur la restriction des importations de dispositifs à impulsion électrique", "url": "https://www.mha.gov.sg/media-room/newsroom/written-reply-to-pq-on-measures-to-restrict-import-delivery-or-purchase-of-stun-devices/" },
+      { "text": "Douanes de Singapour — exigences de la SPF pour les armes et explosifs (TradeNet)", "url": "https://customs.gov.sg/businesses/national-single-window/tradenet/competent-authorities-requirements/spf-arms-and-explosives" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "HTX — rapport annuel 2024 (co-organisation de Milipol Asia-Pacific)", "url": "https://www.htx.gov.sg/who-we-are/annual-report/2024" }
+    ]
+  },
+  "en": {
+    "country": "Singapore",
+    "territory": "Republic of Singapore",
+    "baseLabel": "Singapore Police Force (regular officers)",
+    "segments": [
+      { "name": "Singapore Police Force — regular officers", "headcount": 9000, "qualifier": "≈", "source": "About 20% of a total force of 43,600 at 31 March 2023 (Wikipedia, citing SPF) [1] ⚠", "accessible": true },
+      { "name": "SPF — national servicemen and volunteers", "headcount": 34600, "qualifier": "≈", "source": "Total force (43,600) minus regulars [1]; average of 2,200 NSF enlisted per year in 2021–2025 [2]", "accessible": false },
+      { "name": "Singapore Prison Service", "headcount": null, "qualifier": "", "source": "Headcount not included", "accessible": true },
+      { "name": "Auxiliary police (Certis, AETOS…)", "headcount": null, "qualifier": "", "source": "Headcount not included", "accessible": false }
+    ],
+    "baseNote": "⚠ SPF does not publish an easily accessible recent breakdown: figures come from a 2023 Wikipedia summary [1]. Only regular officers are counted; national servicemen and volunteers are an extension market.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "HTX (Home Team technology agency), SPF intervention units", "objective": "Technical evaluation by HTX [3]" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Singapore Prison Service", "objective": "Hands-on inmate control" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "SPF extension, auxiliary police", "objective": "Wider allocation" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "In SPF service; training targets developed with HTX in 2021 [3][4]", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Batons, sprays", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "TASER complement", "detail": "The TASER depends on accurate probe placement [4]; the glove works on contact, without aiming", "impact": "Covers close quarters" },
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Technology culture", "detail": "HTX tests and integrates new SPF technology [3]", "impact": "Rigorous, fast evaluation" }
+    ],
+    "complementarity": "The IEG complements the TASER already in service: it works on contact when a distance weapon is unsuitable.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Singapore and used by the police.",
+      "classification": "The Guns, Explosives and Weapons Control Act 2021 (GEWCA), operational since 1 July 2025, replaced the Arms and Explosives Act 1913; it classes stun guns and TASERs as \"guns\" [5]. Import, export, sale and possession of stun devices require a police licence [6]. Import permits go through TradeNet [7]. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [8].",
+      "qa": [
+        { "question": "Is import into Singapore lawful?", "answer": "YES, with a police licence (GEWCA) [5][6] and the French export authorisation [8]." },
+        { "question": "Can SPF use it?", "answer": "YES, by SPF decision after HTX evaluation [3]." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: GEWCA licensing regime [5][6]; outside Netforce scope." }
+      ],
+      "operationalUse": "SPF trains officers on a use-of-force continuum that includes the TASER [4]. HTX designs and tests SPF equipment [3].",
+      "keyPoint": "Singapore strictly controls electric devices (classed as \"guns\" under GEWCA) [5], but police use is provided for: access goes through HTX evaluation and an import licence.",
+      "access": [
+        { "segment": "SPF", "status": "conditional", "conditions": "HTX evaluation, GEWCA licence [3][5]" },
+        { "segment": "Singapore Prison Service", "status": "conditional", "conditions": "Ministry of Home Affairs decision" },
+        { "segment": "Auxiliary police", "status": "evaluate", "conditions": "Specific authorisation" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "GEWCA [5]; Netforce choice" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [8]", "timeline": "1–3 months" },
+        { "step": "2. Import licence", "content": "GEWCA, permit via TradeNet [5][7]", "timeline": "1–2 months" },
+        { "step": "3. Technical evaluation", "content": "HTX and SPF units [3]", "timeline": "3–6 months" },
+        { "step": "4. Tender", "content": "Public procurement (GeBIZ)", "timeline": "3–9 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [8]" },
+      { "parameter": "Import licence", "analysis": "GEWCA; permit via TradeNet [5][7]" },
+      { "parameter": "Import Duty", "analysis": "⚠ Singapore generally levies no duty on industrial goods (to confirm)" },
+      { "parameter": "GST", "analysis": "⚠ 9% (to confirm)" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "HTX — Home Team Science and Technology Agency", "role": "Evaluation and purchasing of Home Team technology [3]", "access": "Technical dossier, trials" },
+      { "stakeholder": "Singapore Police Force", "role": "User, use-of-force doctrine [4]", "access": "Demonstration" },
+      { "stakeholder": "Ministry of Home Affairs (MHA)", "role": "Policy, budget [6]", "access": "Via HTX" },
+      { "stakeholder": "Police — Guns, Explosives and Weapons Division", "role": "GEWCA licences [5]", "access": "Licence file" }
+    ],
+    "procurement": "Public procurement on the GeBIZ portal, with technical evaluation by HTX [3]. HTX co-organises Milipol Asia-Pacific [9].",
+    "budgetCycle": "Fiscal year 1 April – 31 March; budget presented in February.",
+    "exhibitions": "Milipol Asia-Pacific (Singapore, biennial, co-organised by HTX) [9]; ⚠ next edition to be confirmed (2027).",
+    "attention": [
+      { "point": "TASER already in service", "nature": "Competition", "action": "Position the glove as a complement [4]" },
+      { "point": "\"Gun\" classification under GEWCA", "nature": "Regulatory", "action": "Import licence required [5]" },
+      { "point": "Secondary-source headcounts", "nature": "Data", "action": "Check against the SPF annual report" },
+      { "point": "Small, demanding market", "nature": "Market", "action": "Aim for a reference rather than volume" }
+    ],
+    "accelerators": [
+      { "factor": "HTX, an active innovation agency [3]", "impact": "Structured evaluation of new products" },
+      { "factor": "Milipol Asia-Pacific co-organised by HTX [9]", "impact": "Direct access to decision makers" },
+      { "factor": "Recognised international reference", "impact": "Showcase effect in Southeast Asia" }
+    ],
+    "scores": {
+      "market": { "score": 1.5, "rationale": "About 9,000 regular officers [1]" },
+      "regulatory": { "score": 3.5, "rationale": "GEWCA licence, police use provided for [5][6]" },
+      "commercial": { "score": 3.5, "rationale": "Clear HTX process, transparent procurement [3]" },
+      "context": { "score": 3.5, "rationale": "Continuous modernisation, TASER already adopted [4]" },
+      "differentiation": { "score": 3.5, "rationale": "TASER complement, not a replacement" },
+      "solvency": { "score": 5.0, "rationale": "Highly solvent State" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — regional reference",
+    "conclusion": [
+      "Singapore is a small market (about 9,000 regular officers) [1] but a technology reference for Southeast Asia.",
+      "GEWCA requires an import licence [5]; SPF already uses the TASER [4], so the IEG is positioned as a hands-on complement.",
+      "Recommendation: present the product to HTX and at Milipol Asia-Pacific [3][9], and aim for a reference rather than volume."
+    ],
+    "sources": [
+      { "text": "Wikipedia — Singapore Police Force (43,600 total strength at 31 March 2023, about 20% regulars)", "url": "https://en.wikipedia.org/wiki/Singapore_Police_Force" },
+      { "text": "The Online Citizen — NSF enlistment averages 2021–2025 (parliamentary reply)", "url": "https://theonlinecitizen.com/2026/02/13/nsf-enlistment-averages-fall-to-17-300-in-saf-for-2021-2025-down-from-19-100" },
+      { "text": "HTX — mobile TASER training targets trialled with SPF", "url": "https://www.htx.gov.sg/news/featured-news-tasering-crime-away-with-mobile-robots" },
+      { "text": "SPF — use-of-force training (January 2025)", "url": "https://www.police.gov.sg/Media-Hub/Police-Life/2025/01/A-Force-for-Good-Undergoing-the-SPFs-Use-of-Force-Training" },
+      { "text": "SPF — overview of gun, explosive and weapon licences (GEWCA)", "url": "https://www.police.gov.sg/business-e-services/apply-for-gun-licence/overview-of-gun-explosive-weapon-licences" },
+      { "text": "MHA — written reply on restricting import of stun devices", "url": "https://www.mha.gov.sg/media-room/newsroom/written-reply-to-pq-on-measures-to-restrict-import-delivery-or-purchase-of-stun-devices/" },
+      { "text": "Singapore Customs — SPF arms and explosives requirements (TradeNet)", "url": "https://customs.gov.sg/businesses/national-single-window/tradenet/competent-authorities-requirements/spf-arms-and-explosives" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "HTX — FY2024 annual report (Milipol Asia-Pacific co-organiser)", "url": "https://www.htx.gov.sg/who-we-are/annual-report/2024" }
+    ]
+  }
+}

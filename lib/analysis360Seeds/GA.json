@@ -1,0 +1,216 @@
+{
+  "iso": "GA",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Gabon",
+    "territory": "République gabonaise",
+    "baseLabel": "Forces de défense (police non publiée)",
+    "segments": [
+      { "name": "Forces de police nationale (FPN)", "headcount": null, "qualifier": "", "source": "Aucun effectif total publié ; 805 sous-officiers sortis d'école en novembre 2025 [1]", "accessible": true },
+      { "name": "Forces de défense (armée, Garde républicaine, gendarmerie)", "headcount": 6500, "qualifier": "≈", "source": "CIA World Factbook, 2021 (via IndexMundi) [2]", "accessible": true },
+      { "name": "Administration pénitentiaire", "headcount": null, "qualifier": "", "source": "Aucun effectif publié ; plus de 2 000 placements sous mandat de dépôt en 2025 [3]", "accessible": true }
+    ],
+    "baseNote": "⚠ Données publiques très lacunaires : l'effectif de la police n'est pas publié et celui des forces de défense date de 2021 [2]. La projection ci-dessous sous-estime fortement le marché ; elle est à reprendre avec les chiffres du distributeur. La gendarmerie est comptée avec les forces de défense par le CIA World Factbook.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Forces de police nationale (Libreville, Port-Gentil) et gendarmerie", "objective": "Démonstration auprès du ministère de l'Intérieur, dotation pilote" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Extension nationale, Garde républicaine, pénitentiaire", "objective": "Commande de déploiement" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Forces armées, sécurité des sites pétroliers et miniers", "objective": "Base en Afrique centrale (CEMAC)" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "Aucun équipement officiel identifié", "price": "Non applicable", "positioning": "Arme à distance" },
+      { "name": "Matraques et gaz lacrymogènes", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Outil proportionné et traçable", "detail": "Formation et traçabilité des usages", "impact": "Répond aux critiques sur les abus policiers relevées par Afrobarometer [4]" },
+      { "argument": "Francophonie", "detail": "Formation et documentation en français", "impact": "Déploiement simplifié" },
+      { "argument": "Sans consommable", "detail": "Ni cartouche ni abonnement", "impact": "Adapté aux budgets publics" }
+    ],
+    "complementarity": "Le G.I.E apporte un outil intermédiaire entre les moyens de contact classiques et l'arme à feu.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé au Gabon et utilisé par ses forces de sécurité.",
+      "classification": "Aucune réglementation spécifique aux appareils à impulsion électrique n'a été trouvée. Le Gabon applique le tarif extérieur commun de la CEMAC et une TVA de 18 % [5][6]. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [7]. ⚠ Les autorisations nationales d'importation d'armes sont à confirmer avec les ministères de l'Intérieur et de la Défense.",
+      "qa": [
+        { "question": "L'importation au Gabon est-elle légale ?", "answer": "OUI, pour une commande de l'État, sous réserve des autorisations d'importation d'armes ⚠ et de l'autorisation d'exportation française [7]." },
+        { "question": "Les forces de sécurité peuvent-elles l'utiliser ?", "answer": "OUI, sur décision du ministère de l'Intérieur (police) ou de la Défense (gendarmerie, armée)." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : hors périmètre Netforce (B2B2G)." }
+      ],
+      "operationalUse": "Selon Afrobarometer (2025), la police gabonaise est largement perçue comme corrompue, peu digne de confiance et sujette aux abus [4]. Un outil intermédiaire doit donc être accompagné d'une doctrine d'emploi, d'une formation et d'une traçabilité des usages.",
+      "keyPoint": "Le président investit visiblement dans l'équipement de la police (95 véhicules remis en novembre 2026 [8]). Il n'y a pas de cadre spécifique aux armes électriques : l'accès passe par une décision du ministère de l'Intérieur, portée par un distributeur introduit.",
+      "access": [
+        { "segment": "Forces de police nationale", "status": "conditional", "conditions": "Décision du ministère de l'Intérieur [9]" },
+        { "segment": "Gendarmerie et Garde républicaine", "status": "conditional", "conditions": "Décision du ministère de la Défense" },
+        { "segment": "Pénitentiaire", "status": "evaluate", "conditions": "Ministère de la Justice" },
+        { "segment": "Sécurité privée (sites pétroliers et miniers)", "status": "evaluate", "conditions": "Réglementation nationale à vérifier" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Choix Netforce (hors B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [7]", "timeline": "1 à 3 mois" },
+        { "step": "2. Démonstration", "content": "Ministère de l'Intérieur et haut commandement des Forces de police nationale [9]", "timeline": "1 à 3 mois" },
+        { "step": "3. Autorisation d'importation et commande", "content": "Ministères concernés ⚠", "timeline": "3 à 9 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [7]" },
+      { "parameter": "Tarif", "analysis": "Tarif extérieur commun de la CEMAC, moyenne de 18,1 % selon l'OMC ; taux du chapitre 93 ⚠ à confirmer [5]" },
+      { "parameter": "TVA", "analysis": "18 % [6]" },
+      { "parameter": "Autres prélèvements", "analysis": "Taxe communautaire d'intégration et contribution communautaire d'intégration (CEMAC) ; montants à confirmer [10]" },
+      { "parameter": "Code SH", "analysis": "9304 00 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Présidence de la République", "role": "Arbitrage des équipements de sécurité [8]", "access": "Via le ministère de l'Intérieur" },
+      { "stakeholder": "Ministère de l'Intérieur", "role": "Tutelle des Forces de police nationale [9]", "access": "Démonstration, dossier technique" },
+      { "stakeholder": "Haut commandement des Forces de police nationale", "role": "Besoins opérationnels [9]", "access": "Essai en unité" },
+      { "stakeholder": "Ministère de la Défense", "role": "Gendarmerie, Garde républicaine, armées", "access": "Phase 2" },
+      { "stakeholder": "Ambassade de France — coopération de sécurité et de défense", "role": "Appui institutionnel", "access": "Activation recommandée" }
+    ],
+    "procurement": "Achats de l'État par les ministères concernés ; les équipements de sécurité sont souvent remis directement par la présidence [8]. ⚠ Régime des marchés de défense et de sécurité à vérifier dans le code des marchés publics gabonais.",
+    "budgetCycle": "Exercice civil ; loi de finances votée en fin d'année.",
+    "exhibitions": "ShieldAfrica (Abidjan, biennal) ⚠ ; démonstrations directes à Libreville recommandées.",
+    "attention": [
+      { "point": "Données publiques quasi inexistantes", "nature": "Données", "action": "Obtenir les effectifs auprès du ministère ou du distributeur" },
+      { "point": "Image de la police (Afrobarometer) [4]", "nature": "Image", "action": "Doctrine, formation et traçabilité intégrées à l'offre" },
+      { "point": "Achats à décision présidentielle", "nature": "Commercial", "action": "Distributeur bien introduit ; conformité anticorruption" },
+      { "point": "Autorisation d'exportation française", "nature": "Réglementaire", "action": "Responsabilité Netforce [7]" }
+    ],
+    "accelerators": [
+      { "factor": "Dotations récentes de la police (95 véhicules, 148 vélos) [8][11]", "impact": "Priorité présidentielle à l'équipement" },
+      { "factor": "Montée de l'insécurité et grand banditisme [8]", "impact": "Besoin d'outils d'intervention" },
+      { "factor": "Recrutements (805 sous-officiers en 2025) [1]", "impact": "Nouveaux agents à équiper" }
+    ],
+    "scores": {
+      "market": { "score": 1.5, "rationale": "Petit marché, effectifs non publiés [1][2]" },
+      "regulatory": { "score": 3.5, "rationale": "Pas de cadre spécifique ; décision ministérielle" },
+      "commercial": { "score": 2.5, "rationale": "Achats centralisés à la présidence, accès institutionnel nécessaire [8]" },
+      "context": { "score": 3.5, "rationale": "Priorité à l'équipement de la police [8]" },
+      "differentiation": { "score": 4.5, "rationale": "Aucune arme électrique officielle concurrente identifiée" },
+      "solvency": { "score": 2.5, "rationale": "Budget de l'État dépendant du pétrole ; risque de paiement à couvrir" }
+    },
+    "recommendation": "OPPORTUNISTE — via un distributeur introduit",
+    "conclusion": [
+      "Le Gabon est un petit marché aux données publiques très lacunaires : ni la police ni l'administration pénitentiaire ne publient leurs effectifs [1][2].",
+      "La présidence investit visiblement dans l'équipement de la police [8], et aucune arme électrique concurrente n'est identifiée.",
+      "Recommandation : traiter le Gabon de façon opportuniste, avec un distributeur bien introduit, des conditions de paiement sécurisées (acompte, lettre de crédit) et une offre intégrant formation et traçabilité."
+    ],
+    "sources": [
+      { "text": "Gabonreview — « 805 nouveaux policiers sous le drapeau » (novembre 2025)", "url": "https://www.gabonreview.com/805-nouveaux-policiers-sous-le-drapeau-le-gabon-muscle-son-dispositif-securitaire/" },
+      { "text": "IndexMundi (reprise du CIA World Factbook) — Gabon, effectifs militaires et de sécurité (2021)", "url": "https://www.indexmundi.com/gabon/military_and_security_service_personnel_strengths.html" },
+      { "text": "Gabonreview — plus de 2 000 personnes placées sous mandat de dépôt en 2025", "url": "https://www.gabonreview.com/gabon-plus-de-2-000-personnes-placees-sous-mandat-de-depot-en-2025/" },
+      { "text": "Afrobarometer — AD1037 : au Gabon, la police largement perçue comme corrompue (2025)", "url": "https://www.afrobarometer.org/publication/ad1037-au-gabon-la-police-est-largement-percue-comme-corrompue-indigne-de-confiance-et-sujette-aux-abus/" },
+      { "text": "OMC — profil tarifaire du Gabon", "url": "https://www.wto.org/english/res_e/statis_e/daily_update_e/tariff_profiles/GA_F.pdf" },
+      { "text": "PwC Tax Summaries — Gabon, autres taxes (TVA)", "url": "https://taxsummaries.pwc.com/gabon/corporate/other-taxes" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "KOACI — Oligui Nguema dote la police de 95 véhicules (21/11/2026)", "url": "https://www.koaci.com/article/2026/11/21/gabon/societe/gabon-oligui-nguema-dote-la-police-de-95-vehicules-et-larmee-de-30-parachutes-pour-contrer-le-grand-banditisme_202889.html" },
+      { "text": "AllAfrica — le haut commandement des Forces de police nationale en réunion (janvier 2026)", "url": "https://fr.allafrica.com/stories/202601150247.html" },
+      { "text": "CMS — Gabon : ce qu'il faut savoir pour s'implanter et exporter", "url": "https://cms.law/fr/fra/legal-updates/gabon-ce-qu-il-faut-savoir-pour-s-implanter-et-exporter" },
+      { "text": "Gabon Media Time — plus de 100 vélos pour la mobilité de la police", "url": "https://gabonmediatime.com/gabon-plus-de-100-velos-pour-renforcer-la-mobilite-de-la-police-dans-les-quartiers/" }
+    ]
+  },
+  "en": {
+    "country": "Gabon",
+    "territory": "Gabonese Republic",
+    "baseLabel": "Defence Forces (police not published)",
+    "segments": [
+      { "name": "National Police Forces (FPN)", "headcount": null, "qualifier": "", "source": "No total published; 805 NCOs graduated in November 2025 [1]", "accessible": true },
+      { "name": "Defence Forces (army, Republican Guard, gendarmerie)", "headcount": 6500, "qualifier": "≈", "source": "CIA World Factbook, 2021 (via IndexMundi) [2]", "accessible": true },
+      { "name": "Prison administration", "headcount": null, "qualifier": "", "source": "No figure published; over 2,000 remand orders in 2025 [3]", "accessible": true }
+    ],
+    "baseNote": "⚠ Very incomplete public data: the police headcount is not published and the Defence Forces figure dates from 2021 [2]. The projection below heavily underestimates the market and should be updated with the distributor's figures. The gendarmerie is counted within the Defence Forces by the CIA World Factbook.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "National Police Forces (Libreville, Port-Gentil) and gendarmerie", "objective": "Demonstration to the Ministry of the Interior, pilot allocation" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "National extension, Republican Guard, prisons", "objective": "Rollout order" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Armed Forces, oil and mining site security", "objective": "Central African base (CEMAC)" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "No official equipment identified", "price": "Not applicable", "positioning": "Distance weapon" },
+      { "name": "Batons and tear gas", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Proportionate, traceable tool", "detail": "Training and use traceability", "impact": "Answers criticism of police abuses reported by Afrobarometer [4]" },
+      { "argument": "French language", "detail": "Training and documentation in French", "impact": "Simpler deployment" },
+      { "argument": "No consumables", "detail": "No cartridges, no subscription", "impact": "Suited to public budgets" }
+    ],
+    "complementarity": "The IEG provides an intermediate tool between conventional contact means and firearms.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Gabon and used by its security forces.",
+      "classification": "No specific regulation on electric impulse devices was found. Gabon applies the CEMAC Common External Tariff and an 18% VAT [5][6]. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [7]. ⚠ National arms import authorisations to be confirmed with the Ministries of the Interior and Defence.",
+      "qa": [
+        { "question": "Is import into Gabon lawful?", "answer": "YES, for a State order, subject to arms import authorisations ⚠ and the French export authorisation [7]." },
+        { "question": "Can security forces use it?", "answer": "YES, by decision of the Ministry of the Interior (police) or Defence (gendarmerie, army)." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: outside Netforce scope (B2B2G)." }
+      ],
+      "operationalUse": "According to Afrobarometer (2025), the Gabonese police is widely perceived as corrupt, untrustworthy and prone to abuse [4]. An intermediate tool must therefore come with an employment doctrine, training and use traceability.",
+      "keyPoint": "The President is visibly investing in police equipment (95 vehicles handed over in November 2026 [8]). There is no specific framework for electric weapons: access requires a Ministry of the Interior decision, driven by a well-connected distributor.",
+      "access": [
+        { "segment": "National Police Forces", "status": "conditional", "conditions": "Ministry of the Interior decision [9]" },
+        { "segment": "Gendarmerie and Republican Guard", "status": "conditional", "conditions": "Ministry of Defence decision" },
+        { "segment": "Prisons", "status": "evaluate", "conditions": "Ministry of Justice" },
+        { "segment": "Private security (oil and mining sites)", "status": "evaluate", "conditions": "National rules to be checked" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Netforce choice (outside B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [7]", "timeline": "1–3 months" },
+        { "step": "2. Demonstration", "content": "Ministry of the Interior and National Police Forces high command [9]", "timeline": "1–3 months" },
+        { "step": "3. Import authorisation and order", "content": "Relevant ministries ⚠", "timeline": "3–9 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [7]" },
+      { "parameter": "Tariff", "analysis": "CEMAC Common External Tariff, 18.1% average according to the WTO; chapter 93 rate ⚠ to be confirmed [5]" },
+      { "parameter": "VAT", "analysis": "18% [6]" },
+      { "parameter": "Other levies", "analysis": "CEMAC integration tax and integration contribution; amounts to be confirmed [10]" },
+      { "parameter": "HS Code", "analysis": "9304 00 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Presidency of the Republic", "role": "Final say on security equipment [8]", "access": "Through the Ministry of the Interior" },
+      { "stakeholder": "Ministry of the Interior", "role": "Supervises the National Police Forces [9]", "access": "Demonstration, technical dossier" },
+      { "stakeholder": "National Police Forces high command", "role": "Operational needs [9]", "access": "Unit trial" },
+      { "stakeholder": "Ministry of Defence", "role": "Gendarmerie, Republican Guard, Armed Forces", "access": "Phase 2" },
+      { "stakeholder": "French Embassy — security and defence cooperation", "role": "Institutional support", "access": "Activation recommended" }
+    ],
+    "procurement": "State purchases by the relevant ministries; security equipment is often handed over directly by the Presidency [8]. ⚠ Defence and security procurement regime to be checked in the Gabonese procurement code.",
+    "budgetCycle": "Calendar year; finance law voted at year-end.",
+    "exhibitions": "ShieldAfrica (Abidjan, biennial) ⚠; direct demonstrations in Libreville recommended.",
+    "attention": [
+      { "point": "Almost no public data", "nature": "Data", "action": "Obtain headcounts from the Ministry or the distributor" },
+      { "point": "Police image (Afrobarometer) [4]", "nature": "Reputation", "action": "Doctrine, training and traceability built into the offer" },
+      { "point": "Presidential purchasing decisions", "nature": "Commercial", "action": "Well-connected distributor; anti-corruption compliance" },
+      { "point": "French export authorisation", "nature": "Regulatory", "action": "Netforce responsibility [7]" }
+    ],
+    "accelerators": [
+      { "factor": "Recent police allocations (95 vehicles, 148 bicycles) [8][11]", "impact": "Presidential priority on equipment" },
+      { "factor": "Rising insecurity and organised crime [8]", "impact": "Need for intervention tools" },
+      { "factor": "Recruitment (805 NCOs in 2025) [1]", "impact": "New officers to equip" }
+    ],
+    "scores": {
+      "market": { "score": 1.5, "rationale": "Small market, headcounts not published [1][2]" },
+      "regulatory": { "score": 3.5, "rationale": "No specific framework; ministerial decision" },
+      "commercial": { "score": 2.5, "rationale": "Purchases centralised at the Presidency, institutional access required [8]" },
+      "context": { "score": 3.5, "rationale": "Priority on police equipment [8]" },
+      "differentiation": { "score": 4.5, "rationale": "No competing official electric weapon identified" },
+      "solvency": { "score": 2.5, "rationale": "Oil-dependent State budget; payment risk to cover" }
+    },
+    "recommendation": "OPPORTUNISTIC — through a well-connected distributor",
+    "conclusion": [
+      "Gabon is a small market with very incomplete public data: neither the police nor the prison administration publish their headcount [1][2].",
+      "The Presidency is visibly investing in police equipment [8], and no competing electric weapon has been identified.",
+      "Recommendation: treat Gabon opportunistically, with a well-connected distributor, secured payment terms (deposit, letter of credit) and an offer bundling training and traceability."
+    ],
+    "sources": [
+      { "text": "Gabonreview — \"805 new police officers under the flag\" (November 2025)", "url": "https://www.gabonreview.com/805-nouveaux-policiers-sous-le-drapeau-le-gabon-muscle-son-dispositif-securitaire/" },
+      { "text": "IndexMundi (CIA World Factbook) — Gabon military and security personnel strengths (2021)", "url": "https://www.indexmundi.com/gabon/military_and_security_service_personnel_strengths.html" },
+      { "text": "Gabonreview — over 2,000 people remanded in custody in 2025", "url": "https://www.gabonreview.com/gabon-plus-de-2-000-personnes-placees-sous-mandat-de-depot-en-2025/" },
+      { "text": "Afrobarometer — AD1037: in Gabon, police widely seen as corrupt (2025)", "url": "https://www.afrobarometer.org/publication/ad1037-au-gabon-la-police-est-largement-percue-comme-corrompue-indigne-de-confiance-et-sujette-aux-abus/" },
+      { "text": "WTO — Gabon tariff profile", "url": "https://www.wto.org/english/res_e/statis_e/daily_update_e/tariff_profiles/ga_e.pdf" },
+      { "text": "PwC Tax Summaries — Gabon, other taxes (VAT)", "url": "https://taxsummaries.pwc.com/gabon/corporate/other-taxes" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "KOACI — Oligui Nguema provides 95 vehicles to the police (21/11/2026)", "url": "https://www.koaci.com/article/2026/11/21/gabon/societe/gabon-oligui-nguema-dote-la-police-de-95-vehicules-et-larmee-de-30-parachutes-pour-contrer-le-grand-banditisme_202889.html" },
+      { "text": "AllAfrica — National Police Forces high command meeting (January 2026)", "url": "https://fr.allafrica.com/stories/202601150247.html" },
+      { "text": "CMS — Gabon: what you need to know to set up and export", "url": "https://cms.law/en/fra/publication/gabon-ce-qu-il-faut-savoir-pour-s-implanter-et-exporter" },
+      { "text": "Gabon Media Time — over 100 bicycles for police mobility", "url": "https://gabonmediatime.com/gabon-plus-de-100-velos-pour-renforcer-la-mobilite-de-la-police-dans-les-quartiers/" }
+    ]
+  }
+}

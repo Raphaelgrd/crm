@@ -1,0 +1,206 @@
+{
+  "iso": "VN",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Vietnam",
+    "territory": "République socialiste du Vietnam",
+    "baseLabel": "Sécurité publique (effectifs non publiés)",
+    "segments": [
+      { "name": "Police populaire (Công an nhân dân), dont police communale", "headcount": null, "qualifier": "", "source": "Effectif non publié ; au moins 12 agents par unité communale [1]", "accessible": true },
+      { "name": "Administration pénitentiaire (ministère de la Sécurité publique)", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": true },
+      { "name": "Forces de soutien à la sécurité de base (non professionnelles)", "headcount": null, "qualifier": "", "source": "Effectif non publié [2]", "accessible": false },
+      { "name": "Armée populaire du Vietnam", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": false }
+    ],
+    "baseNote": "⚠ Le Vietnam ne publie pas les effectifs de sa police : aucune projection chiffrée n'est possible sans données du distributeur. Seul un plancher de 12 agents par unité communale est connu [1].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Ministère de la Sécurité publique : unités mobiles et d'intervention", "objective": "Démonstration, essai, enregistrement de l'outil" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Polices provinciales (grandes villes)", "objective": "Dotation par décision des directeurs provinciaux [3]" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Police communale, établissements pénitentiaires", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Gants et matraques électriques existants", "presence": "Catégories prévues par la réglementation (outils de soutien) [3]", "price": "⚠ Non public", "positioning": "Outils de soutien standards" },
+      { "name": "Fabrication nationale", "presence": "Industrie de défense et de sécurité en essor (salon 2026) [4]", "price": "Faible", "positioning": "Préférence nationale" }
+    ],
+    "advantages": [
+      { "argument": "Catégorie reconnue", "detail": "Les gants électriques figurent parmi les outils de soutien prévus par la circulaire 75/2024 [3]", "impact": "Pas de vide réglementaire" },
+      { "argument": "Qualité européenne", "detail": "Fabrication française, sécurité électrique maîtrisée", "impact": "Différenciation face aux produits bas de gamme" },
+      { "argument": "Accord de libre-échange UE-Vietnam (EVFTA)", "detail": "Réduction des droits de douane ⚠ (chapitre 93 à vérifier)", "impact": "Prix compétitif" }
+    ],
+    "complementarity": "Le G.I.E s'insère dans la gamme des outils de soutien déjà prévus par la loi, avec un niveau de qualité et de sécurité supérieur.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé au Vietnam et utilisé par la police.",
+      "classification": "La loi n° 42/2024/QH15 sur la gestion et l'utilisation des armes, explosifs et outils de soutien est en vigueur depuis le 1er janvier 2025 [5]. Elle est précisée par le décret 149/2024/ND-CP et la circulaire 75/2024/TT-BCA du ministère de la Sécurité publique, qui cite notamment les matraques électriques et les gants électriques parmi les outils de soutien [3]. Le commerce, l'importation et l'exportation sont réservés à des entités agréées [6]. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [7].",
+      "qa": [
+        { "question": "L'importation au Vietnam est-elle légale ?", "answer": "OUI, par une entité agréée par le ministère de la Sécurité publique [6] et avec l'autorisation d'exportation française [7]." },
+        { "question": "La police peut-elle l'utiliser ?", "answer": "OUI : les gants électriques sont des outils de soutien prévus par la circulaire 75/2024 [3]." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : régime d'autorisation de la loi 42/2024 [5] ; hors périmètre Netforce." }
+      ],
+      "operationalUse": "Les chefs d'unité et les directeurs provinciaux de la police décident de la quantité et du type d'outils de soutien dont leurs unités sont dotées [3]. La police communale a été renforcée en 2025 avec des missions élargies [1].",
+      "keyPoint": "Le Vietnam prévoit explicitement les gants électriques comme outils de soutien de la police [3] : l'accès est réglementairement ouvert, mais l'importation doit passer par une entité agréée par le ministère de la Sécurité publique [6].",
+      "access": [
+        { "segment": "Police (ministère de la Sécurité publique)", "status": "open", "conditions": "Outil de soutien prévu par la circulaire 75/2024 [3]" },
+        { "segment": "Polices provinciales", "status": "conditional", "conditions": "Décision du directeur provincial [3]" },
+        { "segment": "Administration pénitentiaire", "status": "evaluate", "conditions": "Ministère de la Sécurité publique" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Loi 42/2024 [5] ; choix Netforce" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [7]", "timeline": "1 à 3 mois" },
+        { "step": "2. Importateur agréé", "content": "Entité autorisée par le ministère de la Sécurité publique [6]", "timeline": "2 à 4 mois" },
+        { "step": "3. Démonstration et essai", "content": "Unités mobiles, grandes polices provinciales", "timeline": "3 à 6 mois" },
+        { "step": "4. Commande", "content": "Achat du ministère ou des polices provinciales", "timeline": "3 à 9 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [7]" },
+      { "parameter": "Importation", "analysis": "Réservée aux entités agréées par le ministère de la Sécurité publique [6]" },
+      { "parameter": "Droits de douane", "analysis": "Accord de libre-échange UE-Vietnam : réduction progressive ⚠ (traitement du chapitre 93 à vérifier)" },
+      { "parameter": "TVA", "analysis": "⚠ À confirmer (10 % taux standard ; exonérations possibles pour la sécurité)" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministère de la Sécurité publique (Bộ Công an)", "role": "Réglementation des outils de soutien, équipement de la police [3][5]", "access": "Dossier technique, démonstration" },
+      { "stakeholder": "Directeurs provinciaux de la police", "role": "Dotation des unités [3]", "access": "Démonstration locale" },
+      { "stakeholder": "Entité importatrice agréée", "role": "Importation et commerce [6]", "access": "Partenariat obligatoire" },
+      { "stakeholder": "Ministère de la Défense nationale", "role": "Organisateur du salon international de la défense [4]", "access": "Salon" }
+    ],
+    "procurement": "Achats centralisés par le ministère de la Sécurité publique ou décidés par les directeurs provinciaux [3]. L'importation passe obligatoirement par une entité agréée [6]. ⚠ Procédures d'achat de sécurité non publiques.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "Vietnam International Defence Expo (Hanoï, aéroport de Gia Lam) : 3e édition du 10 au 13 décembre 2026, 189 exposants de 36 pays, avec un volet technologies de sécurité publique [4].",
+    "attention": [
+      { "point": "Effectifs non publiés", "nature": "Données", "action": "Obtenir une estimation auprès du distributeur" },
+      { "point": "Importateur agréé obligatoire", "nature": "Réglementaire", "action": "Choisir un partenaire déjà agréé [6]" },
+      { "point": "Concurrence de produits bas de gamme", "nature": "Commercial", "action": "Mettre en avant la sécurité électrique et la qualité" },
+      { "point": "Contexte des droits humains", "nature": "Réputation", "action": "Vérifier l'autorisation d'exportation au titre du règlement 2019/125 [7]" }
+    ],
+    "accelerators": [
+      { "factor": "Gants électriques expressément prévus par la réglementation [3]", "impact": "Pas de réforme nécessaire" },
+      { "factor": "Salon international de la défense de décembre 2026 [4]", "impact": "Rencontre immédiate des décideurs" },
+      { "factor": "Renforcement de la police communale [1]", "impact": "Nouveaux besoins d'équipement" }
+    ],
+    "scores": {
+      "market": { "score": 3.0, "rationale": "Pays de plus de 100 millions d'habitants, effectifs non publiés [1]" },
+      "regulatory": { "score": 4.0, "rationale": "Gants électriques prévus par la circulaire 75/2024 [3]" },
+      "commercial": { "score": 2.5, "rationale": "Importateur agréé obligatoire, achats opaques [6]" },
+      "context": { "score": 3.5, "rationale": "Réforme de la police communale, salon 2026 [1][4]" },
+      "differentiation": { "score": 3.0, "rationale": "Catégorie déjà connue, concurrence prix" },
+      "solvency": { "score": 3.0, "rationale": "Budgets en croissance, sensibilité au prix" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — importateur agréé",
+    "conclusion": [
+      "Le Vietnam prévoit déjà les gants électriques parmi les outils de soutien de la police [3] : le cadre réglementaire est favorable.",
+      "Les effectifs ne sont pas publiés et l'importation passe obligatoirement par une entité agréée par le ministère de la Sécurité publique [6].",
+      "Recommandation : identifier un importateur agréé, profiter du salon international de la défense de décembre 2026 [4] et cibler d'abord les unités mobiles et les grandes polices provinciales."
+    ],
+    "sources": [
+      { "text": "VietnamNet — les policiers communaux prennent en charge davantage de procédures (au moins 12 agents par commune)", "url": "https://vietnamnet.vn/en/commune-level-public-security-officers-to-handle-more-administrative-procedures-2376209.html" },
+      { "text": "Viet Nam News — le Premier ministre salue la force de soutien à la sécurité de base", "url": "https://vietnamnews.vn/politics-laws/1729444/pm-praises-grassroots-level-security-and-order-protection-force-for-strong-performance.html" },
+      { "text": "Circulaire 75/2024/TT-BCA précisant la loi sur les armes, explosifs et outils de soutien (Thư viện Pháp luật)", "url": "https://thuvienphapluat.vn/van-ban/EN/Bo-may-hanh-chinh/Circular-75-2024-TT-BCA-elaborating-the-Law-Management-and-Use-of-Weapons-Explosive-Materials/640894/tieng-anh.aspx" },
+      { "text": "VietnamPlus — le salon de la défense 2026 réunit 189 exposants de 36 pays", "url": "https://en.vietnamplus.vn/vietnam-defence-expo-2026-draws-189-exhibitors-from-36-countries-post354006.vnp" },
+      { "text": "Loi 42/2024/QH15 sur la gestion et l'utilisation des armes, explosifs et outils de soutien (Thư viện Pháp luật)", "url": "https://thuvienphapluat.vn/van-ban/EN/Bo-may-hanh-chinh/Law-42-2024-QH15-management-and-use-of-weapons-explosive-materials-and-support-instruments/619663/tieng-anh.aspx" },
+      { "text": "Thư viện Pháp luật — conditions de commerce, d'importation et d'exportation des armes", "url": "https://thuvienphapluat.vn/news/headlines/77031/vietnam-s-regulations-on-conditions-for-trading-importing-and-exporting-weapons" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" }
+    ]
+  },
+  "en": {
+    "country": "Vietnam",
+    "territory": "Socialist Republic of Vietnam",
+    "baseLabel": "Public security (headcounts not published)",
+    "segments": [
+      { "name": "People's Public Security (Công an nhân dân), incl. commune police", "headcount": null, "qualifier": "", "source": "Headcount not published; at least 12 officers per commune unit [1]", "accessible": true },
+      { "name": "Prison administration (Ministry of Public Security)", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": true },
+      { "name": "Grassroots security support forces (non-professional)", "headcount": null, "qualifier": "", "source": "Headcount not published [2]", "accessible": false },
+      { "name": "Vietnam People's Army", "headcount": null, "qualifier": "", "source": "Not included", "accessible": false }
+    ],
+    "baseNote": "⚠ Vietnam does not publish police headcounts: no numeric projection is possible without distributor data. Only a floor of 12 officers per commune unit is known [1].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Ministry of Public Security: mobile and intervention units", "objective": "Demonstration, trial, tool registration" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Provincial police (major cities)", "objective": "Allocation by provincial directors' decision [3]" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Commune police, prisons", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Existing electric gloves and batons", "presence": "Categories provided for by regulation (support tools) [3]", "price": "⚠ Not public", "positioning": "Standard support tools" },
+      { "name": "Domestic manufacturing", "presence": "Growing defence and security industry (2026 expo) [4]", "price": "Low", "positioning": "National preference" }
+    ],
+    "advantages": [
+      { "argument": "Recognised category", "detail": "Electric gloves are listed among support tools in Circular 75/2024 [3]", "impact": "No regulatory gap" },
+      { "argument": "European quality", "detail": "Made in France, controlled electrical safety", "impact": "Differentiation from low-end products" },
+      { "argument": "EU-Vietnam Free Trade Agreement (EVFTA)", "detail": "Reduced import duties ⚠ (chapter 93 to check)", "impact": "Competitive price" }
+    ],
+    "complementarity": "The IEG fits within the range of support tools already provided for by law, with superior quality and safety.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Vietnam and used by the police.",
+      "classification": "Law No. 42/2024/QH15 on management and use of weapons, explosives and support tools has been in force since 1 January 2025 [5]. It is detailed by Decree 149/2024/ND-CP and Ministry of Public Security Circular 75/2024/TT-BCA, which lists electric batons and electric gloves among support tools [3]. Trade, import and export are reserved to licensed entities [6]. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [7].",
+      "qa": [
+        { "question": "Is import into Vietnam lawful?", "answer": "YES, through an entity licensed by the Ministry of Public Security [6] and with the French export authorisation [7]." },
+        { "question": "Can the police use it?", "answer": "YES: electric gloves are support tools provided for by Circular 75/2024 [3]." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: Law 42/2024 authorisation regime [5]; outside Netforce scope." }
+      ],
+      "operationalUse": "Unit heads and provincial police directors decide the quantity and type of support tools their units receive [3]. Commune police were strengthened in 2025 with wider duties [1].",
+      "keyPoint": "Vietnam explicitly lists electric gloves as police support tools [3]: access is open in regulatory terms, but import must go through an entity licensed by the Ministry of Public Security [6].",
+      "access": [
+        { "segment": "Police (Ministry of Public Security)", "status": "open", "conditions": "Support tool under Circular 75/2024 [3]" },
+        { "segment": "Provincial police", "status": "conditional", "conditions": "Provincial director's decision [3]" },
+        { "segment": "Prison administration", "status": "evaluate", "conditions": "Ministry of Public Security" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Law 42/2024 [5]; Netforce choice" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [7]", "timeline": "1–3 months" },
+        { "step": "2. Licensed importer", "content": "Entity authorised by the Ministry of Public Security [6]", "timeline": "2–4 months" },
+        { "step": "3. Demonstration and trial", "content": "Mobile units, major provincial police", "timeline": "3–6 months" },
+        { "step": "4. Order", "content": "Ministry or provincial police purchase", "timeline": "3–9 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [7]" },
+      { "parameter": "Import", "analysis": "Reserved to entities licensed by the Ministry of Public Security [6]" },
+      { "parameter": "Import Duty", "analysis": "EU-Vietnam FTA: progressive reduction ⚠ (chapter 93 treatment to check)" },
+      { "parameter": "VAT", "analysis": "⚠ To confirm (10% standard rate; possible security exemptions)" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministry of Public Security (Bộ Công an)", "role": "Support tool regulation, police equipment [3][5]", "access": "Technical dossier, demonstration" },
+      { "stakeholder": "Provincial police directors", "role": "Unit allocation [3]", "access": "Local demonstration" },
+      { "stakeholder": "Licensed importing entity", "role": "Import and trade [6]", "access": "Mandatory partnership" },
+      { "stakeholder": "Ministry of National Defence", "role": "International defence expo organiser [4]", "access": "Exhibition" }
+    ],
+    "procurement": "Centralised purchasing by the Ministry of Public Security or decided by provincial directors [3]. Import must go through a licensed entity [6]. ⚠ Security procurement procedures not public.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "Vietnam International Defence Expo (Hanoi, Gia Lam Airport): 3rd edition 10–13 December 2026, 189 exhibitors from 36 countries, including public security technology [4].",
+    "attention": [
+      { "point": "Headcounts not published", "nature": "Data", "action": "Get an estimate from the distributor" },
+      { "point": "Licensed importer required", "nature": "Regulatory", "action": "Choose an already licensed partner [6]" },
+      { "point": "Low-end product competition", "nature": "Commercial", "action": "Emphasise electrical safety and quality" },
+      { "point": "Human rights context", "nature": "Reputation", "action": "Check export authorisation under Regulation 2019/125 [7]" }
+    ],
+    "accelerators": [
+      { "factor": "Electric gloves explicitly provided for by regulation [3]", "impact": "No reform needed" },
+      { "factor": "International defence expo, December 2026 [4]", "impact": "Immediate access to decision makers" },
+      { "factor": "Strengthened commune police [1]", "impact": "New equipment needs" }
+    ],
+    "scores": {
+      "market": { "score": 3.0, "rationale": "Country of over 100 million people, headcounts not published [1]" },
+      "regulatory": { "score": 4.0, "rationale": "Electric gloves provided for by Circular 75/2024 [3]" },
+      "commercial": { "score": 2.5, "rationale": "Licensed importer required, opaque purchasing [6]" },
+      "context": { "score": 3.5, "rationale": "Commune police reform, 2026 expo [1][4]" },
+      "differentiation": { "score": 3.0, "rationale": "Category already known, price competition" },
+      "solvency": { "score": 3.0, "rationale": "Growing budgets, price sensitivity" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — licensed importer",
+    "conclusion": [
+      "Vietnam already lists electric gloves among police support tools [3]: the regulatory framework is favourable.",
+      "Headcounts are not published and import must go through an entity licensed by the Ministry of Public Security [6].",
+      "Recommendation: identify a licensed importer, use the December 2026 international defence expo [4], and target mobile units and major provincial police first."
+    ],
+    "sources": [
+      { "text": "VietnamNet — commune-level public security officers to handle more procedures (at least 12 officers per commune)", "url": "https://vietnamnet.vn/en/commune-level-public-security-officers-to-handle-more-administrative-procedures-2376209.html" },
+      { "text": "Viet Nam News — PM praises grassroots security and order protection force", "url": "https://vietnamnews.vn/politics-laws/1729444/pm-praises-grassroots-level-security-and-order-protection-force-for-strong-performance.html" },
+      { "text": "Circular 75/2024/TT-BCA elaborating the Law on weapons, explosives and support tools (Thư viện Pháp luật)", "url": "https://thuvienphapluat.vn/van-ban/EN/Bo-may-hanh-chinh/Circular-75-2024-TT-BCA-elaborating-the-Law-Management-and-Use-of-Weapons-Explosive-Materials/640894/tieng-anh.aspx" },
+      { "text": "VietnamPlus — Vietnam Defence Expo 2026 draws 189 exhibitors from 36 countries", "url": "https://en.vietnamplus.vn/vietnam-defence-expo-2026-draws-189-exhibitors-from-36-countries-post354006.vnp" },
+      { "text": "Law 42/2024/QH15 on management and use of weapons, explosives and support tools (Thư viện Pháp luật)", "url": "https://thuvienphapluat.vn/van-ban/EN/Bo-may-hanh-chinh/Law-42-2024-QH15-management-and-use-of-weapons-explosive-materials-and-support-instruments/619663/tieng-anh.aspx" },
+      { "text": "Thư viện Pháp luật — conditions for trading, importing and exporting weapons", "url": "https://thuvienphapluat.vn/news/headlines/77031/vietnam-s-regulations-on-conditions-for-trading-importing-and-exporting-weapons" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" }
+    ]
+  }
+}

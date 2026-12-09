@@ -1,0 +1,212 @@
+{
+  "iso": "SA",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Arabie saoudite",
+    "territory": "Royaume d'Arabie saoudite",
+    "baseLabel": "Forces armées seules (effectifs du ministère de l'Intérieur non publiés)",
+    "segments": [
+      { "name": "Sécurité publique (ministère de l'Intérieur)", "headcount": null, "qualifier": "", "source": "Effectif non publié ; 1 206 promotions en août 2026 [1]. ⚠ Le chiffre de 252 000 de la version précédente n'a pas pu être vérifié", "accessible": true },
+      { "name": "Direction générale des prisons (ministère de l'Intérieur)", "headcount": null, "qualifier": "", "source": "Effectif non publié ; 48 660 détenus selon le World Prison Brief [2]", "accessible": true },
+      { "name": "Garde nationale (SANG)", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": true },
+      { "name": "Forces armées", "headcount": 257000, "qualifier": "", "source": "IISS, Military Balance 2025, cité par Business Insider [3]", "accessible": false }
+    ],
+    "baseNote": "⚠ L'Arabie saoudite ne publie pas les effectifs de sa police. La version précédente de cette analyse retenait 252 000 policiers et 480 000 militaires (« CIA World Factbook ») : ces chiffres n'ont pas pu être vérifiés, et l'IISS compte 257 000 militaires actifs [3]. Le total ne compte donc que les forces armées, non accessibles : aucun segment accessible n'est chiffré et le scénario réaliste reste à établir avec le distributeur.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Sécurité publique (ministère de l'Intérieur), Direction des prisons", "objective": "Licence, démonstration, commande pilote" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Déploiement national du ministère de l'Intérieur, Garde nationale", "objective": "Extension régionale" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Sécurité des grands événements (Expo 2030, Coupe du monde 2034)", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Dotation des forces saoudiennes non confirmée par une source officielle", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Matraques et aérosols", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Milieu pénitentiaire", "detail": "48 660 détenus [2] : contrôle au contact sans arme à distance", "impact": "Usage adapté" },
+      { "argument": "Partenariat industriel", "detail": "Le régime GAMI favorise les acteurs implantés localement [4]", "impact": "Levier de localisation" }
+    ],
+    "complementarity": "Le G.I.E est un outil individuel de contact, complémentaire des moyens à distance, adapté au milieu pénitentiaire et au contrôle des foules.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé en Arabie saoudite et utilisé par les forces de sécurité.",
+      "classification": "La liste des marchandises interdites de la ZATCA (douanes) inclut « tous les types d'appareils à électrochocs » [5] : l'importation n'est possible que par une entité autorisée. La GAMI (General Authority for Military Industries) délivre les licences qui permettent de vendre, louer ou commercialiser des équipements militaires aux entités de défense et de sécurité du Royaume [4][6]. ⚠ Le rattachement exact du G.I.E à ce régime est à confirmer. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [7] : la version précédente citait à tort le règlement « double usage » (UE) 2021/821.",
+      "qa": [
+        { "question": "L'importation en Arabie saoudite est-elle légale ?", "answer": "OUI pour les entités de sécurité, via un titulaire de licence GAMI [4][6] ; interdite pour les particuliers [5]." },
+        { "question": "Le ministère de l'Intérieur peut-il l'utiliser ?", "answer": "OUI, sur décision du ministère. ⚠ L'existence d'un « précédent TASER » n'a pas pu être confirmée par une source officielle." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : appareils à électrochocs interdits à l'importation pour les particuliers [5]." }
+      ],
+      "operationalUse": "Le ministère de l'Intérieur forme et promeut régulièrement ses personnels (1 206 promotions à la Sécurité publique en août 2026 [1]). L'emploi d'un nouvel outil passe par une validation du ministère et un programme de formation.",
+      "keyPoint": "L'accès passe par un partenaire titulaire d'une licence GAMI [4][6] et une décision du ministère de l'Intérieur. Le World Defense Show, organisé par la GAMI, est le point de rencontre des décideurs [8].",
+      "access": [
+        { "segment": "Sécurité publique", "status": "conditional", "conditions": "Partenaire licencié GAMI, décision du ministère [4]" },
+        { "segment": "Direction des prisons", "status": "conditional", "conditions": "Partenaire licencié GAMI, décision du ministère" },
+        { "segment": "Garde nationale", "status": "evaluate", "conditions": "Budget propre de la Garde nationale" },
+        { "segment": "Forces armées", "status": "evaluate", "conditions": "Ministère de la Défense, GAMI" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Importation interdite [5]" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [7]", "timeline": "1 à 3 mois" },
+        { "step": "2. Partenaire licencié GAMI", "content": "Licence de commerce d'équipements militaires [4][6]", "timeline": "2 à 6 mois" },
+        { "step": "3. Démonstration et essai", "content": "Ministère de l'Intérieur, World Defense Show [8]", "timeline": "3 à 6 mois" },
+        { "step": "4. Commande", "content": "Achat du ministère via le partenaire", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [7] (et non le règlement double usage 2021/821)" },
+      { "parameter": "Importation", "analysis": "Appareils à électrochocs interdits pour les particuliers [5] ; importation via une entité autorisée (licence GAMI) [4]" },
+      { "parameter": "Droits de douane", "analysis": "⚠ 5 % (tarif extérieur commun du CCG, à confirmer pour le chapitre 93)" },
+      { "parameter": "TVA", "analysis": "⚠ 15 % (à confirmer ; exonérations possibles pour les achats de sécurité)" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministère de l'Intérieur — Sécurité publique", "role": "Équipement de la police [1]", "access": "Démonstration, dossier technique" },
+      { "stakeholder": "GAMI — General Authority for Military Industries", "role": "Licences, organisation du World Defense Show [4][8]", "access": "Dossier de licence, salon" },
+      { "stakeholder": "Direction générale des prisons", "role": "Équipement pénitentiaire [2]", "access": "Démonstration" },
+      { "stakeholder": "Garde nationale (SANG)", "role": "Budget et achats propres", "access": "Canal parallèle" }
+    ],
+    "procurement": "Achats des entités de sécurité auprès de fournisseurs titulaires d'une licence GAMI [4][6]. La localisation industrielle est un critère important. ⚠ Procédures détaillées à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil ; budget annoncé en décembre.",
+    "exhibitions": "World Defense Show (Riyad, biennal, organisé par la GAMI ; 3e édition du 8 au 12 février 2026, 1 486 exposants de 89 pays) [8] ; prochaine édition attendue en 2028.",
+    "attention": [
+      { "point": "Effectifs non publiés", "nature": "Données", "action": "Obtenir une estimation auprès du distributeur ; ne pas réutiliser 252 000 / 480 000 sans source" },
+      { "point": "Partenaire licencié GAMI obligatoire", "nature": "Réglementaire", "action": "Choisir un distributeur déjà licencié [4]" },
+      { "point": "Interdiction des appareils à électrochocs pour les particuliers", "nature": "Douane", "action": "Importation exclusivement institutionnelle [5]" },
+      { "point": "Mentions de la version précédente", "nature": "Qualité", "action": "Retirer les mentions caméra, Bluetooth et TRL9 non confirmées par la fiche produit" },
+      { "point": "Droits humains", "nature": "Réputation", "action": "Vérifier l'autorisation d'exportation au titre du règlement 2019/125 [7]" }
+    ],
+    "accelerators": [
+      { "factor": "World Defense Show organisé par la GAMI [8]", "impact": "Accès direct aux décideurs" },
+      { "factor": "Expo 2030 Riyad et Coupe du monde 2034", "impact": "Besoins de sécurité des grands événements" },
+      { "factor": "Politique de localisation industrielle [6]", "impact": "Levier pour un partenariat local" }
+    ],
+    "scores": {
+      "market": { "score": 3.5, "rationale": "Grand pays, effectifs non publiés ; 48 660 détenus [2]" },
+      "regulatory": { "score": 3.0, "rationale": "Licence GAMI nécessaire, interdiction pour les particuliers [4][5]" },
+      "commercial": { "score": 3.0, "rationale": "Partenaire licencié obligatoire, World Defense Show [8]" },
+      "context": { "score": 4.5, "rationale": "Expo 2030, Coupe du monde 2034, modernisation" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant ; concurrence TASER non confirmée" },
+      "solvency": { "score": 5.0, "rationale": "État très solvable" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — partenaire licencié GAMI",
+    "conclusion": [
+      "L'Arabie saoudite est un marché très solvable avec de grands événements à venir (Expo 2030, Coupe du monde 2034), mais les effectifs de police ne sont pas publiés : les chiffres de la version précédente (754 000) ne sont pas vérifiables.",
+      "L'importation d'appareils à électrochocs est interdite aux particuliers [5] et passe pour les institutions par un partenaire titulaire d'une licence GAMI [4][6].",
+      "Recommandation : choisir un distributeur licencié GAMI, préparer le World Defense Show 2028 [8], et corriger la référence réglementaire (règlement 2019/125 et non 2021/821) [7]."
+    ],
+    "sources": [
+      { "text": "Ajel News — 1 206 personnels de la Sécurité publique promus (août 2026)", "url": "https://english.ajel.sa/saudi-arabia/cjdtbyht7" },
+      { "text": "World Prison Brief — Arabie saoudite", "url": "https://www.prisonstudies.org/country/saudi-arabia" },
+      { "text": "Business Insider via AOL — les 25 plus grandes armées (IISS, Military Balance 2025)", "url": "https://www.aol.com/articles/25-largest-militaries-world-ranked-132301908.html" },
+      { "text": "GAMI — guide de l'investisseur (licences de commerce)", "url": "https://www.gami.gov.sa/sites/default/files/2024-07/Investors_Guide.pdf" },
+      { "text": "ZATCA — marchandises interdites (appareils à électrochocs)", "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs_individual/Prohibited-goods.aspx" },
+      { "text": "GAMI — règlement des licences (v0.3)", "url": "https://www.gami.gov.sa/sites/default/files/2023-03/GAMI_Licensing_Regulations_v0.3%20English_0.pdf" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Wikipedia — World Defense Show (édition 2026)", "url": "https://en.wikipedia.org/wiki/World_Defense_Show" }
+    ]
+  },
+  "en": {
+    "country": "Saudi Arabia",
+    "territory": "Kingdom of Saudi Arabia (KSA)",
+    "baseLabel": "Armed forces only (Ministry of Interior headcounts not published)",
+    "segments": [
+      { "name": "Public Security (Ministry of Interior)", "headcount": null, "qualifier": "", "source": "Headcount not published; 1,206 promotions in August 2026 [1]. ⚠ The 252,000 figure in the previous version could not be verified", "accessible": true },
+      { "name": "General Directorate of Prisons (Ministry of Interior)", "headcount": null, "qualifier": "", "source": "Headcount not published; 48,660 inmates per World Prison Brief [2]", "accessible": true },
+      { "name": "National Guard (SANG)", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": true },
+      { "name": "Armed forces", "headcount": 257000, "qualifier": "", "source": "IISS Military Balance 2025, cited by Business Insider [3]", "accessible": false }
+    ],
+    "baseNote": "⚠ Saudi Arabia does not publish police headcounts. The previous version of this analysis used 252,000 police and 480,000 military (\"CIA World Factbook\"): these figures could not be verified, and IISS counts 257,000 active military [3]. The total therefore counts only the armed forces, which are not accessible: no accessible segment has a figure, and a realistic scenario is to be established with the distributor.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Public Security (MOI), Directorate of Prisons", "objective": "Licence, demonstration, pilot order" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "National MOI rollout, National Guard", "objective": "Regional extension" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Major event security (Expo 2030, 2034 World Cup)", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Use by Saudi forces not confirmed by an official source", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Batons and sprays", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Custodial settings", "detail": "48,660 inmates [2]: hands-on control without a distance weapon", "impact": "Suited use" },
+      { "argument": "Industrial partnership", "detail": "The GAMI regime favours locally established players [4]", "impact": "Localisation lever" }
+    ],
+    "complementarity": "The IEG is an individual contact tool, complementary to distance means, suited to custodial settings and crowd control.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Saudi Arabia and used by security forces.",
+      "classification": "ZATCA's (customs) prohibited goods list includes \"all types of electric shocks\" [5]: import is only possible through an authorised entity. GAMI (General Authority for Military Industries) issues licences to sell, rent or market military equipment to the Kingdom's defence and security entities [4][6]. ⚠ The IEG's exact place in this regime is to be confirmed. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [7]: the previous version wrongly cited the dual-use Regulation (EU) 2021/821.",
+      "qa": [
+        { "question": "Is import into Saudi Arabia lawful?", "answer": "YES for security entities, through a GAMI licence holder [4][6]; prohibited for private persons [5]." },
+        { "question": "Can the Ministry of Interior use it?", "answer": "YES, by ministry decision. ⚠ The \"TASER precedent\" could not be confirmed by an official source." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: electric shock devices are prohibited imports for private persons [5]." }
+      ],
+      "operationalUse": "The Ministry of Interior regularly trains and promotes its personnel (1,206 Public Security promotions in August 2026 [1]). Any new tool requires ministry validation and a training programme.",
+      "keyPoint": "Access goes through a GAMI-licensed partner [4][6] and a Ministry of Interior decision. The World Defense Show, organised by GAMI, is where decision makers meet [8].",
+      "access": [
+        { "segment": "Public Security", "status": "conditional", "conditions": "GAMI-licensed partner, ministry decision [4]" },
+        { "segment": "Directorate of Prisons", "status": "conditional", "conditions": "GAMI-licensed partner, ministry decision" },
+        { "segment": "National Guard", "status": "evaluate", "conditions": "SANG's own budget" },
+        { "segment": "Armed forces", "status": "evaluate", "conditions": "Ministry of Defense, GAMI" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Import prohibited [5]" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [7]", "timeline": "1–3 months" },
+        { "step": "2. GAMI-licensed partner", "content": "Military equipment trading licence [4][6]", "timeline": "2–6 months" },
+        { "step": "3. Demonstration and trial", "content": "Ministry of Interior, World Defense Show [8]", "timeline": "3–6 months" },
+        { "step": "4. Order", "content": "Ministry purchase via the partner", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [7] (not dual-use Regulation 2021/821)" },
+      { "parameter": "Import", "analysis": "Electric shock devices prohibited for private persons [5]; import via an authorised entity (GAMI licence) [4]" },
+      { "parameter": "Import Duty", "analysis": "⚠ 5% (GCC common external tariff, to confirm for chapter 93)" },
+      { "parameter": "VAT", "analysis": "⚠ 15% (to confirm; possible exemptions for security purchases)" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministry of Interior — Public Security", "role": "Police equipment [1]", "access": "Demonstration, technical dossier" },
+      { "stakeholder": "GAMI — General Authority for Military Industries", "role": "Licences, World Defense Show organiser [4][8]", "access": "Licence file, exhibition" },
+      { "stakeholder": "General Directorate of Prisons", "role": "Correctional equipment [2]", "access": "Demonstration" },
+      { "stakeholder": "National Guard (SANG)", "role": "Own budget and purchasing", "access": "Parallel channel" }
+    ],
+    "procurement": "Security entities buy from GAMI-licensed suppliers [4][6]. Industrial localisation is an important criterion. ⚠ Detailed procedures to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year; budget announced in December.",
+    "exhibitions": "World Defense Show (Riyadh, biennial, organised by GAMI; 3rd edition 8–12 February 2026, 1,486 exhibitors from 89 countries) [8]; next edition expected in 2028.",
+    "attention": [
+      { "point": "Headcounts not published", "nature": "Data", "action": "Get an estimate from the distributor; do not reuse 252,000 / 480,000 without a source" },
+      { "point": "GAMI-licensed partner required", "nature": "Regulatory", "action": "Choose an already licensed distributor [4]" },
+      { "point": "Electric shock devices prohibited for private persons", "nature": "Customs", "action": "Institutional import only [5]" },
+      { "point": "Claims in the previous version", "nature": "Quality", "action": "Remove camera, Bluetooth and TRL9 claims not confirmed by the product sheet" },
+      { "point": "Human rights", "nature": "Reputation", "action": "Check export authorisation under Regulation 2019/125 [7]" }
+    ],
+    "accelerators": [
+      { "factor": "World Defense Show organised by GAMI [8]", "impact": "Direct access to decision makers" },
+      { "factor": "Expo 2030 Riyadh and 2034 World Cup", "impact": "Major event security needs" },
+      { "factor": "Industrial localisation policy [6]", "impact": "Lever for a local partnership" }
+    ],
+    "scores": {
+      "market": { "score": 3.5, "rationale": "Large country, headcounts not published; 48,660 inmates [2]" },
+      "regulatory": { "score": 3.0, "rationale": "GAMI licence needed, prohibited for private persons [4][5]" },
+      "commercial": { "score": 3.0, "rationale": "Licensed partner required, World Defense Show [8]" },
+      "context": { "score": 4.5, "rationale": "Expo 2030, 2034 World Cup, modernisation" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove; TASER competition not confirmed" },
+      "solvency": { "score": 5.0, "rationale": "Highly solvent State" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — GAMI-licensed partner",
+    "conclusion": [
+      "Saudi Arabia is a highly solvent market with major events ahead (Expo 2030, 2034 World Cup), but police headcounts are not published: the previous version's figures (754,000) cannot be verified.",
+      "Electric shock devices are prohibited imports for private persons [5]; institutions buy through a GAMI-licensed partner [4][6].",
+      "Recommendation: choose a GAMI-licensed distributor, prepare for World Defense Show 2028 [8], and correct the regulatory reference (Regulation 2019/125, not 2021/821) [7]."
+    ],
+    "sources": [
+      { "text": "Ajel News — 1,206 Public Security personnel promoted (August 2026)", "url": "https://english.ajel.sa/saudi-arabia/cjdtbyht7" },
+      { "text": "World Prison Brief — Saudi Arabia", "url": "https://www.prisonstudies.org/country/saudi-arabia" },
+      { "text": "Business Insider via AOL — the 25 largest militaries (IISS Military Balance 2025)", "url": "https://www.aol.com/articles/25-largest-militaries-world-ranked-132301908.html" },
+      { "text": "GAMI — Investors Guide (trading licences)", "url": "https://www.gami.gov.sa/sites/default/files/2024-07/Investors_Guide.pdf" },
+      { "text": "ZATCA — prohibited goods (electric shock devices)", "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs_individual/Prohibited-goods.aspx" },
+      { "text": "GAMI — Licensing Regulations (v0.3)", "url": "https://www.gami.gov.sa/sites/default/files/2023-03/GAMI_Licensing_Regulations_v0.3%20English_0.pdf" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Wikipedia — World Defense Show (2026 edition)", "url": "https://en.wikipedia.org/wiki/World_Defense_Show" }
+    ]
+  }
+}

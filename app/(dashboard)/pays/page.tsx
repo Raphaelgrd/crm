@@ -15,6 +15,7 @@ import {
   type DossierOption,
   type DataField,
   computeProposal,
+  countryIso,
   countryName,
   fmtEuro,
   fmtNumber,
@@ -24,6 +25,8 @@ import {
   type MarketCountry,
   type ProposalSettings,
 } from "@/lib/distributorProposal";
+import { PRIORITY_ISO } from "@/lib/analysis360";
+import { Analysis360List } from "@/components/pays/Analysis360List";
 
 // Pays & distributeurs : quand un distributeur se présente pour un pays, on lui envoie le dossier du pays
 // (vision Netforce, marché, proposition commerciale sur 3 ans 10 / 30 / 60, accompagnement, étapes).
@@ -950,6 +953,20 @@ export default function CountriesPage() {
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   Ouvrir le dossier
                 </button>
+                {(() => {
+                  const iso = countryIso(selected);
+                  return iso && PRIORITY_ISO.includes(iso) ? (
+                    <a
+                      href={`/analyse-360?pays=${iso}&lang=${lang}`}
+                      target="_blank"
+                      rel="noopener"
+                      className="border-border text-foreground hover:bg-muted inline-flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold"
+                    >
+                      <Globe2 className="h-4 w-4" aria-hidden="true" />
+                      Analyse 360° ({lang.toUpperCase()})
+                    </a>
+                  ) : null;
+                })()}
                 <button
                   type="button"
                   disabled={!ready || !recipient.trim() || busy === "send"}
@@ -968,6 +985,8 @@ export default function CountriesPage() {
           </aside>
         </div>
       )}
+
+      {data && <Analysis360List />}
 
       {data && (data.updates?.length ?? 0) > 0 && lastUpdate && (
         <section className="border-border bg-card overflow-hidden rounded-2xl border shadow-(--shadow-card)" aria-label="Évolution des données">

@@ -1,0 +1,208 @@
+{
+  "iso": "AE",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Émirats arabes unis (Dubaï)",
+    "territory": "Émirats arabes unis — focus Dubaï",
+    "baseLabel": "Police de Dubaï (autres polices non publiées)",
+    "segments": [
+      { "name": "Police de Dubaï (Dubai Police GHQ)", "headcount": 32000, "qualifier": ">", "source": "Site officiel de la police de Dubaï : plus de 32 000 personnels [1]", "accessible": true },
+      { "name": "Police d'Abou Dabi", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": true },
+      { "name": "Ministère de l'Intérieur (polices des autres émirats, établissements pénitentiaires)", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": true },
+      { "name": "Forces armées / Garde nationale", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": false }
+    ],
+    "baseNote": "⚠ Seule la police de Dubaï annonce un effectif (plus de 32 000, non daté) [1]. Les autres polices des Émirats et les établissements pénitentiaires ne publient pas leurs effectifs : la projection ne couvre que Dubaï.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Police de Dubaï : unités d'intervention, sécurité des grands événements", "objective": "Démonstration, essai, présentation à Intersec" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Police d'Abou Dabi, établissements pénitentiaires de Dubaï", "objective": "Extension, présentation à ISNR" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Ministère de l'Intérieur (émirats du Nord)", "objective": "Couverture fédérale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Dotation non confirmée publiquement", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Technologies de sécurité de pointe (IA, drones)", "presence": "Priorité de la police de Dubaï (sécurité aéroportuaire par IA) [2]", "price": "Élevé", "positioning": "Innovation" }
+    ],
+    "advantages": [
+      { "argument": "Innovation", "detail": "Premier gant électrique non létal : correspond à la culture d'innovation de la police de Dubaï [2]", "impact": "Attrait de la nouveauté" },
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Fabrication française", "detail": "Qualité européenne, traçabilité", "impact": "Crédibilité" }
+    ],
+    "complementarity": "Le G.I.E s'ajoute aux technologies de surveillance et d'intervention de la police de Dubaï comme outil individuel de contrôle au contact.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé aux Émirats et utilisé par les polices.",
+      "classification": "Le décret-loi fédéral n° 17 de 2019 sur les armes, munitions, explosifs, matériels militaires et substances dangereuses soumet à licence l'importation, le commerce et la détention ; ses modalités sont fixées par la décision ministérielle 389/2023 [3][4]. Les armes et munitions de toute nature relèvent du ministère de l'Intérieur et demandent une autorisation préalable à l'importation [5]. ⚠ Le classement exact d'un dispositif électrique de contact est à confirmer. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [6].",
+      "qa": [
+        { "question": "L'importation aux Émirats est-elle légale ?", "answer": "OUI, avec l'autorisation préalable du ministère de l'Intérieur [3][5] et l'autorisation d'exportation française [6]." },
+        { "question": "La police de Dubaï peut-elle l'utiliser ?", "answer": "OUI, sur décision de son commandement général." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : régime de licence du décret-loi 17/2019 [3] ; hors périmètre Netforce." }
+      ],
+      "operationalUse": "La police de Dubaï met en avant l'innovation et l'intelligence artificielle dans ses missions (95,2 millions de passagers sécurisés à l'aéroport en 2025) [2]. Un nouvel outil est validé par le commandement général.",
+      "keyPoint": "L'accès passe par une autorisation du ministère de l'Intérieur et une décision du commandement de police, pas par une réforme. La police de Dubaï cherche activement les innovations [2].",
+      "access": [
+        { "segment": "Police de Dubaï", "status": "conditional", "conditions": "Autorisation d'importation, décision du commandement [3][5]" },
+        { "segment": "Police d'Abou Dabi", "status": "conditional", "conditions": "Autorisation d'importation, décision du commandement" },
+        { "segment": "Ministère de l'Intérieur (autres émirats)", "status": "evaluate", "conditions": "Achat fédéral" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Décret-loi 17/2019 [3] ; choix Netforce" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [6]", "timeline": "1 à 3 mois" },
+        { "step": "2. Autorisation d'importation", "content": "Ministère de l'Intérieur [5]", "timeline": "1 à 3 mois" },
+        { "step": "3. Démonstration et essai", "content": "Police de Dubaï, présentation à Intersec [7]", "timeline": "2 à 6 mois" },
+        { "step": "4. Commande", "content": "Achat direct ou via le distributeur", "timeline": "3 à 6 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [6]" },
+      { "parameter": "Autorisation d'importation", "analysis": "Autorisation préalable du ministère de l'Intérieur (marchandises soumises à restriction) [5]" },
+      { "parameter": "Droits de douane", "analysis": "5 % de la valeur CAF (tarif extérieur commun du CCG) [8] ; exonération possible pour les achats d'État ⚠" },
+      { "parameter": "TVA", "analysis": "5 % ⚠" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Police de Dubaï — commandement général", "role": "Équipement de la police de Dubaï [1]", "access": "Démonstration, Intersec" },
+      { "stakeholder": "Police d'Abou Dabi", "role": "Équipement de la police d'Abou Dabi ; co-organisatrice d'ISNR [9]", "access": "ISNR" },
+      { "stakeholder": "Ministère de l'Intérieur", "role": "Autorisations d'importation, polices fédérales [5]", "access": "Dossier d'autorisation" },
+      { "stakeholder": "Distributeur local", "role": "Représentation commerciale (obligatoire en pratique)", "access": "Partenariat" }
+    ],
+    "procurement": "Achats directs des commandements de police, souvent via un agent ou distributeur local. ⚠ Règles d'achat propres à chaque émirat, à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "Intersec Global (Dubaï, janvier ; édition 2027 annoncée du 12 au 14 janvier au Dubai World Trade Centre) [7] ; ISNR (Abou Dabi, mai des années paires ; 2026 : 19 au 21 mai, 253 exposants) [9].",
+    "attention": [
+      { "point": "Classement du G.I.E dans le décret-loi 17/2019", "nature": "Réglementaire", "action": "Avis juridique local [3]" },
+      { "point": "Effectifs non publiés hors Dubaï", "nature": "Données", "action": "Obtenir les chiffres auprès du distributeur" },
+      { "point": "Choix de l'agent local", "nature": "Commercial", "action": "Distributeur introduit auprès des commandements de police" }
+    ],
+    "accelerators": [
+      { "factor": "Culture d'innovation de la police de Dubaï [2]", "impact": "Adoption rapide des nouveautés" },
+      { "factor": "Salons de référence (Intersec, ISNR) [7][9]", "impact": "Visibilité régionale" },
+      { "factor": "Plateforme régionale du Golfe", "impact": "Porte d'entrée vers le CCG" }
+    ],
+    "scores": {
+      "market": { "score": 2.5, "rationale": "Police de Dubaï de plus de 32 000 personnels [1] ; autres polices non publiées" },
+      "regulatory": { "score": 3.5, "rationale": "Autorisation du ministère de l'Intérieur, pas de réforme [3][5]" },
+      "commercial": { "score": 3.5, "rationale": "Décision rapide des commandements, salons de référence [7][9]" },
+      "context": { "score": 4.0, "rationale": "Recherche active d'innovation [2]" },
+      "differentiation": { "score": 4.5, "rationale": "Innovation unique sur un marché qui la valorise" },
+      "solvency": { "score": 5.0, "rationale": "État très solvable" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — vitrine régionale",
+    "conclusion": [
+      "Les Émirats, et Dubaï en particulier, sont un marché de taille moyenne (plus de 32 000 personnels pour la police de Dubaï) [1] mais très solvable et tourné vers l'innovation [2].",
+      "L'accès passe par une autorisation du ministère de l'Intérieur [3][5] et une décision des commandements de police.",
+      "Recommandation : un distributeur local introduit, une présentation à Intersec 2027 [7] et à ISNR 2028 [9], et Dubaï comme vitrine vers les pays du Golfe."
+    ],
+    "sources": [
+      { "text": "Police de Dubaï — présentation (plus de 32 000 personnels)", "url": "https://www.dubaipolice.gov.ae/wps/portal/home/aboutus/overview" },
+      { "text": "Khaleej Times — la police de Dubaï sécurise 95,2 millions de passagers en 2025 grâce à l'IA", "url": "https://www.khaleejtimes.com/uae/dubai-police-952-million-passengers-2025-ai-powered-security" },
+      { "text": "Décret-loi fédéral n° 17 de 2019 sur les armes, munitions, explosifs et matériels militaires (ministère de la Justice)", "url": "https://elaws.moj.gov.ae/UAE-MOJ_LC-En/00_WEAPONS/UAE-LC-En_2019-08-29_00017_Markait.html" },
+      { "text": "Décision ministérielle 389/2023 d'application du décret-loi 17/2019 (LexisMiddleEast)", "url": "https://www.lexismiddleeast.com/law/UnitedArabEmirates/Decision_389_2023/en" },
+      { "text": "Douanes d'Abou Dabi — marchandises soumises à restriction ou interdites", "url": "https://www.adcustoms.gov.ae/Policies-and-Regulations/Restricted-Banned-Commodities" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Intersec Global — salon de Dubaï (janvier 2027)", "url": "https://intersecglobal.ae.messefrankfurt.com/" },
+      { "text": "Portail officiel des Émirats — dédouanement et droits de douane (5 %)", "url": "https://u.ae/en/information-and-services/finance-and-investment/clearing-the-customs-and-paying-customs-duty" },
+      { "text": "WAM — ISNR 2026 de retour à Abou Dabi du 19 au 21 mai", "url": "https://www.wam.ae/en/article/c0552a4-isnr-2026-return-abu-dhabi-from-may" }
+    ]
+  },
+  "en": {
+    "country": "United Arab Emirates (Dubai)",
+    "territory": "United Arab Emirates — Dubai focus",
+    "baseLabel": "Dubai Police (other forces not published)",
+    "segments": [
+      { "name": "Dubai Police (Dubai Police GHQ)", "headcount": 32000, "qualifier": ">", "source": "Official Dubai Police website: more than 32,000 personnel [1]", "accessible": true },
+      { "name": "Abu Dhabi Police", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": true },
+      { "name": "Ministry of Interior (other emirates' police, correctional facilities)", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": true },
+      { "name": "Armed forces / National Guard", "headcount": null, "qualifier": "", "source": "Not included", "accessible": false }
+    ],
+    "baseNote": "⚠ Only Dubai Police states a headcount (over 32,000, undated) [1]. Other UAE police forces and correctional facilities do not publish theirs: the projection covers Dubai only.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Dubai Police: intervention units, major event security", "objective": "Demonstration, trial, presentation at Intersec" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Abu Dhabi Police, Dubai correctional facilities", "objective": "Extension, presentation at ISNR" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Ministry of Interior (Northern Emirates)", "objective": "Federal coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Allocation not publicly confirmed", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Advanced security tech (AI, drones)", "presence": "Dubai Police priority (AI-powered airport security) [2]", "price": "High", "positioning": "Innovation" }
+    ],
+    "advantages": [
+      { "argument": "Innovation", "detail": "First non-lethal electric glove: matches Dubai Police's innovation culture [2]", "impact": "Novelty appeal" },
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Made in France", "detail": "European quality, traceability", "impact": "Credibility" }
+    ],
+    "complementarity": "The IEG adds to Dubai Police's surveillance and intervention technologies as an individual hands-on control tool.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into the UAE and used by police forces.",
+      "classification": "Federal Decree-Law No. 17 of 2019 on weapons, ammunition, explosives, military materiel and hazardous substances subjects import, trade and possession to licensing; implementing rules are set by Ministerial Decision 389/2023 [3][4]. Weapons and ammunition of all types fall under the Ministry of Interior and require prior approval for import [5]. ⚠ The exact classification of an electric contact device is to be confirmed. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [6].",
+      "qa": [
+        { "question": "Is import into the UAE lawful?", "answer": "YES, with prior Ministry of Interior approval [3][5] and the French export authorisation [6]." },
+        { "question": "Can Dubai Police use it?", "answer": "YES, by decision of its General Command." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: Decree-Law 17/2019 licensing regime [3]; outside Netforce scope." }
+      ],
+      "operationalUse": "Dubai Police puts innovation and AI at the centre of its work (95.2 million airport passengers secured in 2025) [2]. A new tool is validated by the General Command.",
+      "keyPoint": "Access requires Ministry of Interior approval and a police command decision, not reform. Dubai Police actively seeks innovation [2].",
+      "access": [
+        { "segment": "Dubai Police", "status": "conditional", "conditions": "Import approval, command decision [3][5]" },
+        { "segment": "Abu Dhabi Police", "status": "conditional", "conditions": "Import approval, command decision" },
+        { "segment": "Ministry of Interior (other emirates)", "status": "evaluate", "conditions": "Federal purchase" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Decree-Law 17/2019 [3]; Netforce choice" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [6]", "timeline": "1–3 months" },
+        { "step": "2. Import approval", "content": "Ministry of Interior [5]", "timeline": "1–3 months" },
+        { "step": "3. Demonstration and trial", "content": "Dubai Police, presentation at Intersec [7]", "timeline": "2–6 months" },
+        { "step": "4. Order", "content": "Direct purchase or via the distributor", "timeline": "3–6 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [6]" },
+      { "parameter": "Import approval", "analysis": "Prior Ministry of Interior approval (restricted goods) [5]" },
+      { "parameter": "Import Duty", "analysis": "5% of CIF value (GCC common external tariff) [8]; possible exemption for government purchases ⚠" },
+      { "parameter": "VAT", "analysis": "5% ⚠" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Dubai Police — General Command", "role": "Dubai Police equipment [1]", "access": "Demonstration, Intersec" },
+      { "stakeholder": "Abu Dhabi Police", "role": "Abu Dhabi Police equipment; ISNR co-organiser [9]", "access": "ISNR" },
+      { "stakeholder": "Ministry of Interior", "role": "Import approvals, federal police [5]", "access": "Approval file" },
+      { "stakeholder": "Local distributor", "role": "Commercial representation (required in practice)", "access": "Partnership" }
+    ],
+    "procurement": "Direct purchases by police commands, often through a local agent or distributor. ⚠ Procurement rules specific to each emirate, to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "Intersec Global (Dubai, January; 2027 edition announced for 12–14 January at Dubai World Trade Centre) [7]; ISNR (Abu Dhabi, May of even years; 2026: 19–21 May, 253 exhibitors) [9].",
+    "attention": [
+      { "point": "IEG classification under Decree-Law 17/2019", "nature": "Regulatory", "action": "Local legal opinion [3]" },
+      { "point": "Headcounts not published outside Dubai", "nature": "Data", "action": "Obtain figures from the distributor" },
+      { "point": "Choice of local agent", "nature": "Commercial", "action": "Distributor with access to police commands" }
+    ],
+    "accelerators": [
+      { "factor": "Dubai Police innovation culture [2]", "impact": "Fast adoption of new products" },
+      { "factor": "Benchmark exhibitions (Intersec, ISNR) [7][9]", "impact": "Regional visibility" },
+      { "factor": "Gulf regional hub", "impact": "Gateway to the GCC" }
+    ],
+    "scores": {
+      "market": { "score": 2.5, "rationale": "Dubai Police over 32,000 personnel [1]; other forces not published" },
+      "regulatory": { "score": 3.5, "rationale": "Ministry of Interior approval, no reform [3][5]" },
+      "commercial": { "score": 3.5, "rationale": "Fast command decisions, benchmark exhibitions [7][9]" },
+      "context": { "score": 4.0, "rationale": "Active search for innovation [2]" },
+      "differentiation": { "score": 4.5, "rationale": "Unique innovation in a market that values it" },
+      "solvency": { "score": 5.0, "rationale": "Highly solvent State" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — regional showcase",
+    "conclusion": [
+      "The UAE, and Dubai in particular, is a mid-sized market (over 32,000 Dubai Police personnel) [1] but highly solvent and innovation-driven [2].",
+      "Access requires Ministry of Interior approval [3][5] and a police command decision.",
+      "Recommendation: a well-connected local distributor, a presence at Intersec 2027 [7] and ISNR 2028 [9], and Dubai as a showcase for the Gulf."
+    ],
+    "sources": [
+      { "text": "Dubai Police — overview (more than 32,000 personnel)", "url": "https://www.dubaipolice.gov.ae/wps/portal/home/aboutus/overview" },
+      { "text": "Khaleej Times — Dubai Police secure 95.2 million passengers in 2025 with AI-powered security", "url": "https://www.khaleejtimes.com/uae/dubai-police-952-million-passengers-2025-ai-powered-security" },
+      { "text": "Federal Decree-Law No. 17 of 2019 on weapons, ammunition, explosives and military materiel (Ministry of Justice)", "url": "https://elaws.moj.gov.ae/UAE-MOJ_LC-En/00_WEAPONS/UAE-LC-En_2019-08-29_00017_Markait.html" },
+      { "text": "Ministerial Decision 389/2023 implementing Decree-Law 17/2019 (LexisMiddleEast)", "url": "https://www.lexismiddleeast.com/law/UnitedArabEmirates/Decision_389_2023/en" },
+      { "text": "Abu Dhabi Customs — restricted and banned commodities", "url": "https://www.adcustoms.gov.ae/Policies-and-Regulations/Restricted-Banned-Commodities" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Intersec Global — Dubai exhibition (January 2027)", "url": "https://intersecglobal.ae.messefrankfurt.com/" },
+      { "text": "UAE official portal — customs clearance and duty (5%)", "url": "https://u.ae/en/information-and-services/finance-and-investment/clearing-the-customs-and-paying-customs-duty" },
+      { "text": "WAM — ISNR 2026 to return to Abu Dhabi from 19 to 21 May", "url": "https://www.wam.ae/en/article/c0552a4-isnr-2026-return-abu-dhabi-from-may" }
+    ]
+  }
+}

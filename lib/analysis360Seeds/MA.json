@@ -1,0 +1,224 @@
+{
+  "iso": "MA",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Maroc",
+    "territory": "Royaume du Maroc",
+    "baseLabel": "Sûreté nationale (autres forces non publiées)",
+    "segments": [
+      { "name": "Sûreté nationale (DGSN)", "headcount": 78146, "qualifier": "", "source": "Bilan annuel DGSN 2021, cité par Le Matin [1] ; 6 733 recrutements en 2025 [2]", "accessible": true },
+      { "name": "Gendarmerie royale", "headcount": null, "qualifier": "", "source": "Effectif non publié ; 1 500 recrutements lancés en 2026 [3] ; mutations de plus de 5 200 gendarmes en 2025 [4]", "accessible": true },
+      { "name": "Forces auxiliaires", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": true },
+      { "name": "Administration pénitentiaire (DGAPR)", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": true },
+      { "name": "Forces armées royales (FAR)", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": false }
+    ],
+    "baseNote": "⚠ Seule la DGSN publie un effectif total (2021) [1], sans compter les recrutements depuis (9 493 en 2024 [5], 6 733 en 2025 [2]). La Gendarmerie royale, les Forces auxiliaires et la DGAPR ne publient pas leurs effectifs : la projection sous-estime donc le marché.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "DGSN : unités d'intervention et sécurité des grands événements", "objective": "Démonstration, essai en unité, dotation pilote avant le Mondial 2030" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Gendarmerie royale, DGAPR", "objective": "Extension aux autres forces" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Forces auxiliaires, FAR, déploiement pour le Mondial 2030", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Dotation de la DGSN non confirmée publiquement", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Matraques et gaz lacrymogènes", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Grands événements", "detail": "Outil de contact maîtrisé pour la CAN 2025 et le Mondial 2030 [6]", "impact": "Arrive au bon moment" },
+      { "argument": "Partenariat franco-marocain", "detail": "Fabrication française, documentation en français", "impact": "Prescription facilitée" },
+      { "argument": "Accord d'association UE-Maroc", "detail": "Produits industriels d'origine UE en principe exonérés de droits de douane ⚠", "impact": "Prix compétitif" }
+    ],
+    "complementarity": "Le G.I.E complète les moyens à distance par un outil de contact maîtrisé, adapté au maintien de l'ordre lors des grands événements.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé au Maroc et utilisé par ses forces de sécurité.",
+      "classification": "La loi n° 10-20 (2020) sur les matériels et équipements de défense et de sécurité, armes et munitions soumet à autorisation la fabrication, le commerce, l'importation et l'exportation des matériels des catégories A, B et C ; la détention des catégories A et B est interdite aux particuliers [7]. ⚠ La catégorie du G.I.E dans cette loi est à confirmer. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [8].",
+      "qa": [
+        { "question": "L'importation au Maroc est-elle légale ?", "answer": "OUI, avec l'autorisation prévue par la loi 10-20 [7] et l'autorisation d'exportation française [8]." },
+        { "question": "La DGSN et la Gendarmerie peuvent-elles l'utiliser ?", "answer": "OUI, sur décision de leur direction (DGSN, Gendarmerie royale)." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : régime d'autorisation de la loi 10-20 [7] ; hors périmètre Netforce." }
+      ],
+      "operationalUse": "La DGSN modernise ses équipements chaque année [9] et prépare un protocole de sûreté pour les grandes compétitions avant le Mondial 2030 [6]. L'emploi d'un nouvel outil passera par une validation de la doctrine et de la formation par la DGSN.",
+      "keyPoint": "Le Maroc dispose d'une loi récente et complète sur les équipements de sécurité (loi 10-20) [7] : l'accès passe par une autorisation administrative, pas par une réforme. Le calendrier des grands événements (CAN 2025, Mondial 2030) crée une fenêtre d'achat [6].",
+      "access": [
+        { "segment": "DGSN", "status": "conditional", "conditions": "Autorisation de la loi 10-20 et décision de la DGSN [7]" },
+        { "segment": "Gendarmerie royale", "status": "conditional", "conditions": "Décision du commandement, autorisation de la loi 10-20" },
+        { "segment": "Forces auxiliaires", "status": "evaluate", "conditions": "Ministère de l'Intérieur" },
+        { "segment": "DGAPR", "status": "evaluate", "conditions": "Délégation générale à l'administration pénitentiaire" },
+        { "segment": "FAR", "status": "evaluate", "conditions": "Administration de la défense nationale" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Loi 10-20 [7] ; choix Netforce" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [8]", "timeline": "1 à 3 mois" },
+        { "step": "2. Classement et autorisation d'importation", "content": "Loi 10-20 : catégorie du G.I.E et autorisation [7] ⚠", "timeline": "2 à 4 mois" },
+        { "step": "3. Démonstration et essai", "content": "DGSN, Gendarmerie royale", "timeline": "2 à 6 mois" },
+        { "step": "4. Commande", "content": "Achat de la DGSN ou de la Gendarmerie", "timeline": "3 à 9 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [8]" },
+      { "parameter": "Autorisation d'importation", "analysis": "Loi 10-20 sur les matériels de défense et de sécurité [7]" },
+      { "parameter": "Droits de douane", "analysis": "Accord d'association UE-Maroc : produits industriels d'origine UE en principe exonérés ⚠ (traitement du chapitre 93 à confirmer)" },
+      { "parameter": "TVA", "analysis": "20 % ⚠ exonérations possibles pour les achats de sécurité" },
+      { "parameter": "Code SH", "analysis": "9304 00 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "DGSN — Direction générale de la Sûreté nationale", "role": "Équipement de la police [1][9]", "access": "Démonstration, dossier technique" },
+      { "stakeholder": "Gendarmerie royale", "role": "Équipement de la gendarmerie [3]", "access": "Démonstration" },
+      { "stakeholder": "Administration de la défense nationale", "role": "Autorisations de la loi 10-20 et FAR [7]", "access": "Dossier d'autorisation" },
+      { "stakeholder": "Ministère de l'Intérieur", "role": "Forces auxiliaires", "access": "Phase 3" },
+      { "stakeholder": "DGAPR", "role": "Administration pénitentiaire", "access": "Phase 2" }
+    ],
+    "procurement": "Achats directs des institutions de sécurité (DGSN, Gendarmerie royale), avec un plan annuel de modernisation des équipements [9]. ⚠ Le régime des marchés de défense et de sécurité est à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil ; loi de finances votée en décembre.",
+    "exhibitions": "Marrakech Air Show (octobre, années paires ; 8e édition du 7 au 10 octobre 2026, près de 200 exposants [10]).",
+    "attention": [
+      { "point": "Classement du G.I.E dans la loi 10-20", "nature": "Réglementaire", "action": "Avis juridique et dossier d'autorisation [7]" },
+      { "point": "Effectifs non publiés hors DGSN", "nature": "Données", "action": "Obtenir les chiffres auprès du distributeur" },
+      { "point": "Traitement douanier du chapitre 93", "nature": "Financier", "action": "Vérifier l'exonération de l'accord d'association ⚠" },
+      { "point": "Autorisation d'exportation française", "nature": "Réglementaire", "action": "Responsabilité Netforce [8]" }
+    ],
+    "accelerators": [
+      { "factor": "Coupe du monde 2030 co-organisée par le Maroc [6]", "impact": "Fenêtre d'équipement majeure" },
+      { "factor": "Plan annuel de modernisation de la DGSN [9]", "impact": "Budget d'équipement récurrent" },
+      { "factor": "Recrutements massifs de la DGSN (9 493 en 2024, 6 733 en 2025) [2][5]", "impact": "Nouveaux agents à équiper" },
+      { "factor": "Industrie de défense marocaine en essor (Marrakech Air Show 2026) [10]", "impact": "Ouverture à la coopération industrielle" }
+    ],
+    "scores": {
+      "market": { "score": 3.5, "rationale": "DGSN de 78 146 fonctionnaires en 2021, en croissance ; autres forces non publiées [1][2]" },
+      "regulatory": { "score": 3.0, "rationale": "Autorisation de la loi 10-20, classement à confirmer [7]" },
+      "commercial": { "score": 3.0, "rationale": "Achats centralisés par institution, accès direct nécessaire [9]" },
+      "context": { "score": 4.5, "rationale": "Mondial 2030, modernisation continue [6][9]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant ; concurrence TASER non confirmée" },
+      "solvency": { "score": 4.0, "rationale": "État solvable, investissements de sécurité prioritaires" }
+    },
+    "recommendation": "PROCÉDER — fenêtre du Mondial 2030",
+    "conclusion": [
+      "Le Maroc combine une police nationale importante (78 146 fonctionnaires en 2021, en forte croissance) [1][2] et une fenêtre d'équipement exceptionnelle avec le Mondial 2030 [6].",
+      "L'accès passe par l'autorisation de la loi 10-20 sur les équipements de défense et de sécurité [7], et non par une réforme législative.",
+      "Recommandation : un distributeur marocain introduit auprès de la DGSN et de la Gendarmerie royale, un dossier d'autorisation monté dès maintenant, et une démonstration ciblée sur la sécurité des grands événements."
+    ],
+    "sources": [
+      { "text": "Le Matin — DGSN : effectif total de 78 146 fonctionnaires (bilan 2021)", "url": "https://lematin.ma/express/2021/dgsn-effectif-total-78146-fonctionnaires-dont-plus-8000-recrutes-2021/369445.html" },
+      { "text": "Le360 — Sûreté nationale : les indicateurs 2025", "url": "https://fr.le360.ma/societe/surete-nationale-tout-savoir-sur-les-indicateurs-2025_ZCPQF7IBLREGFL6L34BQNRTQFA/" },
+      { "text": "TelQuel — la Gendarmerie royale recrute 1 500 nouveaux éléments (mars 2026)", "url": "https://telquel.ma/instant-t/2026/03/24/bac-en-poche-carriere-en-vue-la-gendarmerie-royale-recrute-1-500-nouveaux-uniformes-entre-18-et-24-ans_1980170/" },
+      { "text": "Le360 — vaste mouvement dans la Gendarmerie royale : plus de 5 200 agents concernés", "url": "https://fr.le360.ma/societe/vaste-mouvement-dans-les-rangs-de-la-gendarmerie-royale-plus-de-5200-agents-concernes_6CYEKI6L7ZBXLCB4IKDE5LUAVY/" },
+      { "text": "Médias24 — DGSN : 9 493 nouvelles recrues en 2024", "url": "https://medias24.com/2024/12/25/dgsn-9-493-nouvelles-recrues-en-2024/" },
+      { "text": "Hespress — sécurité, justice, technologie : le Maroc affine son modèle avant le Mondial 2030", "url": "https://fr.hespress.com/464472-securite-justice-technologie-le-maroc-affine-son-modele-avant-le-mondial-2030.html" },
+      { "text": "Adala (ministère de la Justice) — dahir n° 1-20-70 promulguant la loi n° 10-20 sur les matériels et équipements de défense et de sécurité", "url": "https://adala.justice.gov.ma/api/uploads/2025/10/17/Dahir n° 1-20-70 du 4 hija 1441 portant promulgation de la loi n° 10-20 relative aux matériels et équipements de défense et de sécurité, aux arm-1760708296306.pdf" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Le360 — CAN 2025 et au-delà : le dispositif sécuritaire de la DGSN", "url": "https://fr.le360.ma/societe/can-2025-et-au-dela-le-detail-du-dispositif-securitaire-denvergure-deploye-par-la-dgsn_64VPIMUMDBGKHFCIYWYFVL6CUM/" },
+      { "text": "Le Matin — Marrakech Airshow 2026 : près de 200 exposants pour la 8e édition", "url": "https://lematin.ma/nation/marrakech-airshow-2026-pres-de-200-exposants-attendus-pour-la-8e-edition/367698" }
+    ]
+  },
+  "en": {
+    "country": "Morocco",
+    "territory": "Kingdom of Morocco",
+    "baseLabel": "National Security (other forces not published)",
+    "segments": [
+      { "name": "National Security Directorate (DGSN)", "headcount": 78146, "qualifier": "", "source": "DGSN 2021 annual report, cited by Le Matin [1]; 6,733 recruits in 2025 [2]", "accessible": true },
+      { "name": "Royal Gendarmerie", "headcount": null, "qualifier": "", "source": "Headcount not published; 1,500 recruits launched in 2026 [3]; over 5,200 gendarmes transferred in 2025 [4]", "accessible": true },
+      { "name": "Auxiliary Forces", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": true },
+      { "name": "Prison administration (DGAPR)", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": true },
+      { "name": "Royal Armed Forces (FAR)", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": false }
+    ],
+    "baseNote": "⚠ Only the DGSN publishes a total headcount (2021) [1], excluding recruitment since (9,493 in 2024 [5], 6,733 in 2025 [2]). The Royal Gendarmerie, Auxiliary Forces and DGAPR do not publish theirs: the projection therefore underestimates the market.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "DGSN: intervention units and major event security", "objective": "Demonstration, unit trial, pilot allocation ahead of the 2030 World Cup" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Royal Gendarmerie, DGAPR", "objective": "Extension to other forces" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Auxiliary Forces, FAR, 2030 World Cup deployment", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ DGSN allocation not publicly confirmed", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Batons and tear gas", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Major events", "detail": "Controlled contact tool for AFCON 2025 and the 2030 World Cup [6]", "impact": "Right timing" },
+      { "argument": "French-Moroccan partnership", "detail": "Made in France, documentation in French", "impact": "Easier specification" },
+      { "argument": "EU-Morocco Association Agreement", "detail": "EU-origin industrial goods in principle duty-free ⚠", "impact": "Competitive price" }
+    ],
+    "complementarity": "The IEG complements distance means with a controlled contact tool, suited to public order at major events.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Morocco and used by its security forces.",
+      "classification": "Law no. 10-20 (2020) on defence and security materials and equipment, weapons and ammunition subjects the manufacture, trade, import and export of category A, B and C materials to authorisation; possession of categories A and B is prohibited for private persons [7]. ⚠ The IEG's category under this law is to be confirmed. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [8].",
+      "qa": [
+        { "question": "Is import into Morocco lawful?", "answer": "YES, with the authorisation provided for by Law 10-20 [7] and the French export authorisation [8]." },
+        { "question": "Can the DGSN and Gendarmerie use it?", "answer": "YES, by decision of their leadership (DGSN, Royal Gendarmerie)." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: Law 10-20 authorisation regime [7]; outside Netforce scope." }
+      ],
+      "operationalUse": "The DGSN modernises its equipment every year [9] and is preparing a security protocol for major competitions ahead of the 2030 World Cup [6]. Any new tool will require DGSN validation of doctrine and training.",
+      "keyPoint": "Morocco has a recent, comprehensive law on security equipment (Law 10-20) [7]: access requires an administrative authorisation, not a reform. The major events calendar (AFCON 2025, 2030 World Cup) creates a purchasing window [6].",
+      "access": [
+        { "segment": "DGSN", "status": "conditional", "conditions": "Law 10-20 authorisation and DGSN decision [7]" },
+        { "segment": "Royal Gendarmerie", "status": "conditional", "conditions": "Command decision, Law 10-20 authorisation" },
+        { "segment": "Auxiliary Forces", "status": "evaluate", "conditions": "Ministry of the Interior" },
+        { "segment": "DGAPR", "status": "evaluate", "conditions": "General Delegation for Prison Administration" },
+        { "segment": "FAR", "status": "evaluate", "conditions": "National Defence Administration" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Law 10-20 [7]; Netforce choice" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [8]", "timeline": "1–3 months" },
+        { "step": "2. Classification and import authorisation", "content": "Law 10-20: IEG category and authorisation [7] ⚠", "timeline": "2–4 months" },
+        { "step": "3. Demonstration and trial", "content": "DGSN, Royal Gendarmerie", "timeline": "2–6 months" },
+        { "step": "4. Order", "content": "DGSN or Gendarmerie purchase", "timeline": "3–9 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [8]" },
+      { "parameter": "Import authorisation", "analysis": "Law 10-20 on defence and security materials [7]" },
+      { "parameter": "Import Duty", "analysis": "EU-Morocco Association Agreement: EU-origin industrial goods in principle exempt ⚠ (chapter 93 treatment to be confirmed)" },
+      { "parameter": "VAT", "analysis": "20% ⚠ exemptions possible for security purchases" },
+      { "parameter": "HS Code", "analysis": "9304 00 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "DGSN — National Security Directorate", "role": "Police equipment [1][9]", "access": "Demonstration, technical dossier" },
+      { "stakeholder": "Royal Gendarmerie", "role": "Gendarmerie equipment [3]", "access": "Demonstration" },
+      { "stakeholder": "National Defence Administration", "role": "Law 10-20 authorisations and FAR [7]", "access": "Authorisation file" },
+      { "stakeholder": "Ministry of the Interior", "role": "Auxiliary Forces", "access": "Phase 3" },
+      { "stakeholder": "DGAPR", "role": "Prison administration", "access": "Phase 2" }
+    ],
+    "procurement": "Direct purchases by security institutions (DGSN, Royal Gendarmerie), with an annual equipment modernisation plan [9]. ⚠ Defence and security procurement regime to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year; finance law voted in December.",
+    "exhibitions": "Marrakech Air Show (October, even years; 8th edition 7–10 October 2026, nearly 200 exhibitors [10]).",
+    "attention": [
+      { "point": "IEG classification under Law 10-20", "nature": "Regulatory", "action": "Legal opinion and authorisation file [7]" },
+      { "point": "Headcounts not published outside the DGSN", "nature": "Data", "action": "Obtain figures from the distributor" },
+      { "point": "Customs treatment of chapter 93", "nature": "Financial", "action": "Check the Association Agreement exemption ⚠" },
+      { "point": "French export authorisation", "nature": "Regulatory", "action": "Netforce responsibility [8]" }
+    ],
+    "accelerators": [
+      { "factor": "2030 FIFA World Cup co-hosted by Morocco [6]", "impact": "Major equipment window" },
+      { "factor": "DGSN annual modernisation plan [9]", "impact": "Recurring equipment budget" },
+      { "factor": "Large DGSN intakes (9,493 in 2024, 6,733 in 2025) [2][5]", "impact": "New officers to equip" },
+      { "factor": "Growing Moroccan defence industry (Marrakech Air Show 2026) [10]", "impact": "Openness to industrial cooperation" }
+    ],
+    "scores": {
+      "market": { "score": 3.5, "rationale": "DGSN with 78,146 staff in 2021, growing; other forces not published [1][2]" },
+      "regulatory": { "score": 3.0, "rationale": "Law 10-20 authorisation, classification to confirm [7]" },
+      "commercial": { "score": 3.0, "rationale": "Centralised purchasing per institution, direct access needed [9]" },
+      "context": { "score": 4.5, "rationale": "2030 World Cup, continuous modernisation [6][9]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove; TASER competition not confirmed" },
+      "solvency": { "score": 4.0, "rationale": "Solvent State, security investment a priority" }
+    },
+    "recommendation": "PROCEED — 2030 World Cup window",
+    "conclusion": [
+      "Morocco combines a large national police force (78,146 staff in 2021, growing fast) [1][2] with an exceptional equipment window ahead of the 2030 World Cup [6].",
+      "Access requires authorisation under Law 10-20 on defence and security equipment [7], not legislative reform.",
+      "Recommendation: a Moroccan distributor with access to the DGSN and Royal Gendarmerie, an authorisation file prepared now, and a demonstration focused on major event security."
+    ],
+    "sources": [
+      { "text": "Le Matin — DGSN: total headcount of 78,146 staff (2021 report)", "url": "https://lematin.ma/express/2021/dgsn-effectif-total-78146-fonctionnaires-dont-plus-8000-recrutes-2021/369445.html" },
+      { "text": "Le360 — National Security: 2025 indicators", "url": "https://fr.le360.ma/societe/surete-nationale-tout-savoir-sur-les-indicateurs-2025_ZCPQF7IBLREGFL6L34BQNRTQFA/" },
+      { "text": "TelQuel — the Royal Gendarmerie recruits 1,500 (March 2026)", "url": "https://telquel.ma/instant-t/2026/03/24/bac-en-poche-carriere-en-vue-la-gendarmerie-royale-recrute-1-500-nouveaux-uniformes-entre-18-et-24-ans_1980170/" },
+      { "text": "Le360 — large Royal Gendarmerie transfer round: over 5,200 personnel", "url": "https://fr.le360.ma/societe/vaste-mouvement-dans-les-rangs-de-la-gendarmerie-royale-plus-de-5200-agents-concernes_6CYEKI6L7ZBXLCB4IKDE5LUAVY/" },
+      { "text": "Médias24 — DGSN: 9,493 new recruits in 2024", "url": "https://medias24.com/2024/12/25/dgsn-9-493-nouvelles-recrues-en-2024/" },
+      { "text": "Hespress — security, justice, technology: Morocco refines its model ahead of the 2030 World Cup", "url": "https://fr.hespress.com/464472-securite-justice-technologie-le-maroc-affine-son-modele-avant-le-mondial-2030.html" },
+      { "text": "Adala (Ministry of Justice) — Dahir no. 1-20-70 promulgating Law no. 10-20 on defence and security materials and equipment", "url": "https://adala.justice.gov.ma/api/uploads/2025/10/17/Dahir n° 1-20-70 du 4 hija 1441 portant promulgation de la loi n° 10-20 relative aux matériels et équipements de défense et de sécurité, aux arm-1760708296306.pdf" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Le360 — AFCON 2025 and beyond: the DGSN security set-up", "url": "https://fr.le360.ma/societe/can-2025-et-au-dela-le-detail-du-dispositif-securitaire-denvergure-deploye-par-la-dgsn_64VPIMUMDBGKHFCIYWYFVL6CUM/" },
+      { "text": "Le Matin — Marrakech Airshow 2026: nearly 200 exhibitors for the 8th edition", "url": "https://lematin.ma/nation/marrakech-airshow-2026-pres-de-200-exposants-attendus-pour-la-8e-edition/367698" }
+    ]
+  }
+}

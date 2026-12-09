@@ -1,0 +1,210 @@
+{
+  "iso": "ID",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Indonésie",
+    "territory": "République d'Indonésie",
+    "baseLabel": "Police nationale (Polri)",
+    "segments": [
+      { "name": "Police nationale indonésienne (Polri)", "headcount": 464248, "qualifier": "", "source": "Bilan de fin d'année du chef de la Polri (1er janvier 2025) : 464 248 personnels, 56,32 % du besoin théorique de 824 226 [1]", "accessible": true },
+      { "name": "Administration pénitentiaire (Ditjenpas)", "headcount": null, "qualifier": "", "source": "Effectif national non publié ; plus de 1 000 gardiens reformés à Nusakambangan en 2025 [2]", "accessible": true },
+      { "name": "Satpol PP (police administrative locale)", "headcount": null, "qualifier": "", "source": "Effectif non retenu", "accessible": false },
+      { "name": "Forces armées (TNI)", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": false }
+    ],
+    "baseNote": "La Polri compte 464 248 personnels début 2025, pour un besoin théorique de 824 226 (déficit de 359 978) [1] ; le ratio fin 2025 est d'un policier pour 606 habitants [3]. Une autre source donne 436 000 avec une base différente [4]. L'administration pénitentiaire ne publie pas d'effectif national.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Polri : Brimob, unités Sabhara (maintien de l'ordre), police de Jakarta", "objective": "Autorisation, démonstration, essai" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Polices provinciales (Polda), établissements pénitentiaires à haute sécurité", "objective": "Extension" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Polices de district (Polres)", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Dotation de la Polri non confirmée publiquement", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Matraques, gaz lacrymogène", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Alternative à l'arme à feu", "detail": "Contrôle au contact sans escalade", "impact": "Réduit les incidents graves" },
+      { "argument": "Accord de partenariat économique UE-Indonésie", "detail": "⚠ Réduction des droits de douane à vérifier", "impact": "Prix" }
+    ],
+    "complementarity": "Le G.I.E offre une option intermédiaire entre la matraque et l'arme à feu, utile pour l'interpellation et le milieu pénitentiaire.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé en Indonésie et utilisé par la police.",
+      "classification": "Les armes non organiques et les équipements de sécurité assimilés aux armes relèvent des règlements de la Polri (Perkap 18/2015, Perpol 1/2022), délivrés par l'agence de renseignement et de sécurité de la police (Baintelkam) [5][6]. ⚠ Le classement précis d'un dispositif électrique de contact n'est pas fixé par un texte clair : un avis juridique note que le pistolet à impulsion électrique n'entre pas dans la loi d'urgence de 1951 sur les armes [7]. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [8].",
+      "qa": [
+        { "question": "L'importation en Indonésie est-elle légale ?", "answer": "OUI, avec l'autorisation de la Polri (Baintelkam) [5][6] ⚠ et l'autorisation d'exportation française [8]." },
+        { "question": "La Polri peut-elle l'utiliser ?", "answer": "OUI, sur décision de la direction de la Polri." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Hors périmètre Netforce ; régime incertain [7]." }
+      ],
+      "operationalUse": "La Polri manque de personnels (56 % du besoin théorique) [1] : un outil qui aide un agent seul à maîtriser une personne sans arme à feu répond à ce déficit. L'emploi passe par une validation de la direction et une formation.",
+      "keyPoint": "L'accès passe par une autorisation de la Baintelkam de la Polri [5][6] et une décision d'équipement, pas par une réforme. Le marché est très grand (464 248 personnels) [1].",
+      "access": [
+        { "segment": "Polri", "status": "conditional", "conditions": "Autorisation Baintelkam, décision de la direction [5]" },
+        { "segment": "Administration pénitentiaire", "status": "evaluate", "conditions": "Ministère de l'Immigration et des Services pénitentiaires" },
+        { "segment": "Satpol PP", "status": "evaluate", "conditions": "Collectivités locales" },
+        { "segment": "TNI", "status": "evaluate", "conditions": "Ministère de la Défense" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [8]", "timeline": "1 à 3 mois" },
+        { "step": "2. Autorisation d'importation", "content": "Baintelkam (Polri) [5][6] ⚠", "timeline": "2 à 4 mois" },
+        { "step": "3. Démonstration et essai", "content": "Brimob, Sabhara, police de Jakarta", "timeline": "3 à 6 mois" },
+        { "step": "4. Achat public", "content": "Procédure de la Polri (catalogue électronique ou appel d'offres)", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [8]" },
+      { "parameter": "Autorisation d'importation", "analysis": "Baintelkam de la Polri [5][6] ⚠" },
+      { "parameter": "Droits de douane", "analysis": "⚠ À confirmer (accord de partenariat économique UE-Indonésie)" },
+      { "parameter": "TVA", "analysis": "⚠ À confirmer (exonérations possibles pour les achats de sécurité)" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Polri — direction générale (Kapolri)", "role": "Équipement de la police [1]", "access": "Démonstration, dossier technique" },
+      { "stakeholder": "Baintelkam Polri", "role": "Autorisations d'importation et de détention [5][6]", "access": "Dossier d'autorisation" },
+      { "stakeholder": "Korps Brimob", "role": "Unités d'intervention", "access": "Essai opérationnel" },
+      { "stakeholder": "Ministère de l'Immigration et des Services pénitentiaires", "role": "Administration pénitentiaire [2]", "access": "Phase 2" }
+    ],
+    "procurement": "Achats de la Polri selon les règles nationales de marchés publics, avec une préférence pour l'industrie nationale. ⚠ Modalités à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "Indo Defence Expo & Forum (Jakarta, JIExpo) : édition 2026 du 18 au 21 novembre [9].",
+    "attention": [
+      { "point": "Régime d'autorisation peu clair", "nature": "Réglementaire", "action": "Avis juridique local, dossier Baintelkam [5][7]" },
+      { "point": "Préférence pour l'industrie nationale", "nature": "Commercial", "action": "Étudier un assemblage ou un partenariat local" },
+      { "point": "Sensibilité au prix", "nature": "Financier", "action": "Commencer par les unités d'élite" },
+      { "point": "Droits humains", "nature": "Réputation", "action": "Vérifier l'autorisation d'exportation au titre du règlement 2019/125 [8]" }
+    ],
+    "accelerators": [
+      { "factor": "Très grande police nationale (464 248 personnels) [1]", "impact": "Potentiel de volume élevé" },
+      { "factor": "Déficit d'effectifs de 359 978 [1]", "impact": "Besoin d'outils qui renforcent l'agent seul" },
+      { "factor": "Indo Defence, salon régional majeur [9]", "impact": "Visibilité auprès des décideurs" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "464 248 personnels de police [1]" },
+      "regulatory": { "score": 3.0, "rationale": "Autorisation Baintelkam, régime à préciser [5][7]" },
+      "commercial": { "score": 2.5, "rationale": "Préférence nationale, procédures à confirmer" },
+      "context": { "score": 3.5, "rationale": "Déficit d'effectifs, modernisation [1]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant ; TASER peu visible" },
+      "solvency": { "score": 3.0, "rationale": "Budgets importants mais sensibles au prix" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — fort volume, accès à construire",
+    "conclusion": [
+      "L'Indonésie a l'une des plus grandes polices nationales (464 248 personnels début 2025) [1], avec un déficit de personnel qui favorise les outils renforçant l'agent seul.",
+      "L'accès passe par une autorisation de la Baintelkam de la Polri [5][6] ; le classement d'un dispositif électrique est à préciser [7].",
+      "Recommandation : un distributeur introduit auprès de la Polri, un essai avec Brimob et la police de Jakarta, et une présence au prochain Indo Defence [9]."
+    ],
+    "sources": [
+      { "text": "Metro TV News — la Polri manque encore de 359 978 personnels (bilan du 1er janvier 2025)", "url": "https://metrotvnews.com/read/bw6CoL00-polri-disebut-masih-kekurangan-359-978-personel" },
+      { "text": "The Jakarta Post — plus de 1 000 gardiens de Nusakambangan reformés après des scandales (octobre 2025)", "url": "https://www.thejakartapost.com/indonesia/2025/10/22/scandals-prompt-retraining-of-more-than-1000-prison-guards-at-nusakambangan" },
+      { "text": "RMOL — ratio police/population 2025 : 1 pour 606", "url": "https://rmol.id/read/2025/12/30/692090/rasio-polisi-dan-masyarakat-tahun-2025-1-606" },
+      { "text": "GoodStats — nombre de policiers dans l'ASEAN", "url": "https://goodstats.id/infographic/jumlah-polisi-di-asean-ri-terbanyak-HVx7f" },
+      { "text": "Perkap 18/2015 sur les armes non organiques (Berita Negara 1883/2015)", "url": "https://peraturan.go.id/files/bn1883-2015.pdf" },
+      { "text": "Peraturan Polri n° 1 de 2022 sur les autorisations et le contrôle (Berita Negara 139/2022)", "url": "https://www.peraturan.go.id/files/bn139-2022.pdf" },
+      { "text": "Hukumonline — le régime juridique de la détention d'un pistolet à impulsion électrique", "url": "https://www.hukumonline.com/klinik/a/hukum-memiliki-stun-gun-lt51179e3ba01f5" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Indo Defence 2026 Expo & Forum", "url": "https://indodefence.com/?p=1745" }
+    ]
+  },
+  "en": {
+    "country": "Indonesia",
+    "territory": "Republic of Indonesia",
+    "baseLabel": "National police (Polri)",
+    "segments": [
+      { "name": "Indonesian National Police (Polri)", "headcount": 464248, "qualifier": "", "source": "Polri chief's year-end briefing (1 January 2025): 464,248 personnel, 56.32% of the theoretical requirement of 824,226 [1]", "accessible": true },
+      { "name": "Prison administration (Ditjenpas)", "headcount": null, "qualifier": "", "source": "National headcount not published; over 1,000 guards retrained at Nusakambangan in 2025 [2]", "accessible": true },
+      { "name": "Satpol PP (local administrative police)", "headcount": null, "qualifier": "", "source": "Headcount not included", "accessible": false },
+      { "name": "Armed forces (TNI)", "headcount": null, "qualifier": "", "source": "Not included", "accessible": false }
+    ],
+    "baseNote": "Polri had 464,248 personnel in early 2025, against a theoretical requirement of 824,226 (a shortfall of 359,978) [1]; the end-2025 ratio is one officer per 606 residents [3]. Another source gives 436,000 on a different baseline [4]. The prison administration publishes no national headcount.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Polri: Brimob, Sabhara (public order) units, Jakarta police", "objective": "Authorisation, demonstration, trial" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Provincial police (Polda), high-security prisons", "objective": "Extension" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "District police (Polres)", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Polri allocation not publicly confirmed", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Batons, tear gas", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Alternative to firearms", "detail": "Hands-on control without escalation", "impact": "Fewer serious incidents" },
+      { "argument": "EU-Indonesia Comprehensive Economic Partnership Agreement", "detail": "⚠ Duty reduction to be checked", "impact": "Price" }
+    ],
+    "complementarity": "The IEG offers an intermediate option between the baton and the firearm, useful for arrests and correctional settings.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Indonesia and used by the police.",
+      "classification": "Non-organic weapons and security equipment classed as weapons fall under Polri regulations (Perkap 18/2015, Perpol 1/2022), issued through the police intelligence and security agency (Baintelkam) [5][6]. ⚠ No clear text fixes the classification of an electric contact device: a legal opinion notes that a stun gun is not covered by the 1951 Emergency Law on weapons [7]. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [8].",
+      "qa": [
+        { "question": "Is import into Indonesia lawful?", "answer": "YES, with Polri (Baintelkam) authorisation [5][6] ⚠ and the French export authorisation [8]." },
+        { "question": "Can Polri use it?", "answer": "YES, by decision of Polri leadership." },
+        { "question": "Is civilian sale permitted?", "answer": "Outside Netforce scope; uncertain regime [7]." }
+      ],
+      "operationalUse": "Polri is understaffed (56% of its theoretical requirement) [1]: a tool that helps a lone officer control a person without a firearm addresses this gap. Use requires leadership validation and training.",
+      "keyPoint": "Access requires Polri Baintelkam authorisation [5][6] and an equipment decision, not reform. The market is very large (464,248 personnel) [1].",
+      "access": [
+        { "segment": "Polri", "status": "conditional", "conditions": "Baintelkam authorisation, leadership decision [5]" },
+        { "segment": "Prison administration", "status": "evaluate", "conditions": "Ministry of Immigration and Corrections" },
+        { "segment": "Satpol PP", "status": "evaluate", "conditions": "Local governments" },
+        { "segment": "TNI", "status": "evaluate", "conditions": "Ministry of Defence" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [8]", "timeline": "1–3 months" },
+        { "step": "2. Import authorisation", "content": "Baintelkam (Polri) [5][6] ⚠", "timeline": "2–4 months" },
+        { "step": "3. Demonstration and trial", "content": "Brimob, Sabhara, Jakarta police", "timeline": "3–6 months" },
+        { "step": "4. Public purchase", "content": "Polri procedure (e-catalogue or tender)", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [8]" },
+      { "parameter": "Import authorisation", "analysis": "Polri Baintelkam [5][6] ⚠" },
+      { "parameter": "Import Duty", "analysis": "⚠ To confirm (EU-Indonesia CEPA)" },
+      { "parameter": "VAT", "analysis": "⚠ To confirm (possible exemptions for security purchases)" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Polri — headquarters (Kapolri)", "role": "Police equipment [1]", "access": "Demonstration, technical dossier" },
+      { "stakeholder": "Polri Baintelkam", "role": "Import and possession authorisations [5][6]", "access": "Authorisation file" },
+      { "stakeholder": "Korps Brimob", "role": "Intervention units", "access": "Operational trial" },
+      { "stakeholder": "Ministry of Immigration and Corrections", "role": "Prison administration [2]", "access": "Phase 2" }
+    ],
+    "procurement": "Polri purchases under national public procurement rules, with a preference for domestic industry. ⚠ Details to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "Indo Defence Expo & Forum (Jakarta, JIExpo): 2026 edition 18–21 November [9].",
+    "attention": [
+      { "point": "Unclear authorisation regime", "nature": "Regulatory", "action": "Local legal opinion, Baintelkam file [5][7]" },
+      { "point": "Domestic industry preference", "nature": "Commercial", "action": "Consider local assembly or partnership" },
+      { "point": "Price sensitivity", "nature": "Financial", "action": "Start with elite units" },
+      { "point": "Human rights", "nature": "Reputation", "action": "Check export authorisation under Regulation 2019/125 [8]" }
+    ],
+    "accelerators": [
+      { "factor": "Very large national police (464,248 personnel) [1]", "impact": "High volume potential" },
+      { "factor": "Shortfall of 359,978 personnel [1]", "impact": "Need for tools that strengthen the lone officer" },
+      { "factor": "Indo Defence, a major regional exhibition [9]", "impact": "Visibility with decision makers" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "464,248 police personnel [1]" },
+      "regulatory": { "score": 3.0, "rationale": "Baintelkam authorisation, regime to clarify [5][7]" },
+      "commercial": { "score": 2.5, "rationale": "Domestic preference, procedures to confirm" },
+      "context": { "score": 3.5, "rationale": "Staff shortfall, modernisation [1]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove; TASER barely visible" },
+      "solvency": { "score": 3.0, "rationale": "Large budgets but price-sensitive" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — high volume, access to build",
+    "conclusion": [
+      "Indonesia has one of the largest national police forces (464,248 personnel in early 2025) [1], with a staff shortfall that favours tools strengthening the lone officer.",
+      "Access requires Polri Baintelkam authorisation [5][6]; the classification of an electric device is to be clarified [7].",
+      "Recommendation: a distributor with access to Polri, a trial with Brimob and Jakarta police, and a presence at the next Indo Defence [9]."
+    ],
+    "sources": [
+      { "text": "Metro TV News — Polri still short of 359,978 personnel (1 January 2025 briefing)", "url": "https://metrotvnews.com/read/bw6CoL00-polri-disebut-masih-kekurangan-359-978-personel" },
+      { "text": "The Jakarta Post — scandals prompt retraining of more than 1,000 Nusakambangan prison guards (October 2025)", "url": "https://www.thejakartapost.com/indonesia/2025/10/22/scandals-prompt-retraining-of-more-than-1000-prison-guards-at-nusakambangan" },
+      { "text": "RMOL — 2025 police-to-population ratio: 1 to 606", "url": "https://rmol.id/read/2025/12/30/692090/rasio-polisi-dan-masyarakat-tahun-2025-1-606" },
+      { "text": "GoodStats — number of police officers in ASEAN", "url": "https://goodstats.id/infographic/jumlah-polisi-di-asean-ri-terbanyak-HVx7f" },
+      { "text": "Perkap 18/2015 on non-organic weapons (Berita Negara 1883/2015)", "url": "https://peraturan.go.id/files/bn1883-2015.pdf" },
+      { "text": "Polri Regulation No. 1 of 2022 on licensing and supervision (Berita Negara 139/2022)", "url": "https://www.peraturan.go.id/files/bn139-2022.pdf" },
+      { "text": "Hukumonline — the legal status of owning a stun gun", "url": "https://www.hukumonline.com/klinik/a/hukum-memiliki-stun-gun-lt51179e3ba01f5" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Indo Defence 2026 Expo & Forum", "url": "https://indodefence.com/?p=1745" }
+    ]
+  }
+}
