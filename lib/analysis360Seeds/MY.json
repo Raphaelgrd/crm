@@ -1,0 +1,384 @@
+{
+  "iso": "MY",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Malaisie",
+    "territory": "Malaisie",
+    "baseLabel": "Police royale de Malaisie (PDRM)",
+    "segments": [
+      {
+        "name": "Police royale de Malaisie (PDRM)",
+        "headcount": 136503,
+        "qualifier": "",
+        "source": "Vice-ministre de l'Intérieur : 136 503 personnels (policiers et civils) au 31 août 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "136 503 personnels, civils compris, au 31 août 2025 [1]. La PDRM demande un ministère dédié pour renforcer la force [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "PDRM : Kuala Lumpur, unités de réserve fédérale (FRU)",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "États de la péninsule",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Sabah, Sarawak, pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le régime des dispositifs à électrochocs (Arms Act 1960, permis d'importation) est à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [3].",
+      "qa": [
+        {
+          "question": "L'importation en Malaisie est-elle légale ?",
+          "answer": "Probablement pour la police, avec un permis ⚠ et l'autorisation française [3]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Police fédérale unique, sous le ministère de l'Intérieur [1][2].",
+      "keyPoint": "Police unique et solvable : un bon partenaire local suffit à ouvrir le marché.",
+      "access": [
+        {
+          "segment": "PDRM",
+          "status": "conditional",
+          "conditions": "Permis ⚠, achat du ministère"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [3]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Malaisie et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [3]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "PDRM — direction de la logistique",
+        "role": "Équipement [1]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "Ministère de l'Intérieur",
+        "role": "Tutelle [1]",
+        "access": "Dossier"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Préférence pour les fournisseurs locaux (bumiputera)",
+        "nature": "Commercial",
+        "action": "Distributeur local enregistré"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Projet de ministère dédié à la police [2]",
+        "impact": "Budget renforcé"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "136 503 personnels [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Permis ⚠"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Décideur unique"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Renforcement de la police [2]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 4.0,
+        "rationale": "Solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — distributeur local",
+    "conclusion": [
+      "La Malaisie a une police fédérale unique de 136 503 personnels [1].",
+      "Recommandation : un distributeur local enregistré et un essai avec la FRU."
+    ],
+    "sources": [
+      {
+        "text": "The Vibes — la PDRM assouplit le recrutement (effectif au 31 août 2025)",
+        "url": "https://www.thevibes.com/index.php/articles/news/115861/pdrm-eases-recruitment-requirements-for-non-bumiputeras-shamsul-anuar"
+      },
+      {
+        "text": "The Vibes — la PDRM demande un ministère dédié",
+        "url": "https://www.thevibes.com/index.php/articles/news/127088/pdrm-seeks-dedicated-ministry-to-strengthen-force"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Malaysia",
+    "territory": "Malaysia",
+    "baseLabel": "Royal Malaysia Police (PDRM)",
+    "segments": [
+      {
+        "name": "Royal Malaysia Police (PDRM)",
+        "headcount": 136503,
+        "qualifier": "",
+        "source": "Deputy Home Minister: 136,503 personnel (officers and civilians) at 31 August 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "136,503 personnel, civilians included, at 31 August 2025 [1]. PDRM is seeking a dedicated ministry to strengthen the force [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "PDRM: Kuala Lumpur, Federal Reserve Unit (FRU)",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Peninsular states",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Sabah, Sarawak, prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The regime for electric-shock devices (Arms Act 1960, import permit) is to be confirmed. Shipping from France requires an export authorisation [3].",
+      "qa": [
+        {
+          "question": "Is import into Malaysia lawful?",
+          "answer": "Probably for the police, with a permit ⚠ and the French authorisation [3]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Single federal police under the Home Ministry [1][2].",
+      "keyPoint": "Single, solvent police: a good local partner can open the market.",
+      "access": [
+        {
+          "segment": "PDRM",
+          "status": "conditional",
+          "conditions": "Permit ⚠, ministry purchase"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [3]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Malaysia and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [3]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "PDRM — logistics department",
+        "role": "Equipment [1]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "Home Ministry",
+        "role": "Oversight [1]",
+        "access": "File"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Preference for local (bumiputera) suppliers",
+        "nature": "Commercial",
+        "action": "Registered local distributor"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Plan for a dedicated police ministry [2]",
+        "impact": "Stronger budget"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "136,503 personnel [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Permit ⚠"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Single decision maker"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Police strengthening [2]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 4.0,
+        "rationale": "Solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — local distributor",
+    "conclusion": [
+      "Malaysia has a single federal police of 136,503 personnel [1].",
+      "Recommendation: a registered local distributor and a trial with the FRU."
+    ],
+    "sources": [
+      {
+        "text": "The Vibes — PDRM eases recruitment (headcount at 31 August 2025)",
+        "url": "https://www.thevibes.com/index.php/articles/news/115861/pdrm-eases-recruitment-requirements-for-non-bumiputeras-shamsul-anuar"
+      },
+      {
+        "text": "The Vibes — PDRM seeks dedicated ministry to strengthen force",
+        "url": "https://www.thevibes.com/index.php/articles/news/127088/pdrm-seeks-dedicated-ministry-to-strengthen-force"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

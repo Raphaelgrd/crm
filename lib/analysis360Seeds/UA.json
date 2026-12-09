@@ -1,0 +1,396 @@
+{
+  "iso": "UA",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Ukraine",
+    "territory": "Ukraine",
+    "baseLabel": "Police nationale",
+    "segments": [
+      {
+        "name": "Police nationale d'Ukraine",
+        "headcount": 100000,
+        "qualifier": ">",
+        "source": "Le chef de la police : un peu plus de 100 000 policiers en service [1] ; plafond de 141 330 postes fixé par le gouvernement [2]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Un peu plus de 100 000 policiers, soit 18 à 30 % de postes vacants [1][2]. Une grande partie de la police a servi près du front [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police de patrouille de Kyiv, unités d'intervention",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Régions de l'arrière",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Régions libérées",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "L'Ukraine n'est pas membre de l'UE : une autorisation d'exportation est nécessaire [3]. ⚠ Le régime d'importation ukrainien pour les dispositifs à électrochocs est à confirmer.",
+      "qa": [
+        {
+          "question": "L'importation en Ukraine est-elle légale ?",
+          "answer": "Probablement pour la police, régime à confirmer ⚠, avec l'autorisation française [3]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "La police est en sous-effectif et fortement mobilisée par la guerre [1][2].",
+      "keyPoint": "Besoin réel mais budgets pris par la guerre : financement par l'aide internationale à étudier.",
+      "access": [
+        {
+          "segment": "Police nationale",
+          "status": "conditional",
+          "conditions": "Autorisation d'importation ⚠, financement"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [3]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Ukraine et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [3]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministère de l'Intérieur",
+        "role": "Tutelle de la police [1]",
+        "access": "Dossier"
+      },
+      {
+        "stakeholder": "Police nationale",
+        "role": "Utilisateur [2]",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Guerre et sécurité des livraisons",
+        "nature": "Opérationnel",
+        "action": "Livraison via un partenaire local"
+      },
+      {
+        "point": "Risque de paiement",
+        "nature": "Financier",
+        "action": "Acompte ou lettre de crédit confirmée"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Programmes d'aide internationale à la sécurité intérieure",
+        "impact": "Financement possible"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "Plus de 100 000 policiers [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Contexte de guerre"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Sous-effectif [2]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 2.0,
+        "rationale": "Budget absorbé par la guerre"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — financement à trouver",
+    "conclusion": [
+      "L'Ukraine compte un peu plus de 100 000 policiers, en sous-effectif [1][2].",
+      "Le besoin existe, mais le financement dépend surtout de l'aide internationale.",
+      "Recommandation : étudier un financement par les programmes d'aide européens."
+    ],
+    "sources": [
+      {
+        "text": "Censor.NET — la police nationale en sous-effectif de 18 % (Vyhivskyi)",
+        "url": "https://censor.net/en/news/3611967/the-national-police-of-ukraine-is-facing-a-significant-staff-shortage"
+      },
+      {
+        "text": "Mezha — le ministre de l'Intérieur annonce 20 à 30 % de sous-effectif",
+        "url": "https://mezha.net/eng/bukvy/2ae8c563_interior_minister_warns/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Ukraine",
+    "territory": "Ukraine",
+    "baseLabel": "National Police",
+    "segments": [
+      {
+        "name": "National Police of Ukraine",
+        "headcount": 100000,
+        "qualifier": ">",
+        "source": "The police chief: just over 100,000 serving officers [1]; ceiling of 141,330 posts set by the government [2]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Just over 100,000 police, i.e. 18–30% vacancies [1][2]. A large share of the police has served near the front line [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Kyiv patrol police, intervention units",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Rear regions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Liberated regions",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "Ukraine is not an EU member: an export authorisation is required [3]. ⚠ The Ukrainian import regime for electric-shock devices is to be confirmed.",
+      "qa": [
+        {
+          "question": "Is import into Ukraine lawful?",
+          "answer": "Probably for the police, regime to confirm ⚠, with the French authorisation [3]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "The police is understaffed and heavily mobilised by the war [1][2].",
+      "keyPoint": "Real need but budgets absorbed by the war: international aid funding to explore.",
+      "access": [
+        {
+          "segment": "National Police",
+          "status": "conditional",
+          "conditions": "Import authorisation ⚠, funding"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [3]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Ukraine and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [3]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministry of Internal Affairs",
+        "role": "Police oversight [1]",
+        "access": "File"
+      },
+      {
+        "stakeholder": "National Police",
+        "role": "User [2]",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "War and delivery security",
+        "nature": "Operational",
+        "action": "Delivery via a local partner"
+      },
+      {
+        "point": "Payment risk",
+        "nature": "Financial",
+        "action": "Deposit or confirmed letter of credit"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "International internal security aid programmes",
+        "impact": "Possible funding"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "Over 100,000 police [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "War context"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Understaffing [2]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 2.0,
+        "rationale": "Budget absorbed by the war"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — funding to secure",
+    "conclusion": [
+      "Ukraine has just over 100,000 police, understaffed [1][2].",
+      "The need exists, but funding depends mainly on international aid.",
+      "Recommendation: explore funding through European aid programmes."
+    ],
+    "sources": [
+      {
+        "text": "Censor.NET — National Police understaffed by 18% (Vyhivskyi)",
+        "url": "https://censor.net/en/news/3611967/the-national-police-of-ukraine-is-facing-a-significant-staff-shortage"
+      },
+      {
+        "text": "Mezha — Interior Minister warns police are 20–30% understaffed",
+        "url": "https://mezha.net/eng/bukvy/2ae8c563_interior_minister_warns/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
