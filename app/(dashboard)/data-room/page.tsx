@@ -138,6 +138,7 @@ export default function DataRoomPage() {
     setFolderVisibility,
     loadError,
     totalSize,
+    storage,
     busy,
     localCount,
     migrateLocal,
@@ -534,7 +535,10 @@ export default function DataRoomPage() {
           </div>
         )}
         {isAtRoot && totalSize > 0 && (
-          <p className="text-muted-foreground mb-4 text-xs">Espace utilisé : {formatSize(totalSize)} sur 1 Go gratuits</p>
+          <p className="text-muted-foreground mb-4 text-xs">
+            Espace utilisé : {formatSize(totalSize)}
+            {storage === "o2switch" ? " · stockage o2switch (l'espace libre est indiqué dans Paramètres)" : storage === "firestore" ? " sur 1 Go gratuits (Firebase)" : ""}
+          </p>
         )}
 
         {/* Root — Data Room cards */}

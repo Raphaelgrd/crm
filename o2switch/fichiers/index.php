@@ -59,8 +59,11 @@ switch ($op) {
         if (!is_dir($dir) && !@mkdir($dir, 0700, true)) reply(500, ['error' => 'Impossible de créer le dossier']);
         $tmp = $path . '.' . bin2hex(random_bytes(6)) . '.tmp';
         if (file_put_contents($tmp, $body, LOCK_EX) !== strlen($body) || !rename($tmp, $path)) {
+            // Raison exacte donnée par le système (quota du compte, droits, disque…), pour savoir quoi corriger.
+            $why = str_replace($dataDir, '…', (string)(error_get_last()['message'] ?? 'raison inconnue'));
             @unlink($tmp);
-            reply(500, ['error' => 'Écriture impossible (disque plein ?)']);
+            $quota = stripos($why, 'quota') !== false || stripos($why, 'No space') !== false;
+            reply(500, ['error' => ($quota ? 'Espace o2switch plein (quota du compte atteint)' : 'Écriture impossible sur o2switch') . ' : ' . $why]);
         }
         reply(200, ['ok' => true, 'size' => strlen($body), 'sha256' => hash('sha256', $body)]);
 

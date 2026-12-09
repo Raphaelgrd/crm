@@ -149,6 +149,8 @@ export function useDataRoom() {
   const [thumbs, setThumbs] = useState<Record<string, string>>({});
   const [allFolderMetas, setAllFolderMetas] = useState<FolderMeta[]>([]);
   const [loading, setLoading] = useState(true);
+  /** Où partent les nouveaux fichiers : o2switch (grand espace) ou Firebase (1 Go gratuit). */
+  const [storage, setStorage] = useState<"o2switch" | "firestore" | null>(null);
   const [loadError, setLoadError] = useState("");
   const [localFiles, setLocalFiles] = useState<FileMeta[]>([]);
   const [busy, setBusy] = useState<{ done: number; total: number; pct?: number } | null>(null);
@@ -159,8 +161,9 @@ export function useDataRoom() {
   const refresh = useCallback(async () => {
     try {
       const res = await api("/api/dataroom");
-      const { files, maxFileSize: max } = (await res.json()) as { files: FileMeta[]; maxFileSize?: number };
+      const { files, maxFileSize: max, storage: where } = (await res.json()) as { files: FileMeta[]; maxFileSize?: number; storage?: "o2switch" | "firestore" };
       if (max) maxFileSize = max;
+      if (where) setStorage(where);
       setMetas(files.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
       setLoadError("");
     } catch (e) {
@@ -600,6 +603,7 @@ export function useDataRoom() {
     loading,
     loadError,
     totalSize,
+    storage,
     busy,
     localCount,
     migrateLocal,
