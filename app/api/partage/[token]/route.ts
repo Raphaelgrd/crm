@@ -1,18 +1,21 @@
 import { NextRequest } from "next/server";
 import { storageError } from "@/lib/server/dataroom";
 import { checkShareToken, isPartialShare, recordOpen, sharedFiles } from "@/lib/server/shares";
+import { clientInfo, recordEvent } from "@/lib/server/dataroomEvents";
 
 export const runtime = "nodejs";
 
 // Accès invité : aucun compte CRM, le lien signé fait office d'identifiant.
 // L'invité ne voit que la Data Room partagée, jusqu'à l'expiration.
 
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ token: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ token: string }> }) {
   try {
     const access = await checkShareToken((await params).token);
     if ("error" in access) return Response.json({ error: access.error }, { status: access.status });
     const { share, folder } = access;
     await recordOpen(share);
+    // Journal : chaque ouverture de l'espace invité, avec l'appareil utilisé.
+    await recordEvent({ shareId: share.id, folderId: folder.id, email: share.email, type: "open", ...clientInfo(req) });
     const files = (await sharedFiles(folder, share)).map((f) => ({
       id: f.id,
       name: f.name,

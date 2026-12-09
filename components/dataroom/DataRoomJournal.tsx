@@ -1,0 +1,355 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Activity, Download, Eye, FileDown, LogIn, RefreshCw } from "lucide-react";
+import { authFetch } from "@/lib/rapport";
+import { contactFullName, useContacts } from "@/lib/contacts";
+
+// Journal d'activité d'une Data Room (admins) : ce que chaque invité a ouvert, consulté (et combien de temps)
+// et téléchargé. Trois vues : par investisseur, par document, chronologie complète ; export CSV.
+
+type EventType = "open" | "view" | "download" | "download_all";
+interface Ev {
+  id: string;
+  shareId: string;
+  email: string;
+  type: EventType;
+  fileId?: string;
+  fileName?: string;
+  path?: string;
+  count?: number;
+  at: string;
+  seconds?: number;
+  ip?: string;
+  device?: string;
+}
+interface ShareInfo {
+  id: string;
+  email: string;
+  createdAt: string;
+  expiresAt: string;
+  revoked: boolean;
+}
+
+const dt = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+/** 75 → « 1 min 15 s ». */
+export function duration(sec: number): string {
+  if (!sec) return "—";
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h) return `${h} h ${String(m).padStart(2, "0")}`;
+  if (m) return s ? `${m} min ${s} s` : `${m} min`;
+  return `${s} s`;
+}
+const docLabel = (e: Ev) => (e.path ? `${e.path}/${e.fileName}` : (e.fileName ?? ""));
+function actionText(e: Ev): string {
+  if (e.type === "open") return "A ouvert la Data Room";
+  if (e.type === "download_all") return `A tout téléchargé (${e.count ?? 0} document${(e.count ?? 0) > 1 ? "s" : ""})`;
+  if (e.type === "download") return `A téléchargé « ${docLabel(e)} »`;
+  return `A consulté « ${docLabel(e)} »${e.seconds ? ` pendant ${duration(e.seconds)}` : ""}`;
+}
+const TYPE_LABEL: Record<EventType, string> = { open: "Ouvertures", view: "Consultations", download: "Téléchargements", download_all: "Tout télécharger" };
+
+export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { id: string; name: string }; totalFiles: number; refreshKey: number }) {
+  const [events, setEvents] = useState<Ev[] | null>(null);
+  const [shares, setShares] = useState<ShareInfo[]>([]);
+  const [error, setError] = useState("");
+  const [tab, setTab] = useState<"people" | "docs" | "log">("people");
+  const [who, setWho] = useState("");
+  const [kind, setKind] = useState<"" | EventType>("");
+  const [limit, setLimit] = useState(200);
+  const { contacts } = useContacts();
+
+  const nameOf = useMemo(() => {
+    const map = new Map(contacts.filter((c) => c.email).map((c) => [c.email.toLowerCase(), { name: contactFullName(c), company: c.company }]));
+    return (email: string) => map.get(email.toLowerCase());
+  }, [contacts]);
+
+  const load = useCallback(async () => {
+    setError("");
+    try {
+      const r = await authFetch(`/api/dataroom/folders/${encodeURIComponent(folder.id)}/activity`, { cache: "no-store" });
+      const j = (await r.json()) as { events?: Ev[]; shares?: ShareInfo[]; error?: string };
+      if (!r.ok || !j.events) throw new Error(j.error ?? `Erreur ${r.status}`);
+      setEvents(j.events);
+      setShares(j.shares ?? []);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }, [folder.id]);
+
+  useEffect(() => {
+    void load();
+  }, [load, refreshKey]);
+
+  // Par investisseur (une ligne par adresse e-mail, tous ses liens confondus).
+  const people = useMemo(() => {
+    const m = new Map<
+      string,
+      { email: string; opens: number; viewed: Set<string>; views: number; downloads: number; downloadAll: number; seconds: number; last: string; devices: Set<string>; ips: Set<string> }
+    >();
+    for (const s of shares) {
+      const k = s.email.toLowerCase();
+      if (!m.has(k)) m.set(k, { email: s.email, opens: 0, viewed: new Set(), views: 0, downloads: 0, downloadAll: 0, seconds: 0, last: "", devices: new Set(), ips: new Set() });
+    }
+    for (const e of events ?? []) {
+      const k = e.email.toLowerCase();
+      const p = m.get(k) ?? { email: e.email, opens: 0, viewed: new Set<string>(), views: 0, downloads: 0, downloadAll: 0, seconds: 0, last: "", devices: new Set<string>(), ips: new Set<string>() };
+      if (e.type === "open") p.opens++;
+      if (e.type === "view") {
+        p.views++;
+        if (e.fileId) p.viewed.add(e.fileId);
+        p.seconds += e.seconds ?? 0;
+      }
+      if (e.type === "download") p.downloads++;
+      if (e.type === "download_all") p.downloadAll++;
+      if (e.at > p.last) p.last = e.at;
+      if (e.device) p.devices.add(e.device);
+      if (e.ip) p.ips.add(e.ip);
+      m.set(k, p);
+    }
+    return [...m.values()].sort((a, b) => (b.last || "").localeCompare(a.last || ""));
+  }, [events, shares]);
+
+  // Par document.
+  const docs = useMemo(() => {
+    const m = new Map<string, { name: string; views: number; readers: Set<string>; downloads: number; seconds: number; last: string }>();
+    for (const e of events ?? []) {
+      if (!e.fileId || (e.type !== "view" && e.type !== "download")) continue;
+      const d = m.get(e.fileId) ?? { name: docLabel(e), views: 0, readers: new Set<string>(), downloads: 0, seconds: 0, last: "" };
+      if (e.type === "view") {
+        d.views++;
+        d.readers.add(e.email.toLowerCase());
+        d.seconds += e.seconds ?? 0;
+      } else d.downloads++;
+      if (e.at > d.last) d.last = e.at;
+      m.set(e.fileId, d);
+    }
+    return [...m.values()].sort((a, b) => b.views - a.views || b.downloads - a.downloads);
+  }, [events]);
+
+  const log = useMemo(() => (events ?? []).filter((e) => (!who || e.email.toLowerCase() === who) && (!kind || e.type === kind)), [events, who, kind]);
+
+  const exportCsv = () => {
+    const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["Date", "Investisseur", "E-mail", "Action", "Document", "Temps passé (s)", "Appareil", "Adresse IP"];
+    const rows = log.map((e) => [new Date(e.at).toLocaleString("fr-FR"), nameOf(e.email)?.name ?? "", e.email, actionText(e), docLabel(e), e.seconds ?? "", e.device ?? "", e.ip ?? ""]);
+    const csv = "﻿" + [head, ...rows].map((r) => r.map(q).join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    // Nom de fichier sans accents ni caractères spéciaux : certains navigateurs l'ignorent sinon.
+    const safe = `Journal Data Room ${folder.name} ${new Date().toISOString().slice(0, 10)}`
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^A-Za-z0-9 ._-]/g, "")
+      .trim();
+    a.download = `${safe}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+
+  const tabBtn = (k: typeof tab, label: string) => (
+    <button
+      key={k}
+      type="button"
+      role="tab"
+      aria-selected={tab === k}
+      onClick={() => setTab(k)}
+      className={"rounded-lg px-3 py-1.5 text-xs font-semibold " + (tab === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+    >
+      {label}
+    </button>
+  );
+  const th = "px-3 py-2 font-semibold";
+  const td = "px-3 py-2";
+
+  return (
+    <section className="border-border bg-card mt-6 rounded-2xl border shadow-(--shadow-card)" aria-label="Journal d'activité des invités">
+      <div className="border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
+        <div>
+          <h2 className="text-foreground flex items-center gap-2 text-base font-bold">
+            <Activity className="h-4 w-4 text-gray-400" aria-hidden="true" />
+            Journal d&apos;activité des invités
+          </h2>
+          <p className="text-muted-foreground text-xs">Qui a ouvert la Data Room, quels documents ont été consultés (et combien de temps), et ce qui a été téléchargé.</p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => void load()} className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold">
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> Actualiser
+          </button>
+          <button
+            type="button"
+            onClick={exportCsv}
+            disabled={!log.length}
+            className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+          >
+            <FileDown className="h-3.5 w-3.5" aria-hidden="true" /> Exporter (CSV)
+          </button>
+        </div>
+      </div>
+
+      {error && <p className="px-4 py-3 text-sm text-red-700">{error}</p>}
+      {!events && !error && <p className="text-muted-foreground px-4 py-6 text-sm">Chargement du journal…</p>}
+
+      {events && (
+        <>
+          <div className="border-border flex gap-2 border-b px-4 py-2" role="tablist">
+            {tabBtn("people", `Par investisseur (${people.length})`)}
+            {tabBtn("docs", `Par document (${docs.length})`)}
+            {tabBtn("log", `Chronologie (${events.length})`)}
+          </div>
+
+          {tab === "people" &&
+            (people.length === 0 ? (
+              <p className="text-muted-foreground px-4 py-6 text-center text-sm">Aucun invité pour cette Data Room.</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] text-sm">
+                  <thead className="bg-muted text-muted-foreground text-left text-xs">
+                    <tr>
+                      <th className={th}>Investisseur</th>
+                      <th className={th + " text-right"}>Ouvertures</th>
+                      <th className={th + " text-right"}>Documents consultés</th>
+                      <th className={th + " text-right"}>Téléchargements</th>
+                      <th className={th + " text-right"}>Temps passé</th>
+                      <th className={th}>Dernière activité</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-border divide-y">
+                    {people.map((p) => {
+                      const n = nameOf(p.email);
+                      return (
+                        <tr
+                          key={p.email}
+                          className="hover:bg-muted/50 cursor-pointer"
+                          onClick={() => {
+                            setWho(p.email.toLowerCase());
+                            setKind("");
+                            setTab("log");
+                          }}
+                          title="Voir son journal détaillé"
+                        >
+                          <td className={td}>
+                            <p className="text-foreground font-semibold">{n?.name || p.email}</p>
+                            <p className="text-muted-foreground text-xs">
+                              {n ? p.email : ""}
+                              {n?.company ? ` · ${n.company}` : ""}
+                              {p.devices.size > 1 || p.ips.size > 2 ? (
+                                <span className="ml-1 font-semibold text-amber-700" title={`Appareils : ${[...p.devices].join(", ")} · ${p.ips.size} adresses IP`}>
+                                  · {p.devices.size} appareils, {p.ips.size} adresses IP
+                                </span>
+                              ) : null}
+                            </p>
+                          </td>
+                          <td className={td + " text-right tabular-nums"}>{p.opens}</td>
+                          <td className={td + " text-right tabular-nums"}>
+                            {p.viewed.size}
+                            {totalFiles ? <span className="text-muted-foreground"> / {totalFiles}</span> : null}
+                          </td>
+                          <td className={td + " text-right tabular-nums"}>
+                            {p.downloads}
+                            {p.downloadAll ? <span className="text-muted-foreground"> + tout ×{p.downloadAll}</span> : null}
+                          </td>
+                          <td className={td + " text-right tabular-nums"}>{duration(p.seconds)}</td>
+                          <td className={td + " text-muted-foreground text-xs"}>{p.last ? dt(p.last) : "Jamais ouvert"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+
+          {tab === "docs" &&
+            (docs.length === 0 ? (
+              <p className="text-muted-foreground px-4 py-6 text-center text-sm">Aucun document consulté pour l&apos;instant.</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] text-sm">
+                  <thead className="bg-muted text-muted-foreground text-left text-xs">
+                    <tr>
+                      <th className={th}>Document</th>
+                      <th className={th + " text-right"}>Consultations</th>
+                      <th className={th + " text-right"}>Lecteurs</th>
+                      <th className={th + " text-right"}>Téléchargements</th>
+                      <th className={th + " text-right"}>Temps total</th>
+                      <th className={th}>Dernière fois</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-border divide-y">
+                    {docs.map((d) => (
+                      <tr key={d.name}>
+                        <td className={td + " text-foreground font-medium"}>{d.name}</td>
+                        <td className={td + " text-right tabular-nums"}>{d.views}</td>
+                        <td className={td + " text-right tabular-nums"}>{d.readers.size}</td>
+                        <td className={td + " text-right tabular-nums"}>{d.downloads}</td>
+                        <td className={td + " text-right tabular-nums"}>{duration(d.seconds)}</td>
+                        <td className={td + " text-muted-foreground text-xs"}>{dt(d.last)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+
+          {tab === "log" && (
+            <>
+              <div className="border-border flex flex-wrap gap-2 border-b px-4 py-2">
+                <select value={who} onChange={(e) => setWho(e.target.value)} className="border-border bg-card rounded-lg border px-2 py-1 text-xs" aria-label="Investisseur">
+                  <option value="">Tous les investisseurs</option>
+                  {people.map((p) => (
+                    <option key={p.email} value={p.email.toLowerCase()}>
+                      {nameOf(p.email)?.name ? `${nameOf(p.email)!.name} (${p.email})` : p.email}
+                    </option>
+                  ))}
+                </select>
+                <select value={kind} onChange={(e) => setKind(e.target.value as "" | EventType)} className="border-border bg-card rounded-lg border px-2 py-1 text-xs" aria-label="Action">
+                  <option value="">Toutes les actions</option>
+                  {(Object.keys(TYPE_LABEL) as EventType[]).map((k) => (
+                    <option key={k} value={k}>
+                      {TYPE_LABEL[k]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {log.length === 0 ? (
+                <p className="text-muted-foreground px-4 py-6 text-center text-sm">Aucune activité pour ce filtre.</p>
+              ) : (
+                <ol className="divide-border divide-y">
+                  {log.slice(0, limit).map((e) => {
+                    const Icon = e.type === "open" ? LogIn : e.type === "view" ? Eye : Download;
+                    return (
+                      <li key={e.id} className="flex items-start gap-3 px-4 py-2.5 text-sm">
+                        <Icon className={"mt-0.5 h-4 w-4 shrink-0 " + (e.type === "view" ? "text-blue-600" : e.type === "open" ? "text-gray-400" : "text-emerald-600")} aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-foreground">
+                            <span className="font-semibold">{nameOf(e.email)?.name || e.email}</span> · {actionText(e)}
+                          </p>
+                          <p className="text-muted-foreground text-xs">
+                            {dt(e.at)}
+                            {e.device ? ` · ${e.device}` : ""}
+                            {e.ip ? ` · IP ${e.ip}` : ""}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+              {log.length > limit && (
+                <div className="border-border border-t p-3 text-center">
+                  <button type="button" onClick={() => setLimit((l) => l + 200)} className="text-primary text-xs font-semibold hover:underline">
+                    Voir plus ({log.length - limit} restants)
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

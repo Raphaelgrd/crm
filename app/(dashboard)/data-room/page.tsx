@@ -26,6 +26,7 @@ import { authFetch } from "@/lib/rapport";
 import { GuestShareModal, type RoomFile, type ShareScope } from "@/components/dataroom/GuestShareModal";
 import { FilePreview, usePreviewPrefetch } from "@/components/dataroom/FilePreview";
 import { AccessPanel } from "@/components/dataroom/AccessPanel";
+import { DataRoomJournal } from "@/components/dataroom/DataRoomJournal";
 
 const ACCENT_GRADIENTS = [
   "from-red-400 to-rose-500",
@@ -731,6 +732,7 @@ export default function DataRoomPage() {
               refreshKey={accessRefresh}
             />
           )}
+          {isAdmin && currentRoomMeta && <DataRoomJournal folder={currentRoomMeta} totalFiles={roomFiles.length} refreshKey={accessRefresh} />}
           </div>
         )}
       </div>
