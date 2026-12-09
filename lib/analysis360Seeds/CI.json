@@ -1,0 +1,410 @@
+{
+  "iso": "CI",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Côte d'Ivoire",
+    "territory": "République de Côte d'Ivoire",
+    "baseLabel": "Police nationale",
+    "segments": [
+      {
+        "name": "Police nationale",
+        "headcount": 35000,
+        "qualifier": "",
+        "source": "Direction générale de la police nationale, citée par KOACI (novembre 2026) [1]",
+        "accessible": true
+      },
+      {
+        "name": "Gendarmerie, pénitentiaire",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "35 000 policiers selon la source citée [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police de la capitale, unités d'intervention",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Gendarmerie, grandes villes",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      },
+      {
+        "argument": "Documentation en français",
+        "detail": "Langue de travail des forces",
+        "impact": "Formation facilitée"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le régime d'importation des matériels de sécurité est à confirmer avec le distributeur. Au départ de la France, une autorisation d'exportation est nécessaire [2].",
+      "qa": [
+        {
+          "question": "L'importation en Côte d'Ivoire est-elle légale ?",
+          "answer": "Probablement pour les forces, régime à confirmer ⚠, avec l'autorisation française [2]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Achats centralisés par le ministère de tutelle.",
+      "keyPoint": "Marché de taille moyenne : un distributeur introduit et un paiement sécurisé sont les deux conditions.",
+      "access": [
+        {
+          "segment": "Police nationale",
+          "status": "conditional",
+          "conditions": "Régime d'importation ⚠"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [2]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Côte d'Ivoire et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [2]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Direction générale de la police",
+        "role": "Équipement [1]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "Ministère de l'Intérieur / de la Sécurité",
+        "role": "Tutelle",
+        "access": "Dossier"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Risque de paiement",
+        "nature": "Financier",
+        "action": "Acompte ou lettre de crédit confirmée"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [2]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recrutements et modernisation des forces",
+        "impact": "Besoin d'équipement"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 2.0,
+        "rationale": "35 000 policiers [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Procédures à connaître"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Besoins de sécurité"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 2.0,
+        "rationale": "Budget limité"
+      }
+    },
+    "recommendation": "OPPORTUNISTE — distributeur introduit",
+    "conclusion": [
+      "Côte d'Ivoire : 35 000 policiers [1].",
+      "Recommandation : un distributeur introduit auprès de la police et un paiement sécurisé."
+    ],
+    "sources": [
+      {
+        "text": "KOACI — Côte d'Ivoire : le nombre de policiers atteint 35 000 (novembre 2026)",
+        "url": "https://www.koaci.com/article/2026/11/13/cote-divoire/societe/cote-divoire-securite-le-nombre-de-policiers-atteint-35000-agents-une-operation-maree-jaune-lancee-le-1er-decembre_202565.html"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Côte d'Ivoire",
+    "territory": "Republic of Côte d'Ivoire",
+    "baseLabel": "National Police",
+    "segments": [
+      {
+        "name": "National Police",
+        "headcount": 35000,
+        "qualifier": "",
+        "source": "Directorate General of National Police, cited by KOACI (November 2026) [1]",
+        "accessible": true
+      },
+      {
+        "name": "Gendarmerie, prisons",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "35,000 police according to the cited source [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Capital city police, intervention units",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Gendarmerie, large cities",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      },
+      {
+        "argument": "French-language documentation",
+        "detail": "Working language of the forces",
+        "impact": "Easier training"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The import regime for security equipment is to be confirmed with the distributor. Shipping from France requires an export authorisation [2].",
+      "qa": [
+        {
+          "question": "Is import into Côte d'Ivoire lawful?",
+          "answer": "Probably for the forces, regime to confirm ⚠, with the French authorisation [2]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Centralised purchasing by the supervising ministry.",
+      "keyPoint": "Mid-sized market: a well-connected distributor and secured payment are the two conditions.",
+      "access": [
+        {
+          "segment": "National Police",
+          "status": "conditional",
+          "conditions": "Import regime ⚠"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [2]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Côte d'Ivoire and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [2]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Police headquarters",
+        "role": "Equipment [1]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "Ministry of Interior / Security",
+        "role": "Oversight",
+        "access": "File"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Payment risk",
+        "nature": "Financial",
+        "action": "Deposit or confirmed letter of credit"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [2]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recruitment and force modernisation",
+        "impact": "Equipment need"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 2.0,
+        "rationale": "35,000 police [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Procedures to learn"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Security needs"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 2.0,
+        "rationale": "Limited budget"
+      }
+    },
+    "recommendation": "OPPORTUNISTIC — well-connected distributor",
+    "conclusion": [
+      "Côte d'Ivoire: 35,000 police [1].",
+      "Recommendation: a distributor with police access and secured payment."
+    ],
+    "sources": [
+      {
+        "text": "KOACI — Côte d'Ivoire: police numbers reach 35,000 (November 2026)",
+        "url": "https://www.koaci.com/article/2026/11/13/cote-divoire/societe/cote-divoire-securite-le-nombre-de-policiers-atteint-35000-agents-une-operation-maree-jaune-lancee-le-1er-decembre_202565.html"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
