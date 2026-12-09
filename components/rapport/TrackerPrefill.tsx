@@ -159,7 +159,7 @@ export function TrackerPrefillButton({ rapport }: { rapport: Rapport }) {
                   Ajuste puis valide : rien n&apos;est enregistré avant.
                 </p>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+              <button type="button" onClick={() => setOpen(false)} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
                 <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
               </button>
             </div>

@@ -177,7 +177,7 @@ export default function AutomationsPage() {
                       type="button"
                       role="switch"
                       aria-checked={a.active}
-                      aria-label={a.active ? "Désactiver" : "Activer"}
+                      aria-label={a.active ? "Désactiver" : "Activer"} title={a.active ? "Désactiver" : "Activer"}
                       onClick={() => void updateAutomation(a.id, { active: !a.active }).catch((e) => alert(e instanceof Error ? e.message : "Modification impossible."))}
                       className={
                         "relative h-6 w-11 shrink-0 rounded-full transition-colors " +

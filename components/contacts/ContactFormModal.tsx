@@ -112,7 +112,7 @@ export default function ContactFormModal({
             type="button"
             onClick={onClose}
             className="hover:bg-muted rounded p-1 transition-colors"
-            aria-label="Fermer"
+            aria-label="Fermer" title="Fermer"
           >
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
@@ -278,7 +278,7 @@ export default function ContactFormModal({
                     type="button"
                     onClick={() => setExtraRows((rows) => rows.filter((_, j) => j !== i))}
                     className="shrink-0 rounded p-2 hover:bg-red-50"
-                    aria-label="Supprimer ce champ"
+                    aria-label="Supprimer ce champ" title="Supprimer ce champ"
                   >
                     <X className="h-4 w-4 text-gray-400" aria-hidden="true" />
                   </button>

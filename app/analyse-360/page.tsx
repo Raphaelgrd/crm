@@ -6,6 +6,7 @@ import { authFetch, useCrmUser } from "@/lib/rapport";
 import { cleanSettings, type Lang, type ProposalSettings } from "@/lib/distributorProposal";
 import { cleanAnalysis, type Analysis360Doc } from "@/lib/analysis360";
 import { Analysis360View } from "@/components/pays/Analysis360View";
+import { copyElementText } from "@/lib/copyText";
 
 // Analyse de marché 360° d'un pays (FR / EN), prête à imprimer ou à enregistrer en PDF.
 // Ouverte depuis « Pays & distributeurs » : /analyse-360?pays=<code ISO ou id de la fiche>&lang=fr|en
@@ -43,6 +44,7 @@ function Page() {
   /** Pays sans analyse : on propose de la créer. */
   const [missing, setMissing] = useState<{ name: string } | null>(null);
   const recipient = (q.get("pour") ?? "").slice(0, 120);
+  const [copied, setCopied] = useState<"" | "ok" | "ko">("");
 
   const load = useCallback(async () => {
     const r = await authFetch(`/api/pays/analyse360?pays=${encodeURIComponent(key)}`, { cache: "no-store" });
@@ -172,9 +174,27 @@ function Page() {
           <button type="button" disabled={!!running} onClick={() => void run()} style={{ ...btn(true), background: "#1E7ED9", opacity: running ? 0.6 : 1 }}>
             {running ? "Mise à jour en cours…" : "Mettre à jour"}
           </button>
-          <button type="button" onClick={() => window.print()} style={btn(false)}>
-            Imprimer / PDF
+          <button type="button" onClick={() => window.print()} style={btn(false)} title="Ouvre l'impression : choisis « Enregistrer en PDF » pour télécharger le fichier">
+            Télécharger / Imprimer (PDF)
           </button>
+          <button
+            type="button"
+            onClick={async () => {
+              setCopied((await copyElementText("article.a360")) ? "ok" : "ko");
+              setTimeout(() => setCopied(""), 2500);
+            }}
+            style={btn(false)}
+            title="Copie tout le texte de l'analyse, à coller dans un e-mail ou un document"
+          >
+            {copied === "ok" ? "✓ Texte copié" : copied === "ko" ? "Copie impossible" : "Copier le texte"}
+          </button>
+          <a
+            href={`/proposition-pays?pays=${encodeURIComponent(doc.countryId)}&lang=${lang}${recipient ? `&pour=${encodeURIComponent(recipient)}` : ""}`}
+            style={{ ...btn(false), textDecoration: "none" }}
+            title="Proposition commerciale du pays : contrat 3 ans 10 / 30 / 60, première commande, options"
+          >
+            Proposition commerciale
+          </a>
           <span style={{ color: "#5B6680", fontSize: 13, marginLeft: "auto" }}>
             {doc.seed ? "Version initiale" : "Mise à jour"} du {updated}
             {!doc.seed && doc.searches ? ` · ${doc.searches} recherches web` : ""}

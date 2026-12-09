@@ -157,7 +157,7 @@ export default function SegmentBuilderModal({
               Conditions reliées par ET dans un bloc, par OU entre les blocs.
             </p>
           </div>
-          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
         </div>
@@ -270,7 +270,7 @@ export default function SegmentBuilderModal({
                           type="button"
                           onClick={() => removeCondition(gi, ci)}
                           className="hover:bg-card ml-auto rounded p-1.5"
-                          aria-label="Supprimer la condition"
+                          aria-label="Supprimer la condition" title="Supprimer la condition"
                         >
                           <X className="h-4 w-4 text-gray-400" aria-hidden="true" />
                         </button>

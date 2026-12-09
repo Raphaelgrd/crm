@@ -82,7 +82,7 @@ export default function OrganizationFormModal({
             type="button"
             onClick={onClose}
             className="hover:bg-muted rounded p-1 transition-colors"
-            aria-label="Fermer"
+            aria-label="Fermer" title="Fermer"
           >
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>

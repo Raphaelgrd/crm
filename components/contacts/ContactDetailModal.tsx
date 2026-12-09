@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRightLeft,
   Building2,
@@ -125,6 +125,16 @@ export default function ContactDetailModal({
   const { statusFor } = useCompliance();
   const { templates: docTemplates } = useDocumentTemplates();
 
+  // Échap ferme la fiche (sauf si une fenêtre ouverte par-dessus, comme la génération de document, est active).
+  useEffect(() => {
+    if (!contact) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented) onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [contact, onClose]);
+
   if (!contact) return null;
   const country = contactCountry(contact);
   const cMeta = exportStatusMeta(statusFor(country));
@@ -235,7 +245,7 @@ export default function ContactDetailModal({
             type="button"
             onClick={onClose}
             className="hover:bg-muted shrink-0 rounded p-1 transition-colors"
-            aria-label="Fermer"
+            aria-label="Fermer" title="Fermer"
           >
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
@@ -439,7 +449,7 @@ export default function ContactDetailModal({
                           type="button"
                           onClick={() => void deleteActivity(a.id)}
                           className="hover:bg-muted shrink-0 rounded p-1"
-                          aria-label="Supprimer cette activité"
+                          aria-label="Supprimer cette activité" title="Supprimer cette activité"
                         >
                           <Trash2 className="h-3.5 w-3.5 text-gray-400 hover:text-red-500" aria-hidden="true" />
                         </button>

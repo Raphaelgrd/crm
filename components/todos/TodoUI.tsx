@@ -78,7 +78,7 @@ export function CheckCircle({ todo, onToggle, size = "md" }: { todo: Todo; onTog
         e.stopPropagation();
         onToggle();
       }}
-      aria-label={done ? "Marquer comme à faire" : "Marquer comme faite"}
+      aria-label={done ? "Marquer comme à faire" : "Marquer comme faite"} title={done ? "Marquer comme à faire" : "Marquer comme faite"}
       className={`group/check flex ${dim} shrink-0 items-center justify-center rounded-full border-2 transition-colors`}
       style={{ borderColor: meta.color, backgroundColor: done ? meta.color : `${meta.color}14` }}
     >
@@ -329,7 +329,7 @@ export function TodoDrawer({
               </button>
             ))}
           </div>
-          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
         </div>

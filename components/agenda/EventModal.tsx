@@ -86,7 +86,7 @@ export default function EventModal({ open, initial, defaults, onClose, onSave, o
             type="button"
             onClick={onClose}
             className="hover:bg-muted rounded p-1 transition-colors"
-            aria-label="Fermer"
+            aria-label="Fermer" title="Fermer"
           >
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
@@ -226,7 +226,7 @@ export default function EventModal({ open, initial, defaults, onClose, onSave, o
                       ? "rounded-lg bg-red-500 px-3 py-2 text-xs font-semibold text-white hover:bg-red-600"
                       : "text-muted-foreground rounded-lg p-2 transition-colors hover:bg-red-50 hover:text-red-500"
                   }
-                  aria-label="Supprimer"
+                  aria-label="Supprimer" title="Supprimer"
                 >
                   {confirmDelete ? "Confirmer ?" : <Trash2 className="h-4 w-4" aria-hidden="true" />}
                 </button>

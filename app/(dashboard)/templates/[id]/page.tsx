@@ -299,7 +299,7 @@ export default function TemplateBuilderPage() {
         <Link
           href="/templates"
           className="hover:bg-muted rounded-lg p-2 transition-colors"
-          aria-label="Retour aux templates"
+          aria-label="Retour aux templates" title="Retour aux templates"
         >
           <ArrowLeft className="text-muted-foreground h-4 w-4" aria-hidden="true" />
         </Link>
@@ -630,19 +630,19 @@ function BlockView({
           <GripVertical className="text-muted-foreground h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <button type="button" onClick={(e) => { e.stopPropagation(); onMoveUp?.(); }} disabled={!onMoveUp}
-          className="rounded p-1 hover:bg-muted disabled:opacity-30" aria-label="Monter le bloc">
+          className="rounded p-1 hover:bg-muted disabled:opacity-30" aria-label="Monter le bloc" title="Monter le bloc">
           <ArrowUp className="text-muted-foreground h-3.5 w-3.5" aria-hidden="true" />
         </button>
         <button type="button" onClick={(e) => { e.stopPropagation(); onMoveDown?.(); }} disabled={!onMoveDown}
-          className="rounded p-1 hover:bg-muted disabled:opacity-30" aria-label="Descendre le bloc">
+          className="rounded p-1 hover:bg-muted disabled:opacity-30" aria-label="Descendre le bloc" title="Descendre le bloc">
           <ArrowDown className="text-muted-foreground h-3.5 w-3.5" aria-hidden="true" />
         </button>
         <button type="button" onClick={(e) => { e.stopPropagation(); onDuplicate(); }}
-          className="rounded p-1 hover:bg-muted" aria-label="Dupliquer le bloc">
+          className="rounded p-1 hover:bg-muted" aria-label="Dupliquer le bloc" title="Dupliquer le bloc">
           <Copy className="text-muted-foreground h-3.5 w-3.5" aria-hidden="true" />
         </button>
         <button type="button" onClick={(e) => { e.stopPropagation(); onRemove(); }}
-          className="rounded p-1 hover:bg-destructive/10" aria-label="Supprimer le bloc">
+          className="rounded p-1 hover:bg-destructive/10" aria-label="Supprimer le bloc" title="Supprimer le bloc">
           <Trash2 className="text-muted-foreground h-3.5 w-3.5 hover:text-destructive" aria-hidden="true" />
         </button>
       </div>

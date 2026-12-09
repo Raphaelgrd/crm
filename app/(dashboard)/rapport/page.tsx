@@ -850,7 +850,7 @@ function JournalView({ rapport }: { rapport: ReturnType<typeof useRapport> }) {
           type="button"
           onClick={() => shift(-1)}
           className="border-border bg-card hover:bg-muted rounded-lg border p-2 transition-colors"
-          aria-label="Jour précédent"
+          aria-label="Jour précédent" title="Jour précédent"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -859,7 +859,7 @@ function JournalView({ rapport }: { rapport: ReturnType<typeof useRapport> }) {
           type="button"
           onClick={() => shift(1)}
           className="border-border bg-card hover:bg-muted rounded-lg border p-2 transition-colors"
-          aria-label="Jour suivant"
+          aria-label="Jour suivant" title="Jour suivant"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -1249,7 +1249,7 @@ function TaskModal({
           <h2 className="text-foreground text-lg font-bold">
             {taskId ? "Modifier la tâche" : "Nouvelle tâche"}
           </h2>
-          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
         </div>

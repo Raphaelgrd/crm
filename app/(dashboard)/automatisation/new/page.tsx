@@ -353,7 +353,7 @@ export default function NewAutomationPage() {
                             type="button"
                             onClick={() => setActions((l) => l.filter((a) => a.key !== key))}
                             className="rounded p-1.5 transition-colors hover:bg-red-50"
-                            aria-label="Supprimer l'action"
+                            aria-label="Supprimer l'action" title="Supprimer l'action"
                           >
                             <Trash2 className="h-4 w-4 text-gray-400 hover:text-red-500" aria-hidden="true" />
                           </button>

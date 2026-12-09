@@ -524,7 +524,7 @@ export default function ContactsPage() {
                             setSegMenuOpen(false);
                           }}
                           className="hover:bg-card rounded p-1.5"
-                          aria-label={`Modifier ${s.name}`}
+                          aria-label={`Modifier ${s.name}`} title={`Modifier ${s.name}`}
                         >
                           <Pencil className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />
                         </button>
@@ -546,7 +546,7 @@ export default function ContactsPage() {
                             type="button"
                             onClick={() => setConfirmDeleteSeg(s.id)}
                             className="rounded p-1.5 hover:bg-red-50"
-                            aria-label={`Supprimer ${s.name}`}
+                            aria-label={`Supprimer ${s.name}`} title={`Supprimer ${s.name}`}
                           >
                             <Trash2 className="h-3.5 w-3.5 text-gray-400 hover:text-red-500" aria-hidden="true" />
                           </button>
@@ -882,7 +882,7 @@ export default function ContactsPage() {
                             setFormOpen(true);
                           }}
                           className="hover:bg-muted rounded p-1.5 transition-colors"
-                          aria-label="Modifier"
+                          aria-label="Modifier" title="Modifier"
                         >
                           <Pencil className="h-4 w-4 text-gray-400" aria-hidden="true" />
                         </button>
@@ -900,7 +900,7 @@ export default function ContactsPage() {
                             type="button"
                             onClick={() => void handleDelete(c)}
                             className="rounded p-1.5 transition-colors hover:bg-red-50"
-                            aria-label="Supprimer"
+                            aria-label="Supprimer" title="Supprimer"
                           >
                             <Trash2 className="h-4 w-4 text-gray-400 hover:text-red-500" aria-hidden="true" />
                           </button>

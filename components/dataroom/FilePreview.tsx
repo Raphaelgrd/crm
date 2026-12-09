@@ -199,7 +199,7 @@ export function FilePreview({
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Télécharger
           </button>
-          <button type="button" onClick={onClose} className="rounded-lg bg-white/10 p-1.5 text-white transition-colors hover:bg-white/20" aria-label="Fermer l'aperçu">
+          <button type="button" onClick={onClose} className="rounded-lg bg-white/10 p-1.5 text-white transition-colors hover:bg-white/20" aria-label="Fermer l'aperçu" title="Fermer l'aperçu">
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>

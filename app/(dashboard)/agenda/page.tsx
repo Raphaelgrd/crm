@@ -140,7 +140,7 @@ export default function AgendaPage() {
             type="button"
             onClick={() => navigate(-1)}
             className="hover:bg-muted rounded-lg border border-gray-200 p-1.5 transition-colors"
-            aria-label="Mois précédent"
+            aria-label="Mois précédent" title="Mois précédent"
           >
             <ChevronLeft className="h-4 w-4 text-gray-500" aria-hidden="true" />
           </button>
@@ -148,7 +148,7 @@ export default function AgendaPage() {
             type="button"
             onClick={() => navigate(1)}
             className="hover:bg-muted rounded-lg border border-gray-200 p-1.5 transition-colors"
-            aria-label="Mois suivant"
+            aria-label="Mois suivant" title="Mois suivant"
           >
             <ChevronRight className="h-4 w-4 text-gray-500" aria-hidden="true" />
           </button>

@@ -173,7 +173,7 @@ export function TeamAccess() {
       {notice && (
         <p className="mb-3 flex items-start gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
           <span className="flex-1">{notice}</span>
-          <button type="button" onClick={() => setNotice("")} aria-label="Fermer">
+          <button type="button" onClick={() => setNotice("")} aria-label="Fermer" title="Fermer">
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </p>

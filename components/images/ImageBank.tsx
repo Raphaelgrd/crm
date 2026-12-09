@@ -180,7 +180,7 @@ export function ImageBankPicker({ onClose, onPick }: { onClose: () => void; onPi
       <div className="bg-card flex max-h-[85vh] w-full max-w-4xl flex-col rounded-xl shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="border-border flex items-center justify-between border-b px-6 py-4">
           <h2 className="text-foreground text-lg font-bold">Banque d&apos;images</h2>
-          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
         </div>
@@ -222,7 +222,7 @@ export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => v
           <span className="text-muted-foreground text-xs">
             {img.width}×{img.height} · {Math.round(img.size / 1024)} Ko · ajoutée par {img.uploadedByName || "?"}
           </span>
-          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
         </div>

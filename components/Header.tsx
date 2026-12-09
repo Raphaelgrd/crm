@@ -13,7 +13,7 @@ export function Header() {
       <div className="flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2 sm:gap-3">
           <button
-            aria-label="Ouvrir ou fermer le menu"
+            aria-label="Ouvrir ou fermer le menu" title="Ouvrir ou fermer le menu"
             className="text-foreground/80 hover:bg-muted focus-visible:ring-primary cursor-pointer rounded-lg p-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none lg:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
@@ -47,7 +47,7 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
-            aria-label="Rechercher"
+            aria-label="Rechercher" title="Rechercher"
             className="text-muted-foreground hover:bg-muted focus-visible:ring-primary cursor-pointer rounded-lg p-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none md:hidden"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function Header() {
 
           <div className="relative">
             <button
-              aria-label="Notifications"
+              aria-label="Notifications" title="Notifications"
               className="text-muted-foreground hover:bg-muted focus-visible:ring-primary relative cursor-pointer rounded-lg p-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none"
             >
               <Bell className="h-5 w-5" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function Header() {
 
           <div className="relative">
             <button
-              aria-label="Menu utilisateur"
+              aria-label="Menu utilisateur" title="Menu utilisateur"
               className="hover:bg-accent focus-visible:ring-primary flex cursor-pointer items-center gap-1.5 rounded-md transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none sm:gap-2"
             >
               <div className="bg-primary/15 text-primary flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold sm:h-9 sm:w-9 sm:text-sm">

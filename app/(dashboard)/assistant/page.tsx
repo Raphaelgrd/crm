@@ -108,7 +108,7 @@ function EmailDraftCard({ draft, fromName, replyTo }: { draft: Extract<Action, {
             <span key={r.id} className="bg-muted inline-flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2.5 text-xs">
               {`${r.firstName} ${r.lastName}`.trim() || r.email}
               {!locked && recipients.length > 1 && (
-                <button type="button" onClick={() => setRecipients((l) => l.filter((x) => x.id !== r.id))} aria-label="Retirer">
+                <button type="button" onClick={() => setRecipients((l) => l.filter((x) => x.id !== r.id))} aria-label="Retirer" title="Retirer">
                   <X className="h-3 w-3" aria-hidden="true" />
                 </button>
               )}
@@ -369,7 +369,7 @@ export default function AssistantPage() {
             type="submit"
             disabled={!input.trim() || loading}
             className="bg-primary text-primary-foreground flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-opacity hover:opacity-90 disabled:opacity-40"
-            aria-label="Envoyer"
+            aria-label="Envoyer" title="Envoyer"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>

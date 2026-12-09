@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useContacts, STAGES, contactFullName, contactInitial, StageName } from "@/lib/contacts";
+import { useRouter } from "next/navigation";
+import { useContacts, STAGES, contactFullName, contactInitial, StageName, type Contact } from "@/lib/contacts";
+import ContactDetailModal from "@/components/contacts/ContactDetailModal";
 import { TrendingUp, Euro } from "lucide-react";
 
 function formatEur(n: number) {
@@ -28,6 +30,11 @@ const PIPELINE_STAGES: StageName[] = [
 
 export default function InvestisseursPage() {
   const { contacts, loading, updateContact } = useContacts();
+  const router = useRouter();
+  // Fiche ouverte au clic sur une carte (le glisser-déposer reste possible).
+  const [openId, setOpenId] = useState<string | null>(null);
+  const opened = contacts.find((c) => c.id === openId) ?? null;
+  const toContacts = (c: Contact) => router.push(`/contacts?q=${encodeURIComponent(contactFullName(c) || c.email)}`);
   const [dragging, setDragging] = useState<string | null>(null);
 
   const investors = useMemo(
@@ -128,7 +135,18 @@ export default function InvestisseursPage() {
                         draggable
                         onDragStart={() => setDragging(c.id)}
                         onDragEnd={() => setDragging(null)}
-                        className={`bg-card border-border cursor-grab rounded-xl border p-3 shadow-sm transition-shadow active:cursor-grabbing active:shadow-md ${dragging === c.id ? "opacity-50" : ""}`}
+                        onClick={() => setOpenId(c.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setOpenId(c.id);
+                          }
+                        }}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Ouvrir la fiche de ${contactFullName(c) || c.email}`}
+                        title="Cliquer pour ouvrir la fiche · glisser pour changer d'étape"
+                        className={`bg-card border-border hover:border-primary/40 focus-visible:ring-primary/40 cursor-pointer rounded-xl border p-3 shadow-sm transition-shadow outline-none hover:shadow-md focus-visible:ring-2 active:cursor-grabbing ${dragging === c.id ? "opacity-50" : ""}`}
                       >
                         <div className="flex items-start gap-2">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-semibold text-amber-700">
@@ -165,6 +183,18 @@ export default function InvestisseursPage() {
           })}
         </div>
       </div>
+      <ContactDetailModal
+        contact={opened}
+        onClose={() => setOpenId(null)}
+        onEdit={(c) => toContacts(c)}
+        onSendEmail={(c) => toContacts(c)}
+        onSetFollowUp={async (c, date) => {
+          await updateContact(c.id, { nextFollowUpAt: date ?? "" });
+        }}
+        onUpdateCategory={async (category) => {
+          if (opened) await updateContact(opened.id, { category });
+        }}
+      />
     </div>
   );
 }

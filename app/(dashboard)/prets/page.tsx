@@ -334,7 +334,7 @@ export default function PretsPage() {
                               type="button"
                               onClick={() => setConfirmDelete(l.id)}
                               className="rounded p-1.5 transition-colors hover:bg-red-50"
-                              aria-label="Supprimer"
+                              aria-label="Supprimer" title="Supprimer"
                             >
                               <Trash2 className="h-4 w-4 text-gray-400 hover:text-red-500" aria-hidden="true" />
                             </button>
@@ -365,7 +365,7 @@ export default function PretsPage() {
               <h2 className="text-foreground text-lg font-bold">
                 {kind === "shipment" ? "Nouvel envoi" : "Nouveau prêt"}
               </h2>
-              <button type="button" onClick={() => setFormOpen(false)} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+              <button type="button" onClick={() => setFormOpen(false)} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
                 <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
               </button>
             </div>
@@ -517,7 +517,7 @@ export default function PretsPage() {
           <div className="bg-card w-full max-w-md rounded-xl shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="border-border flex items-center justify-between border-b px-6 py-4">
               <h2 className="text-foreground text-lg font-bold">Retour du prêt</h2>
-              <button type="button" onClick={() => setReturning(null)} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+              <button type="button" onClick={() => setReturning(null)} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
                 <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
               </button>
             </div>

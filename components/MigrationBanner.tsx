@@ -130,7 +130,7 @@ export default function MigrationBanner() {
           type="button"
           onClick={() => setVisible(false)}
           className="rounded p-1 transition-colors hover:bg-gray-100"
-          aria-label="Fermer"
+          aria-label="Fermer" title="Fermer"
         >
           <X className="h-4 w-4 text-gray-400" aria-hidden="true" />
         </button>

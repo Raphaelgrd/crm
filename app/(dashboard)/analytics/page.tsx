@@ -193,7 +193,7 @@ export default function AnalyticsPage() {
               type="button"
               onClick={() => void load()}
               className="border-border text-muted-foreground hover:text-foreground rounded-xl border p-2"
-              aria-label="Actualiser"
+              aria-label="Actualiser" title="Actualiser"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
             </button>

@@ -75,7 +75,7 @@ export default function ColumnsPanel({
             type="button"
             onClick={onClose}
             className="hover:bg-emerald-100 rounded p-1"
-            aria-label="Fermer"
+            aria-label="Fermer" title="Fermer"
           >
             <X className="h-5 w-5 text-gray-500" aria-hidden="true" />
           </button>
@@ -159,7 +159,7 @@ export default function ColumnsPanel({
                     type="button"
                     onClick={() => remove(id)}
                     className="hover:bg-muted rounded p-0.5"
-                    aria-label={`Retirer la colonne ${labelOf(id)}`}
+                    aria-label={`Retirer la colonne ${labelOf(id)}`} title={`Retirer la colonne ${labelOf(id)}`}
                   >
                     <X className="h-4 w-4 text-gray-400" aria-hidden="true" />
                   </button>

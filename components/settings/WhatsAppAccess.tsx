@@ -156,7 +156,7 @@ export function WhatsAppAccess() {
                 type="button"
                 onClick={() => void remove(u.number)}
                 className="text-muted-foreground rounded-md p-1 hover:bg-red-50 hover:text-red-600"
-                aria-label={`Retirer le ${pretty(u.number)}`}
+                aria-label={`Retirer le ${pretty(u.number)}`} title={`Retirer le ${pretty(u.number)}`}
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>

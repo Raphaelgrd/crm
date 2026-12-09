@@ -595,7 +595,7 @@ export default function DataRoomPage() {
                               {confirmDelete === `folder:${meta.name}` ? (
                                 <button type="button" onClick={() => { setConfirmDelete(null); void deleteFolder(meta.name); }} className="rounded-lg bg-red-500 px-2 py-1 text-[10px] font-semibold text-white hover:bg-red-600">Confirmer ?</button>
                               ) : (
-                                <button type="button" onClick={() => setConfirmDelete(`folder:${meta.name}`)} className="rounded-lg p-1.5 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors" aria-label={`Supprimer ${meta.name}`}>
+                                <button type="button" onClick={() => setConfirmDelete(`folder:${meta.name}`)} className="rounded-lg p-1.5 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors" aria-label={`Supprimer ${meta.name}`} title={`Supprimer ${meta.name}`}>
                                   <Trash2 className="h-3.5 w-3.5 text-muted-foreground hover:text-red-500" aria-hidden="true" />
                                 </button>
                               )}
@@ -780,16 +780,16 @@ export default function DataRoomPage() {
                         {f.local && <p className="mt-0.5 text-[10px] font-medium text-amber-600">Sur cet ordinateur uniquement</p>}
                       </div>
                       <div className="absolute top-2 right-2 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-                        <button type="button" onClick={() => void openFile(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Ouvrir"><ExternalLink className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
+                        <button type="button" onClick={() => void openFile(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Ouvrir" title="Ouvrir"><ExternalLink className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
                         {isAdmin && currentRoomMeta && !f.local && (
                           <button type="button" onClick={() => shareScoped({ paths: [], fileIds: [f.id] })} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label={`Partager ${f.name}`} title="Partager ce fichier avec une personne extérieure"><Share2 className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
                         )}
-                        <button type="button" onClick={() => { setEditingFile(f); setEditName(f.name); setEditFolder(f.folder); }} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Renommer"><Pencil className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
-                        <button type="button" onClick={() => void downloadFile(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Télécharger"><Download className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
+                        <button type="button" onClick={() => { setEditingFile(f); setEditName(f.name); setEditFolder(f.folder); }} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Renommer" title="Renommer"><Pencil className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
+                        <button type="button" onClick={() => void downloadFile(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Télécharger" title="Télécharger"><Download className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
                         {confirmDelete === f.id ? (
                           <button type="button" onClick={() => { setConfirmDelete(null); void deleteFile(f.id); }} className="rounded-lg bg-red-500 px-2 py-1 text-[10px] font-semibold text-white shadow-sm hover:bg-red-600">Confirmer ?</button>
                         ) : (
-                          <button type="button" onClick={() => setConfirmDelete(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-red-50 dark:border-gray-700 dark:bg-gray-800" aria-label="Supprimer"><Trash2 className="h-3.5 w-3.5 text-gray-500 hover:text-red-500" aria-hidden="true" /></button>
+                          <button type="button" onClick={() => setConfirmDelete(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-red-50 dark:border-gray-700 dark:bg-gray-800" aria-label="Supprimer" title="Supprimer"><Trash2 className="h-3.5 w-3.5 text-gray-500 hover:text-red-500" aria-hidden="true" /></button>
                         )}
                       </div>
                     </div>
@@ -917,7 +917,7 @@ export default function DataRoomPage() {
       {/* Lightbox image */}
       {lightbox?.url && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-8" onClick={() => setLightbox(null)}>
-          <button type="button" onClick={() => setLightbox(null)} className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="Fermer l'aperçu"><X className="h-5 w-5" aria-hidden="true" /></button>
+          <button type="button" onClick={() => setLightbox(null)} className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="Fermer l'aperçu" title="Fermer l'aperçu"><X className="h-5 w-5" aria-hidden="true" /></button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={lightbox.url} alt={lightbox.name} className="max-h-full max-w-full rounded-lg object-contain" onClick={(e) => e.stopPropagation()} />
         </div>

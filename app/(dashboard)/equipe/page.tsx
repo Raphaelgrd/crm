@@ -378,7 +378,7 @@ function UserCard({
             type="button"
             onClick={() => setExpanded((v) => !v)}
             className="text-muted-foreground hover:bg-muted mt-0.5 rounded-lg p-1.5 transition-colors"
-            aria-label={expanded ? "Réduire" : "Développer"}
+            aria-label={expanded ? "Réduire" : "Développer"} title={expanded ? "Réduire" : "Développer"}
           >
             {expanded ? (
               <ChevronUp className="h-4 w-4" />

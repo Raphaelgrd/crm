@@ -74,7 +74,7 @@ export function CameraScanner({ onCapture, onClose }: { onCapture: (dataUrl: str
           type="button"
           onClick={onClose}
           className="absolute top-3 right-3 rounded-full bg-black/50 p-2 text-white"
-          aria-label="Fermer la caméra"
+          aria-label="Fermer la caméra" title="Fermer la caméra"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -86,7 +86,7 @@ export function CameraScanner({ onCapture, onClose }: { onCapture: (dataUrl: str
           onClick={capture}
           disabled={!!error}
           className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-white/20 disabled:opacity-40"
-          aria-label="Prendre la photo"
+          aria-label="Prendre la photo" title="Prendre la photo"
         >
           <Camera className="h-7 w-7 text-white" aria-hidden="true" />
         </button>

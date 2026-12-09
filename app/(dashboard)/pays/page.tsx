@@ -420,6 +420,17 @@ export default function CountriesPage() {
     window.open(u, "_blank", "noopener");
   };
 
+  /** Proposition commerciale chiffrée du pays (contrat 3 ans 10 / 30 / 60, première commande, options cochées). */
+  const openProposal = () => {
+    if (!selected) return;
+    const opts = pickedOptions.filter((id) => data?.settings.options.some((o) => o.id === id));
+    const u =
+      `/proposition-pays?pays=${encodeURIComponent(selected.id)}&lang=${lang}` +
+      (recipient.trim() ? `&pour=${encodeURIComponent(recipient.trim())}` : "") +
+      (opts.length ? `&options=${opts.map(encodeURIComponent).join(",")}` : "");
+    window.open(u, "_blank", "noopener");
+  };
+
   const markSent = async () => {
     if (!selected || !recipient.trim()) return;
     setBusy("send");
@@ -905,6 +916,36 @@ export default function CountriesPage() {
                   <Globe2 className="h-4 w-4" aria-hidden="true" />
                   Ouvrir l&apos;analyse 360°
                 </button>
+                {(data?.settings.options.length ?? 0) > 0 && (
+                  <fieldset className="space-y-1.5">
+                    <legend className="text-foreground mb-1 text-xs font-medium">Options de la proposition commerciale</legend>
+                    {data!.settings.options.map((o) => (
+                      <label key={o.id} className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={pickedOptions.includes(o.id)}
+                          onChange={(e) => setPickedOptions((cur) => (e.target.checked ? [...cur, o.id] : cur.filter((x) => x !== o.id)))}
+                        />
+                        <span>
+                          {o.nameFr}{" "}
+                          <span className="text-muted-foreground text-xs">
+                            ({o.unit === "included" ? "inclus" : o.unit === "pair" ? `${fmtEuro(o.price, "fr")} / paire` : `${fmtEuro(o.price, "fr")} forfait`})
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                <button
+                  type="button"
+                  disabled={!ready}
+                  onClick={openProposal}
+                  title={ready ? "Contrat 3 ans 10 / 30 / 60, première commande, acompte, marge du distributeur et options" : "Règle d'abord les prix dans Réglages"}
+                  className="border-primary text-primary hover:bg-primary/5 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  Proposition commerciale
+                </button>
                 <button
                   type="button"
                   disabled={!ready || !recipient.trim() || busy === "send"}
@@ -915,7 +956,7 @@ export default function CountriesPage() {
                   Noter comme envoyé
                 </button>
                 <p className="text-muted-foreground text-xs">
-                  L&apos;analyse 360° du pays s&apos;ouvre dans un nouvel onglet, en {lang === "fr" ? "français" : "anglais"} (si elle n&apos;existe pas encore, Claude la crée) : « Imprimer / PDF », puis joins le PDF à ton email. Une fois envoyé, clique sur « Noter comme envoyé » : il
+                  L&apos;analyse 360° du pays s&apos;ouvre dans un nouvel onglet, en {lang === "fr" ? "français" : "anglais"} (si elle n&apos;existe pas encore, Claude la crée). La proposition commerciale (contrat 3 ans, première commande, options) s&apos;ouvre aussi à part. Sur chacune : « Télécharger / Imprimer (PDF) » ou « Copier le texte », puis joins-la à ton email. Une fois envoyé, clique sur « Noter comme envoyé » : il
                   passe dans le suivi, avec une relance dans {RELANCE_DAYS} jours.
                 </p>
               </>

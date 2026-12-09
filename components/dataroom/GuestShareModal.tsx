@@ -163,7 +163,7 @@ export function GuestShareModal({
       <div className="bg-card max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-1 flex items-start justify-between gap-3">
           <h2 className="text-foreground text-lg font-bold">Partager « {folderName} »</h2>
-          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer">
+          <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
           </button>
         </div>

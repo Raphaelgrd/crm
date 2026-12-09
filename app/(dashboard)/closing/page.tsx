@@ -215,7 +215,7 @@ export default function ClosingPage() {
                           )
                         }
                         className="hover:bg-muted rounded p-1 transition-colors duration-200"
-                        aria-label="Voir le contact"
+                        aria-label="Voir le contact" title="Voir le contact"
                       >
                         <Eye className="h-4 w-4 stroke-gray-400" aria-hidden="true" />
                       </button>
