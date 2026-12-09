@@ -5,7 +5,7 @@ import { store } from "@/lib/server/store";
 import { isOwnerEmail } from "@/lib/owners";
 import { claudeClient, claudeErrorText } from "@/lib/server/claude";
 import { budgetStatus, recordUsage } from "@/lib/server/aiUsage";
-import { cleanSettings } from "@/lib/distributorProposal";
+import { cleanSettings, countryName, type MarketCountry } from "@/lib/distributorProposal";
 import { PRIORITY_ISO, cleanAnalysis, globalScore, type Analysis360 } from "@/lib/analysis360";
 import { SEEDS } from "@/lib/analysis360Seeds";
 import { cleanSources, lastJson, loadAnalysis, resolveIso, saveAnalysis, type StoredAnalysis } from "@/lib/server/analysis360Store";
@@ -52,7 +52,10 @@ export async function GET(req: NextRequest) {
   const { iso, country } = await resolveIso(key);
   if (!iso) return Response.json({ error: "Pays non reconnu." }, { status: 404 });
   const [doc, cfg] = await Promise.all([loadAnalysis(iso), s.get("distributorSettings", "config")]);
-  if (!doc) return Response.json({ error: "Pas encore d'analyse 360° pour ce pays : lance « Mettre à jour » pour la créer.", iso, canCreate: true }, { status: 404 });
+  if (!doc?.fr) {
+    const name = country ? countryName(country, "fr") : frName(iso);
+    return Response.json({ error: "Pas encore d'analyse 360° pour ce pays.", iso, name, canCreate: true, pending: !!doc?.pending }, { status: 404 });
+  }
   return Response.json({ iso, countryId: country?.id ?? null, doc, settings: cleanSettings(cfg) });
 }
 
@@ -72,6 +75,80 @@ const RULES = `Règles absolues :
 const SCHEMA_HINT = `Le JSON suit exactement la structure de l'analyse actuelle (mêmes clés : country, territory, baseLabel, segments[{name, headcount, qualifier, source, accessible}], baseNote, phases, competitors, advantages, complementarity, regulatory{intro, classification, qa, operationalUse, keyPoint, access[{segment, status: open|conditional|closed|evaluate, conditions}], pathway, pathwayNote}, customs, decisionMakers, procurement, budgetCycle, exhibitions, attention, accelerators, scores{market, regulatory, commercial, context, differentiation, solvency: {score, rationale}}, recommendation, conclusion[], sources[{text, url}]).`;
 
 const today = () => new Date().toISOString().slice(0, 10);
+
+/** Nom français d'un pays à partir de son code ISO. */
+function frName(iso: string) {
+  try {
+    return new Intl.DisplayNames("fr", { type: "region" }).of(iso) ?? iso;
+  } catch {
+    return iso;
+  }
+}
+
+/** Ce que la fiche pays du CRM sait déjà (point de départ d'une analyse créée de zéro). */
+function sheetFacts(c: MarketCountry | null) {
+  if (!c) return "Aucune donnée dans le CRM pour ce pays.";
+  const v = (x: number | null | undefined) => (x === null || x === undefined ? "inconnu" : String(x));
+  return `Données de la fiche pays du CRM (à vérifier, sources non détaillées) : population ${v(c.population)}, forces de l'ordre ${v(c.police)}, militaires d'active ${v(c.military)}, sécurité privée ${v(c.security)}.`;
+}
+
+function createResearchPrompt(name: string, c: MarketCountry | null) {
+  return `Tu prépares l'analyse de marché 360° d'un pays pour Netforce, à destination d'un distributeur. Nous sommes le ${today()}.
+
+${PRODUCT}
+
+Pays : ${name}.
+${sheetFacts(c)}
+
+Cherche sur le web, avec des sources officielles ou reconnues :
+1. les effectifs de chaque force susceptible d'utiliser le produit : police nationale, gendarmerie ou équivalent, polices régionales ou municipales, administration pénitentiaire, douane, autres forces ; et, à part, les forces armées et la sécurité privée ;
+2. la réglementation des armes électriques ou à impulsion électrique : classement, usage par les forces de l'ordre, importation, vente aux particuliers ;
+3. le régime douanier (licence d'importation, droits, TVA) ;
+4. les décideurs et le cadre des achats publics de sécurité, le cycle budgétaire ;
+5. les concurrents présents (TASER, BolaWrap, etc.) ;
+6. les salons de sécurité et de défense (dates) et le contexte (grands événements, réformes, criminalité) qui crée une demande.
+
+Ne rédige pas l'analyse : donne seulement tes constats.
+
+${RULES}
+
+Termine par un seul bloc JSON, sans rien après :
+\`\`\`json
+{"findings": "liste des constats, un par ligne, chacun avec sa source entre crochets [S1], [S2]…",
+ "sources": [{"text": "S1 — Organisme, titre, date", "url": "https://…"}]}
+\`\`\``;
+}
+
+function createWritePrompt(name: string, findings: string, sources: { text: string; url?: string }[]) {
+  const example = SEEDS.MA.fr;
+  return `Tu rédiges l'analyse de marché 360° de ${name} pour Netforce (à destination d'un distributeur), à partir d'une recherche faite aujourd'hui (${today()}).
+
+${PRODUCT}
+
+Constats de la recherche (les renvois [S1], [S2]… désignent les sources ci-dessous) :
+${findings}
+
+Sources de la recherche :
+${sources.map((s) => `- ${s.text}${s.url ? ` — ${s.url}` : ""}`).join("\n")}
+
+Voici, pour la structure et le ton seulement, l'analyse d'un autre pays (le Maroc). N'en reprends aucun contenu :
+\`\`\`json
+${JSON.stringify(example)}
+\`\`\`
+
+Consignes :
+- Remplis chaque rubrique avec les constats ; quand une information manque, dis-le (« ⚠ à confirmer avec le distributeur ») plutôt que de l'inventer.
+- Numérote les sources de 1 à n dans « sources » et utilise ces numéros [n] dans le texte.
+- Marque « accessible: false » les forces armées et la sécurité privée.
+${SCHEMA_HINT}
+
+${RULES}
+
+Termine par un seul bloc JSON, sans rien après :
+\`\`\`json
+{"analysis": { … l'analyse complète en français … }, "changeSummary": "Création de l'analyse : 1 à 2 phrases sur les points clés"}
+\`\`\``;
+}
 
 function researchPrompt(a: Analysis360) {
   return `Tu mets à jour l'analyse de marché 360° d'un pays pour Netforce, à destination d'un distributeur. Nous sommes le ${today()}.
@@ -148,7 +225,7 @@ Answer with a single JSON block containing only the translated analysis, nothing
 
 // --- Appel à Claude (en flux, pour les réponses longues) ---
 
-async function runClaude(prompt: string, opts: { search: boolean; maxTokens: number }) {
+async function runClaude(prompt: string, opts: { search: boolean; maxTokens: number; maxSearches?: number }) {
   const model = researchModel();
   const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: prompt }];
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
@@ -162,7 +239,7 @@ async function runClaude(prompt: string, opts: { search: boolean; maxTokens: num
           model,
           max_tokens: opts.maxTokens,
           messages,
-          ...(opts.search ? { tools: [{ type: "web_search_20260209" as const, name: "web_search" as const, max_uses: 10 }] } : {}),
+          ...(opts.search ? { tools: [{ type: "web_search_20260209" as const, name: "web_search" as const, max_uses: opts.maxSearches ?? 10 }] } : {}),
           thinking: { type: "adaptive" },
           output_config: { effort: opts.search ? "medium" : "low" },
         },
@@ -198,15 +275,18 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { pays?: string; step?: Step } | null;
   const step = body?.step;
   if (step !== "research" && step !== "write" && step !== "translate") return Response.json({ error: "Étape inconnue." }, { status: 400 });
-  const { iso } = await resolveIso(String(body?.pays ?? ""));
+  const { iso, country } = await resolveIso(String(body?.pays ?? ""));
   if (!iso) return Response.json({ error: "Pays non reconnu." }, { status: 404 });
-  const doc = await loadAnalysis(iso);
-  if (!doc?.fr) return Response.json({ error: "Pas de version française de départ pour ce pays." }, { status: 404 });
+  const name = country ? countryName(country, "fr") : frName(iso);
+  // Sans version de départ, l'analyse est créée de zéro (recherche plus large, puis rédaction complète).
+  const doc: StoredAnalysis = (await loadAnalysis(iso)) ?? { countryId: country?.id ?? iso, iso, fr: null, en: null, updatedAt: new Date().toISOString(), updatedBy: user.email, history: [] };
+  const creating = !doc.fr;
+  if (creating && step === "translate") return Response.json({ error: "Pas encore de version française à traduire." }, { status: 409 });
 
   let run: Awaited<ReturnType<typeof runClaude>> | null = null;
   try {
     if (step === "research") {
-      run = await runClaude(researchPrompt(doc.fr), { search: true, maxTokens: 16000 });
+      run = await runClaude(creating ? createResearchPrompt(name, country) : researchPrompt(doc.fr!), { search: true, maxTokens: 16000, maxSearches: creating ? 15 : 10 });
       const j = lastJson(run.text) as { findings?: unknown; sources?: unknown };
       const findings = String(j.findings ?? "").trim().slice(0, 12000);
       if (!findings) throw new SyntaxError("Aucun constat.");
@@ -221,7 +301,7 @@ export async function POST(req: NextRequest) {
     if (step === "write") {
       const p = doc.pending;
       if (!p) return Response.json({ error: "Lance d'abord la recherche." }, { status: 409 });
-      run = await runClaude(writePrompt(doc.fr, p.findings, p.sources), { search: false, maxTokens: 32000 });
+      run = await runClaude(creating ? createWritePrompt(name, p.findings, p.sources) : writePrompt(doc.fr!, p.findings, p.sources), { search: false, maxTokens: 32000 });
       const j = lastJson(run.text) as { analysis?: unknown; changeSummary?: unknown };
       const fr = cleanAnalysis(j.analysis);
       const summary = String(j.changeSummary ?? "").trim().slice(0, 1200);
@@ -240,12 +320,13 @@ export async function POST(req: NextRequest) {
         seed: false,
         pending: null,
         history: [{ at, by: user.email, summary }, ...(doc.history ?? [])].slice(0, 20),
+        en: creating ? null : doc.en,
       };
       await saveAnalysis(next);
       return Response.json({ step, doc: next });
     }
 
-    run = await runClaude(translatePrompt(doc.fr), { search: false, maxTokens: 32000 });
+    run = await runClaude(translatePrompt(doc.fr!), { search: false, maxTokens: 32000 });
     const en = cleanAnalysis(lastJson(run.text));
     const next: StoredAnalysis = { ...doc, en, enStale: false };
     await saveAnalysis(next);

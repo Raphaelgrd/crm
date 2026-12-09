@@ -53,6 +53,8 @@ export async function loadAnalysis(iso: string): Promise<StoredAnalysis | null> 
   const seed = fromSeed(iso);
   // Une recherche en cours sur un pays jamais enregistré : on la garde avec la version initiale.
   if (seed && saved?.pending) seed.pending = saved.pending;
+  // Pays sans version initiale dont la création a commencé (recherche faite, analyse pas encore écrite).
+  if (!seed && saved?.pending) return saved;
   return seed;
 }
 

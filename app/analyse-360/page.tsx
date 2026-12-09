@@ -40,11 +40,19 @@ function Page() {
   const [running, setRunning] = useState<Step | null>(null);
   const [done, setDone] = useState<Step[]>([]);
   const [runError, setRunError] = useState("");
+  /** Pays sans analyse : on propose de la créer. */
+  const [missing, setMissing] = useState<{ name: string } | null>(null);
+  const recipient = (q.get("pour") ?? "").slice(0, 120);
 
   const load = useCallback(async () => {
     const r = await authFetch(`/api/pays/analyse360?pays=${encodeURIComponent(key)}`, { cache: "no-store" });
-    const j = (await r.json()) as { doc?: Analysis360Doc; settings?: unknown; error?: string };
+    const j = (await r.json()) as { doc?: Analysis360Doc; settings?: unknown; error?: string; canCreate?: boolean; name?: string };
+    if (r.status === 404 && j.canCreate) {
+      setMissing({ name: j.name ?? key });
+      return;
+    }
     if (!r.ok || !j.doc) throw new Error(j.error ?? `Erreur ${r.status}`);
+    setMissing(null);
     setDoc(j.doc);
     setSettings(cleanSettings(j.settings));
   }, [key]);
@@ -94,7 +102,50 @@ function Page() {
     return null;
   };
   const [failedAt, setFailedAt] = useState<Step | null>(null);
-  const run = async (from?: Step) => setFailedAt(await update(from));
+  const run = async (from?: Step) => {
+    const failed = await update(from);
+    setFailedAt(failed);
+    // Création terminée : on charge l'analyse (prix des réglages compris).
+    if (!failed && missing) await load().catch((e) => setError(e instanceof Error ? e.message : String(e)));
+  };
+
+  const progress = (running || done.length > 0 || runError) && (
+    <div style={{ fontSize: 13, marginTop: 10 }}>
+      <ol style={{ margin: 0, paddingLeft: 18 }}>
+        {STEPS.map((s) => (
+          <li key={s.step} style={{ color: done.includes(s.step) ? "#1C7C3A" : running === s.step ? "#0B1733" : "#5B6680", fontWeight: running === s.step ? 700 : 400 }}>
+            {s.label}
+            {done.includes(s.step) ? " ✓" : running === s.step ? " (une à quatre minutes)…" : ""}
+          </li>
+        ))}
+      </ol>
+      {runError && (
+        <p style={{ color: "#B42318", margin: "6px 0 0" }}>
+          {runError}{" "}
+          {failedAt && (
+            <button type="button" onClick={() => void run(failedAt)} style={{ ...btn(false), padding: "3px 10px", fontSize: 13 }}>
+              Reprendre à cette étape
+            </button>
+          )}
+        </p>
+      )}
+    </div>
+  );
+
+  if (missing && (!doc || !settings))
+    return (
+      <div style={{ maxWidth: 640, margin: "60px auto", padding: "0 16px", fontFamily: "system-ui, sans-serif", color: "#16223D" }}>
+        <h1 style={{ fontSize: 22, margin: "0 0 8px" }}>Analyse 360° — {missing.name}</h1>
+        <p style={{ color: "#5B6680", margin: "0 0 16px" }}>
+          Ce pays n&apos;a pas encore d&apos;analyse 360°. Claude peut la créer : recherche sur le web (effectifs, réglementation, douane, décideurs, concurrents, salons), rédaction en
+          français avec les sources, puis traduction en anglais. Compte cinq à dix minutes ; garde cet onglet ouvert.
+        </p>
+        <button type="button" disabled={!!running} onClick={() => void run()} style={{ ...btn(true), background: "#1E7ED9", opacity: running ? 0.6 : 1 }}>
+          {running ? "Création en cours…" : "Créer l'analyse 360°"}
+        </button>
+        {progress}
+      </div>
+    );
 
   if (error) return <p style={{ padding: 40, fontFamily: "system-ui, sans-serif" }}>{error}</p>;
   if (!doc || !settings || !a) return <p style={{ padding: 40, fontFamily: "system-ui, sans-serif", color: "#5B6680" }}>Préparation de l&apos;analyse…</p>;
@@ -123,28 +174,7 @@ function Page() {
             {!doc.seed && doc.searches ? ` · ${doc.searches} recherches web` : ""}
           </span>
         </div>
-        {(running || done.length > 0 || runError) && (
-          <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13 }}>
-            <ol style={{ margin: 0, paddingLeft: 18 }}>
-              {STEPS.map((s) => (
-                <li key={s.step} style={{ color: done.includes(s.step) ? "#1C7C3A" : running === s.step ? "#0B1733" : "#5B6680", fontWeight: running === s.step ? 700 : 400 }}>
-                  {s.label}
-                  {done.includes(s.step) ? " ✓" : running === s.step ? " (une à trois minutes)…" : ""}
-                </li>
-              ))}
-            </ol>
-            {runError && (
-              <p style={{ color: "#B42318", margin: "6px 0 0" }}>
-                {runError}{" "}
-                {failedAt && (
-                  <button type="button" onClick={() => void run(failedAt)} style={{ ...btn(false), padding: "3px 10px", fontSize: 13 }}>
-                    Reprendre à cette étape
-                  </button>
-                )}
-              </p>
-            )}
-          </div>
-        )}
+        {progress && <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px" }}>{progress}</div>}
         {(doc.changeSummary || (lang === "en" && doc.enStale)) && (
           <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13, color: "#16223D" }}>
             {lang === "en" && doc.enStale && <p style={{ margin: "0 0 4px", color: "#B36B00" }}>La version anglaise est antérieure à la dernière mise à jour française : relance la traduction.</p>}
@@ -161,7 +191,7 @@ function Page() {
           </div>
         )}
       </div>
-      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} />
+      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} />
     </>
   );
 }

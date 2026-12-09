@@ -72,7 +72,20 @@ function Table({ head, rows, widths, total }: { head: string[]; rows: ReactNode[
   );
 }
 
-export function Analysis360View({ a, settings: s, lang, updatedAt }: { a: Analysis360; settings: ProposalSettings; lang: Lang; updatedAt: string }) {
+export function Analysis360View({
+  a,
+  settings: s,
+  lang,
+  updatedAt,
+  recipient = "",
+}: {
+  a: Analysis360;
+  settings: ProposalSettings;
+  lang: Lang;
+  updatedAt: string;
+  /** Distributeur à qui le document est adressé (facultatif). */
+  recipient?: string;
+}) {
   const t = L360[lang];
   const N = (n: number) => fmtNumber(n, lang);
   const pct = (n: number) => (lang === "fr" ? `${n} %` : `${n}%`);
@@ -120,7 +133,7 @@ export function Analysis360View({ a, settings: s, lang, updatedAt }: { a: Analys
         rows={[
           [t.territory, a.territory],
           [t.date, date],
-          [t.recipient, t.recipientValue],
+          [t.recipient, recipient ? `${recipient} — ${lang === "fr" ? "document confidentiel" : "confidential document"}` : t.recipientValue],
           [t.distribution, t.distributionValue],
         ]}
       />
