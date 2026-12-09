@@ -1,0 +1,390 @@
+{
+  "iso": "GT",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Guatemala",
+    "territory": "République du Guatemala",
+    "baseLabel": "Police nationale civile (PNC)",
+    "segments": [
+      {
+        "name": "Police nationale civile (PNC)",
+        "headcount": 45000,
+        "qualifier": "≈",
+        "source": "Gouvernement (septembre 2025) : environ 45 000 agents après la promotion de 3 223 nouveaux agents [1]",
+        "accessible": true
+      },
+      {
+        "name": "Pénitentiaire",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Environ 45 000 agents en 2025, avec un objectif de 12 000 nouveaux agents [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "PNC de Guatemala Ciudad",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Régions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le régime d'importation des dispositifs à électrochocs (autorité nationale de contrôle des armes) est à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [2].",
+      "qa": [
+        {
+          "question": "L'importation au Guatemala est-elle légale ?",
+          "answer": "Probablement pour la police, régime à confirmer ⚠, avec l'autorisation française [2]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Police nationale unique, sous le ministère de l'Intérieur ou de la Sécurité.",
+      "keyPoint": "Police nationale unique : une seule décision d'équipement, à condition d'avoir un distributeur introduit.",
+      "access": [
+        {
+          "segment": "Police nationale civile (PNC)",
+          "status": "conditional",
+          "conditions": "Régime d'importation ⚠, achat du ministère"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [2]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Guatemala et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [2]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministère de l'Intérieur / de la Sécurité",
+        "role": "Équipement de la police [1]",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Risque de paiement",
+        "nature": "Financier",
+        "action": "Acompte ou lettre de crédit confirmée"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [2]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recrutements et réforme de la police",
+        "impact": "Nouveaux agents à équiper"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 2.5,
+        "rationale": "45 000 agents [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Police nationale unique"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Insécurité, réformes de la police"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 2.5,
+        "rationale": "Budget limité"
+      }
+    },
+    "recommendation": "OPPORTUNISTE — distributeur introduit",
+    "conclusion": [
+      "Guatemala : Environ 45 000 agents en 2025, avec un objectif de 12 000 nouveaux agents [1].",
+      "Recommandation : un distributeur introduit auprès du ministère et un essai dans la capitale."
+    ],
+    "sources": [
+      {
+        "text": "AGN — le gouvernement avance vers son objectif de renforcement policier",
+        "url": "https://agn.gt/gobierno-avanza-en-meta-de-fortalecimiento-policial-con-mas-de-6-mil-nuevos-agentes-en-dos-anos/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Guatemala",
+    "territory": "Republic of Guatemala",
+    "baseLabel": "National Civil Police (PNC)",
+    "segments": [
+      {
+        "name": "National Civil Police (PNC)",
+        "headcount": 45000,
+        "qualifier": "≈",
+        "source": "Government (September 2025): about 45,000 officers after a graduation of 3,223 new officers [1]",
+        "accessible": true
+      },
+      {
+        "name": "Prisons",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "About 45,000 officers in 2025, with a target of 12,000 new officers [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Guatemala City PNC",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Regions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The import regime for electric-shock devices (national arms control authority) is to be confirmed. Shipping from France requires an export authorisation [2].",
+      "qa": [
+        {
+          "question": "Is import into Guatemala lawful?",
+          "answer": "Probably for the police, regime to confirm ⚠, with the French authorisation [2]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Single national police, under the Interior or Security ministry.",
+      "keyPoint": "Single national police: one equipment decision, provided there is a well-connected distributor.",
+      "access": [
+        {
+          "segment": "National Civil Police (PNC)",
+          "status": "conditional",
+          "conditions": "Import regime ⚠, ministry purchase"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [2]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Guatemala and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [2]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministry of Interior / Security",
+        "role": "Police equipment [1]",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Payment risk",
+        "nature": "Financial",
+        "action": "Deposit or confirmed letter of credit"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [2]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Police recruitment and reform",
+        "impact": "New officers to equip"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 2.5,
+        "rationale": "45,000 officers [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Single national police"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Insecurity, police reforms"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 2.5,
+        "rationale": "Limited budget"
+      }
+    },
+    "recommendation": "OPPORTUNISTIC — well-connected distributor",
+    "conclusion": [
+      "Guatemala: About 45,000 officers in 2025, with a target of 12,000 new officers [1].",
+      "Recommendation: a distributor with ministry access and a trial in the capital."
+    ],
+    "sources": [
+      {
+        "text": "AGN — government advances toward police strengthening target",
+        "url": "https://agn.gt/gobierno-avanza-en-meta-de-fortalecimiento-policial-con-mas-de-6-mil-nuevos-agentes-en-dos-anos/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
