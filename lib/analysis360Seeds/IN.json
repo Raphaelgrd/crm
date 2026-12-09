@@ -1,0 +1,210 @@
+{
+  "iso": "IN",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Inde",
+    "territory": "République de l'Inde",
+    "baseLabel": "Polices des États + forces armées de police centrales",
+    "segments": [
+      { "name": "Polices des États (civile, armée de district, armée spéciale)", "headcount": 2162000, "qualifier": "≈", "source": "Effectif réel au 1er janvier 2024 : 21,62 lakh pour 27,55 lakh postes autorisés (BPR&D, cité par Indian Republic) [1] ⚠ ; ratio de 155 policiers pour 100 000 habitants (PRS) [2]", "accessible": true },
+      { "name": "Forces armées de police centrales (CRPF, BSF, CISF, ITBP, SSB) et Assam Rifles", "headcount": 1004482, "qualifier": "", "source": "Réponse au Rajya Sabha : 10 04 482 en poste pour 10 73 728 postes autorisés [3]", "accessible": true },
+      { "name": "Administration pénitentiaire des États", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": true },
+      { "name": "Forces armées", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": false }
+    ],
+    "baseNote": "L'Inde a la deuxième base de cette étude : environ 3,2 millions de policiers (États et forces centrales) [1][3]. ⚠ Le chiffre des polices des États vient d'une source secondaire reprenant le BPR&D ; à vérifier dans la publication « Data on Police Organisations ». La police relève des États : les achats sont décentralisés.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Ministère de l'Intérieur (MHA) et forces centrales (CRPF, CISF)", "objective": "Autorisations, essais, présence à Milipol India 2027" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Grandes polices d'États (Maharashtra, Delhi, Uttar Pradesh…)", "objective": "Premiers marchés d'État" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Autres États, pénitentiaire", "objective": "Couverture nationale, éventuelle fabrication locale" }
+    ],
+    "competitors": [
+      { "name": "Pistolets à impulsion électrique et matraques électriques", "presence": "⚠ Présence en Inde non documentée par une source officielle", "price": "Non public", "positioning": "Arme à distance / contact" },
+      { "name": "Industrie nationale (Make in India)", "presence": "Politique d'indigénisation de la défense : listes d'importations interdites [4]", "price": "Faible", "positioning": "Préférence nationale" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Maintien de l'ordre sans arme à feu", "detail": "Contrôle au contact lors des rassemblements", "impact": "Alternative au lathi" },
+      { "argument": "Accord de libre-échange UE-Inde", "detail": "Négociations conclues le 27 janvier 2026, entrée en vigueur après ratification [5]", "impact": "Baisse future des droits ⚠" }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le lathi (bâton) et l'arme à feu, pour l'interpellation et le maintien de l'ordre.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé en Inde et utilisé par la police.",
+      "classification": "L'Arms Act de 1959 régit l'importation, l'exportation et la détention des armes ; l'importation demande une licence [6]. Les demandes de licence d'importation d'armes sont examinées par un comité interministériel du DGFT [7]. ⚠ Le classement d'un dispositif électrique de contact au sens de l'Arms Act n'est pas tranché par un texte officiel trouvé. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [8].",
+      "qa": [
+        { "question": "L'importation en Inde est-elle légale ?", "answer": "OUI pour les forces de l'ordre, avec une licence d'importation (Arms Act, DGFT) [6][7] ⚠ et l'autorisation d'exportation française [8]." },
+        { "question": "Les polices peuvent-elles l'utiliser ?", "answer": "OUI, sur décision du MHA (forces centrales) ou des États (polices des États)." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Hors périmètre Netforce ; régime incertain [6]." }
+      ],
+      "operationalUse": "La police relève des États ; les forces centrales relèvent du ministère de l'Intérieur (MHA) [2][3]. Chaque force décide de ses équipements et achète par appel d'offres.",
+      "keyPoint": "Marché très grand mais exigeant : licence d'importation [6][7], achats éclatés entre le MHA et 28 États, et forte préférence pour la fabrication locale [4]. Un partenariat industriel indien est probablement nécessaire pour le volume.",
+      "access": [
+        { "segment": "Forces centrales (MHA)", "status": "conditional", "conditions": "Licence d'importation, appel d'offres du MHA [3][6]" },
+        { "segment": "Polices des États", "status": "conditional", "conditions": "Licence d'importation, achats par État [1][6]" },
+        { "segment": "Pénitentiaire", "status": "evaluate", "conditions": "Achats par État" },
+        { "segment": "Forces armées", "status": "evaluate", "conditions": "Ministère de la Défense, listes d'indigénisation [4]" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [8]", "timeline": "1 à 3 mois" },
+        { "step": "2. Licence d'importation", "content": "Arms Act, comité Exim du DGFT [6][7] ⚠", "timeline": "2 à 6 mois" },
+        { "step": "3. Essais", "content": "CRPF, CISF, une grande police d'État", "timeline": "3 à 9 mois" },
+        { "step": "4. Appel d'offres (GeM ou propre à la force)", "content": "Marché public", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [8]" },
+      { "parameter": "Licence d'importation", "analysis": "Arms Act 1959 [6] ; comité Exim du DGFT [7]" },
+      { "parameter": "Droits de douane", "analysis": "⚠ À confirmer ; baisse attendue avec l'accord UE-Inde après son entrée en vigueur [5]" },
+      { "parameter": "Taxes", "analysis": "⚠ GST à confirmer" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministère de l'Intérieur (MHA)", "role": "Forces centrales, modernisation des polices [2][3]", "access": "Dossier technique, démonstration" },
+      { "stakeholder": "CRPF, CISF, BSF", "role": "Utilisateurs et acheteurs [3]", "access": "Essais opérationnels" },
+      { "stakeholder": "Directions générales des polices des États", "role": "Achats des polices des États [1]", "access": "Démonstration par État" },
+      { "stakeholder": "DGFT", "role": "Licences d'importation d'armes [7]", "access": "Via l'importateur" }
+    ],
+    "procurement": "Appels d'offres publics (portail GeM ou procédures propres aux forces), avec préférence pour la fabrication indienne [4]. ⚠ Détail des règles d'achat de sécurité à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice du 1er avril au 31 mars ; budget présenté le 1er février.",
+    "exhibitions": "Milipol India (New Delhi ; prochaine édition annoncée du 16 au 18 mars 2027 sur le réseau Milipol) [9].",
+    "attention": [
+      { "point": "Classement au sens de l'Arms Act", "nature": "Réglementaire", "action": "Avis juridique indien [6]" },
+      { "point": "Préférence nationale (Make in India)", "nature": "Commercial", "action": "Étudier un partenariat de fabrication [4]" },
+      { "point": "Achats éclatés entre États", "nature": "Commercial", "action": "Commencer par les forces centrales" },
+      { "point": "Chiffre des polices d'États de source secondaire", "nature": "Données", "action": "Vérifier dans le BPR&D [1]" }
+    ],
+    "accelerators": [
+      { "factor": "Base de plus de 3 millions de policiers [1][3]", "impact": "Volume potentiel très élevé" },
+      { "factor": "Accord de libre-échange UE-Inde conclu en 2026 [5]", "impact": "Baisse future des droits" },
+      { "factor": "Milipol India, mars 2027 [9]", "impact": "Rencontre des décideurs" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "Environ 3,2 millions de policiers [1][3]" },
+      "regulatory": { "score": 2.5, "rationale": "Licence d'importation, classement à confirmer [6][7]" },
+      "commercial": { "score": 2.0, "rationale": "Achats éclatés, préférence nationale [4]" },
+      "context": { "score": 3.5, "rationale": "Modernisation des polices, accord UE-Inde [5]" },
+      "differentiation": { "score": 4.0, "rationale": "Concept unique" },
+      "solvency": { "score": 3.0, "rationale": "Budgets importants, forte sensibilité au prix" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — partenaire industriel indien",
+    "conclusion": [
+      "L'Inde offre l'une des plus grandes bases du monde : environ 2,2 millions de policiers d'États et 1 million dans les forces centrales [1][3].",
+      "L'accès demande une licence d'importation [6][7] et se heurte à la préférence nationale [4] ; l'accord UE-Inde conclu en 2026 facilitera les échanges après son entrée en vigueur [5].",
+      "Recommandation : un partenaire indien capable d'assembler localement, une première approche par les forces centrales (MHA), et une présence à Milipol India 2027 [9]."
+    ],
+    "sources": [
+      { "text": "Indian Republic — comment fonctionne le système de police indien (données BPR&D au 1er janvier 2024)", "url": "https://www.indianrepublic.in/2026/06/how-indias-police-system-works.html" },
+      { "text": "PRS Legislative Research — analyse des crédits du ministère de l'Intérieur 2026-27", "url": "https://prsindia.org/files/budget/budget_parliament/2026/DfG_Analysis_2026-27-Home_Affairs.pdf" },
+      { "text": "Asianet Newsable — plus de 61 000 postes vacants dans les CAPF et Assam Rifles (réponse du MHA au Rajya Sabha)", "url": "https://newsable.asianetnews.com/india/over-61-000-posts-vacant-in-capfs-and-assam-rifles-mha-informs-articleshow-zn9qyu0" },
+      { "text": "Outlook India — l'Inde interdit l'importation de 405 articles de défense", "url": "https://www.outlookindia.com/national/india-bans-import-of-405-defence-items-to-boost-local-production" },
+      { "text": "Commission européenne — accord commercial UE-Inde", "url": "https://commission.europa.eu/topics/trade/eu-india-trade-agreement_en" },
+      { "text": "Arms Act, 1959 (India Code)", "url": "https://www.indiacode.nic.in/bitstream/123456789/15343/1/the_arms_act%2c_1959.pdf" },
+      { "text": "Parlement indien — réponse sur le comité Exim du DGFT pour les licences d'importation d'armes", "url": "https://eparlib.sansad.in/bitstream/123456789/521891/1/22332.pdf" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/eli/reg/2019/125" },
+      { "text": "Milipol — réseau des salons (Milipol India 2027)", "url": "https://milipol.com/en/event/milipol-network" }
+    ]
+  },
+  "en": {
+    "country": "India",
+    "territory": "Republic of India",
+    "baseLabel": "State police + Central Armed Police Forces",
+    "segments": [
+      { "name": "State police (civil, district armed, special armed)", "headcount": 2162000, "qualifier": "≈", "source": "Actual strength at 1 January 2024: 21.62 lakh against 27.55 lakh sanctioned posts (BPR&D, cited by Indian Republic) [1] ⚠; 155 police per 100,000 people (PRS) [2]", "accessible": true },
+      { "name": "Central Armed Police Forces (CRPF, BSF, CISF, ITBP, SSB) and Assam Rifles", "headcount": 1004482, "qualifier": "", "source": "Rajya Sabha reply: 10,04,482 in post against 10,73,728 sanctioned [3]", "accessible": true },
+      { "name": "State prison administrations", "headcount": null, "qualifier": "", "source": "Not included", "accessible": true },
+      { "name": "Armed forces", "headcount": null, "qualifier": "", "source": "Not included", "accessible": false }
+    ],
+    "baseNote": "India has the second largest base in this study: about 3.2 million police (states and central forces) [1][3]. ⚠ The state police figure comes from a secondary source citing BPR&D; to be checked against the \"Data on Police Organisations\" publication. Policing is a state subject: purchasing is decentralised.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Ministry of Home Affairs (MHA) and central forces (CRPF, CISF)", "objective": "Authorisations, trials, presence at Milipol India 2027" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Large state police forces (Maharashtra, Delhi, Uttar Pradesh…)", "objective": "First state contracts" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Other states, prisons", "objective": "National coverage, possible local manufacturing" }
+    ],
+    "competitors": [
+      { "name": "Conducted energy weapons and electric batons", "presence": "⚠ Presence in India not documented by an official source", "price": "Not public", "positioning": "Distance / contact weapon" },
+      { "name": "Domestic industry (Make in India)", "presence": "Defence indigenisation policy: import ban lists [4]", "price": "Low", "positioning": "National preference" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Public order without firearms", "detail": "Hands-on control at gatherings", "impact": "Alternative to the lathi" },
+      { "argument": "EU-India Free Trade Agreement", "detail": "Negotiations concluded on 27 January 2026, entry into force after ratification [5]", "impact": "Future duty reduction ⚠" }
+    ],
+    "complementarity": "The IEG offers a contact option between the lathi (baton) and the firearm, for arrests and public order.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into India and used by the police.",
+      "classification": "The Arms Act 1959 governs import, export and possession of arms; import requires a licence [6]. Applications for arms import licences are considered by an inter-ministerial DGFT committee [7]. ⚠ No official text found settles how an electric contact device is classified under the Arms Act. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [8].",
+      "qa": [
+        { "question": "Is import into India lawful?", "answer": "YES for law enforcement, with an import licence (Arms Act, DGFT) [6][7] ⚠ and the French export authorisation [8]." },
+        { "question": "Can the police use it?", "answer": "YES, by decision of the MHA (central forces) or the states (state police)." },
+        { "question": "Is civilian sale permitted?", "answer": "Outside Netforce scope; uncertain regime [6]." }
+      ],
+      "operationalUse": "Policing is a state subject; central forces report to the Ministry of Home Affairs (MHA) [2][3]. Each force decides its equipment and buys through tenders.",
+      "keyPoint": "A very large but demanding market: import licence [6][7], purchasing split between the MHA and 28 states, and a strong preference for local manufacturing [4]. An Indian industrial partnership is probably needed for volume.",
+      "access": [
+        { "segment": "Central forces (MHA)", "status": "conditional", "conditions": "Import licence, MHA tender [3][6]" },
+        { "segment": "State police", "status": "conditional", "conditions": "Import licence, state purchasing [1][6]" },
+        { "segment": "Prisons", "status": "evaluate", "conditions": "State purchasing" },
+        { "segment": "Armed forces", "status": "evaluate", "conditions": "Ministry of Defence, indigenisation lists [4]" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [8]", "timeline": "1–3 months" },
+        { "step": "2. Import licence", "content": "Arms Act, DGFT Exim committee [6][7] ⚠", "timeline": "2–6 months" },
+        { "step": "3. Trials", "content": "CRPF, CISF, one large state police", "timeline": "3–9 months" },
+        { "step": "4. Tender (GeM or force-specific)", "content": "Public procurement", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [8]" },
+      { "parameter": "Import licence", "analysis": "Arms Act 1959 [6]; DGFT Exim committee [7]" },
+      { "parameter": "Import Duty", "analysis": "⚠ To confirm; reduction expected under the EU-India agreement once in force [5]" },
+      { "parameter": "Taxes", "analysis": "⚠ GST to confirm" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministry of Home Affairs (MHA)", "role": "Central forces, police modernisation [2][3]", "access": "Technical dossier, demonstration" },
+      { "stakeholder": "CRPF, CISF, BSF", "role": "Users and buyers [3]", "access": "Operational trials" },
+      { "stakeholder": "State police headquarters", "role": "State police purchasing [1]", "access": "State-by-state demonstration" },
+      { "stakeholder": "DGFT", "role": "Arms import licences [7]", "access": "Via the importer" }
+    ],
+    "procurement": "Public tenders (GeM portal or force-specific procedures), with a preference for Indian manufacturing [4]. ⚠ Security procurement rules to be confirmed with the distributor.",
+    "budgetCycle": "Fiscal year 1 April – 31 March; budget presented on 1 February.",
+    "exhibitions": "Milipol India (New Delhi; next edition announced for 16–18 March 2027 on the Milipol network) [9].",
+    "attention": [
+      { "point": "Classification under the Arms Act", "nature": "Regulatory", "action": "Indian legal opinion [6]" },
+      { "point": "National preference (Make in India)", "nature": "Commercial", "action": "Consider a manufacturing partnership [4]" },
+      { "point": "Purchasing split across states", "nature": "Commercial", "action": "Start with central forces" },
+      { "point": "State police figure from a secondary source", "nature": "Data", "action": "Check against BPR&D [1]" }
+    ],
+    "accelerators": [
+      { "factor": "Base of over 3 million police [1][3]", "impact": "Very high volume potential" },
+      { "factor": "EU-India Free Trade Agreement concluded in 2026 [5]", "impact": "Future duty reduction" },
+      { "factor": "Milipol India, March 2027 [9]", "impact": "Meeting decision makers" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "About 3.2 million police [1][3]" },
+      "regulatory": { "score": 2.5, "rationale": "Import licence, classification to confirm [6][7]" },
+      "commercial": { "score": 2.0, "rationale": "Split purchasing, national preference [4]" },
+      "context": { "score": 3.5, "rationale": "Police modernisation, EU-India agreement [5]" },
+      "differentiation": { "score": 4.0, "rationale": "Unique concept" },
+      "solvency": { "score": 3.0, "rationale": "Large budgets, high price sensitivity" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — Indian industrial partner",
+    "conclusion": [
+      "India offers one of the world's largest bases: about 2.2 million state police and 1 million in central forces [1][3].",
+      "Access requires an import licence [6][7] and faces a national preference [4]; the EU-India agreement concluded in 2026 will ease trade once in force [5].",
+      "Recommendation: an Indian partner able to assemble locally, a first approach through the central forces (MHA), and a presence at Milipol India 2027 [9]."
+    ],
+    "sources": [
+      { "text": "Indian Republic — how India's police system works (BPR&D data at 1 January 2024)", "url": "https://www.indianrepublic.in/2026/06/how-indias-police-system-works.html" },
+      { "text": "PRS Legislative Research — Demand for Grants 2026-27 analysis: Home Affairs", "url": "https://prsindia.org/files/budget/budget_parliament/2026/DfG_Analysis_2026-27-Home_Affairs.pdf" },
+      { "text": "Asianet Newsable — over 61,000 posts vacant in CAPFs and Assam Rifles (MHA reply to the Rajya Sabha)", "url": "https://newsable.asianetnews.com/india/over-61-000-posts-vacant-in-capfs-and-assam-rifles-mha-informs-articleshow-zn9qyu0" },
+      { "text": "Outlook India — India bans import of 405 defence items", "url": "https://www.outlookindia.com/national/india-bans-import-of-405-defence-items-to-boost-local-production" },
+      { "text": "European Commission — EU-India trade agreement", "url": "https://commission.europa.eu/topics/trade/eu-india-trade-agreement_en" },
+      { "text": "Arms Act, 1959 (India Code)", "url": "https://www.indiacode.nic.in/bitstream/123456789/15343/1/the_arms_act%2c_1959.pdf" },
+      { "text": "Indian Parliament — reply on the DGFT Exim committee for arms import licences", "url": "https://eparlib.sansad.in/bitstream/123456789/521891/1/22332.pdf" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/eli/reg/2019/125" },
+      { "text": "Milipol — event network (Milipol India 2027)", "url": "https://milipol.com/en/event/milipol-network" }
+    ]
+  }
+}

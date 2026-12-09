@@ -15,6 +15,7 @@ interface Row {
   seed: boolean;
   enStale: boolean;
   score: number | null;
+  base: number;
 }
 
 export function Analysis360List() {
@@ -35,12 +36,12 @@ export function Analysis360List() {
   }, []);
 
   return (
-    <section className="border-border bg-card overflow-hidden rounded-2xl border shadow-(--shadow-card)" aria-label="Analyses 360° des pays prioritaires">
+    <section className="border-border bg-card overflow-hidden rounded-2xl border shadow-(--shadow-card)" aria-label="Analyses 360° par pays">
       <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b p-4">
         <div>
           <h2 className="text-foreground flex items-center gap-2 text-base font-semibold">
             <Globe2 className="h-4 w-4" aria-hidden="true" />
-            Analyses 360° — pays prioritaires
+            Analyses 360° par pays
           </h2>
           <p className="text-muted-foreground text-xs">
             Étude de marché complète par pays (effectifs, réglementation, douane, décideurs, score), en français et en anglais, avec ses sources. « Mettre à jour » relance la recherche
@@ -56,6 +57,7 @@ export function Analysis360List() {
             <thead className="text-muted-foreground text-left text-xs">
               <tr>
                 <th className="px-4 py-2 font-medium">Pays</th>
+                <th className="px-4 py-2 font-medium">Population sécurité</th>
                 <th className="px-4 py-2 font-medium">Score</th>
                 <th className="px-4 py-2 font-medium">Dernière mise à jour</th>
                 <th className="px-4 py-2 font-medium">Ouvrir</th>
@@ -65,6 +67,7 @@ export function Analysis360List() {
               {rows.map((r) => (
                 <tr key={r.iso} className="border-border border-t">
                   <td className="text-foreground px-4 py-2 font-medium">{r.nameFr}</td>
+                  <td className="px-4 py-2 tabular-nums">{r.base ? r.base.toLocaleString("fr-FR") : "non publiée"}</td>
                   <td className="px-4 py-2">
                     {r.score === null ? "—" : (
                       <span title={scoreClass(r.score, "fr")}>

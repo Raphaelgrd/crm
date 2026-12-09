@@ -6,9 +6,9 @@ import { isOwnerEmail } from "@/lib/owners";
 import { claudeClient, claudeErrorText } from "@/lib/server/claude";
 import { budgetStatus, recordUsage } from "@/lib/server/aiUsage";
 import { cleanSettings, countryName, type MarketCountry } from "@/lib/distributorProposal";
-import { PRIORITY_ISO, cleanAnalysis, globalScore, type Analysis360 } from "@/lib/analysis360";
+import { PRIORITY_ISO, baseTotal, cleanAnalysis, globalScore, type Analysis360 } from "@/lib/analysis360";
 import { SEEDS } from "@/lib/analysis360Seeds";
-import { cleanSources, lastJson, loadAnalysis, resolveIso, saveAnalysis, type StoredAnalysis } from "@/lib/server/analysis360Store";
+import { COLLECTION, cleanSources, lastJson, loadAnalysis, resolveIso, saveAnalysis, type StoredAnalysis } from "@/lib/server/analysis360Store";
 
 // Analyse de marché 360° par pays (modèle Netforce v5), en français et en anglais.
 // GET  ?pays=<code ISO ou id de la fiche> : l'analyse du pays et les réglages de prix (projections recalculées par la page).
@@ -33,8 +33,11 @@ export async function GET(req: NextRequest) {
   const key = req.nextUrl.searchParams.get("pays") ?? "";
   const s = await store();
   if (!key) {
+    // Tous les pays qui ont une analyse : versions initiales livrées avec le CRM et analyses créées depuis.
+    const saved = (await s.list(COLLECTION)) as unknown as StoredAnalysis[];
+    const isos = [...new Set([...PRIORITY_ISO, ...Object.keys(SEEDS), ...saved.filter((d) => d.fr || d.en).map((d) => d.iso)])];
     const list = await Promise.all(
-      PRIORITY_ISO.map(async (iso) => {
+      isos.map(async (iso) => {
         const d = await loadAnalysis(iso);
         return {
           iso,
@@ -44,10 +47,12 @@ export async function GET(req: NextRequest) {
           seed: d?.seed ?? true,
           enStale: d?.enStale ?? false,
           score: d?.fr ? globalScore(d.fr) : null,
+          base: d?.fr ? baseTotal(d.fr) : 0,
         };
       }),
     );
-    return Response.json({ countries: list });
+    // Les plus gros marchés d'abord.
+    return Response.json({ countries: list.sort((x, y) => y.base - x.base || x.nameFr.localeCompare(y.nameFr, "fr")) });
   }
   const { iso, country } = await resolveIso(key);
   if (!iso) return Response.json({ error: "Pays non reconnu." }, { status: 404 });

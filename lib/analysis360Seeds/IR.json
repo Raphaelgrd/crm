@@ -1,0 +1,318 @@
+{
+  "iso": "IR",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Iran",
+    "territory": "République islamique d'Iran",
+    "baseLabel": "Forces de sécurité (marché fermé)",
+    "segments": [
+      {
+        "name": "Forces de sécurité (FARAJA)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Effectif non publié",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Marché fermé : embargo de l'UE sur les armes depuis 2007 et embargo des Nations unies rétabli en 2025 [1][2].",
+    "phases": [
+      {
+        "phase": "Phase 0",
+        "timing": "Aucune",
+        "targets": "—",
+        "objective": "Pas de prospection tant que l'embargo s'applique"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs nationaux ou alliés",
+        "presence": "Équipement des forces",
+        "price": "—",
+        "positioning": "Hors d'atteinte de Netforce"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Aucun applicable",
+        "detail": "Marché fermé",
+        "impact": "—"
+      }
+    ],
+    "complementarity": "Sans objet : marché fermé.",
+    "regulatory": {
+      "classification": "L'Union européenne impose un embargo complet sur les armes à destination de l'Iran depuis 2007 [1] ; l'embargo des Nations unies, suspendu depuis 2023, a été rétabli en 2025 [2]. L'exportation d'un équipement de police à électrochocs relève en outre du règlement (UE) 2019/125 [3].",
+      "qa": [
+        {
+          "question": "L'exportation depuis la France est-elle possible ?",
+          "answer": "NON : embargo de l'UE (2007) et des Nations unies (rétabli en 2025) [1][2]."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Sans objet."
+        }
+      ],
+      "operationalUse": "Aucune relation commerciale possible.",
+      "keyPoint": "Marché fermé : embargo de l'UE (2007) et des Nations unies (rétabli en 2025) [1][2]. Ne pas prospecter.",
+      "access": [
+        {
+          "segment": "Toutes les forces",
+          "status": "closed",
+          "conditions": "embargo de l'UE (2007) et des Nations unies (rétabli en 2025) [1][2]."
+        },
+        {
+          "segment": "Particuliers",
+          "status": "closed",
+          "conditions": "Choix Netforce"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [3]",
+          "timeline": "1 à 3 mois"
+        }
+      ],
+      "pathwayNote": "Aucune démarche commerciale.",
+      "intro": "Cette section indique si le G.I.E peut être importé en Iran et utilisé par les forces de sécurité."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [3]"
+      },
+      {
+        "parameter": "Sanctions",
+        "analysis": "embargo de l'UE (2007) et des Nations unies (rétabli en 2025) [1][2]."
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Administration française des exportations",
+        "role": "Contrôle des sanctions",
+        "access": "—"
+      }
+    ],
+    "procurement": "Sans objet : marché fermé.",
+    "budgetCycle": "Sans objet.",
+    "exhibitions": "Sans objet.",
+    "attention": [
+      {
+        "point": "Embargo et sanctions",
+        "nature": "Réglementaire",
+        "action": "Refuser toute demande, y compris via un pays tiers (contournement)"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Aucun",
+        "impact": "—"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.0,
+        "rationale": "Effectif non publié"
+      },
+      "regulatory": {
+        "score": 0.0,
+        "rationale": "embargo de l'UE (2007) et des Nations unies (rétabli en 2025) [1][2]."
+      },
+      "commercial": {
+        "score": 0.0,
+        "rationale": "Aucune vente possible"
+      },
+      "context": {
+        "score": 0.5,
+        "rationale": "Sanctions internationales"
+      },
+      "differentiation": {
+        "score": 1.0,
+        "rationale": "Sans effet sur un marché fermé"
+      },
+      "solvency": {
+        "score": 1.0,
+        "rationale": "Paiements bloqués par les sanctions"
+      }
+    },
+    "recommendation": "NE PAS PROSPECTER — embargo",
+    "conclusion": [
+      "Marché fermé à Netforce : embargo de l'UE (2007) et des Nations unies (rétabli en 2025) [1][2].",
+      "Recommandation : ne pas prospecter, refuser les demandes indirectes et signaler toute tentative de contournement."
+    ],
+    "sources": [
+      {
+        "text": "SIPRI — embargo de l'UE sur les armes : Iran",
+        "url": "https://www.sipri.org/databases/embargoes/eu_arms_embargoes/iran"
+      },
+      {
+        "text": "SIPRI — annuaire 2026 : embargos multilatéraux sur les armes",
+        "url": "https://www.sipri.org/yearbook/2026/17"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Iran",
+    "territory": "Islamic Republic of Iran",
+    "baseLabel": "Security forces (closed market)",
+    "segments": [
+      {
+        "name": "Law enforcement (FARAJA)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Headcount not published",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Closed market: EU arms embargo since 2007 and UN embargo reimposed in 2025 [1][2].",
+    "phases": [
+      {
+        "phase": "Phase 0",
+        "timing": "None",
+        "targets": "—",
+        "objective": "No prospecting while the embargo applies"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Domestic or allied suppliers",
+        "presence": "Equip the forces",
+        "price": "—",
+        "positioning": "Out of Netforce's reach"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "None applicable",
+        "detail": "Closed market",
+        "impact": "—"
+      }
+    ],
+    "complementarity": "Not applicable: closed market.",
+    "regulatory": {
+      "classification": "The European Union has imposed a full arms embargo on Iran since 2007 [1]; the UN embargo, suspended since 2023, was reimposed in 2025 [2]. Export of electric-shock police equipment is also governed by Regulation (EU) 2019/125 [3].",
+      "qa": [
+        {
+          "question": "Is export from France possible?",
+          "answer": "NO: EU (2007) and UN (reimposed in 2025) arms embargoes [1][2]."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Not applicable."
+        }
+      ],
+      "operationalUse": "No trade relationship possible.",
+      "keyPoint": "Closed market: EU (2007) and UN (reimposed in 2025) arms embargoes [1][2]. Do not prospect.",
+      "access": [
+        {
+          "segment": "All forces",
+          "status": "closed",
+          "conditions": "EU (2007) and UN (reimposed in 2025) arms embargoes [1][2]."
+        },
+        {
+          "segment": "Civilian sale",
+          "status": "closed",
+          "conditions": "Netforce choice"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [3]",
+          "timeline": "1–3 months"
+        }
+      ],
+      "pathwayNote": "No commercial approach.",
+      "intro": "This section assesses whether the IEG can be imported into Iran and used by security forces."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [3]"
+      },
+      {
+        "parameter": "Sanctions",
+        "analysis": "EU (2007) and UN (reimposed in 2025) arms embargoes [1][2]."
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "French export control authorities",
+        "role": "Sanctions control",
+        "access": "—"
+      }
+    ],
+    "procurement": "Not applicable: closed market.",
+    "budgetCycle": "Not applicable.",
+    "exhibitions": "Not applicable.",
+    "attention": [
+      {
+        "point": "Embargo and sanctions",
+        "nature": "Regulatory",
+        "action": "Refuse any request, including via a third country (circumvention)"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "None",
+        "impact": "—"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.0,
+        "rationale": "Headcount not published"
+      },
+      "regulatory": {
+        "score": 0.0,
+        "rationale": "EU (2007) and UN (reimposed in 2025) arms embargoes [1][2]."
+      },
+      "commercial": {
+        "score": 0.0,
+        "rationale": "No sale possible"
+      },
+      "context": {
+        "score": 0.5,
+        "rationale": "International sanctions"
+      },
+      "differentiation": {
+        "score": 1.0,
+        "rationale": "No effect on a closed market"
+      },
+      "solvency": {
+        "score": 1.0,
+        "rationale": "Payments blocked by sanctions"
+      }
+    },
+    "recommendation": "DO NOT PROSPECT — embargo",
+    "conclusion": [
+      "Market closed to Netforce: EU (2007) and UN (reimposed in 2025) arms embargoes [1][2].",
+      "Recommendation: do not prospect, refuse indirect requests and report any circumvention attempt."
+    ],
+    "sources": [
+      {
+        "text": "SIPRI — EU arms embargo: Iran",
+        "url": "https://www.sipri.org/databases/embargoes/eu_arms_embargoes/iran"
+      },
+      {
+        "text": "SIPRI — Yearbook 2026: multilateral arms embargoes",
+        "url": "https://www.sipri.org/yearbook/2026/17"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

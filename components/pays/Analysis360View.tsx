@@ -98,6 +98,9 @@ export function Analysis360View({
   const p = project(base, s);
   const pa = project(accessible, s);
   const score = globalScore(a);
+  /** Tous les segments fermés (embargo, interdiction) : pas de projection commerciale. */
+  const closed = a.regulatory.access.length > 0 && a.regulatory.access.every((x) => x.status === "closed");
+  const showMoney = ready && base > 0 && !closed;
   const date = new Date(updatedAt).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   const head = (n: number | null, q: string) => (n === null ? (lang === "fr" ? "Non publié" : "Not published") : `${q ? `${q} ` : ""}${N(n)}`);
 
@@ -146,24 +149,31 @@ export function Analysis360View({
           <i>{a.baseLabel}</i>
         </div>
         <div className="a360-kpi">
-          <b>{base ? N(p.units) : "—"}</b>
+          <b>{base && !closed ? N(p.units) : "—"}</b>
           <span>
             {t.kUnits} ({pct(rate)})
           </span>
           <i>{t.kUnitsSub}</i>
         </div>
         <div className="a360-kpi">
-          <b>{ready && base ? E(p.revenue) : "—"}</b>
+          <b>{showMoney ? E(p.revenue) : "—"}</b>
           <span>{t.kRevenue}</span>
           <i>{ready ? t.atPair(E(s.resalePrice)) : ""}</i>
         </div>
         <div className="a360-kpi">
-          <b>{ready && base ? E(p.margin) : "—"}</b>
+          <b>{showMoney ? E(p.margin) : "—"}</b>
           <span>{t.kMargin}</span>
           <i>{ready ? t.atPair(E(s.resalePrice - s.distributorPrice)) : ""}</i>
         </div>
       </div>
-      {!ready && (
+      {closed && (
+        <p className="a360-warn">
+          {lang === "fr"
+            ? "Marché fermé à Netforce (voir section 3) : aucune projection commerciale n'est calculée."
+            : "Market closed to Netforce (see section 3): no commercial projection is calculated."}
+        </p>
+      )}
+      {!ready && !closed && (
         <p className="a360-warn">
           {lang === "fr"
             ? "Les prix ne sont pas encore réglés (Pays & distributeurs → Réglages) : les montants s'afficheront ensuite."
@@ -188,7 +198,7 @@ export function Analysis360View({
         )}
       </p>
 
-      {base > 0 && (
+      {base > 0 && !closed && (
         <>
           <h3>{t.s12(rate)}</h3>
           <p>{t.s12Lead(rate, split, ready ? E(s.resalePrice) : "—", ready ? E(s.distributorPrice) : "—")}</p>

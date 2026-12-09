@@ -1,21 +1,28 @@
-// Versions initiales des analyses 360° (décembre 2026), rédigées à partir de sources publiques citées dans chaque
-// fichier. Elles servent tant qu'aucune mise à jour n'a été enregistrée dans Firestore (collection « marketAnalyses »).
+// Versions initiales des analyses 360°, rédigées à partir de sources publiques citées dans chaque fichier.
+// Elles servent tant qu'aucune mise à jour n'a été enregistrée dans Firestore (collection « marketAnalyses »).
+// Fichier généré : un import par pays.
 import type { Analysis360 } from "../analysis360";
-import AE from "./AE.json";
-import BR from "./BR.json";
-import DE from "./DE.json";
-import ES from "./ES.json";
-import FR from "./FR.json";
-import GA from "./GA.json";
-import ID from "./ID.json";
-import IT from "./IT.json";
-import MA from "./MA.json";
-import SA from "./SA.json";
-import SG from "./SG.json";
-import SN from "./SN.json";
-import US from "./US.json";
-import VN from "./VN.json";
-import ZA from "./ZA.json";
+import c_AE from "./AE.json";
+import c_BR from "./BR.json";
+import c_CN from "./CN.json";
+import c_DE from "./DE.json";
+import c_ES from "./ES.json";
+import c_FR from "./FR.json";
+import c_GA from "./GA.json";
+import c_ID from "./ID.json";
+import c_IN from "./IN.json";
+import c_IR from "./IR.json";
+import c_IT from "./IT.json";
+import c_KP from "./KP.json";
+import c_MA from "./MA.json";
+import c_PK from "./PK.json";
+import c_RU from "./RU.json";
+import c_SA from "./SA.json";
+import c_SG from "./SG.json";
+import c_SN from "./SN.json";
+import c_US from "./US.json";
+import c_VN from "./VN.json";
+import c_ZA from "./ZA.json";
 
 export interface Analysis360Seed {
   iso: string;
@@ -24,4 +31,4 @@ export interface Analysis360Seed {
   en: Analysis360;
 }
 
-export const SEEDS = { AE, BR, DE, ES, FR, GA, ID, IT, MA, SA, SG, SN, US, VN, ZA } as unknown as Record<string, Analysis360Seed>;
+export const SEEDS = { AE: c_AE, BR: c_BR, CN: c_CN, DE: c_DE, ES: c_ES, FR: c_FR, GA: c_GA, ID: c_ID, IN: c_IN, IR: c_IR, IT: c_IT, KP: c_KP, MA: c_MA, PK: c_PK, RU: c_RU, SA: c_SA, SG: c_SG, SN: c_SN, US: c_US, VN: c_VN, ZA: c_ZA } as unknown as Record<string, Analysis360Seed>;

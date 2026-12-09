@@ -1,0 +1,480 @@
+{
+  "iso": "PK",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Pakistan",
+    "territory": "République islamique du Pakistan",
+    "baseLabel": "Polices provinciales et fédérales",
+    "segments": [
+      {
+        "name": "Polices (provinces et forces fédérales)",
+        "headcount": 624390,
+        "qualifier": "≈",
+        "source": "EUAA, rapport pays (d'après des études de 2023 et 2025) : environ 624 390 [1] ; dont police du Pendjab : 218 913 en 2022-23 [2]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ Le total national est une estimation de l'EUAA, pas un décompte officiel [1]. La police relève des provinces : le Pendjab est la plus grande force (218 913 personnels) [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police du Pendjab, police d'Islamabad",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Sindh, Khyber Pakhtunkhwa",
+        "objective": "Extension provinciale"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Forces fédérales, pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Industrie de défense pakistanaise",
+        "presence": "Industrie nationale établie [5]",
+        "price": "Faible",
+        "positioning": "Préférence nationale"
+      },
+      {
+        "name": "Armes à électrochocs importées",
+        "presence": "⚠ Non documenté",
+        "price": "Non public",
+        "positioning": "Arme à distance"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Concept unique",
+        "impact": "Différenciation"
+      },
+      {
+        "argument": "Contrôle sans arme à feu",
+        "detail": "Interpellation au contact",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E complète le bâton et l'arme à feu par un outil de contact.",
+    "regulatory": {
+      "classification": "L'importation d'armes et de munitions est réservée aux titulaires de licence ; les licences de marchands d'Islamabad sont délivrées par le ministère fédéral de l'Intérieur [3]. Un certificat de non-objection (NOC) du ministère de l'Intérieur a été proposé pour les importations [4] ⚠. Au départ de la France, une autorisation d'exportation est nécessaire [6].",
+      "qa": [
+        {
+          "question": "L'importation au Pakistan est-elle légale ?",
+          "answer": "OUI, par un importateur titulaire de licence [3] ⚠ et avec l'autorisation française [6]."
+        },
+        {
+          "question": "Les polices peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision des polices provinciales."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "La police relève des provinces ; chacune achète ses équipements [1][2].",
+      "keyPoint": "Grand marché accessible par un importateur licencié [3], mais budgets contraints et industrie nationale présente [5].",
+      "access": [
+        {
+          "segment": "Polices provinciales",
+          "status": "conditional",
+          "conditions": "Importateur licencié, achat provincial [3]"
+        },
+        {
+          "segment": "Forces fédérales",
+          "status": "conditional",
+          "conditions": "Ministère de l'Intérieur [3]"
+        },
+        {
+          "segment": "Forces armées",
+          "status": "evaluate",
+          "conditions": "Ministère de la Production de défense"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [6]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Importateur licencié",
+          "content": "Licence d'importation, NOC éventuel [3][4]",
+          "timeline": "2 à 4 mois"
+        },
+        {
+          "step": "3. Essai",
+          "content": "Police du Pendjab",
+          "timeline": "3 à 6 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Pakistan et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [6]"
+      },
+      {
+        "parameter": "Licence d'importation",
+        "analysis": "Réservée aux titulaires de licence (Import Policy Order) [3]"
+      },
+      {
+        "parameter": "Droits et taxes",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Inspecteurs généraux des polices provinciales",
+        "role": "Équipement des polices [2]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "Ministère fédéral de l'Intérieur",
+        "role": "Licences et forces fédérales [3]",
+        "access": "Dossier d'autorisation"
+      }
+    ],
+    "procurement": "Achats publics par province. ⚠ Règles détaillées à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice du 1er juillet au 30 juin.",
+    "exhibitions": "IDEAS (Karachi) : l'édition 2026 a été annulée, la prochaine est prévue en 2028 [5].",
+    "attention": [
+      {
+        "point": "Contraintes budgétaires",
+        "nature": "Financier",
+        "action": "Commencer par des unités d'élite"
+      },
+      {
+        "point": "Contexte sécuritaire régional",
+        "nature": "Contexte",
+        "action": "Suivre la situation (IDEAS 2026 annulé) [5]"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation [6]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Grande police provinciale (Pendjab : 218 913) [2]",
+        "impact": "Volume"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.5,
+        "rationale": "Environ 624 000 policiers [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Importateur licencié [3]"
+      },
+      "commercial": {
+        "score": 2.0,
+        "rationale": "Achats provinciaux, budgets contraints"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Contexte sécuritaire tendu [5]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 2.0,
+        "rationale": "Finances publiques fragiles"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — Pendjab d'abord",
+    "conclusion": [
+      "Le Pakistan compte environ 624 000 policiers [1], dont près de 219 000 au Pendjab [2].",
+      "L'accès passe par un importateur licencié [3] ; les budgets sont contraints.",
+      "Recommandation : un distributeur licencié et un essai avec la police du Pendjab."
+    ],
+    "sources": [
+      {
+        "text": "EUAA — Pakistan, rapport pays : la police pakistanaise",
+        "url": "https://www.euaa.europa.eu/pakistan-country-focus/317-pakistani-police"
+      },
+      {
+        "text": "Police du Pendjab — Annual Statutory Book 2022-23",
+        "url": "https://www.punjabpolice.gov.pk/system/files/Annual%20Statutory%20Book%202022-23.pdf"
+      },
+      {
+        "text": "ProPakistani — le ministère du Commerce réserve l'importation d'armes aux titulaires de licence (SRO 722(I)/2018)",
+        "url": "https://propakistani.pk/2018/06/25/commerce-ministry-allows-imports-of-arms-and-ammunition-to-license-holders/"
+      },
+      {
+        "text": "Profit (Pakistan Today) — proposition d'un NOC pour l'importation d'armes (2020)",
+        "url": "https://profit.pakistantoday.com.pk/2020/12/07/commerce-ministry-proposes-noc-condition-for-import-of-npb-arms-ammunition"
+      },
+      {
+        "text": "IDEAS Pakistan — site officiel (édition 2026 annulée)",
+        "url": "https://ideaspakistan.gov.pk/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Pakistan",
+    "territory": "Islamic Republic of Pakistan",
+    "baseLabel": "Provincial and federal police",
+    "segments": [
+      {
+        "name": "Police (provincial and federal forces)",
+        "headcount": 624390,
+        "qualifier": "≈",
+        "source": "EUAA country report (based on 2023 and 2025 studies): about 624,390 [1]; incl. Punjab Police: 218,913 in 2022-23 [2]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ The national total is an EUAA estimate, not an official count [1]. Policing is provincial: Punjab is the largest force (218,913 personnel) [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Punjab Police, Islamabad Police",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Sindh, Khyber Pakhtunkhwa",
+        "objective": "Provincial extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Federal forces, prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Pakistani defence industry",
+        "presence": "Established domestic industry [5]",
+        "price": "Low",
+        "positioning": "National preference"
+      },
+      {
+        "name": "Imported electric-shock weapons",
+        "presence": "⚠ Not documented",
+        "price": "Not public",
+        "positioning": "Distance weapon"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "Unique concept",
+        "impact": "Differentiation"
+      },
+      {
+        "argument": "Control without firearms",
+        "detail": "Hands-on arrests",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG complements the baton and firearm with a contact tool.",
+    "regulatory": {
+      "classification": "Import of arms and ammunition is restricted to licence holders; dealer licences in Islamabad are issued by the federal Ministry of Interior [3]. A Ministry of Interior no-objection certificate (NOC) was proposed for imports [4] ⚠. Shipping from France requires an export authorisation [6].",
+      "qa": [
+        {
+          "question": "Is import into Pakistan lawful?",
+          "answer": "YES, through a licensed importer [3] ⚠ and with the French authorisation [6]."
+        },
+        {
+          "question": "Can the police use it?",
+          "answer": "YES, by decision of the provincial police."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Policing is provincial; each province buys its own equipment [1][2].",
+      "keyPoint": "Large market accessible through a licensed importer [3], but constrained budgets and a domestic industry [5].",
+      "access": [
+        {
+          "segment": "Provincial police",
+          "status": "conditional",
+          "conditions": "Licensed importer, provincial purchase [3]"
+        },
+        {
+          "segment": "Federal forces",
+          "status": "conditional",
+          "conditions": "Ministry of Interior [3]"
+        },
+        {
+          "segment": "Armed forces",
+          "status": "evaluate",
+          "conditions": "Ministry of Defence Production"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [6]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Licensed importer",
+          "content": "Import licence, possible NOC [3][4]",
+          "timeline": "2–4 months"
+        },
+        {
+          "step": "3. Trial",
+          "content": "Punjab Police",
+          "timeline": "3–6 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Pakistan and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [6]"
+      },
+      {
+        "parameter": "Import licence",
+        "analysis": "Restricted to licence holders (Import Policy Order) [3]"
+      },
+      {
+        "parameter": "Duties and taxes",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Provincial Inspectors General of Police",
+        "role": "Police equipment [2]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "Federal Ministry of Interior",
+        "role": "Licences and federal forces [3]",
+        "access": "Authorisation file"
+      }
+    ],
+    "procurement": "Public procurement by province. ⚠ Detailed rules to be confirmed with the distributor.",
+    "budgetCycle": "Fiscal year 1 July – 30 June.",
+    "exhibitions": "IDEAS (Karachi): the 2026 edition was cancelled, the next is planned for 2028 [5].",
+    "attention": [
+      {
+        "point": "Budget constraints",
+        "nature": "Financial",
+        "action": "Start with elite units"
+      },
+      {
+        "point": "Regional security context",
+        "nature": "Context",
+        "action": "Monitor the situation (IDEAS 2026 cancelled) [5]"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check export authorisation [6]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Large provincial police (Punjab: 218,913) [2]",
+        "impact": "Volume"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.5,
+        "rationale": "About 624,000 police [1]"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Licensed importer [3]"
+      },
+      "commercial": {
+        "score": 2.0,
+        "rationale": "Provincial purchasing, constrained budgets"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Tense security context [5]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 2.0,
+        "rationale": "Fragile public finances"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — Punjab first",
+    "conclusion": [
+      "Pakistan has about 624,000 police [1], including nearly 219,000 in Punjab [2].",
+      "Access goes through a licensed importer [3]; budgets are constrained.",
+      "Recommendation: a licensed distributor and a trial with the Punjab Police."
+    ],
+    "sources": [
+      {
+        "text": "EUAA — Pakistan country focus: Pakistani police",
+        "url": "https://www.euaa.europa.eu/pakistan-country-focus/317-pakistani-police"
+      },
+      {
+        "text": "Punjab Police — Annual Statutory Book 2022-23",
+        "url": "https://www.punjabpolice.gov.pk/system/files/Annual%20Statutory%20Book%202022-23.pdf"
+      },
+      {
+        "text": "ProPakistani — Commerce Ministry allows arms imports to licence holders (SRO 722(I)/2018)",
+        "url": "https://propakistani.pk/2018/06/25/commerce-ministry-allows-imports-of-arms-and-ammunition-to-license-holders/"
+      },
+      {
+        "text": "Profit (Pakistan Today) — NOC proposed for arms imports (2020)",
+        "url": "https://profit.pakistantoday.com.pk/2020/12/07/commerce-ministry-proposes-noc-condition-for-import-of-npb-arms-ammunition"
+      },
+      {
+        "text": "IDEAS Pakistan — official site (2026 edition cancelled)",
+        "url": "https://ideaspakistan.gov.pk/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

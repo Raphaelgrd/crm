@@ -1,0 +1,166 @@
+{
+  "iso": "CN",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Chine",
+    "territory": "République populaire de Chine",
+    "baseLabel": "Police (Sécurité publique)",
+    "segments": [
+      { "name": "Police (ministère de la Sécurité publique)", "headcount": 1922000, "qualifier": ">", "source": "Ministère de la Sécurité publique, cité par le Quotidien du peuple (janvier 2025) : 1,922 million de policiers en service ; borne basse [1]", "accessible": false },
+      { "name": "Police armée du peuple (PAP)", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": false },
+      { "name": "Polices auxiliaires", "headcount": null, "qualifier": "", "source": "Effectif non publié", "accessible": false }
+    ],
+    "baseNote": "⚠ La base est la plus grande du monde, mais elle n'est pas accessible : embargo européen sur les armes depuis 1989, autorisation d'exportation au titre du règlement (UE) 2019/125 très improbable, et industrie nationale des armes à électrochocs très développée [2][3][4]. Tous les segments sont donc exclus du scénario ajusté.",
+    "phases": [
+      { "phase": "Phase 0", "timing": "Avant toute démarche", "targets": "Administration française des exportations", "objective": "Vérifier qu'une autorisation est envisageable ; sans elle, pas de prospection" }
+    ],
+    "competitors": [
+      { "name": "Industrie chinoise des armes à électrochocs", "presence": "134 sociétés recensées en 2014 qui fabriquent ou vendent des entraves et armes à électrochocs [4]", "price": "Très faible", "positioning": "Fournisseurs nationaux, parfois liés aux bureaux de sécurité publique [4]" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Concept original", "impact": "Sans effet tant que l'export n'est pas autorisé" }
+    ],
+    "complementarity": "Sans objet tant que l'exportation n'est pas autorisée.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être exporté vers la Chine.",
+      "classification": "L'Union européenne maintient depuis 1989 un embargo sur les armes à destination de la Chine ; c'est une déclaration politique, dont la portée est appliquée par chaque État membre [2][3]. L'exportation d'un équipement de police à électrochocs relève en outre du règlement (UE) 2019/125, qui interdit ou soumet à autorisation les biens susceptibles d'être utilisés pour la torture [5]. Les ONG documentent l'usage d'armes à électrochocs par les forces chinoises [4].",
+      "qa": [
+        { "question": "L'exportation depuis la France est-elle possible ?", "answer": "Très improbable : embargo européen de 1989 [2][3] et contrôle du règlement (UE) 2019/125 [5]." },
+        { "question": "Les forces chinoises pourraient-elles l'utiliser ?", "answer": "Sans objet : le marché n'est pas ouvert à Netforce." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Hors périmètre Netforce." }
+      ],
+      "operationalUse": "Les forces chinoises sont équipées par une industrie nationale très développée, y compris en matraques et armes à électrochocs [4].",
+      "keyPoint": "Marché fermé pour Netforce : embargo européen sur les armes [2] et risque de refus d'autorisation au titre du règlement 2019/125 [5]. À ne pas prospecter.",
+      "access": [
+        { "segment": "Police (Sécurité publique)", "status": "closed", "conditions": "Embargo UE 1989, règlement 2019/125 [2][5]" },
+        { "segment": "Police armée du peuple", "status": "closed", "conditions": "Embargo UE 1989 [2]" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Choix Netforce" }
+      ],
+      "pathway": [
+        { "step": "1. Consultation de l'administration française", "content": "Faisabilité d'une autorisation au titre du règlement (UE) 2019/125 [5]", "timeline": "Préalable" }
+      ],
+      "pathwayNote": "Aucune démarche commerciale avant un avis favorable de l'administration."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [5] ; embargo UE de 1989 [2]" },
+      { "parameter": "Importation", "analysis": "Sans objet" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Administration française des exportations", "role": "Décision sur l'autorisation d'exporter [5]", "access": "Préalable obligatoire" }
+    ],
+    "procurement": "Sans objet : marché non accessible.",
+    "budgetCycle": "Sans objet.",
+    "exhibitions": "Sans objet.",
+    "attention": [
+      { "point": "Embargo européen sur les armes", "nature": "Réglementaire", "action": "Ne pas prospecter [2]" },
+      { "point": "Risque réputationnel", "nature": "Réputation", "action": "Usage documenté d'armes à électrochocs par les forces [4]" },
+      { "point": "Contrefaçon", "nature": "Industriel", "action": "Protéger les brevets ; surveiller les copies" }
+    ],
+    "accelerators": [
+      { "factor": "Aucun tant que l'embargo s'applique", "impact": "—" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "Plus de 1,9 million de policiers [1]" },
+      "regulatory": { "score": 0.0, "rationale": "Embargo européen, règlement 2019/125 [2][5]" },
+      "commercial": { "score": 0.5, "rationale": "Industrie nationale dominante [4]" },
+      "context": { "score": 2.0, "rationale": "Demande forte mais servie localement" },
+      "differentiation": { "score": 2.0, "rationale": "Copie facile par l'industrie locale" },
+      "solvency": { "score": 4.0, "rationale": "État solvable" }
+    },
+    "recommendation": "NE PAS PROSPECTER — embargo",
+    "conclusion": [
+      "La Chine est le plus grand marché théorique (plus de 1,9 million de policiers) [1], mais il est fermé à Netforce.",
+      "L'embargo européen sur les armes de 1989 [2][3] et le règlement (UE) 2019/125 [5] rendent une autorisation d'exporter très improbable ; l'industrie nationale fournit déjà les forces [4].",
+      "Recommandation : ne pas prospecter, et surveiller les copies du produit."
+    ],
+    "sources": [
+      { "text": "Quotidien du peuple — effectif des policiers chinois (janvier 2025)", "url": "https://cpc.people.com.cn/n1/2025/0107/c64387-40396675.html" },
+      { "text": "SIPRI — embargo de l'UE sur les armes à destination de la Chine", "url": "https://www.sipri.org/databases/embargoes/eu_arms_embargoes/china" },
+      { "text": "GRIP — embargos : Chine", "url": "https://embargo.grip.org/en/china" },
+      { "text": "Amnesty International / Omega Research Foundation — le commerce chinois d'outils de torture et de répression (2014)", "url": "https://www.amnesty.org/en/documents/asa17/042/2014/en/" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture", "url": "https://eur-lex.europa.eu/eli/reg/2019/125" }
+    ]
+  },
+  "en": {
+    "country": "China",
+    "territory": "People's Republic of China",
+    "baseLabel": "Police (Public Security)",
+    "segments": [
+      { "name": "Police (Ministry of Public Security)", "headcount": 1922000, "qualifier": ">", "source": "Ministry of Public Security, cited by People's Daily (January 2025): 1.922 million serving police officers; lower bound [1]", "accessible": false },
+      { "name": "People's Armed Police (PAP)", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": false },
+      { "name": "Auxiliary police", "headcount": null, "qualifier": "", "source": "Headcount not published", "accessible": false }
+    ],
+    "baseNote": "⚠ This is the world's largest base, but it is not accessible: EU arms embargo since 1989, export authorisation under Regulation (EU) 2019/125 very unlikely, and a highly developed domestic electric-shock weapons industry [2][3][4]. All segments are therefore excluded from the adjusted scenario.",
+    "phases": [
+      { "phase": "Phase 0", "timing": "Before any approach", "targets": "French export control authorities", "objective": "Check whether an authorisation is conceivable; without it, no prospecting" }
+    ],
+    "competitors": [
+      { "name": "Chinese electric-shock weapons industry", "presence": "134 companies identified in 2014 making or trading restraints and electric-shock weapons [4]", "price": "Very low", "positioning": "Domestic suppliers, some linked to public security bureaus [4]" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "Original concept", "impact": "No effect while export is not authorised" }
+    ],
+    "complementarity": "Not applicable while export is not authorised.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be exported to China.",
+      "classification": "The European Union has maintained an arms embargo on China since 1989; it is a political declaration whose scope each Member State applies [2][3]. Export of electric-shock police equipment is also governed by Regulation (EU) 2019/125, which prohibits or subjects to authorisation goods that could be used for torture [5]. NGOs document the use of electric-shock weapons by Chinese forces [4].",
+      "qa": [
+        { "question": "Is export from France possible?", "answer": "Very unlikely: 1989 EU embargo [2][3] and Regulation (EU) 2019/125 control [5]." },
+        { "question": "Could Chinese forces use it?", "answer": "Not applicable: the market is not open to Netforce." },
+        { "question": "Is civilian sale permitted?", "answer": "Outside Netforce scope." }
+      ],
+      "operationalUse": "Chinese forces are equipped by a highly developed domestic industry, including electric-shock batons and weapons [4].",
+      "keyPoint": "Closed market for Netforce: EU arms embargo [2] and risk of authorisation refusal under Regulation 2019/125 [5]. Do not prospect.",
+      "access": [
+        { "segment": "Police (Public Security)", "status": "closed", "conditions": "1989 EU embargo, Regulation 2019/125 [2][5]" },
+        { "segment": "People's Armed Police", "status": "closed", "conditions": "1989 EU embargo [2]" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Netforce choice" }
+      ],
+      "pathway": [
+        { "step": "1. Consult French authorities", "content": "Feasibility of an authorisation under Regulation (EU) 2019/125 [5]", "timeline": "Prerequisite" }
+      ],
+      "pathwayNote": "No commercial approach before a favourable opinion from the authorities."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [5]; 1989 EU embargo [2]" },
+      { "parameter": "Import", "analysis": "Not applicable" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "French export control authorities", "role": "Decision on export authorisation [5]", "access": "Mandatory prerequisite" }
+    ],
+    "procurement": "Not applicable: market not accessible.",
+    "budgetCycle": "Not applicable.",
+    "exhibitions": "Not applicable.",
+    "attention": [
+      { "point": "EU arms embargo", "nature": "Regulatory", "action": "Do not prospect [2]" },
+      { "point": "Reputational risk", "nature": "Reputation", "action": "Documented use of electric-shock weapons by forces [4]" },
+      { "point": "Counterfeiting", "nature": "Industrial", "action": "Protect patents; monitor copies" }
+    ],
+    "accelerators": [
+      { "factor": "None while the embargo applies", "impact": "—" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "Over 1.9 million police officers [1]" },
+      "regulatory": { "score": 0.0, "rationale": "EU embargo, Regulation 2019/125 [2][5]" },
+      "commercial": { "score": 0.5, "rationale": "Dominant domestic industry [4]" },
+      "context": { "score": 2.0, "rationale": "Strong demand but met locally" },
+      "differentiation": { "score": 2.0, "rationale": "Easily copied by local industry" },
+      "solvency": { "score": 4.0, "rationale": "Solvent State" }
+    },
+    "recommendation": "DO NOT PROSPECT — embargo",
+    "conclusion": [
+      "China is the largest theoretical market (over 1.9 million police officers) [1], but it is closed to Netforce.",
+      "The 1989 EU arms embargo [2][3] and Regulation (EU) 2019/125 [5] make an export authorisation very unlikely; domestic industry already supplies the forces [4].",
+      "Recommendation: do not prospect, and monitor product copies."
+    ],
+    "sources": [
+      { "text": "People's Daily — number of Chinese police officers (January 2025)", "url": "https://cpc.people.com.cn/n1/2025/0107/c64387-40396675.html" },
+      { "text": "SIPRI — EU arms embargo on China", "url": "https://www.sipri.org/databases/embargoes/eu_arms_embargoes/china" },
+      { "text": "GRIP — embargoes: China", "url": "https://embargo.grip.org/en/china" },
+      { "text": "Amnesty International / Omega Research Foundation — China's trade in tools of torture and repression (2014)", "url": "https://www.amnesty.org/en/documents/asa17/042/2014/en/" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture", "url": "https://eur-lex.europa.eu/eli/reg/2019/125" }
+    ]
+  }
+}
