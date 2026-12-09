@@ -1,0 +1,230 @@
+{
+  "iso": "IT",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Italie",
+    "territory": "République italienne (forces de police nationales et polices locales)",
+    "baseLabel": "Forces de l'ordre + pénitentiaire + armées",
+    "segments": [
+      { "name": "Polizia di Stato", "headcount": 97793, "qualifier": "", "source": "ISTAT, poster de la conférence nationale de statistique [1]", "accessible": true },
+      { "name": "Carabinieri", "headcount": 109000, "qualifier": ">", "source": "Il Post, effectifs 2024 [2]", "accessible": true },
+      { "name": "Guardia di Finanza", "headcount": 58000, "qualifier": "≈", "source": "Il Post, 2024 [2]", "accessible": true },
+      { "name": "Polizia Penitenziaria", "headcount": 36996, "qualifier": "", "source": "ISTAT [1]", "accessible": true },
+      { "name": "Polices locales (Polizia Locale)", "headcount": 48458, "qualifier": "", "source": "ANCI Lombardie, note d'audition parlementaire, 2024 [3]", "accessible": true },
+      { "name": "Forces armées (Esercito, Marina, Aeronautica)", "headcount": 167000, "qualifier": "≈", "source": "Il Foglio, décembre 2025 [4]", "accessible": false }
+    ],
+    "baseNote": "⚠ L'année de référence des chiffres ISTAT n'est pas indiquée dans le document source [1] ; Il Post signale une baisse de 3 000 policiers depuis [2]. Les Carabinieri sont une force militaire à mission de police, comptée ici avec les forces de l'ordre.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Polices locales des grandes villes (Milan : 3 200 agents [5]) et Polizia Penitenziaria", "objective": "Essais terrain, premières commandes municipales" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Polizia di Stato, Carabinieri, Guardia di Finanza (programme TASER national [6])", "objective": "Évaluation par le ministère de l'Intérieur, accord-cadre" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Généralisation aux polices locales après la réforme [7], armées", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "Distribution depuis mars 2022 dans 18 villes ; environ 5 000 appareils pour la Polizia di Stato, les Carabinieri et la Guardia di Finanza ; polices locales d'environ 200 communes [6]", "price": "Non public (marchés du ministère de l'Intérieur)", "positioning": "Le gouvernement vise 10 000 appareils [8]" },
+      { "name": "Matraques et aérosols", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Au contact, sans projectile", "detail": "Pas de fléchettes, réponse aux critiques sur le TASER (rapport Antigone [8])", "impact": "Argument d'acceptabilité" },
+      { "argument": "Milieu pénitentiaire", "detail": "36 996 agents de la Polizia Penitenziaria [1]", "impact": "Segment où le contact domine" },
+      { "argument": "Produit européen", "detail": "Fabrication française, normes CE", "impact": "Pas de droits de douane" }
+    ],
+    "complementarity": "Le TASER et le G.I.E sont complémentaires : le TASER couvre la distance, le G.I.E le contact.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être vendu aux forces de l'ordre italiennes et utilisé par elles.",
+      "classification": "La Cour de cassation traite le TASER à fléchettes comme une arme à feu commune [9]. L'appareil à électrochoc de contact (« stun gun ») relève d'un régime plus léger : le porter hors du domicile sans motif justifié est une contravention à l'article 4 de la loi 110/1975 [10]. Le G.I.E, qui agit uniquement au contact, devrait relever de cette seconde catégorie. ⚠ Classement à confirmer par un avocat italien.",
+      "qa": [
+        { "question": "Le G.I.E peut-il être vendu en Italie ?", "answer": "PROBABLEMENT OUI, comme appareil de contact [10]. ⚠ Le régime exact de commercialisation est à confirmer." },
+        { "question": "La police peut-elle l'utiliser ?", "answer": "OUI SOUS CONDITION. Les forces nationales utilisent déjà le TASER [6] ; un nouvel équipement suppose une décision du ministère de l'Intérieur. Pour les polices locales, la réforme approuvée au Sénat prévoit TASER et caméras-piétons, à la charge des communes [7]." },
+        { "question": "Faut-il une licence d'importation ?", "answer": "NON pour l'échange intra-UE ; règles nationales sur les armes à respecter." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Port limité par la loi 110/1975 [10] ; EXCLUE par Netforce (modèle B2B2G)." }
+      ],
+      "operationalUse": "L'usage des armes par les forces de l'ordre obéit aux principes de nécessité, de proportionnalité et d'adéquation (article 53 du code pénal) [11]. Le Garant national des détenus a émis des recommandations sur le TASER [12], et l'association Antigone en critique l'emploi [8].",
+      "keyPoint": "L'Italie a fait le choix des armes électriques pour ses forces nationales et étend ce choix aux polices locales par la réforme en cours [6][7]. Le G.I.E, appareil de contact, bénéficie d'un régime juridique plus léger que le TASER [10] ; l'accès passe par le ministère de l'Intérieur et par les communes.",
+      "access": [
+        { "segment": "Polizia di Stato", "status": "conditional", "conditions": "Décision et marché du ministère de l'Intérieur [6]" },
+        { "segment": "Carabinieri", "status": "conditional", "conditions": "Ministère de la Défense / commandement général [6]" },
+        { "segment": "Guardia di Finanza", "status": "conditional", "conditions": "Ministère de l'Économie / commandement général" },
+        { "segment": "Polices locales", "status": "conditional", "conditions": "Réforme des polices locales et règlement d'armement communal [7]" },
+        { "segment": "Polizia Penitenziaria", "status": "conditional", "conditions": "Ministère de la Justice (DAP) ; recommandations du Garant [12]" },
+        { "segment": "Forces armées", "status": "evaluate", "conditions": "Doctrine du ministère de la Défense" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Choix Netforce (hors B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Avis juridique", "content": "Classement du G.I.E (arme de contact) au regard de la loi 110/1975 [10]", "timeline": "1 à 2 mois" },
+        { "step": "2. Essais", "content": "Polices locales des grandes villes, Polizia Penitenziaria", "timeline": "3 à 6 mois" },
+        { "step": "3. Marchés", "content": "Communes (code des marchés, décret législatif 36/2023), ministère de l'Intérieur", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider."
+    },
+    "customs": [
+      { "parameter": "Régime", "analysis": "Échange intra-UE : pas de droits de douane" },
+      { "parameter": "TVA (IVA)", "analysis": "22 %" },
+      { "parameter": "Code SH", "analysis": "9304 00 00 : autres armes" },
+      { "parameter": "Langue", "analysis": "Documentation et formation en italien" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministère de l'Intérieur — Département de la sécurité publique", "role": "Équipement de la Polizia di Stato, programme TASER [6]", "access": "Dossier technique, démonstration" },
+      { "stakeholder": "Commandement général des Carabinieri", "role": "Équipement des Carabinieri", "access": "Démonstration" },
+      { "stakeholder": "Commandement général de la Guardia di Finanza", "role": "Équipement de la Guardia di Finanza", "access": "Démonstration" },
+      { "stakeholder": "DAP — Département de l'administration pénitentiaire", "role": "Polizia Penitenziaria", "access": "Pilote en établissement" },
+      { "stakeholder": "Maires et commandants de police locale ; ANCI", "role": "Achat communal, réforme des polices locales [3][7]", "access": "Démonstrations, ANCI" }
+    ],
+    "procurement": "Code des marchés publics (décret législatif 36/2023). Attribution directe possible sous un seuil pour les fournitures ⚠ (140 000 € selon l'article 50, à vérifier). Les plateformes centrales (Consip) et les marchés du ministère de l'Intérieur couvrent les forces nationales.",
+    "budgetCycle": "Exercice civil. Loi de budget votée en décembre ; les communes adoptent leur budget prévisionnel en fin d'année (délais souvent prorogés).",
+    "exhibitions": "⚠ Salons nationaux à identifier ; les acheteurs italiens fréquentent Milipol Paris et Enforce Tac (Nuremberg).",
+    "attention": [
+      { "point": "Classement juridique du G.I.E", "nature": "Réglementaire", "action": "Avis d'un avocat italien [9][10]" },
+      { "point": "Critiques sur le TASER (décès signalés par Antigone)", "nature": "Image", "action": "Mettre en avant le contact sans projectile et les données médicales [8]" },
+      { "point": "Réforme des polices locales sans financement nouveau", "nature": "Financier", "action": "Cibler les grandes villes aux budgets propres [7]" },
+      { "point": "Effectifs de police en baisse", "nature": "Contexte", "action": "Argument de protection des agents [2]" }
+    ],
+    "accelerators": [
+      { "factor": "Objectif de 10 000 TASER [8]", "impact": "Doctrine des armes électriques acceptée" },
+      { "factor": "Réforme des polices locales (TASER et caméras-piétons) [7]", "impact": "Ouverture du marché communal" },
+      { "factor": "Polices locales en baisse de près d'un cinquième depuis 2009 [3]", "impact": "Besoin d'outils de protection" },
+      { "factor": "Recommandations du Garant des détenus [12]", "impact": "Recherche d'outils moins controversés" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "≈ 350 000 agents des forces de l'ordre et de la pénitentiaire [1][2][3]" },
+      "regulatory": { "score": 3.0, "rationale": "Cadre TASER en place, régime plus léger du contact, classement à confirmer [9][10]" },
+      "commercial": { "score": 3.0, "rationale": "Achats centralisés pour les forces nationales, communes sans financement nouveau [7]" },
+      "context": { "score": 4.0, "rationale": "Extension du TASER, réforme des polices locales [6][7]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant, alternative au contact sans fléchettes" },
+      "solvency": { "score": 4.0, "rationale": "Acheteurs publics de la zone euro ; délais de paiement à surveiller" }
+    },
+    "recommendation": "PROCÉDER PAR ÉTAPES",
+    "conclusion": [
+      "L'Italie compte environ 350 000 agents des forces de l'ordre et de la pénitentiaire, avec une forte présence des forces nationales (Carabinieri, Polizia di Stato, Guardia di Finanza) [1][2].",
+      "Le pays a adopté le TASER et l'étend aux polices locales [6][7] ; le G.I.E, appareil de contact, bénéficie d'un régime plus léger [10].",
+      "Recommandation : faire valider le classement par un avocat italien, puis cibler les polices locales des grandes villes et la Polizia Penitenziaria avec un distributeur italien, avant les forces nationales."
+    ],
+    "sources": [
+      { "text": "ISTAT — poster de la 15e conférence nationale de statistique (effectifs des forces de police)", "url": "https://www.istat.it/storage/15-Conferenza-nazionale-statistica/poster/05_07_Altili_POSTER.pdf" },
+      { "text": "Il Post — problèmes d'effectifs de la police, 14/10/2026", "url": "https://ilpost.it/2026/10/14/organici-polizia-problemi" },
+      { "text": "ANCI Lombardie — note d'audition sur le projet de loi polices locales, 1er juillet 2026", "url": "https://anci.lombardia.it/documenti/23651-Nota-audizione-DDL-polizia-locale-1-luglio-2026.pdf" },
+      { "text": "Il Foglio — effectifs des forces armées, décembre 2025", "url": "https://www.ilfoglio.it/politica/2025/12/01/news/incentivare-la-leva-si-ma-come-le-mosse-della-difesa--122561" },
+      { "text": "Il Giorno — polices locales de Milan", "url": "https://www.ilgiorno.it/milano/cronaca/polizia-locale-sicurezza-l8t1baf7" },
+      { "text": "ItaliaOggi — TASER : forces dotées et effets", "url": "https://www.italiaoggi.it/economia-e-politica/attualita/cose-il-taser-e-quanto-e-pericoloso-le-forze-dellordine-che-lo-hanno-in-dotazione-ed-effetti-sul-corpo-umano-cqpdpxcw" },
+      { "text": "ItaliaOggi — polices locales : TASER et caméras dans la réforme, feu vert du Sénat", "url": "https://www.italiaoggi.it/enti-locali-e-pa/polizia-locale-taser-e-bodycam-nella-riforma-via-libera-del-senato-ma-senza-nuovi-fondi-dfudnq9r" },
+      { "text": "Antigone — rapport sur le TASER", "url": "https://www.antigone.it/upload2/uploads/docs/RapportoTASERdef.pdf" },
+      { "text": "All4Shooters — TASER : ce que dit la loi en Italie", "url": "https://www.all4shooters.com/it/tiro/legge/taser-cosa-dice-la-legge-in-italia/" },
+      { "text": "Diritto.it — port d'appareils à électrochoc hors du domicile (loi 110/1975, article 4)", "url": "https://www.diritto.it/perseguibile-solo-il-porto-abusivo-fuori-dallabitazione-e-non-il-reato-di-detenzione-abusiva-di-armi/" },
+      { "text": "Il Sole 24 Ore — TASER et usage légitime des armes : proportionnalité, nécessité, adéquation", "url": "https://ntplusdiritto.ilsole24ore.com/art/taser-e-uso-legittimo-armi-proporzionalita-necessita-e-adeguatezza-AE6WzFWB" },
+      { "text": "Domani — recommandation du Garant des détenus sur le TASER", "url": "https://www.editorialedomani.it/fatti/taser-raccomandazione-garante-detenuti-idp5chl4" }
+    ]
+  },
+  "en": {
+    "country": "Italy",
+    "territory": "Italian Republic (national police forces and local police)",
+    "baseLabel": "LE + Correctional Services + Armed Forces",
+    "segments": [
+      { "name": "Polizia di Stato", "headcount": 97793, "qualifier": "", "source": "ISTAT, national statistics conference poster [1]", "accessible": true },
+      { "name": "Carabinieri", "headcount": 109000, "qualifier": ">", "source": "Il Post, 2024 headcount [2]", "accessible": true },
+      { "name": "Guardia di Finanza", "headcount": 58000, "qualifier": "≈", "source": "Il Post, 2024 [2]", "accessible": true },
+      { "name": "Polizia Penitenziaria", "headcount": 36996, "qualifier": "", "source": "ISTAT [1]", "accessible": true },
+      { "name": "Local police (Polizia Locale)", "headcount": 48458, "qualifier": "", "source": "ANCI Lombardy, parliamentary hearing note, 2024 [3]", "accessible": true },
+      { "name": "Armed Forces (Army, Navy, Air Force)", "headcount": 167000, "qualifier": "≈", "source": "Il Foglio, December 2025 [4]", "accessible": false }
+    ],
+    "baseNote": "⚠ The reference year of the ISTAT figures is not stated in the source [1]; Il Post reports a drop of 3,000 police officers since [2]. The Carabinieri are a military force with a police mission, counted here with law enforcement.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Large-city local police (Milan: 3,200 officers [5]) and Polizia Penitenziaria", "objective": "Field trials, first municipal orders" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Polizia di Stato, Carabinieri, Guardia di Finanza (national TASER programme [6])", "objective": "Ministry of the Interior evaluation, framework agreement" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Local police nationwide after the reform [7], Armed Forces", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "Rolled out since March 2022 in 18 cities; about 5,000 devices for Polizia di Stato, Carabinieri and Guardia di Finanza; local police in about 200 municipalities [6]", "price": "Not public (Ministry of the Interior contracts)", "positioning": "Government target of 10,000 devices [8]" },
+      { "name": "Batons and sprays", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Contact only, no projectile", "detail": "No darts; answers criticism of TASER (Antigone report [8])", "impact": "Acceptability argument" },
+      { "argument": "Correctional facilities", "detail": "36,996 Polizia Penitenziaria officers [1]", "impact": "Segment dominated by close contact" },
+      { "argument": "European product", "detail": "Made in France, CE standards", "impact": "No customs duties" }
+    ],
+    "complementarity": "The IEG and TASER are complementary: TASER covers distance, the IEG covers close contact.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be sold to and used by Italian law enforcement.",
+      "classification": "The Court of Cassation treats the dart-firing TASER as a common firearm [9]. Contact electric shock devices (\"stun guns\") fall under a lighter regime: carrying one outside the home without justified reason is an offence under article 4 of Law 110/1975 [10]. The IEG, which acts by contact only, should fall into this second category. ⚠ Classification to be confirmed by Italian counsel.",
+      "qa": [
+        { "question": "Can the IEG be sold in Italy?", "answer": "PROBABLY YES, as a contact device [10]. ⚠ Exact marketing regime to be confirmed." },
+        { "question": "Can the police use it?", "answer": "YES, CONDITIONALLY. National forces already use TASER [6]; new equipment requires a Ministry of the Interior decision. For local police, the reform approved by the Senate provides for TASER and body cameras, funded by municipalities [7]." },
+        { "question": "Is an import licence required?", "answer": "NO for intra-EU trade; national weapons rules apply." },
+        { "question": "Is civilian sale permitted?", "answer": "Carrying restricted by Law 110/1975 [10]; EXCLUDED by Netforce (B2B2G model)." }
+      ],
+      "operationalUse": "Law enforcement use of weapons follows the principles of necessity, proportionality and adequacy (article 53 of the Criminal Code) [11]. The National Guarantor for detainees has issued TASER recommendations [12], and the Antigone association criticises its use [8].",
+      "keyPoint": "Italy has chosen electric weapons for its national forces and is extending them to local police through the current reform [6][7]. The IEG, a contact device, benefits from a lighter legal regime than TASER [10]; access runs through the Ministry of the Interior and municipalities.",
+      "access": [
+        { "segment": "Polizia di Stato", "status": "conditional", "conditions": "Ministry of the Interior decision and contract [6]" },
+        { "segment": "Carabinieri", "status": "conditional", "conditions": "Ministry of Defence / general command [6]" },
+        { "segment": "Guardia di Finanza", "status": "conditional", "conditions": "Ministry of Economy / general command" },
+        { "segment": "Local police", "status": "conditional", "conditions": "Local police reform and municipal weapons regulation [7]" },
+        { "segment": "Polizia Penitenziaria", "status": "conditional", "conditions": "Ministry of Justice (DAP); Guarantor recommendations [12]" },
+        { "segment": "Armed Forces", "status": "evaluate", "conditions": "Ministry of Defence doctrine" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Netforce choice (outside B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Legal opinion", "content": "IEG classification (contact weapon) under Law 110/1975 [10]", "timeline": "1–2 months" },
+        { "step": "2. Trials", "content": "Large-city local police, Polizia Penitenziaria", "timeline": "3–6 months" },
+        { "step": "3. Contracts", "content": "Municipalities (Public Contracts Code, Legislative Decree 36/2023), Ministry of the Interior", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated."
+    },
+    "customs": [
+      { "parameter": "Regime", "analysis": "Intra-EU trade: no customs duties" },
+      { "parameter": "VAT (IVA)", "analysis": "22%" },
+      { "parameter": "HS Code", "analysis": "9304 00 00 — other arms" },
+      { "parameter": "Language", "analysis": "Documentation and training in Italian" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministry of the Interior — Public Security Department", "role": "Polizia di Stato equipment, TASER programme [6]", "access": "Technical dossier, demonstration" },
+      { "stakeholder": "Carabinieri General Command", "role": "Carabinieri equipment", "access": "Demonstration" },
+      { "stakeholder": "Guardia di Finanza General Command", "role": "Guardia di Finanza equipment", "access": "Demonstration" },
+      { "stakeholder": "DAP — Prison Administration Department", "role": "Polizia Penitenziaria", "access": "Facility pilot" },
+      { "stakeholder": "Mayors and local police commanders; ANCI", "role": "Municipal purchasing, local police reform [3][7]", "access": "Demonstrations, ANCI" }
+    ],
+    "procurement": "Public Contracts Code (Legislative Decree 36/2023). Direct award possible below a threshold for supplies ⚠ (€140,000 under article 50, to be checked). Central platforms (Consip) and Ministry of the Interior contracts cover national forces.",
+    "budgetCycle": "Calendar year. Budget law voted in December; municipalities adopt their forecast budget at year-end (deadlines often extended).",
+    "exhibitions": "⚠ National exhibitions to be identified; Italian buyers attend Milipol Paris and Enforce Tac (Nuremberg).",
+    "attention": [
+      { "point": "Legal classification of the IEG", "nature": "Regulatory", "action": "Italian counsel opinion [9][10]" },
+      { "point": "Criticism of TASER (deaths reported by Antigone)", "nature": "Reputation", "action": "Highlight projectile-free contact use and medical data [8]" },
+      { "point": "Local police reform without new funding", "nature": "Financial", "action": "Target large cities with their own budgets [7]" },
+      { "point": "Declining police headcount", "nature": "Context", "action": "Officer protection argument [2]" }
+    ],
+    "accelerators": [
+      { "factor": "Target of 10,000 TASERs [8]", "impact": "Electric weapon doctrine accepted" },
+      { "factor": "Local police reform (TASER and body cameras) [7]", "impact": "Opens the municipal market" },
+      { "factor": "Local police down by almost a fifth since 2009 [3]", "impact": "Need for protection tools" },
+      { "factor": "Detainee Guarantor recommendations [12]", "impact": "Search for less controversial tools" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "≈ 350,000 law enforcement and prison officers [1][2][3]" },
+      "regulatory": { "score": 3.0, "rationale": "TASER framework in place, lighter contact regime, classification to confirm [9][10]" },
+      "commercial": { "score": 3.0, "rationale": "Centralised purchasing for national forces, municipalities without new funding [7]" },
+      "context": { "score": 4.0, "rationale": "TASER expansion, local police reform [6][7]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove, dart-free contact alternative" },
+      "solvency": { "score": 4.0, "rationale": "Euro area public buyers; payment delays to monitor" }
+    },
+    "recommendation": "PROCEED IN STAGES",
+    "conclusion": [
+      "Italy has about 350,000 law enforcement and prison officers, with strong national forces (Carabinieri, Polizia di Stato, Guardia di Finanza) [1][2].",
+      "The country has adopted TASER and is extending it to local police [6][7]; the IEG, a contact device, benefits from a lighter regime [10].",
+      "Recommendation: have the classification confirmed by Italian counsel, then target large-city local police and the Polizia Penitenziaria with an Italian distributor, before the national forces."
+    ],
+    "sources": [
+      { "text": "ISTAT — 15th National Statistics Conference poster (police headcount)", "url": "https://www.istat.it/storage/15-Conferenza-nazionale-statistica/poster/05_07_Altili_POSTER.pdf" },
+      { "text": "Il Post — police staffing problems, 14/10/2026", "url": "https://ilpost.it/2026/10/14/organici-polizia-problemi" },
+      { "text": "ANCI Lombardy — hearing note on the local police bill, 1 July 2026", "url": "https://anci.lombardia.it/documenti/23651-Nota-audizione-DDL-polizia-locale-1-luglio-2026.pdf" },
+      { "text": "Il Foglio — Armed Forces headcount, December 2025", "url": "https://www.ilfoglio.it/politica/2025/12/01/news/incentivare-la-leva-si-ma-come-le-mosse-della-difesa--122561" },
+      { "text": "Il Giorno — Milan local police", "url": "https://www.ilgiorno.it/milano/cronaca/polizia-locale-sicurezza-l8t1baf7" },
+      { "text": "ItaliaOggi — TASER: equipped forces and effects", "url": "https://www.italiaoggi.it/economia-e-politica/attualita/cose-il-taser-e-quanto-e-pericoloso-le-forze-dellordine-che-lo-hanno-in-dotazione-ed-effetti-sul-corpo-umano-cqpdpxcw" },
+      { "text": "ItaliaOggi — local police: TASER and body cameras in the reform, Senate approval", "url": "https://www.italiaoggi.it/enti-locali-e-pa/polizia-locale-taser-e-bodycam-nella-riforma-via-libera-del-senato-ma-senza-nuovi-fondi-dfudnq9r" },
+      { "text": "Antigone — TASER report", "url": "https://www.antigone.it/upload2/uploads/docs/RapportoTASERdef.pdf" },
+      { "text": "All4Shooters — TASER: what Italian law says", "url": "https://www.all4shooters.com/it/tiro/legge/taser-cosa-dice-la-legge-in-italia/" },
+      { "text": "Diritto.it — carrying stun devices outside the home (Law 110/1975, article 4)", "url": "https://www.diritto.it/perseguibile-solo-il-porto-abusivo-fuori-dallabitazione-e-non-il-reato-di-detenzione-abusiva-di-armi/" },
+      { "text": "Il Sole 24 Ore — TASER and lawful use of weapons: proportionality, necessity, adequacy", "url": "https://ntplusdiritto.ilsole24ore.com/art/taser-e-uso-legittimo-armi-proporzionalita-necessita-e-adeguatezza-AE6WzFWB" },
+      { "text": "Domani — Detainee Guarantor recommendation on TASER", "url": "https://www.editorialedomani.it/fatti/taser-raccomandazione-garante-detenuti-idp5chl4" }
+    ]
+  }
+}

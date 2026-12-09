@@ -1,0 +1,394 @@
+{
+  "iso": "TH",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Thaïlande",
+    "territory": "Royaume de Thaïlande",
+    "baseLabel": "Police royale thaïlandaise",
+    "segments": [
+      {
+        "name": "Police royale thaïlandaise",
+        "headcount": 210700,
+        "qualifier": "≈",
+        "source": "Entre 210 700 et 230 000 agents selon les synthèses publiques [1] ⚠ ; 126 000 policiers mobilisés pour les élections [2]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ Aucun chiffre officiel récent n'a été trouvé : la borne basse des estimations publiques (210 700) est retenue [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police métropolitaine de Bangkok, police touristique",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Police des frontières, régions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs asiatiques d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Faible",
+        "positioning": "Prix"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le régime d'importation des dispositifs à électrochocs (loi sur les armes B.E. 2490, permis de la police) n'a pas été confirmé par une source officielle. Au départ de la France, une autorisation d'exportation est nécessaire [4].",
+      "qa": [
+        {
+          "question": "L'importation en Thaïlande est-elle légale ?",
+          "answer": "Probablement, pour la police, avec un permis ⚠ et l'autorisation française [4]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Police nationale unique, très politisée : les nominations et réorganisations sont fréquentes [3].",
+      "keyPoint": "Une seule police nationale décide : un bon partenaire local et l'appui de la direction sont décisifs [3].",
+      "access": [
+        {
+          "segment": "Police royale thaïlandaise",
+          "status": "conditional",
+          "conditions": "Permis d'importation ⚠, décision de la direction"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [4]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Permis d'importation",
+          "content": "Police royale ⚠",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Thaïlande et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [4]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Police royale thaïlandaise — direction",
+        "role": "Équipement [1]",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats publics de la police nationale. ⚠ Règles à confirmer.",
+    "budgetCycle": "Exercice du 1er octobre au 30 septembre.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Politisation et corruption signalées",
+        "nature": "Commercial",
+        "action": "Procédure d'achat transparente [3]"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [4]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Tourisme et sécurité des grands sites",
+        "impact": "Besoin d'outils non létaux"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.0,
+        "rationale": "Environ 210 000 à 230 000 policiers [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Décideur unique mais politisé [3]"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Modernisation"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Budget correct"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — partenaire local",
+    "conclusion": [
+      "La Thaïlande a une police nationale d'environ 210 000 à 230 000 agents [1].",
+      "Le régime d'importation est à confirmer et la police est très politisée [3].",
+      "Recommandation : un partenaire local solide et un essai avec la police de Bangkok."
+    ],
+    "sources": [
+      {
+        "text": "Wikipedia — Police royale thaïlandaise",
+        "url": "https://en.wikipedia.org/wiki/Royal_Thai_Police"
+      },
+      {
+        "text": "The Nation — la police mobilise 126 000 agents pour les bureaux de vote",
+        "url": "https://www.nationthailand.com/news/general/40061182"
+      },
+      {
+        "text": "Fulcrum (ISEAS) — la police thaïlandaise en 2025 : remaniements politisés et corruption",
+        "url": "https://fulcrum.sg/article/commentaries/thailands-police-in-2025-politicised-reshuffle-and-endemic-corruption/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Thailand",
+    "territory": "Kingdom of Thailand",
+    "baseLabel": "Royal Thai Police",
+    "segments": [
+      {
+        "name": "Royal Thai Police",
+        "headcount": 210700,
+        "qualifier": "≈",
+        "source": "Between 210,700 and 230,000 officers according to public summaries [1] ⚠; 126,000 police deployed for elections [2]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ No recent official figure was found: the lower bound of public estimates (210,700) is used [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Bangkok Metropolitan Police, Tourist Police",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Border police, regions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Corrections",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Asian police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Low",
+        "positioning": "Price"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The import regime for electric-shock devices (Arms Act B.E. 2490, police permit) has not been confirmed by an official source. Shipping from France requires an export authorisation [4].",
+      "qa": [
+        {
+          "question": "Is import into Thailand lawful?",
+          "answer": "Probably, for the police, with a permit ⚠ and the French authorisation [4]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Single national police, highly politicised: appointments and reshuffles are frequent [3].",
+      "keyPoint": "A single national police decides: a good local partner and leadership support are decisive [3].",
+      "access": [
+        {
+          "segment": "Royal Thai Police",
+          "status": "conditional",
+          "conditions": "Import permit ⚠, leadership decision"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [4]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import permit",
+          "content": "Royal Thai Police ⚠",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Thailand and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [4]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Royal Thai Police — headquarters",
+        "role": "Equipment [1]",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "National police public procurement. ⚠ Rules to confirm.",
+    "budgetCycle": "Fiscal year 1 October – 30 September.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Reported politicisation and corruption",
+        "nature": "Commercial",
+        "action": "Transparent purchasing process [3]"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [4]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Tourism and security of major sites",
+        "impact": "Need for less-lethal tools"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.0,
+        "rationale": "About 210,000–230,000 police [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Single but politicised decision maker [3]"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Modernisation"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Fair budget"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — local partner",
+    "conclusion": [
+      "Thailand has a national police of about 210,000–230,000 officers [1].",
+      "The import regime is to be confirmed and the police is highly politicised [3].",
+      "Recommendation: a strong local partner and a trial with Bangkok police."
+    ],
+    "sources": [
+      {
+        "text": "Wikipedia — Royal Thai Police",
+        "url": "https://en.wikipedia.org/wiki/Royal_Thai_Police"
+      },
+      {
+        "text": "The Nation — police deploy 126,000 officers for polling stations",
+        "url": "https://www.nationthailand.com/news/general/40061182"
+      },
+      {
+        "text": "Fulcrum (ISEAS) — Thailand's police in 2025: politicised reshuffle and endemic corruption",
+        "url": "https://fulcrum.sg/article/commentaries/thailands-police-in-2025-politicised-reshuffle-and-endemic-corruption/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

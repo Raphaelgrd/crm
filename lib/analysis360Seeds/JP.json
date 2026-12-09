@@ -1,0 +1,420 @@
+{
+  "iso": "JP",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Japon",
+    "territory": "Japon",
+    "baseLabel": "Polices préfectorales + Agence nationale de la police",
+    "segments": [
+      {
+        "name": "Polices préfectorales — policiers",
+        "headcount": 261185,
+        "qualifier": "",
+        "source": "Livre blanc de la police 2026, tableau 7-1 : effectif autorisé au 1er avril 2026 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Agence nationale de la police — policiers et garde impériale",
+        "headcount": 3368,
+        "qualifier": "",
+        "source": "Même tableau : 2 466 policiers et 902 gardes impériaux [1]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Le Japon compte 264 553 policiers et gardes autorisés (FY2026) [1]. Le marché est conservateur : la police japonaise utilise peu d'armes à impulsion électrique.",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police métropolitaine de Tokyo (MPD), unités anti-émeutes (Kidōtai)",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Grandes préfectures (Osaka, Kanagawa)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Autres préfectures",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Équipements nationaux (bâtons, boucliers, filets)",
+        "presence": "Équipement standard",
+        "price": "Moyen",
+        "positioning": "Retenue dans l'usage de la force"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      },
+      {
+        "argument": "Qualité et sécurité électrique",
+        "detail": "Exigence élevée des acheteurs japonais",
+        "impact": "Crédibilité"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le statut des dispositifs à électrochocs au regard de la loi sur les armes à feu et les sabres et les conditions d'achat par les polices préfectorales sont à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [3].",
+      "qa": [
+        {
+          "question": "L'importation au Japon est-elle légale ?",
+          "answer": "Probablement, régime à confirmer ⚠, avec l'autorisation française [3]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Les polices sont préfectorales, coordonnées par l'Agence nationale ; une réforme de 2026 prévoit de partager équipements et personnels entre préfectures [2].",
+      "keyPoint": "Marché solvable et exigeant, mais conservateur : la preuve de sécurité et un partenaire japonais sont indispensables.",
+      "access": [
+        {
+          "segment": "Polices préfectorales",
+          "status": "evaluate",
+          "conditions": "Doctrine d'emploi de la force à faire évoluer"
+        },
+        {
+          "segment": "Agence nationale de la police",
+          "status": "evaluate",
+          "conditions": "Évaluation technique"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [3]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Évaluation par l'Agence nationale",
+          "content": "Essais de sécurité",
+          "timeline": "6 à 12 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Japon et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [3]"
+      },
+      {
+        "parameter": "Droits",
+        "analysis": "⚠ Accord de partenariat économique UE-Japon : à vérifier"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Agence nationale de la police (NPA)",
+        "role": "Coordination, normes [1][2]",
+        "access": "Dossier technique"
+      },
+      {
+        "stakeholder": "Police métropolitaine de Tokyo",
+        "role": "Plus grande force préfectorale",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats des polices préfectorales. ⚠ Règles à confirmer.",
+    "budgetCycle": "Exercice du 1er avril au 31 mars.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Culture de retenue dans l'usage de la force",
+        "nature": "Marché",
+        "action": "Mettre en avant la maîtrise et la traçabilité"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Réforme structurelle de 2026 (mutualisation des équipements) [2]",
+        "impact": "Achats plus centralisés"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.0,
+        "rationale": "264 553 policiers et gardes [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Statut à confirmer, doctrine prudente"
+      },
+      "commercial": {
+        "score": 2.0,
+        "rationale": "Marché conservateur"
+      },
+      "context": {
+        "score": 2.5,
+        "rationale": "Faible criminalité violente"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 5.0,
+        "rationale": "Très solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — cycle long",
+    "conclusion": [
+      "Le Japon compte plus de 264 000 policiers [1], dans un marché très solvable.",
+      "La doctrine d'usage de la force est prudente : l'adoption demandera des essais longs.",
+      "Recommandation : un partenaire japonais et une approche de l'Agence nationale de la police."
+    ],
+    "sources": [
+      {
+        "text": "Agence nationale de la police — livre blanc 2026, chapitre 7 (effectifs)",
+        "url": "https://www.npa.go.jp/publications/whitepaper/r08/pdf/10_dai7sho.pdf"
+      },
+      {
+        "text": "Adnkronos (Jiji) — la police japonaise engage une réforme structurelle (avril 2026)",
+        "url": "https://english.adnkronos.com/2026/04/02/japan-police-to-promote-structural-reform-2/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Japan",
+    "territory": "Japan",
+    "baseLabel": "Prefectural police + National Police Agency",
+    "segments": [
+      {
+        "name": "Prefectural police — police officers",
+        "headcount": 261185,
+        "qualifier": "",
+        "source": "2026 White Paper on Police, table 7-1: authorised strength at 1 April 2026 [1]",
+        "accessible": true
+      },
+      {
+        "name": "National Police Agency — police officers and Imperial Guard",
+        "headcount": 3368,
+        "qualifier": "",
+        "source": "Same table: 2,466 police officers and 902 Imperial Guards [1]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Japan has 264,553 authorised police officers and guards (FY2026) [1]. The market is conservative: Japanese police make little use of conducted energy weapons.",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Tokyo Metropolitan Police (MPD), riot units (Kidōtai)",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Large prefectures (Osaka, Kanagawa)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Other prefectures",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Domestic equipment (batons, shields, nets)",
+        "presence": "Standard equipment",
+        "price": "Medium",
+        "positioning": "Restraint in use of force"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      },
+      {
+        "argument": "Quality and electrical safety",
+        "detail": "High demands of Japanese buyers",
+        "impact": "Credibility"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The status of electric-shock devices under the Firearms and Swords Control Law and the purchasing conditions of prefectural police are to be confirmed. Shipping from France requires an export authorisation [3].",
+      "qa": [
+        {
+          "question": "Is import into Japan lawful?",
+          "answer": "Probably, regime to confirm ⚠, with the French authorisation [3]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Police forces are prefectural, coordinated by the National Agency; a 2026 reform plans to share equipment and staff across prefectures [2].",
+      "keyPoint": "Solvent, demanding but conservative market: proof of safety and a Japanese partner are essential.",
+      "access": [
+        {
+          "segment": "Prefectural police",
+          "status": "evaluate",
+          "conditions": "Use-of-force doctrine would need to evolve"
+        },
+        {
+          "segment": "National Police Agency",
+          "status": "evaluate",
+          "conditions": "Technical evaluation"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [3]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. National Agency evaluation",
+          "content": "Safety tests",
+          "timeline": "6–12 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Japan and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [3]"
+      },
+      {
+        "parameter": "Duties",
+        "analysis": "⚠ EU-Japan Economic Partnership Agreement: to check"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "National Police Agency (NPA)",
+        "role": "Coordination, standards [1][2]",
+        "access": "Technical dossier"
+      },
+      {
+        "stakeholder": "Tokyo Metropolitan Police",
+        "role": "Largest prefectural force",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "Prefectural police procurement. ⚠ Rules to confirm.",
+    "budgetCycle": "Fiscal year 1 April – 31 March.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Culture of restraint in use of force",
+        "nature": "Market",
+        "action": "Emphasise control and traceability"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "2026 structural reform (equipment sharing) [2]",
+        "impact": "More centralised purchasing"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.0,
+        "rationale": "264,553 police and guards [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Status to confirm, cautious doctrine"
+      },
+      "commercial": {
+        "score": 2.0,
+        "rationale": "Conservative market"
+      },
+      "context": {
+        "score": 2.5,
+        "rationale": "Low violent crime"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 5.0,
+        "rationale": "Highly solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — long cycle",
+    "conclusion": [
+      "Japan has over 264,000 police [1], in a highly solvent market.",
+      "The use-of-force doctrine is cautious: adoption will require long trials.",
+      "Recommendation: a Japanese partner and an approach to the National Police Agency."
+    ],
+    "sources": [
+      {
+        "text": "National Police Agency — 2026 White Paper, chapter 7 (staffing)",
+        "url": "https://www.npa.go.jp/publications/whitepaper/r08/pdf/10_dai7sho.pdf"
+      },
+      {
+        "text": "Adnkronos (Jiji) — Japan police to promote structural reform (April 2026)",
+        "url": "https://english.adnkronos.com/2026/04/02/japan-police-to-promote-structural-reform-2/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

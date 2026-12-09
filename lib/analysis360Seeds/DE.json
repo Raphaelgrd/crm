@@ -1,0 +1,232 @@
+{
+  "iso": "DE",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Allemagne",
+    "territory": "République fédérale d'Allemagne (Fédération et 16 Länder)",
+    "baseLabel": "Forces de l'ordre + pénitentiaire + armées",
+    "segments": [
+      { "name": "Polices fédérales (Bundespolizei, BKA)", "headcount": 59800, "qualifier": "≈", "source": "Destatis, effectifs en équivalent temps plein, fonction police [1]", "accessible": true },
+      { "name": "Polices des Länder (hors villes-États)", "headcount": 240900, "qualifier": "≈", "source": "Destatis, équivalents temps plein des Länder « Flächenländer » [1]", "accessible": true },
+      { "name": "Personnel pénitentiaire (Justizvollzug)", "headcount": 38000, "qualifier": "≈", "source": "Syndicat BSBD, cité par LTO (2023) [2]", "accessible": true },
+      { "name": "Bundeswehr (militaires d'active)", "headcount": 184200, "qualifier": "≈", "source": "Bundeswehr, bilan du personnel au 31/12/2025 [3]", "accessible": false }
+    ],
+    "baseNote": "Les chiffres Destatis sont des équivalents temps plein de la fonction police, personnels civils compris ; les villes-États (Berlin, Hambourg, Brême) ne sont pas incluses. ⚠ L'année de référence est à vérifier dans le tableau Destatis [1]. Le chiffre pénitentiaire est une estimation syndicale de 2023 [2].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Länder pionniers des armes électriques (Rhénanie-Palatinat, Sarre, Brandebourg [4]), administrations pénitentiaires de Bavière et de Basse-Saxe", "objective": "Essais en unités, avis des écoles de police, première commande pilote" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Autres Länder, Bundespolizei (après la loi sur les armes électriques à distance [5])", "objective": "Appels d'offres de Land, accords-cadres" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Généralisation, Bundeswehr (Feldjäger, police militaire)", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER (« Distanzelektroimpulsgerät », DEIG)", "presence": "Déploiement généralisé en Rhénanie-Palatinat, Sarre et Brandebourg ; pilotes ou unités spéciales ailleurs [4] ; projet de loi pour la Bundespolizei [5]", "price": "Non public (appels d'offres de Land)", "positioning": "Arme à distance en forte croissance : usages doublés de 2021 à 2023, jusqu'à 1 171 [6]" },
+      { "name": "Matraques et aérosols", "presence": "Équipement standard des polices", "price": "Faible", "positioning": "Équipement de base" },
+      { "name": "Appareils à électrochoc civils (avec marque PTB)", "presence": "Vente libre aux majeurs avec marque d'homologation [7]", "price": "Faible", "positioning": "Marché civil, pas de produit policier au contact" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Complément du TASER au contact", "detail": "Les Länder équipent leurs patrouilles en TASER [4] ; le G.I.E couvre le contact rapproché", "impact": "S'ajoute aux dotations existantes" },
+      { "argument": "Ni cartouche ni projectile", "detail": "Pas de consommable", "impact": "Coût d'usage réduit" },
+      { "argument": "Milieu pénitentiaire", "detail": "≈ 38 000 agents et 2 000 postes vacants [2]", "impact": "Outil de protection pour des effectifs sous tension" },
+      { "argument": "Produit européen", "detail": "Fabrication française, normes CE", "impact": "Pas de droits de douane dans l'UE" }
+    ],
+    "complementarity": "Le TASER et le G.I.E sont complémentaires : le TASER couvre la distance, le G.I.E le contact.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être vendu aux forces de l'ordre allemandes et utilisé par elles.",
+      "classification": "La loi allemande sur les armes (WaffG) autorise l'achat et le port d'appareils à électrochoc par les majeurs à condition qu'ils portent la marque d'homologation de la PTB (institut fédéral de métrologie). Sans cette marque, ils sont interdits [7]. Le règlement sur les épreuves (BeschussV) interdit de céder un appareil à électrochoc sans marque [8]. Pour la police, le statut des armes électriques relève des lois de police de chaque Land : 14 Länder les classent comme armes [4].",
+      "qa": [
+        { "question": "Le G.I.E peut-il être vendu en Allemagne ?", "answer": "OUI, sous réserve de la marque d'homologation PTB pour toute vente à des personnes privées [7][8]. ⚠ L'exemption des autorités publiques pour les achats de la police est à confirmer." },
+        { "question": "La police peut-elle l'utiliser ?", "answer": "OUI SOUS CONDITION. Chaque Land doit prévoir l'arme dans sa loi de police ; la Saxe-Anhalt, par exemple, doit d'abord créer la base légale pour le TASER [9]. Un gant de contact pourra nécessiter la même démarche Land par Land." },
+        { "question": "Faut-il une licence d'importation ?", "answer": "NON. C'est un échange intra-UE, sans droits de douane. Le règlement (UE) 2019/125 ne vise que les exportations hors UE." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Légale avec marque PTB [7], mais EXCLUE par Netforce (modèle B2B2G)." }
+      ],
+      "operationalUse": "L'usage de la force est encadré par les lois de police et sur la contrainte directe de chaque Land et, pour la Fédération, par la loi fédérale sur la contrainte directe (UZwG). Les usages du TASER font l'objet d'un suivi parlementaire et de critiques (usages doublés entre 2021 et 2023) [6].",
+      "keyPoint": "L'Allemagne adopte massivement les armes électriques : déploiement généralisé dans plusieurs Länder [4] et projet de loi fédéral pour la Bundespolizei [5]. L'accès au G.I.E passe par deux étapes : l'homologation PTB et l'inscription dans la loi de police de chaque Land.",
+      "access": [
+        { "segment": "Polices des Länder", "status": "conditional", "conditions": "Base légale dans la loi de police du Land et appel d'offres du Land [4][9]" },
+        { "segment": "Bundespolizei", "status": "conditional", "conditions": "Loi fédérale en cours pour les armes électriques à distance [5] ; le gant de contact est à faire inscrire" },
+        { "segment": "Pénitentiaire (Länder)", "status": "conditional", "conditions": "Lois pénitentiaires de chaque Land" },
+        { "segment": "Bundeswehr", "status": "evaluate", "conditions": "Doctrine non létale de la Bundeswehr" },
+        { "segment": "Sécurité privée", "status": "evaluate", "conditions": "Appareils homologués PTB autorisés aux majeurs [7]" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Choix Netforce (hors B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Homologation PTB", "content": "Essai et marque d'homologation selon le règlement BeschussV [8]", "timeline": "3 à 6 mois" },
+        { "step": "2. Avis juridique Land par Land", "content": "Le gant entre-t-il dans les armes prévues par la loi de police ?", "timeline": "1 à 3 mois" },
+        { "step": "3. Essais en unités", "content": "Länder déjà équipés de TASER, écoles de police", "timeline": "6 à 12 mois" },
+        { "step": "4. Appel d'offres", "content": "Service d'achat du Land ou de la Fédération (BeschA)", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider."
+    },
+    "customs": [
+      { "parameter": "Régime", "analysis": "Échange intra-UE : pas de droits de douane ni de licence d'exportation hors UE" },
+      { "parameter": "TVA", "analysis": "19 %. Autoliquidation pour un acheteur assujetti ; ⚠ régime des acheteurs publics à vérifier" },
+      { "parameter": "Code SH", "analysis": "9304 00 00 : autres armes" },
+      { "parameter": "Homologation", "analysis": "Marque PTB obligatoire pour la vente aux particuliers [7][8]" },
+      { "parameter": "Langue", "analysis": "Notice, marquage et formation en allemand" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministères de l'Intérieur des 16 Länder", "role": "Doctrine et équipement de la police", "access": "Démonstration, dossier technique" },
+      { "stakeholder": "Conférence des ministres de l'Intérieur (IMK)", "role": "Coordination entre Länder", "access": "Via les Länder pionniers" },
+      { "stakeholder": "Bundespolizei et ministère fédéral de l'Intérieur (BMI)", "role": "Équipement de la police fédérale [5]", "access": "Office fédéral des achats (BeschA)" },
+      { "stakeholder": "Ministères de la Justice des Länder", "role": "Équipement pénitentiaire", "access": "Pilote en établissement" },
+      { "stakeholder": "Syndicats GdP, DPolG et BSBD", "role": "Leaders d'opinion des agents", "access": "Démonstrations, salons" },
+      { "stakeholder": "PTB (institut fédéral de métrologie)", "role": "Homologation des appareils à électrochoc [8]", "access": "Dépôt du dossier technique" }
+    ],
+    "procurement": "Achats publics selon le droit allemand des marchés (GWB, VgV, UVgO), avec appels d'offres européens au-delà des seuils de l'UE. Chaque Land achète pour sa police via son service central ; la Fédération achète via le BeschA. ⚠ Organismes acheteurs précis à confirmer par Land.",
+    "budgetCycle": "Exercice civil. Plusieurs Länder votent des budgets biennaux. Les moyens supplémentaires se négocient dans les lois de finances des Länder.",
+    "exhibitions": "Enforce Tac (Nuremberg, 1-3 mars 2027 selon l'organisateur, réservé aux autorités [10] ; ⚠ dates 2-4 mars également annoncées), GPEC (salon européen des équipements de police, ⚠ dates à confirmer).",
+    "attention": [
+      { "point": "Homologation PTB", "nature": "Réglementaire", "action": "Lancer l'essai PTB tôt [8]" },
+      { "point": "16 cadres juridiques de Land", "nature": "Réglementaire", "action": "Cibler d'abord les Länder déjà équipés de TASER [4]" },
+      { "point": "Critiques sur les usages des armes électriques", "nature": "Image", "action": "Données médicales, traçabilité, formation [6]" },
+      { "point": "Documentation en allemand", "nature": "Commercial", "action": "Traduire la notice, la formation et les appels d'offres" }
+    ],
+    "accelerators": [
+      { "factor": "Déploiement du TASER dans les Länder [4]", "impact": "Doctrine des armes électriques déjà acceptée" },
+      { "factor": "Projet de loi pour la Bundespolizei [5]", "impact": "Ouverture du niveau fédéral" },
+      { "factor": "Usages en forte hausse (doublés de 2021 à 2023) [6]", "impact": "Besoin d'outils intermédiaires" },
+      { "factor": "Pénurie dans les prisons (2 000 postes vacants) [2]", "impact": "Besoin d'outils de protection" },
+      { "factor": "Bundeswehr en croissance (184 200 militaires fin 2025) [3]", "impact": "Débouché à moyen terme" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "≈ 300 000 équivalents temps plein police, 38 000 pénitentiaires, Bundeswehr [1][2][3]" },
+      "regulatory": { "score": 3.0, "rationale": "Homologation PTB et 16 lois de police de Land [7][9]" },
+      "commercial": { "score": 3.0, "rationale": "Achats éclatés entre 16 Länder, appels d'offres longs" },
+      "context": { "score": 4.0, "rationale": "Adoption rapide des armes électriques [4][6]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant de contact ; complément du TASER" },
+      "solvency": { "score": 5.0, "rationale": "Acheteurs publics très solvables, zone euro" }
+    },
+    "recommendation": "PROCÉDER PAR ÉTAPES — Land par Land",
+    "conclusion": [
+      "L'Allemagne combine un grand marché (≈ 300 000 équivalents temps plein police, 38 000 agents pénitentiaires) et une adoption rapide des armes électriques par les Länder [1][2][4].",
+      "Deux étapes conditionnent l'accès : l'homologation PTB du gant et l'inscription de l'arme dans la loi de police de chaque Land [7][9].",
+      "Recommandation : lancer l'homologation PTB, puis cibler les Länder déjà équipés de TASER et l'administration pénitentiaire avec un distributeur allemand rompu aux appels d'offres publics."
+    ],
+    "sources": [
+      { "text": "Destatis — Polizei : équivalents temps plein des agents et fonctionnaires par Land", "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentlicher-Dienst/Tabellen/beschaeftigten-polizei.html" },
+      { "text": "LTO — « 2 000 postes vacants : pénurie massive de personnel dans les prisons allemandes » (BSBD), 2023", "url": "https://www.lto.de/recht/nachrichten/n/gefaengnisse-stellen-bedienstete-unbesetzt-personalmangel-haft-strafvollzug-justizvollzug" },
+      { "text": "Bundeswehr — bilan du personnel 2025", "url": "https://www.bundeswehr.de/de/organisation/personal/personalbilanz-2025-bundeswehr-wuchs-6059472" },
+      { "text": "Saxe-Anhalt — enquête sur l'équipement étendu de la police (TASER dans les Länder), 12/02/2025", "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ministerium-fur-inneres-und-sport_12_02_2025_Pressemitteilung_innenministerium-startet-umfrage-zur-erweiterten-ausstattung-der-landespolizei.pdf" },
+      { "text": "Bundestag — hib 421/2025, projet de loi TASER pour la Bundespolizei (21/1502)", "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1108788" },
+      { "text": "Bundestag — imprimé 21/1009 (usages des armes électriques)", "url": "https://dserver.bundestag.de/btd/21/010/2101009.pdf" },
+      { "text": "Police NRW (Dortmund) — dépliant sur le droit des armes (appareils à électrochoc, marque PTB)", "url": "https://dortmund.polizei.nrw/sites/default/files/2020-09/Flyer%20Waffenrecht.pdf" },
+      { "text": "Gesetze im Internet — règlement sur les épreuves (BeschussV), § 15", "url": "https://www.gesetze-im-internet.de/beschussv/__15.html" },
+      { "text": "Saxe-Anhalt — résultats de l'enquête sur l'équipement de la police, 19/06/2025", "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ressort_19_06_2025_Pressemitteilung_auswertung-der-umfrage-zur-erweiterten-ausstattung-der-landespolizei.pdf" },
+      { "text": "Enforce Tac — communiqué de presse 2026 (édition 2027)", "url": "https://www.enforcetac.com/en/press/press-releases/2026/leading-fair-gains-strategic" }
+    ]
+  },
+  "en": {
+    "country": "Germany",
+    "territory": "Federal Republic of Germany (Federation and 16 Länder)",
+    "baseLabel": "LE + Correctional Services + Armed Forces",
+    "segments": [
+      { "name": "Federal police (Bundespolizei, BKA)", "headcount": 59800, "qualifier": "≈", "source": "Destatis, full-time equivalents, police function [1]", "accessible": true },
+      { "name": "Länder police (excluding city-states)", "headcount": 240900, "qualifier": "≈", "source": "Destatis, full-time equivalents, territorial Länder [1]", "accessible": true },
+      { "name": "Prison staff (Justizvollzug)", "headcount": 38000, "qualifier": "≈", "source": "BSBD union, cited by LTO (2023) [2]", "accessible": true },
+      { "name": "Bundeswehr (active military)", "headcount": 184200, "qualifier": "≈", "source": "Bundeswehr, personnel report as of 31/12/2025 [3]", "accessible": false }
+    ],
+    "baseNote": "Destatis figures are full-time equivalents for the police function, civilian staff included; the city-states (Berlin, Hamburg, Bremen) are not included. ⚠ Reference year to be checked in the Destatis table [1]. The prison figure is a 2023 union estimate [2].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Länder leading on electric weapons (Rhineland-Palatinate, Saarland, Brandenburg [4]), Bavarian and Lower Saxony prison services", "objective": "Unit trials, police academy opinions, first pilot order" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Other Länder, Bundespolizei (after the federal electric weapons law [5])", "objective": "Land tenders, framework agreements" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Nationwide rollout, Bundeswehr (Feldjäger military police)", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER (\"DEIG\" distance electric impulse device)", "presence": "Full rollout in Rhineland-Palatinate, Saarland and Brandenburg; pilots or special units elsewhere [4]; bill for the Bundespolizei [5]", "price": "Not public (Land tenders)", "positioning": "Fast-growing distance weapon: uses doubled 2021–2023 to 1,171 [6]" },
+      { "name": "Batons and sprays", "presence": "Standard police equipment", "price": "Low", "positioning": "Basic equipment" },
+      { "name": "Civilian stun devices (PTB-marked)", "presence": "Freely sold to adults with approval mark [7]", "price": "Low", "positioning": "Civilian market, no police contact product" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "TASER complement at contact range", "detail": "Länder are equipping patrols with TASER [4]; the IEG covers close contact", "impact": "Adds to existing allocations" },
+      { "argument": "No cartridge, no projectile", "detail": "No consumables", "impact": "Lower running cost" },
+      { "argument": "Correctional facilities", "detail": "≈ 38,000 staff and 2,000 vacancies [2]", "impact": "Protection tool for a stretched workforce" },
+      { "argument": "European product", "detail": "Made in France, CE standards", "impact": "No customs duties within the EU" }
+    ],
+    "complementarity": "The IEG and TASER are complementary: TASER covers distance, the IEG covers close contact.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be sold to and used by German law enforcement.",
+      "classification": "The German Weapons Act (WaffG) allows adults to buy and carry electric shock devices provided they bear the approval mark of the PTB (federal metrology institute); without it they are prohibited [7]. The Proof Regulation (BeschussV) bans transferring an electric shock device without the mark [8]. For police use, the status of electric weapons is set by each Land's police law: 14 Länder classify them as weapons [4].",
+      "qa": [
+        { "question": "Can the IEG be sold in Germany?", "answer": "YES, subject to the PTB approval mark for any sale to private persons [7][8]. ⚠ Exemption for public authorities' police purchases to be confirmed." },
+        { "question": "Can the police use it?", "answer": "YES, CONDITIONALLY. Each Land must provide for the weapon in its police law; Saxony-Anhalt, for example, must first create the legal basis for TASER [9]. A contact glove may require the same step Land by Land." },
+        { "question": "Is an import licence required?", "answer": "NO. Intra-EU trade, no customs duties. Regulation (EU) 2019/125 only covers exports outside the EU." },
+        { "question": "Is civilian sale permitted?", "answer": "Lawful with PTB mark [7], but EXCLUDED by Netforce (B2B2G model)." }
+      ],
+      "operationalUse": "Use of force is governed by each Land's police and direct coercion laws and, at federal level, by the Federal Direct Coercion Act (UZwG). TASER use is monitored by parliament and criticised (uses doubled between 2021 and 2023) [6].",
+      "keyPoint": "Germany is adopting electric weapons on a large scale: full rollout in several Länder [4] and a federal bill for the Bundespolizei [5]. IEG access requires two steps: PTB approval and inclusion in each Land's police law.",
+      "access": [
+        { "segment": "Länder police", "status": "conditional", "conditions": "Legal basis in the Land police law and Land tender [4][9]" },
+        { "segment": "Bundespolizei", "status": "conditional", "conditions": "Federal law in progress for distance electric weapons [5]; the contact glove needs to be added" },
+        { "segment": "Corrections (Länder)", "status": "conditional", "conditions": "Each Land's prison laws" },
+        { "segment": "Bundeswehr", "status": "evaluate", "conditions": "Bundeswehr non-lethal doctrine" },
+        { "segment": "Private security", "status": "evaluate", "conditions": "PTB-approved devices allowed for adults [7]" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Netforce choice (outside B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. PTB approval", "content": "Testing and approval mark under the BeschussV regulation [8]", "timeline": "3–6 months" },
+        { "step": "2. Land-by-Land legal opinion", "content": "Does the glove fall within the weapons listed in the police law?", "timeline": "1–3 months" },
+        { "step": "3. Unit trials", "content": "Länder already equipped with TASER, police academies", "timeline": "6–12 months" },
+        { "step": "4. Tender", "content": "Land procurement office or federal BeschA", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated."
+    },
+    "customs": [
+      { "parameter": "Regime", "analysis": "Intra-EU trade: no customs duties and no extra-EU export licence" },
+      { "parameter": "VAT", "analysis": "19%. Reverse charge for a VAT-registered buyer; ⚠ public buyer treatment to be checked" },
+      { "parameter": "HS Code", "analysis": "9304 00 00 — other arms" },
+      { "parameter": "Approval", "analysis": "PTB mark mandatory for sale to private persons [7][8]" },
+      { "parameter": "Language", "analysis": "Manual, marking and training in German" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Interior ministries of the 16 Länder", "role": "Police doctrine and equipment", "access": "Demonstration, technical dossier" },
+      { "stakeholder": "Standing Conference of Interior Ministers (IMK)", "role": "Coordination between Länder", "access": "Via leading Länder" },
+      { "stakeholder": "Bundespolizei and Federal Ministry of the Interior (BMI)", "role": "Federal police equipment [5]", "access": "Federal Procurement Office (BeschA)" },
+      { "stakeholder": "Länder justice ministries", "role": "Prison equipment", "access": "Facility pilot" },
+      { "stakeholder": "GdP, DPolG and BSBD unions", "role": "Officer opinion leaders", "access": "Demonstrations, exhibitions" },
+      { "stakeholder": "PTB (federal metrology institute)", "role": "Approval of electric shock devices [8]", "access": "Technical dossier submission" }
+    ],
+    "procurement": "Public procurement under German law (GWB, VgV, UVgO), with EU-wide tenders above EU thresholds. Each Land buys for its police through its central service; the Federation buys through BeschA. ⚠ Exact buying bodies to be confirmed per Land.",
+    "budgetCycle": "Calendar year. Several Länder adopt two-year budgets. Additional resources are negotiated in Länder budget laws.",
+    "exhibitions": "Enforce Tac (Nuremberg, 1–3 March 2027 according to the organiser, restricted to authorities [10]; ⚠ 2–4 March also announced), GPEC (European police equipment exhibition, ⚠ dates to be confirmed).",
+    "attention": [
+      { "point": "PTB approval", "nature": "Regulatory", "action": "Start PTB testing early [8]" },
+      { "point": "16 Land legal frameworks", "nature": "Regulatory", "action": "Target Länder already equipped with TASER first [4]" },
+      { "point": "Criticism of electric weapon use", "nature": "Reputation", "action": "Medical data, traceability, training [6]" },
+      { "point": "German-language documentation", "nature": "Commercial", "action": "Translate manual, training and tender files" }
+    ],
+    "accelerators": [
+      { "factor": "TASER rollout in the Länder [4]", "impact": "Electric weapon doctrine already accepted" },
+      { "factor": "Bundespolizei bill [5]", "impact": "Opens the federal level" },
+      { "factor": "Sharp rise in use (doubled 2021–2023) [6]", "impact": "Need for intermediate tools" },
+      { "factor": "Prison staff shortage (2,000 vacancies) [2]", "impact": "Need for protection tools" },
+      { "factor": "Growing Bundeswehr (184,200 at end-2025) [3]", "impact": "Medium-term outlet" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "≈ 300,000 police FTEs, 38,000 prison staff, Bundeswehr [1][2][3]" },
+      "regulatory": { "score": 3.0, "rationale": "PTB approval and 16 Land police laws [7][9]" },
+      "commercial": { "score": 3.0, "rationale": "Purchasing split across 16 Länder, long tenders" },
+      "context": { "score": 4.0, "rationale": "Rapid adoption of electric weapons [4][6]" },
+      "differentiation": { "score": 4.0, "rationale": "Only contact glove; TASER complement" },
+      "solvency": { "score": 5.0, "rationale": "Highly solvent public buyers, euro area" }
+    },
+    "recommendation": "PROCEED IN STAGES — Land by Land",
+    "conclusion": [
+      "Germany combines a large market (≈ 300,000 police FTEs, 38,000 prison staff) with rapid adoption of electric weapons by the Länder [1][2][4].",
+      "Two steps determine access: PTB approval of the glove and inclusion of the weapon in each Land's police law [7][9].",
+      "Recommendation: launch PTB approval, then target Länder already equipped with TASER and the prison services, with a German distributor experienced in public tenders."
+    ],
+    "sources": [
+      { "text": "Destatis — Police: full-time equivalents of staff and civil servants by Land", "url": "https://www.destatis.de/EN/Themes/Government/Public-Service/Tables/public-service-personnel-staff-police.html" },
+      { "text": "LTO — \"2,000 vacancies: massive staff shortage in German prisons\" (BSBD), 2023", "url": "https://www.lto.de/recht/nachrichten/n/gefaengnisse-stellen-bedienstete-unbesetzt-personalmangel-haft-strafvollzug-justizvollzug" },
+      { "text": "Bundeswehr — personnel report 2025", "url": "https://www.bundeswehr.de/de/organisation/personal/personalbilanz-2025-bundeswehr-wuchs-6059472" },
+      { "text": "Saxony-Anhalt — survey on extended police equipment (TASER in the Länder), 12/02/2025", "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ministerium-fur-inneres-und-sport_12_02_2025_Pressemitteilung_innenministerium-startet-umfrage-zur-erweiterten-ausstattung-der-landespolizei.pdf" },
+      { "text": "Bundestag — hib 421/2025, TASER bill for the Bundespolizei (21/1502)", "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1108788" },
+      { "text": "Bundestag — printed paper 21/1009 (electric weapon use)", "url": "https://dserver.bundestag.de/btd/21/010/2101009.pdf" },
+      { "text": "NRW Police (Dortmund) — weapons law leaflet (electric shock devices, PTB mark)", "url": "https://dortmund.polizei.nrw/sites/default/files/2020-09/Flyer%20Waffenrecht.pdf" },
+      { "text": "Gesetze im Internet — Proof Regulation (BeschussV), section 15", "url": "https://www.gesetze-im-internet.de/beschussv/__15.html" },
+      { "text": "Saxony-Anhalt — results of the police equipment survey, 19/06/2025", "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/ressort_19_06_2025_Pressemitteilung_auswertung-der-umfrage-zur-erweiterten-ausstattung-der-landespolizei.pdf" },
+      { "text": "Enforce Tac — 2026 press release (2027 edition)", "url": "https://www.enforcetac.com/en/press/press-releases/2026/leading-fair-gains-strategic" }
+    ]
+  }
+}

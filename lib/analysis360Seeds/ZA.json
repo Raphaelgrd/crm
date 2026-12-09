@@ -1,0 +1,222 @@
+{
+  "iso": "ZA",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Afrique du Sud",
+    "territory": "République d'Afrique du Sud",
+    "baseLabel": "Police nationale + administration pénitentiaire",
+    "segments": [
+      { "name": "South African Police Service (SAPS) — policiers (SAPS Act)", "headcount": 151263, "qualifier": "", "source": "Présentation SAPS au Parlement : 182 676 agents au 31 mars 2026, dont 151 263 sous le SAPS Act et 31 413 civils [1][2]", "accessible": true },
+      { "name": "Department of Correctional Services (DCS)", "headcount": 39599, "qualifier": "", "source": "Estimates of National Expenditure, effectifs 2024/25 (baisse prévue à 38 882 en 2026/27) [3]", "accessible": true },
+      { "name": "Polices métropolitaines (JMPD, TMPD, Cape Town…)", "headcount": null, "qualifier": "", "source": "Effectif consolidé non publié", "accessible": true },
+      { "name": "Sécurité privée (agents actifs enregistrés PSIRA)", "headcount": 577444, "qualifier": ">", "source": "PSIRA, rapport annuel 2022/23 : 577 444 agents actifs au 31 mars 2023 [4]", "accessible": false },
+      { "name": "South African National Defence Force (SANDF)", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": false }
+    ],
+    "baseNote": "La SAPS compte 182 676 agents au 31 mars 2026, en baisse depuis 2012 (199 345) [1][2]. Seuls les 151 263 policiers sous le SAPS Act sont retenus. La sécurité privée est très importante (plus de 577 000 agents actifs) [4] mais hors périmètre forces de l'ordre : marché secondaire à évaluer.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "SAPS : Public Order Policing, unités tactiques ; polices métropolitaines pilotes", "objective": "Démonstration, essai en unité" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "DCS : établissements à sécurité maximale", "objective": "Contrôle des détenus au contact" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Extension SAPS, polices métropolitaines", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ Dotation SAPS non confirmée publiquement", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Équipement de maintien de l'ordre (boucliers, véhicules)", "presence": "Achats SAPS récents (véhicules Marshall de Paramount) [5]", "price": "Variable", "positioning": "Maintien de l'ordre collectif" },
+      { "name": "Matraques et aérosols", "presence": "Équipement standard", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Contrôle au contact", "detail": "Interpellation et contrôle de détenus sans arme à feu", "impact": "Réduit l'escalade" },
+      { "argument": "Responsabilité et transparence", "detail": "Projet de caméras-piétons pour une police plus redevable [6]", "impact": "Usage proportionné, documenté" }
+    ],
+    "complementarity": "Le G.I.E complète les moyens de maintien de l'ordre collectif par un outil individuel de contact, notamment pour l'interpellation et le milieu pénitentiaire.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé en Afrique du Sud et utilisé par ses forces de sécurité.",
+      "classification": "Le Firearms Control Act 60 of 2000 encadre les armes à feu ; le Dangerous Weapons Act 15 of 2013 (en vigueur depuis le 2 janvier 2014) couvre les autres objets capables de causer des blessures, notamment lors des rassemblements [7][8]. ⚠ Le traitement exact d'un dispositif électrique de contact (permis d'importation, régime ITAC/NCACC) est à confirmer avec un avocat sud-africain. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [9].",
+      "qa": [
+        { "question": "L'importation en Afrique du Sud est-elle légale ?", "answer": "OUI en principe, sous réserve des permis applicables ⚠ et de l'autorisation d'exportation française [9]." },
+        { "question": "La SAPS et le DCS peuvent-ils l'utiliser ?", "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Hors périmètre Netforce (choix commercial)." }
+      ],
+      "operationalUse": "La SAPS investit dans le maintien de l'ordre (véhicules Marshall livrés aux unités Public Order Policing) [5] et prépare des caméras-piétons [6]. L'emploi d'un nouvel outil passe par une instruction nationale et un module de formation.",
+      "keyPoint": "L'accès ne demande pas de réforme législative mais une décision d'équipement de la SAPS ou du DCS, dans le cadre très formalisé des marchés publics sud-africains (PFMA, Treasury) [10].",
+      "access": [
+        { "segment": "SAPS", "status": "conditional", "conditions": "Décision d'équipement, appel d'offres [10]" },
+        { "segment": "DCS", "status": "conditional", "conditions": "Décision du département, appel d'offres" },
+        { "segment": "Polices métropolitaines", "status": "evaluate", "conditions": "Achat municipal (MFMA)" },
+        { "segment": "Sécurité privée", "status": "evaluate", "conditions": "Hors périmètre initial ; cadre PSIRA [4]" },
+        { "segment": "SANDF", "status": "evaluate", "conditions": "Armscor" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [9]", "timeline": "1 à 3 mois" },
+        { "step": "2. Permis d'importation", "content": "Régime applicable à confirmer ⚠", "timeline": "1 à 3 mois" },
+        { "step": "3. Démonstration et essai", "content": "SAPS (Public Order Policing), DCS", "timeline": "3 à 6 mois" },
+        { "step": "4. Appel d'offres", "content": "Publication sur eTenders [10]", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [9]" },
+      { "parameter": "Permis d'importation", "analysis": "⚠ À confirmer (ITAC / contrôle des armes)" },
+      { "parameter": "Droits de douane", "analysis": "⚠ Accord de partenariat économique UE-SADC : préférence à vérifier pour le chapitre 93" },
+      { "parameter": "TVA", "analysis": "15 %" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "SAPS — Supply Chain Management", "role": "Achats de la police [1]", "access": "Appel d'offres eTenders" },
+      { "stakeholder": "SAPS — Public Order Policing", "role": "Prescripteur opérationnel [5]", "access": "Démonstration" },
+      { "stakeholder": "Department of Correctional Services", "role": "Équipement pénitentiaire [3]", "access": "Démonstration, appel d'offres" },
+      { "stakeholder": "Civilian Secretariat for Police", "role": "Politique de police, supervision", "access": "Dossier de doctrine" },
+      { "stakeholder": "Municipalités métropolitaines", "role": "Polices métropolitaines", "access": "Phase 3" }
+    ],
+    "procurement": "Marchés publics formalisés : appels d'offres publiés sur le portail national eTenders, critères de prix et de B-BBEE (Broad-Based Black Economic Empowerment). Un distributeur local bien noté B-BBEE est indispensable [10].",
+    "budgetCycle": "Exercice du 1er avril au 31 mars ; budget présenté en février.",
+    "exhibitions": "Africa Aerospace and Defence (AAD), biennal à la base aérienne de Waterkloof ; édition 2026 du 16 au 20 septembre, prochaine attendue en 2028 [11].",
+    "attention": [
+      { "point": "Score B-BBEE du distributeur", "nature": "Commercial", "action": "Choisir un partenaire local bien noté [10]" },
+      { "point": "Régime d'importation du dispositif", "nature": "Réglementaire", "action": "Avis juridique local ⚠" },
+      { "point": "Baisse des effectifs SAPS", "nature": "Marché", "action": "Cibler les unités prioritaires [2]" },
+      { "point": "Contraintes budgétaires et lenteur des appels d'offres", "nature": "Financier", "action": "Commencer par un essai financé" }
+    ],
+    "accelerators": [
+      { "factor": "Recrutements annoncés et rajeunissement des effectifs SAPS", "impact": "Nouveaux agents à équiper" },
+      { "factor": "Modernisation du maintien de l'ordre (véhicules, caméras-piétons) [5][6]", "impact": "Budget d'équipement actif" },
+      { "factor": "Marché de la sécurité privée de plus de 577 000 agents [4]", "impact": "Débouché secondaire important" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "151 263 policiers et 39 599 agents pénitentiaires [1][3]" },
+      "regulatory": { "score": 3.0, "rationale": "Pas de réforme nécessaire, régime d'importation à confirmer [7][8]" },
+      "commercial": { "score": 2.5, "rationale": "Appels d'offres longs, exigence B-BBEE [10]" },
+      "context": { "score": 3.5, "rationale": "Criminalité violente, modernisation en cours [5][6]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant ; TASER peu visible" },
+      "solvency": { "score": 3.0, "rationale": "Budgets publics sous tension" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — distributeur B-BBEE",
+    "conclusion": [
+      "L'Afrique du Sud offre une base importante : 151 263 policiers SAPS et près de 40 000 agents pénitentiaires [1][3], dans un contexte de forte criminalité.",
+      "L'accès ne demande pas de réforme mais passe par des appels d'offres formalisés avec une exigence B-BBEE [10].",
+      "Recommandation : choisir un distributeur local bien noté B-BBEE, faire un essai avec le Public Order Policing et le DCS, et viser la sécurité privée comme marché secondaire."
+    ],
+    "sources": [
+      { "text": "SAPS — présentation au Select Committee (établissement au 31 mars 2026)", "url": "https://static.pmg.org.za/261022SAPS_PRESENTATION_FOR_THE_SELECT_COMMIITTEE.pdf" },
+      { "text": "ISS Africa — le ratio police/population sud-africain baisse-t-il ? (199 345 en 2012, 182 676 en 2026)", "url": "https://issafrica.org/iss-today/is-south-africa-s-police-to-population-ratio-falling" },
+      { "text": "TimesLIVE — le syndicat s'inquiète de la baisse des effectifs du DCS (Estimates of National Expenditure)", "url": "https://www.timeslive.co.za/news/south-africa/2025-03-24-union-concerned-about-reduced-staff-at-correctional-services-department/" },
+      { "text": "PSIRA — rapport annuel 2022/23", "url": "https://pmg.org.za/files/PSIRA_annual_report_tabling_2023.pdf" },
+      { "text": "Engineering News — Paramount livre 12 véhicules Marshall à la SAPS", "url": "https://engineeringnews.co.za/article/paramount-delivers-12-marshall-riot-vehicles-to-saps-2025-10-08" },
+      { "text": "TimesLIVE — des caméras-piétons pour une police plus redevable (septembre 2026)", "url": "https://www.timeslive.co.za/news/south-africa/2026-09-10-body-cameras-on-cards-for-a-more-accountable-police-force/" },
+      { "text": "Dangerous Weapons Act 15 of 2013", "url": "https://www.gov.za/documents/dangerous-weapons-act" },
+      { "text": "Firearms Control Act 60 of 2000 (SAFLII)", "url": "https://www.saflii.org/za/legis/consol_act/fca2000192/" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "National Treasury — budget 2025, Vote 28 Police", "url": "https://www.treasury.gov.za/documents/National%20Budget/2025/ene/Vote 28 Police.pdf" },
+      { "text": "SAnews — Denel exposera à AAD 2026", "url": "https://www.sanews.gov.za/node/84185" }
+    ]
+  },
+  "en": {
+    "country": "South Africa",
+    "territory": "Republic of South Africa",
+    "baseLabel": "National police + correctional services",
+    "segments": [
+      { "name": "South African Police Service (SAPS) — police officers (SAPS Act)", "headcount": 151263, "qualifier": "", "source": "SAPS presentation to Parliament: 182,676 staff at 31 March 2026, of whom 151,263 under the SAPS Act and 31,413 civilians [1][2]", "accessible": true },
+      { "name": "Department of Correctional Services (DCS)", "headcount": 39599, "qualifier": "", "source": "Estimates of National Expenditure, 2024/25 personnel (planned decline to 38,882 in 2026/27) [3]", "accessible": true },
+      { "name": "Metro police (JMPD, TMPD, Cape Town…)", "headcount": null, "qualifier": "", "source": "Consolidated headcount not published", "accessible": true },
+      { "name": "Private security (PSIRA active registered officers)", "headcount": 577444, "qualifier": ">", "source": "PSIRA 2022/23 annual report: 577,444 active officers at 31 March 2023 [4]", "accessible": false },
+      { "name": "South African National Defence Force (SANDF)", "headcount": null, "qualifier": "", "source": "Not included", "accessible": false }
+    ],
+    "baseNote": "SAPS had 182,676 staff at 31 March 2026, down from 199,345 in 2012 [1][2]. Only the 151,263 officers under the SAPS Act are counted. Private security is very large (over 577,000 active officers) [4] but outside law enforcement scope: a secondary market to assess.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "SAPS: Public Order Policing, tactical units; pilot metro police", "objective": "Demonstration, unit trial" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "DCS: maximum security facilities", "objective": "Hands-on inmate control" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "SAPS extension, metro police", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER", "presence": "⚠ SAPS allocation not publicly confirmed", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Public order equipment (shields, vehicles)", "presence": "Recent SAPS purchases (Paramount Marshall vehicles) [5]", "price": "Variable", "positioning": "Collective public order" },
+      { "name": "Batons and sprays", "presence": "Standard equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Hands-on control", "detail": "Arrest and inmate control without a firearm", "impact": "Reduces escalation" },
+      { "argument": "Accountability", "detail": "Body-worn camera plans for a more accountable police force [6]", "impact": "Proportionate, documented use" }
+    ],
+    "complementarity": "The IEG complements collective public order means with an individual contact tool, particularly for arrests and correctional settings.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into South Africa and used by its security forces.",
+      "classification": "The Firearms Control Act 60 of 2000 governs firearms; the Dangerous Weapons Act 15 of 2013 (in force since 2 January 2014) covers other objects capable of causing harm, particularly at gatherings [7][8]. ⚠ The exact treatment of an electric contact device (import permit, ITAC/NCACC regime) is to be confirmed with South African counsel. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [9].",
+      "qa": [
+        { "question": "Is import into South Africa lawful?", "answer": "YES in principle, subject to applicable permits ⚠ and the French export authorisation [9]." },
+        { "question": "Can SAPS and DCS use it?", "answer": "YES, by decision of their leadership, with a use procedure and training." },
+        { "question": "Is civilian sale permitted?", "answer": "Outside Netforce scope (commercial choice)." }
+      ],
+      "operationalUse": "SAPS is investing in public order (Marshall vehicles delivered to Public Order Policing units) [5] and preparing body-worn cameras [6]. Any new tool requires a national instruction and a training module.",
+      "keyPoint": "Access requires no legislative reform, but an equipment decision by SAPS or DCS within South Africa's highly formalised public procurement framework (PFMA, Treasury) [10].",
+      "access": [
+        { "segment": "SAPS", "status": "conditional", "conditions": "Equipment decision, tender [10]" },
+        { "segment": "DCS", "status": "conditional", "conditions": "Department decision, tender" },
+        { "segment": "Metro police", "status": "evaluate", "conditions": "Municipal purchase (MFMA)" },
+        { "segment": "Private security", "status": "evaluate", "conditions": "Outside initial scope; PSIRA framework [4]" },
+        { "segment": "SANDF", "status": "evaluate", "conditions": "Armscor" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [9]", "timeline": "1–3 months" },
+        { "step": "2. Import permit", "content": "Applicable regime to be confirmed ⚠", "timeline": "1–3 months" },
+        { "step": "3. Demonstration and trial", "content": "SAPS (Public Order Policing), DCS", "timeline": "3–6 months" },
+        { "step": "4. Tender", "content": "Published on eTenders [10]", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [9]" },
+      { "parameter": "Import permit", "analysis": "⚠ To be confirmed (ITAC / arms control)" },
+      { "parameter": "Import Duty", "analysis": "⚠ EU-SADC Economic Partnership Agreement: preference to be checked for chapter 93" },
+      { "parameter": "VAT", "analysis": "15%" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "SAPS — Supply Chain Management", "role": "Police purchasing [1]", "access": "eTenders tender" },
+      { "stakeholder": "SAPS — Public Order Policing", "role": "Operational specifier [5]", "access": "Demonstration" },
+      { "stakeholder": "Department of Correctional Services", "role": "Correctional equipment [3]", "access": "Demonstration, tender" },
+      { "stakeholder": "Civilian Secretariat for Police", "role": "Police policy, oversight", "access": "Doctrine file" },
+      { "stakeholder": "Metropolitan municipalities", "role": "Metro police", "access": "Phase 3" }
+    ],
+    "procurement": "Formal public procurement: tenders published on the national eTenders portal, scored on price and B-BBEE (Broad-Based Black Economic Empowerment). A well-rated local B-BBEE distributor is essential [10].",
+    "budgetCycle": "Fiscal year 1 April – 31 March; budget tabled in February.",
+    "exhibitions": "Africa Aerospace and Defence (AAD), biennial at Air Force Base Waterkloof; 2026 edition 16–20 September, next expected in 2028 [11].",
+    "attention": [
+      { "point": "Distributor B-BBEE rating", "nature": "Commercial", "action": "Choose a well-rated local partner [10]" },
+      { "point": "Import regime for the device", "nature": "Regulatory", "action": "Local legal opinion ⚠" },
+      { "point": "Falling SAPS headcount", "nature": "Market", "action": "Target priority units [2]" },
+      { "point": "Budget constraints and slow tenders", "nature": "Financial", "action": "Start with a funded trial" }
+    ],
+    "accelerators": [
+      { "factor": "Announced SAPS recruitment and workforce renewal", "impact": "New officers to equip" },
+      { "factor": "Public order modernisation (vehicles, body cameras) [5][6]", "impact": "Active equipment budget" },
+      { "factor": "Private security market of over 577,000 officers [4]", "impact": "Large secondary outlet" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "151,263 police officers and 39,599 correctional staff [1][3]" },
+      "regulatory": { "score": 3.0, "rationale": "No reform needed, import regime to confirm [7][8]" },
+      "commercial": { "score": 2.5, "rationale": "Long tenders, B-BBEE requirement [10]" },
+      "context": { "score": 3.5, "rationale": "Violent crime, ongoing modernisation [5][6]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove; TASER barely visible" },
+      "solvency": { "score": 3.0, "rationale": "Strained public budgets" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — B-BBEE distributor",
+    "conclusion": [
+      "South Africa offers a large base: 151,263 SAPS officers and nearly 40,000 correctional staff [1][3], in a high-crime context.",
+      "Access requires no reform but goes through formal tenders with a B-BBEE requirement [10].",
+      "Recommendation: choose a well-rated local B-BBEE distributor, run a trial with Public Order Policing and DCS, and target private security as a secondary market."
+    ],
+    "sources": [
+      { "text": "SAPS — presentation to the Select Committee (establishment at 31 March 2026)", "url": "https://static.pmg.org.za/261022SAPS_PRESENTATION_FOR_THE_SELECT_COMMIITTEE.pdf" },
+      { "text": "ISS Africa — is South Africa's police-to-population ratio falling? (199,345 in 2012, 182,676 in 2026)", "url": "https://issafrica.org/iss-today/is-south-africa-s-police-to-population-ratio-falling" },
+      { "text": "TimesLIVE — union concerned about reduced staff at Correctional Services (Estimates of National Expenditure)", "url": "https://www.timeslive.co.za/news/south-africa/2025-03-24-union-concerned-about-reduced-staff-at-correctional-services-department/" },
+      { "text": "PSIRA — 2022/23 annual report", "url": "https://pmg.org.za/files/PSIRA_annual_report_tabling_2023.pdf" },
+      { "text": "Engineering News — Paramount delivers 12 Marshall riot vehicles to SAPS", "url": "https://engineeringnews.co.za/article/paramount-delivers-12-marshall-riot-vehicles-to-saps-2025-10-08" },
+      { "text": "TimesLIVE — body cameras on cards for a more accountable police force (September 2026)", "url": "https://www.timeslive.co.za/news/south-africa/2026-09-10-body-cameras-on-cards-for-a-more-accountable-police-force/" },
+      { "text": "Dangerous Weapons Act 15 of 2013", "url": "https://www.gov.za/documents/dangerous-weapons-act" },
+      { "text": "Firearms Control Act 60 of 2000 (SAFLII)", "url": "https://www.saflii.org/za/legis/consol_act/fca2000192/" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "National Treasury — 2025 budget, Vote 28 Police", "url": "https://www.treasury.gov.za/documents/National%20Budget/2025/ene/Vote 28 Police.pdf" },
+      { "text": "SAnews — Denel to showcase at AAD 2026", "url": "https://www.sanews.gov.za/node/84185" }
+    ]
+  }
+}

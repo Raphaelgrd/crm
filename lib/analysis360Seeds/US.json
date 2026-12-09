@@ -1,0 +1,244 @@
+{
+  "iso": "US",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "États-Unis",
+    "territory": "États-Unis d'Amérique (50 États, agences fédérales, d'État et locales)",
+    "baseLabel": "Forces de l'ordre + pénitentiaire + armées",
+    "segments": [
+      { "name": "Policiers assermentés des États et collectivités locales", "headcount": 770000, "qualifier": "≈", "source": "Council on Criminal Justice, d'après les données FBI 2024 [1]", "accessible": true },
+      { "name": "Agents fédéraux des forces de l'ordre", "headcount": 133798, "qualifier": "", "source": "BJS, Federal Law Enforcement Officers 2023 [2]", "accessible": true },
+      { "name": "Surveillants pénitentiaires et de prisons locales (jails)", "headcount": 387500, "qualifier": "≈", "source": "BLS, Occupational Outlook Handbook 2024 [3]", "accessible": true },
+      { "name": "Forces armées (militaires d'active)", "headcount": 1285084, "qualifier": "", "source": "DMDC, repris par l'almanach Air & Space Forces, 30/09/2025 [4]", "accessible": false }
+    ],
+    "baseNote": "Le chiffre des polices locales provient d'une analyse secondaire des données FBI (le FBI publie le détail sur le Crime Data Explorer) [1]. Les agents fédéraux (BJS 2023) et les policiers locaux sont des recensements distincts [1][2]. Les armées sont comptées comme dans le modèle v5, mais hors scénario ajusté : leur accès passe par une doctrine d'emploi propre au département de la Défense.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Agences locales pilotes (shérifs, polices municipales) et administrations pénitentiaires d'États et de comtés", "objective": "Références terrain, retours d'usage documentés, inscription sur un contrat coopératif (type Sourcewell ou NASPO)" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Agences de taille moyenne et grandes villes, agences fédérales (via la GSA)", "objective": "Contrats d'État et coopératifs, montée en volume" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Déploiement national, transport (polices de transit), forces armées (police militaire)", "objective": "Couverture nationale, offre groupée gant et formation" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER 7 et TASER 10", "presence": "Seul fabricant propriétaire d'armes à impulsion électrique utilisées par les agences de sécurité publique dans tout le pays [5]", "price": "Vente en abonnement groupé (« Officer Safety Plan ») : exemple de Novi (Michigan), 65 TASER 10 pour 286 274 $ sur 5 ans [6]", "positioning": "Arme à distance, base installée, contrats coopératifs Sourcewell [7]" },
+      { "name": "BolaWrap (Wrap Technologies)", "presence": "Entreprise américaine, présente dans des agences locales", "price": "Formules par abonnement, prix non publics", "positioning": "Entrave à distance" },
+      { "name": "Byrna et lanceurs à projectiles", "presence": "Marché civil et quelques agences", "price": "Non trouvé pour les agences", "positioning": "Projectiles non létaux" },
+      { "name": "Matraques, aérosols, armes à impulsion électrique de contact (stun guns)", "presence": "Très répandus, y compris dans le grand public", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept ; les deux mains restent disponibles pour menotter ou maîtriser", "impact": "Différenciation absolue, pas de substitut direct" },
+      { "argument": "Complément du TASER au contact", "detail": "Le TASER couvre la distance ; le G.I.E couvre le contact rapproché, où le TASER est moins adapté", "impact": "Ne demande pas de remplacer la base Axon installée" },
+      { "argument": "Ni cartouche ni abonnement imposé", "detail": "Pas de consommable à racheter", "impact": "Coût total inférieur à une offre Axon groupée [6]" },
+      { "argument": "Milieu pénitentiaire", "detail": "Usage au contact dans les établissements, où les armes à distance sont peu utilisées", "impact": "Segment de 387 500 surveillants [3]" },
+      { "argument": "Brevets et fabrication française", "detail": "2 brevets PCT, certifications CE, EN 388, RoHS", "impact": "Crédibilité technique ; à compléter par les certifications américaines (FCC si module radio)" }
+    ],
+    "complementarity": "Le TASER et le G.I.E sont complémentaires : le TASER couvre la distance, le G.I.E le contact. Un agent équipé des deux dispose d'une réponse proportionnée pour chaque situation.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé, vendu aux forces de l'ordre américaines et utilisé par elles.",
+      "classification": "Il n'existe pas d'interdiction fédérale des armes à impulsion électrique de contact. À l'importation, les dispositifs à électrochoc sont classés au code tarifaire 9304.00.6000 (« autres armes ») [8]. Les douanes américaines recommandent de consulter le bureau des importations du Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF) avant la première importation [8]. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [9].",
+      "qa": [
+        { "question": "L'importation du G.I.E aux États-Unis est-elle légale ?", "answer": "OUI. Code SH 9304.00.6000, droit de douane de 5,7 % [8], plus la surtaxe « Section 301 » applicable aux produits de l'UE depuis le 24/07/2026 (plancher de 10 %) [10]. L'ATF est à consulter avant la première importation [8]." },
+        { "question": "Les forces de l'ordre peuvent-elles l'utiliser ?", "answer": "OUI. Chaque agence fixe son équipement et sa politique d'usage de la force, dans le cadre des normes de formation de son État. Aucune homologation fédérale n'est exigée." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Légale dans la plupart des États sous conditions depuis l'arrêt Caetano v. Massachusetts (2016) ; le Massachusetts les encadre comme des armes à feu et l'interdiction de New York est contestée [11]. Elle est EXCLUE par Netforce (modèle B2B2G)." }
+      ],
+      "operationalUse": "L'usage de la force est encadré par la jurisprudence fédérale (critère du « caractère raisonnable » au regard du 4e amendement) et par les politiques de chaque agence. Les agences américaines exigent des données de sécurité médicale et électrique, et le contentieux sur les armes à impulsion électrique y est important : une assurance responsabilité civile produits adaptée au marché américain est indispensable. ⚠ Le niveau de couverture est à définir avec l'assureur.",
+      "keyPoint": "Aucun texte n'empêche la vente du G.I.E aux agences américaines : l'accès est commercial, agence par agence, et non réglementaire. Les verrous sont la base installée d'Axon, vendue en offres groupées [5][6], le droit de douane avec la surtaxe Section 301 [10], et l'exposition au contentieux.",
+      "access": [
+        { "segment": "Polices locales et bureaux des shérifs", "status": "open", "conditions": "Décision de chaque agence et formation selon les normes de l'État" },
+        { "segment": "Polices d'État", "status": "open", "conditions": "Achat par l'État ou contrat coopératif" },
+        { "segment": "Agences fédérales", "status": "conditional", "conditions": "Référencement GSA et évaluation technique de chaque agence" },
+        { "segment": "Pénitentiaire (État, comtés, fédéral)", "status": "open", "conditions": "Politique d'usage de la force de l'administration pénitentiaire concernée" },
+        { "segment": "Forces armées (police militaire)", "status": "evaluate", "conditions": "Doctrine non létale du département de la Défense" },
+        { "segment": "Sécurité privée", "status": "evaluate", "conditions": "Règles propres à chaque État" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Choix Netforce (hors périmètre B2B2G)" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [9]", "timeline": "1 à 3 mois" },
+        { "step": "2. Conformité américaine", "content": "Classement tarifaire, avis de l'ATF [8], certification FCC si le gant comporte un module radio (Bluetooth)", "timeline": "2 à 4 mois" },
+        { "step": "3. Évaluations en agence", "content": "Tests en conditions réelles, données médicales, formation des instructeurs", "timeline": "3 à 6 mois" },
+        { "step": "4. Contrat coopératif", "content": "Inscription sur un contrat de type Sourcewell, NASPO ou contrat d'État [7]", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider. Netforce fournit le dossier technique et les supports de formation."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III (armes portatives à décharge électrique) : autorisation par opération [9]. Responsabilité de Netforce." },
+      { "parameter": "Code SH", "analysis": "9304.00.6000, autres armes [8]" },
+      { "parameter": "Droit de douane", "analysis": "5,7 % ad valorem [8]" },
+      { "parameter": "Surtaxe", "analysis": "Section 301 depuis le 24/07/2026 : plancher de 10 % pour les produits de l'UE, sous réserve des exemptions [10]. ⚠ Taux applicable au code 9304 à confirmer avant expédition." },
+      { "parameter": "Fiscalité", "analysis": "Pas de TVA fédérale ; taxes de vente locales, dont les agences publiques sont en général exonérées" },
+      { "parameter": "Autorité à consulter", "analysis": "U.S. Customs and Border Protection et bureau des importations de l'ATF [8]" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Chefs de police et shérifs", "role": "Décision d'équipement de l'agence", "access": "Démonstrations, essais terrain, salons" },
+      { "stakeholder": "Services achats des villes, comtés et États", "role": "Appels d'offres et adhésion aux contrats coopératifs", "access": "Contrats coopératifs (Sourcewell, NASPO)" },
+      { "stakeholder": "Instructeurs d'usage de la force et commissions de formation des États", "role": "Validation de la doctrine et de la formation", "access": "Programme de formation de formateurs" },
+      { "stakeholder": "Administrations pénitentiaires d'État et de comté", "role": "Équipement des surveillants", "access": "Pilote en établissement" },
+      { "stakeholder": "Agences fédérales (DHS, DOJ) et GSA", "role": "Achats fédéraux", "access": "Référencement GSA (phase 2)" },
+      { "stakeholder": "IACP (association internationale des chefs de police)", "role": "Leader d'opinion, salon annuel", "access": "Conférence IACP [12]" }
+    ],
+    "procurement": "Achat décentralisé, agence par agence. Les contrats coopératifs (Sourcewell, NASPO ValuePoint) et les contrats d'État permettent aux agences d'acheter sans nouvel appel d'offres ; Axon est référencé sur Sourcewell [7]. Les agences fédérales achètent via la GSA. Les seuils d'appel d'offres varient selon les États et les villes.",
+    "budgetCycle": "Exercice fédéral du 1er octobre au 30 septembre. Pour les États et collectivités, l'exercice commence le plus souvent le 1er juillet. ⚠ À vérifier agence par agence. Les subventions fédérales du département de la Justice peuvent financer des équipements.",
+    "exhibitions": "IACP Annual Conference (Orlando, 24-27 octobre 2026 [12] ; une conférence chaque automne), SHOT Show (Las Vegas, chaque mois de janvier ⚠ dates à confirmer).",
+    "attention": [
+      { "point": "Base installée et offres groupées Axon", "nature": "Commercial", "action": "Positionner le G.I.E en complément au contact, pas en remplacement [5][6]" },
+      { "point": "Contentieux et responsabilité produits", "nature": "Juridique et financier", "action": "Assurance RC produits américaine et dossier de données médicales" },
+      { "point": "Surtaxe Section 301 (UE)", "nature": "Financier", "action": "Intégrer au prix distributeur ; suivre les recours en cours [10]" },
+      { "point": "Certification FCC (module radio)", "nature": "Réglementaire", "action": "À obtenir si le gant intègre du Bluetooth ⚠" },
+      { "point": "Marché très fragmenté", "nature": "Commercial", "action": "Distributeur disposant de contrats coopératifs et d'une force de vente nationale" }
+    ],
+    "accelerators": [
+      { "factor": "Départs de policiers : démissions +18 % de 2019 à 2024 (GAO) [1]", "impact": "Besoin d'outils de protection pour des effectifs sous tension" },
+      { "factor": "Effectifs locaux encore sous le pic de 2017 [1]", "impact": "Priorité à la sécurité des agents et à la rétention" },
+      { "factor": "Pression publique pour des réponses moins létales", "impact": "Demande d'outils intermédiaires et traçables" },
+      { "factor": "Coût croissant des offres groupées Axon [6]", "impact": "Recherche d'alternatives sans abonnement" },
+      { "factor": "Violences en détention", "impact": "Besoin d'un outil au contact pour 387 500 surveillants [3]" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "Plus grand marché mondial : ≈ 900 000 policiers et 387 500 surveillants [1][2][3]" },
+      "regulatory": { "score": 4.0, "rationale": "Pas d'interdiction fédérale ; décision par agence ; autorisation d'export UE et avis ATF à obtenir [8][9]" },
+      "commercial": { "score": 3.0, "rationale": "Marché fragmenté, offres groupées Axon, contrats coopératifs à obtenir [5][7]" },
+      "context": { "score": 4.0, "rationale": "Pénurie d'effectifs, demande de solutions moins létales [1]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant du marché ; complément du TASER au contact" },
+      "solvency": { "score": 4.5, "rationale": "Acheteurs publics solvables ; surtaxe Section 301 à intégrer [10]" }
+    },
+    "recommendation": "PROCÉDER — via un distributeur national",
+    "conclusion": [
+      "Les États-Unis sont le premier marché mondial des forces de l'ordre : environ 770 000 policiers locaux, 133 798 agents fédéraux et 387 500 surveillants pénitentiaires [1][2][3].",
+      "Aucun obstacle réglementaire fédéral n'empêche la vente aux agences. La difficulté est commerciale : le marché est fragmenté entre des milliers d'agences et dominé par Axon, qui vend ses TASER en offres groupées [5][6].",
+      "Recommandation : choisir un distributeur national déjà référencé sur des contrats coopératifs et l'adosser à une assurance responsabilité civile produits. Il faut positionner le G.I.E comme le complément du TASER au contact et cibler en priorité le milieu pénitentiaire et les agences locales de taille moyenne."
+    ],
+    "sources": [
+      { "text": "Council on Criminal Justice — Policing by the Numbers (données FBI 2024)", "url": "https://counciloncj.org/policing-by-the-numbers/" },
+      { "text": "Bureau of Justice Statistics — Federal Law Enforcement Officers, 2023 – Statistical Tables", "url": "https://bjs.ojp.gov/library/publications/federal-law-enforcement-officers-2023-statistical-tables" },
+      { "text": "Bureau of Labor Statistics — Occupational Outlook Handbook, Correctional Officers and Bailiffs (2024)", "url": "https://www.bls.gov/ooh/protective-service/correctional-officers.htm" },
+      { "text": "Air & Space Forces Magazine — 2026 Almanac, DOD Personnel (données DMDC au 30/09/2025)", "url": "https://www.airandspaceforces.com/article/2026-usaf-ussf-almanac-dod-personnel/" },
+      { "text": "Miami-Dade County — dossier d'achat Axon (fournisseur unique d'armes à impulsion électrique), 2025", "url": "https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252422.pdf" },
+      { "text": "City of Novi (Michigan) — contrat Axon TASER 10, 2023", "url": "https://www.cityofnovi.org/media/o3kddhtq/6262023_matter6.pdf" },
+      { "text": "Sourcewell — contrat coopératif Axon Enterprise 092722-AXN", "url": "https://sourcewell-mn.gov/cooperative-purchasing/092722-AXN" },
+      { "text": "CBP — décision de classement tarifaire N100647 (dispositif à électrochoc, HTS 9304.00.6000, 5,7 %)", "url": "https://open-gov.usebase.io/rulings/N100647" },
+      { "text": "Règlement (UE) 2019/125 — commerce de biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Dorsey & Whitney — Announced Section 301 Tariffs (juillet 2026)", "url": "https://www.dorsey.com/newsresources/publications/client-alerts/2026/7/announced-section-301-tariffs" },
+      { "text": "CriminalDefenseLawyer — Stun Gun Laws and Permit Requirements (lois des États)", "url": "https://www.criminaldefenselawyer.com/resources/criminal-defense/defendants-rights/states-requiring-a-stun-gun-permit" },
+      { "text": "IACP Annual Conference 2026 — Orlando, 24-27 octobre 2026", "url": "https://www.theiacpconference.org/" },
+      { "text": "Cour suprême des États-Unis, IEEPA (20/02/2026) — synthèse DLA Piper", "url": "https://www.dlapiper.com/en-fr/insights/publications/2026/02/us-supreme-court-holds-ieepa-does-not-authorize-tariffs" }
+    ]
+  },
+  "en": {
+    "country": "United States",
+    "territory": "United States of America (50 states; federal, state and local agencies)",
+    "baseLabel": "LE + Correctional Services + Armed Forces",
+    "segments": [
+      { "name": "State and local sworn officers", "headcount": 770000, "qualifier": "≈", "source": "Council on Criminal Justice, based on FBI 2024 data [1]", "accessible": true },
+      { "name": "Federal law enforcement officers", "headcount": 133798, "qualifier": "", "source": "BJS, Federal Law Enforcement Officers 2023 [2]", "accessible": true },
+      { "name": "Correctional officers and jailers", "headcount": 387500, "qualifier": "≈", "source": "BLS, Occupational Outlook Handbook 2024 [3]", "accessible": true },
+      { "name": "Armed Forces (active duty)", "headcount": 1285084, "qualifier": "", "source": "DMDC, via Air & Space Forces Almanac, 30/09/2025 [4]", "accessible": false }
+    ],
+    "baseNote": "The local police figure comes from a secondary analysis of FBI data (the FBI publishes the detail on its Crime Data Explorer) [1]. Federal officers (BJS 2023) and local officers are separate counts [1][2]. Armed Forces are counted as in the v5 template but excluded from the adjusted scenario: access depends on Department of Defense non-lethal doctrine.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Pilot local agencies (sheriffs, municipal police) and state and county correctional departments", "objective": "Field references, documented use reports, listing on a cooperative contract (Sourcewell or NASPO type)" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Mid-size and large city agencies, federal agencies (via GSA)", "objective": "State and cooperative contracts, volume growth" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "National rollout, transit police, Armed Forces (military police)", "objective": "National coverage, bundled glove and training offer" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER 7 and TASER 10", "presence": "Sole proprietary manufacturer of conducted electrical weapons used by public safety agencies nationwide [5]", "price": "Bundled subscription (\"Officer Safety Plan\"): e.g. Novi (Michigan), 65 TASER 10 for $286,274 over 5 years [6]", "positioning": "Distance weapon, installed base, Sourcewell cooperative contracts [7]" },
+      { "name": "BolaWrap (Wrap Technologies)", "presence": "US company, present in local agencies", "price": "Subscription packages, prices not public", "positioning": "Remote restraint" },
+      { "name": "Byrna and projectile launchers", "presence": "Civilian market and some agencies", "price": "Not found for agencies", "positioning": "Less-lethal projectiles" },
+      { "name": "Batons, sprays, contact stun guns", "presence": "Widespread, including the civilian market", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept; both hands remain available to cuff or control", "impact": "Absolute differentiation, no direct substitute" },
+      { "argument": "TASER complement at contact range", "detail": "TASER covers distance; the IEG covers close contact, where TASER is less suited", "impact": "Does not require replacing the installed Axon base" },
+      { "argument": "No cartridges, no mandatory subscription", "detail": "No consumables to buy back", "impact": "Lower total cost than an Axon bundle [6]" },
+      { "argument": "Correctional facilities", "detail": "Contact use inside facilities, where distance weapons are rarely used", "impact": "Segment of 387,500 officers [3]" },
+      { "argument": "Patents and Made in France", "detail": "2 PCT patents, CE, EN 388 and RoHS certifications", "impact": "Technical credibility; to be complemented by US certifications (FCC if radio module)" }
+    ],
+    "complementarity": "The IEG and TASER are complementary: TASER covers distance, the IEG covers close contact. An officer equipped with both has a proportionate response for every scenario.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into, sold to and used by US law enforcement.",
+      "classification": "There is no federal ban on contact electric impulse devices. On import, electric shock devices are classified under tariff code 9304.00.6000 (\"other arms\") [8]. US Customs recommends consulting the Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF) Imports Branch before the first import [8]. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [9].",
+      "qa": [
+        { "question": "Is the IEG lawful to import into the US?", "answer": "YES. HS code 9304.00.6000, 5.7% duty [8], plus the Section 301 surcharge on EU goods since 24/07/2026 (10% floor) [10]. Consult the ATF before the first import [8]." },
+        { "question": "Can law enforcement use it?", "answer": "YES. Each agency sets its own equipment and use-of-force policy, within its state's training standards. No federal type-approval is required." },
+        { "question": "Is civilian sale permitted?", "answer": "Lawful in most states under conditions since Caetano v. Massachusetts (2016); Massachusetts regulates them like firearms and the New York ban is contested [11]. EXCLUDED by Netforce (B2B2G model)." }
+      ],
+      "operationalUse": "Use of force is governed by federal case law (Fourth Amendment \"objective reasonableness\" standard) and by each agency's policy. US agencies require medical and electrical safety data, and litigation over conducted electrical weapons is significant: US-grade product liability insurance is essential. ⚠ Coverage level to be set with the insurer.",
+      "keyPoint": "No law prevents the sale of the IEG to US agencies: access is commercial, agency by agency, not regulatory. The barriers are Axon's installed base sold in bundles [5][6], the import duty plus the Section 301 surcharge [10], and litigation exposure.",
+      "access": [
+        { "segment": "Local police and sheriffs' offices", "status": "open", "conditions": "Decision of each agency; training under state standards" },
+        { "segment": "State police", "status": "open", "conditions": "State purchase or cooperative contract" },
+        { "segment": "Federal agencies", "status": "conditional", "conditions": "GSA listing and agency technical evaluation" },
+        { "segment": "Corrections (state, county, federal)", "status": "open", "conditions": "Use-of-force policy of the correctional department concerned" },
+        { "segment": "Armed Forces (military police)", "status": "evaluate", "conditions": "Department of Defense non-lethal doctrine" },
+        { "segment": "Private security", "status": "evaluate", "conditions": "State-specific rules" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Netforce choice (outside B2B2G scope)" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [9]", "timeline": "1–3 months" },
+        { "step": "2. US compliance", "content": "Tariff classification, ATF consultation [8], FCC certification if the glove includes a radio module (Bluetooth)", "timeline": "2–4 months" },
+        { "step": "3. Agency evaluations", "content": "Field tests, medical data, instructor training", "timeline": "3–6 months" },
+        { "step": "4. Cooperative contract", "content": "Listing on a Sourcewell, NASPO or state contract [7]", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated. Netforce provides the full technical dossier and training materials."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III (portable electric discharge weapons): per-shipment authorisation [9]. Netforce responsibility." },
+      { "parameter": "HS Code", "analysis": "9304.00.6000, other arms [8]" },
+      { "parameter": "Import Duty", "analysis": "5.7% ad valorem [8]" },
+      { "parameter": "Surcharge", "analysis": "Section 301 since 24/07/2026: 10% floor for EU goods, subject to exemptions [10]. ⚠ Rate applicable to code 9304 to be confirmed before shipment." },
+      { "parameter": "Taxes", "analysis": "No federal VAT; local sales taxes, generally exempt for public agencies" },
+      { "parameter": "Authority to consult", "analysis": "U.S. Customs and Border Protection and ATF Imports Branch [8]" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Police chiefs and sheriffs", "role": "Agency equipment decision", "access": "Demonstrations, field trials, exhibitions" },
+      { "stakeholder": "City, county and state procurement", "role": "Tenders and cooperative contract adoption", "access": "Cooperative contracts (Sourcewell, NASPO)" },
+      { "stakeholder": "Use-of-force instructors and state training commissions", "role": "Doctrine and training validation", "access": "Train-the-trainer programme" },
+      { "stakeholder": "State and county correctional departments", "role": "Correctional officer equipment", "access": "Facility pilot" },
+      { "stakeholder": "Federal agencies (DHS, DOJ) and GSA", "role": "Federal purchasing", "access": "GSA listing (Phase 2)" },
+      { "stakeholder": "IACP (International Association of Chiefs of Police)", "role": "Opinion leader, annual exhibition", "access": "IACP Conference [12]" }
+    ],
+    "procurement": "Decentralised, agency-by-agency purchasing. Cooperative contracts (Sourcewell, NASPO ValuePoint) and state contracts let agencies buy without a new tender; Axon is listed on Sourcewell [7]. Federal agencies buy through GSA. Tender thresholds vary by state and city.",
+    "budgetCycle": "Federal fiscal year 1 October – 30 September. Most states and local governments start their fiscal year on 1 July. ⚠ To be checked agency by agency. Federal Department of Justice grants can fund equipment.",
+    "exhibitions": "IACP Annual Conference (Orlando, 24–27 October 2026 [12]; held every autumn), SHOT Show (Las Vegas, every January ⚠ dates to be confirmed).",
+    "attention": [
+      { "point": "Axon installed base and bundles", "nature": "Commercial", "action": "Position the IEG as a contact-range complement, not a replacement [5][6]" },
+      { "point": "Litigation and product liability", "nature": "Legal and financial", "action": "US product liability insurance and medical data dossier" },
+      { "point": "Section 301 surcharge (EU)", "nature": "Financial", "action": "Build into distributor pricing; monitor ongoing challenges [10]" },
+      { "point": "FCC certification (radio module)", "nature": "Regulatory", "action": "Required if the glove includes Bluetooth ⚠" },
+      { "point": "Highly fragmented market", "nature": "Commercial", "action": "Distributor with cooperative contracts and a national sales force" }
+    ],
+    "accelerators": [
+      { "factor": "Officer attrition: resignations +18% from 2019 to 2024 (GAO) [1]", "impact": "Need for protection tools for a stretched workforce" },
+      { "factor": "Local headcount still below the 2017 peak [1]", "impact": "Priority on officer safety and retention" },
+      { "factor": "Public pressure for less-lethal responses", "impact": "Demand for intermediate, traceable tools" },
+      { "factor": "Rising cost of Axon bundles [6]", "impact": "Search for subscription-free alternatives" },
+      { "factor": "Violence in custody", "impact": "Need for a contact tool for 387,500 officers [3]" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "World's largest market: ≈ 900,000 officers and 387,500 correctional officers [1][2][3]" },
+      "regulatory": { "score": 4.0, "rationale": "No federal ban; agency-level decisions; EU export authorisation and ATF consultation needed [8][9]" },
+      "commercial": { "score": 3.0, "rationale": "Fragmented market, Axon bundles, cooperative contracts to secure [5][7]" },
+      "context": { "score": 4.0, "rationale": "Staffing shortages, demand for less-lethal solutions [1]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove on the market; TASER complement at contact range" },
+      "solvency": { "score": 4.5, "rationale": "Solvent public buyers; Section 301 surcharge to absorb [10]" }
+    },
+    "recommendation": "PROCEED — through a national distributor",
+    "conclusion": [
+      "The United States is the world's largest law enforcement market: about 770,000 local officers, 133,798 federal officers and 387,500 correctional officers [1][2][3].",
+      "No federal regulatory barrier prevents sales to agencies. The challenge is commercial: the market is fragmented across thousands of agencies and dominated by Axon, which sells TASERs in bundles [5][6].",
+      "Recommendation: select a national distributor already listed on cooperative contracts, backed by product liability insurance. Position the IEG as the TASER's contact-range complement, and target correctional facilities and mid-size local agencies first."
+    ],
+    "sources": [
+      { "text": "Council on Criminal Justice — Policing by the Numbers (FBI 2024 data)", "url": "https://counciloncj.org/policing-by-the-numbers/" },
+      { "text": "Bureau of Justice Statistics — Federal Law Enforcement Officers, 2023 – Statistical Tables", "url": "https://bjs.ojp.gov/library/publications/federal-law-enforcement-officers-2023-statistical-tables" },
+      { "text": "Bureau of Labor Statistics — Occupational Outlook Handbook, Correctional Officers and Bailiffs (2024)", "url": "https://www.bls.gov/ooh/protective-service/correctional-officers.htm" },
+      { "text": "Air & Space Forces Magazine — 2026 Almanac, DOD Personnel (DMDC data as of 30/09/2025)", "url": "https://www.airandspaceforces.com/article/2026-usaf-ussf-almanac-dod-personnel/" },
+      { "text": "Miami-Dade County — Axon procurement file (sole-source conducted electrical weapons), 2025", "url": "https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2025/252422.pdf" },
+      { "text": "City of Novi (Michigan) — Axon TASER 10 contract, 2023", "url": "https://www.cityofnovi.org/media/o3kddhtq/6262023_matter6.pdf" },
+      { "text": "Sourcewell — Axon Enterprise cooperative contract 092722-AXN", "url": "https://sourcewell-mn.gov/cooperative-purchasing/092722-AXN" },
+      { "text": "CBP — classification ruling N100647 (electric shock device, HTS 9304.00.6000, 5.7%)", "url": "https://open-gov.usebase.io/rulings/N100647" },
+      { "text": "Regulation (EU) 2019/125 — trade in goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Dorsey & Whitney — Announced Section 301 Tariffs (July 2026)", "url": "https://www.dorsey.com/newsresources/publications/client-alerts/2026/7/announced-section-301-tariffs" },
+      { "text": "CriminalDefenseLawyer — Stun Gun Laws and Permit Requirements (state laws)", "url": "https://www.criminaldefenselawyer.com/resources/criminal-defense/defendants-rights/states-requiring-a-stun-gun-permit" },
+      { "text": "IACP Annual Conference 2026 — Orlando, 24–27 October 2026", "url": "https://www.theiacpconference.org/" },
+      { "text": "US Supreme Court, IEEPA ruling (20/02/2026) — DLA Piper summary", "url": "https://www.dlapiper.com/en-fr/insights/publications/2026/02/us-supreme-court-holds-ieepa-does-not-authorize-tariffs" }
+    ]
+  }
+}

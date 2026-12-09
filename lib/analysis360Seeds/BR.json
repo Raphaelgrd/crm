@@ -1,0 +1,220 @@
+{
+  "iso": "BR",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Brésil",
+    "territory": "République fédérative du Brésil",
+    "baseLabel": "Polices militaires, polices civiles et gardes municipales",
+    "segments": [
+      { "name": "Polices militaires des États (PM)", "headcount": 411817, "qualifier": "", "source": "Pesquisa Perfil des institutions (SENASP/ministère de la Justice, année 2025) : 411 817 en activité [1] ; le FBSP compte 413 319 [2]", "accessible": true },
+      { "name": "Polices civiles des États", "headcount": 96902, "qualifier": "", "source": "FBSP, Raio-X des forces de sécurité 2026 (données 2025) [2]", "accessible": true },
+      { "name": "Gardes municipales", "headcount": 107457, "qualifier": "", "source": "FBSP, Raio-X 2026 : 2e force de sécurité du pays, +12,9 % entre 2023 et 2025 [2][3]", "accessible": true },
+      { "name": "Police pénale (États et fédérale)", "headcount": null, "qualifier": "", "source": "Effectif national non confirmé ; plus de 30 000 policiers pénaux mobilisés lors d'une opération en 2025 [4]", "accessible": true },
+      { "name": "Forces armées", "headcount": null, "qualifier": "", "source": "Non retenu", "accessible": false }
+    ],
+    "baseNote": "Le Brésil a la plus grande base de cette étude : plus de 600 000 agents de sécurité publique hors police pénale [1][2]. Les achats sont décentralisés : 27 États pour les polices militaires et civiles, plus de 1 300 communes pour les gardes municipales [3].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "PM de São Paulo et de Rio, gardes municipales des grandes villes", "objective": "Autorisation, démonstration, LAAD 2027" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Autres PM, polices pénales des États", "objective": "Extension par État" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Polices civiles, gardes municipales moyennes", "objective": "Couverture nationale" }
+    ],
+    "competitors": [
+      { "name": "Pistolets à impulsion électrique (TASER et fabricants brésiliens)", "presence": "⚠ Largement utilisés par les PM ; parts de marché non publiées", "price": "Non public", "positioning": "Arme à distance" },
+      { "name": "Industrie nationale des armes à létalité réduite", "presence": "⚠ À cartographier (préférence nationale probable)", "price": "Variable", "positioning": "Gamme complète" }
+    ],
+    "advantages": [
+      { "argument": "Cadre légal favorable", "detail": "La loi 13.060/2014 organise l'usage des instruments à faible potentiel offensif par les agents de sécurité publique [5]", "impact": "Usage prévu par la loi" },
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Réduction de la létalité policière", "detail": "La létalité policière a atteint un niveau record en 2025 [6]", "impact": "Pression pour des alternatives" }
+    ],
+    "complementarity": "Le G.I.E complète les armes à impulsion électrique à distance par un outil de contact, utile pour l'interpellation et le milieu pénitentiaire.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être importé au Brésil et utilisé par les forces de sécurité.",
+      "classification": "La loi 13.060/2014 encadre l'usage des instruments à faible potentiel offensif par les agents de sécurité publique sur tout le territoire [5]. Le règlement des produits contrôlés (décret 10.030/2019) soumet l'importation des produits contrôlés par l'Armée (PCE) à une autorisation préalable du Commandement de l'Armée [7] ; la catégorie « produits moins létaux » a été retirée de la liste par le décret 10.627/2021 [8]. ⚠ Le statut actuel d'un dispositif électrique de contact (PCE ou non) est à confirmer. Au départ de la France, une autorisation d'exportation au titre du règlement (UE) 2019/125, annexe III, est nécessaire [9].",
+      "qa": [
+        { "question": "L'importation au Brésil est-elle légale ?", "answer": "OUI, avec l'autorisation de l'Armée si le produit est classé PCE [7] ⚠ et l'autorisation d'exportation française [9]." },
+        { "question": "Les polices et gardes municipales peuvent-elles l'utiliser ?", "answer": "OUI : la loi 13.060/2014 prévoit les instruments à faible potentiel offensif pour les agents de sécurité publique [5]." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "Hors périmètre Netforce (choix commercial)." }
+      ],
+      "operationalUse": "Les forces brésiliennes utilisent déjà des instruments à faible potentiel offensif dans le cadre de la loi 13.060/2014 [5]. La hausse de la létalité policière [6] pousse vers des alternatives à l'arme à feu.",
+      "keyPoint": "Le cadre légal prévoit explicitement les instruments à faible potentiel offensif [5] : l'accès passe par l'autorisation d'importation de l'Armée (si PCE) [7] puis par des achats État par État.",
+      "access": [
+        { "segment": "Polices militaires", "status": "open", "conditions": "Loi 13.060/2014 [5] ; achat par État" },
+        { "segment": "Polices civiles", "status": "open", "conditions": "Loi 13.060/2014 [5] ; achat par État" },
+        { "segment": "Gardes municipales", "status": "conditional", "conditions": "Statut des gardes municipales (loi 13.022/2014), achat municipal [2]" },
+        { "segment": "Police pénale", "status": "conditional", "conditions": "Achat par État ou SENAPPEN" },
+        { "segment": "Forces armées", "status": "evaluate", "conditions": "Ministère de la Défense" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation d'exportation (France)", "content": "Règlement (UE) 2019/125, annexe III [9]", "timeline": "1 à 3 mois" },
+        { "step": "2. Autorisation d'importation", "content": "Commandement de l'Armée (si PCE) [7] ⚠", "timeline": "2 à 4 mois" },
+        { "step": "3. Démonstration et essai", "content": "PM de São Paulo / Rio, gardes municipales", "timeline": "3 à 6 mois" },
+        { "step": "4. Appel d'offres (pregão)", "content": "Achat par État ou commune", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      { "parameter": "Autorisation d'exportation (France)", "analysis": "Règlement (UE) 2019/125, annexe III [9]" },
+      { "parameter": "Autorisation d'importation", "analysis": "Commandement de l'Armée pour les PCE (décret 10.030/2019, portaria C/EX 2566/2025) [7][10] ⚠" },
+      { "parameter": "Droits de douane", "analysis": "⚠ À confirmer (tarif extérieur commun du Mercosur ; accord UE-Mercosur)" },
+      { "parameter": "Taxes", "analysis": "⚠ À confirmer (IPI, ICMS, PIS/COFINS, en cours de réforme)" },
+      { "parameter": "Code SH", "analysis": "9304 00 : autres armes" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Secrétariats de sécurité publique des États", "role": "Achats des PM et polices civiles [1]", "access": "Démonstration, appel d'offres" },
+      { "stakeholder": "Commandement de l'Armée (DFPC)", "role": "Autorisations d'importation des produits contrôlés [7]", "access": "Dossier d'autorisation" },
+      { "stakeholder": "SENASP / ministère de la Justice", "role": "Politique nationale, financements fédéraux [1]", "access": "Dossier de doctrine" },
+      { "stakeholder": "Communes", "role": "Gardes municipales [2]", "access": "Phase 1 (grandes villes)" },
+      { "stakeholder": "SENAPPEN", "role": "Politique pénitentiaire [4]", "access": "Phase 2" }
+    ],
+    "procurement": "Achats décentralisés par appel d'offres (pregão) des États et des communes ; financements fédéraux possibles via le ministère de la Justice. ⚠ Préférence pour l'industrie nationale à vérifier.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "LAAD Security (São Paulo, avril des années paires ; 2026 : 14 au 16 avril) ; LAAD Defence & Security (Rio de Janeiro, Riocentro, 13 au 16 avril 2027) [11].",
+    "attention": [
+      { "point": "Statut PCE du dispositif", "nature": "Réglementaire", "action": "Consulter la DFPC de l'Armée [7][8]" },
+      { "point": "Achats décentralisés (27 États, plus de 1 300 communes)", "nature": "Commercial", "action": "Cibler d'abord São Paulo et Rio" },
+      { "point": "Fiscalité d'importation lourde", "nature": "Financier", "action": "Étudier un assemblage local" },
+      { "point": "Concurrence locale des armes à létalité réduite", "nature": "Concurrence", "action": "Cartographier les fabricants brésiliens ⚠" }
+    ],
+    "accelerators": [
+      { "factor": "Loi 13.060/2014 sur les instruments à faible potentiel offensif [5]", "impact": "Usage prévu par la loi" },
+      { "factor": "Croissance des gardes municipales (+12,9 %) [2][3]", "impact": "Nouveau marché en expansion" },
+      { "factor": "LAAD Defence & Security, avril 2027 [11]", "impact": "Accès à toutes les forces du pays" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "Plus de 600 000 agents de sécurité publique [1][2]" },
+      "regulatory": { "score": 3.5, "rationale": "Loi 13.060/2014 favorable, statut PCE à confirmer [5][7]" },
+      "commercial": { "score": 2.5, "rationale": "Achats décentralisés, préférence nationale probable" },
+      "context": { "score": 4.0, "rationale": "Létalité policière record, pression pour des alternatives [6]" },
+      "differentiation": { "score": 3.5, "rationale": "Seul gant ; marché des armes électriques déjà installé" },
+      "solvency": { "score": 3.0, "rationale": "Budgets d'État variables" }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — fort volume, approche par État",
+    "conclusion": [
+      "Le Brésil offre la plus grande base de l'étude : 411 817 policiers militaires, 96 902 policiers civils et 107 457 gardes municipaux [1][2].",
+      "La loi 13.060/2014 prévoit les instruments à faible potentiel offensif [5] ; l'importation demande, si le produit est classé PCE, une autorisation de l'Armée [7].",
+      "Recommandation : un distributeur brésilien implanté à São Paulo et Rio, une présence à LAAD 2027 [11], et un ciblage prioritaire des grandes PM et gardes municipales."
+    ],
+    "sources": [
+      { "text": "Ministère de la Justice (SENASP) — Pesquisa Perfil des institutions 2026, année de référence 2025", "url": "https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/estatistica/pesquisaperfil/pesquisa_perfil_instituicoes_2026_ano-base_2025.pdf" },
+      { "text": "FBSP — Raio-X des forces de sécurité publique 2026", "url": "https://forumseguranca.org.br/wp-content/uploads/2026/08/raio-x-forcas-seguranca-2026.pdf" },
+      { "text": "CNN Brasil — les gardes municipales deviennent la 2e force de sécurité du Brésil", "url": "https://www.cnnbrasil.com.br/nacional/brasil/guardas-municipais-se-tornam-a-segunda-maior-forca-de-seguranca-do-brasil/" },
+      { "text": "Agência Gov — le système pénitentiaire dans la lutte contre le crime organisé (novembre 2025)", "url": "https://agenciagov.ebc.com.br/noticias/202511/diretor-de-politicas-penitenciarias-destaca-papel-estrategico-do-sistema-prisional-no-combate-ao-crime-organizado-em-audiencia-na-camara-dos-deputados" },
+      { "text": "Loi 13.060/2014 — usage des instruments à faible potentiel offensif (Chambre des députés)", "url": "https://www2.camara.leg.br/legin/fed/lei/2014/lei-13060-22-dezembro-2014-779830-norma-pl.html" },
+      { "text": "O Povo — létalité policière et féminicides atteignent un record (juillet 2026)", "url": "https://www.opovo.com.br/noticias/mundo/2026/07/24/amp/letalidade-policial-e-feminicidios-batem-recorde-no-brasil.html" },
+      { "text": "Décret 10.030/2019 — règlement des produits contrôlés (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d10030.htm" },
+      { "text": "Décret 10.627/2021 (Planalto)", "url": "https://planalto.gov.br/ccivil_03/_Ato2019-2022/2021/Decreto/D10627.htm" },
+      { "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III", "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Portaria C/EX n° 2566 du 08/10/2025 — importation des produits contrôlés", "url": "https://www.normasbrasil.com.br/norma/portaria-2566-2025_484792.html" },
+      { "text": "LAAD Security — lieu et dates", "url": "https://laadexpo.com.br/security/en/local-e-data/" }
+    ]
+  },
+  "en": {
+    "country": "Brazil",
+    "territory": "Federative Republic of Brazil",
+    "baseLabel": "Military police, civil police and municipal guards",
+    "segments": [
+      { "name": "State military police (PM)", "headcount": 411817, "qualifier": "", "source": "Institutions Profile Survey (SENASP/Ministry of Justice, base year 2025): 411,817 active [1]; FBSP counts 413,319 [2]", "accessible": true },
+      { "name": "State civil police", "headcount": 96902, "qualifier": "", "source": "FBSP, Security Forces X-Ray 2026 (2025 data) [2]", "accessible": true },
+      { "name": "Municipal guards", "headcount": 107457, "qualifier": "", "source": "FBSP, X-Ray 2026: the country's 2nd largest security force, +12.9% between 2023 and 2025 [2][3]", "accessible": true },
+      { "name": "Penal police (state and federal)", "headcount": null, "qualifier": "", "source": "National headcount not confirmed; over 30,000 penal police mobilised in a 2025 operation [4]", "accessible": true },
+      { "name": "Armed forces", "headcount": null, "qualifier": "", "source": "Not included", "accessible": false }
+    ],
+    "baseNote": "Brazil has the largest base in this study: over 600,000 public security personnel excluding penal police [1][2]. Purchasing is decentralised: 27 states for military and civil police, over 1,300 municipalities for municipal guards [3].",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "São Paulo and Rio PM, big-city municipal guards", "objective": "Authorisation, demonstration, LAAD 2027" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Other PMs, state penal police", "objective": "State-by-state extension" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Civil police, mid-sized municipal guards", "objective": "National coverage" }
+    ],
+    "competitors": [
+      { "name": "Conducted energy weapons (TASER and Brazilian makers)", "presence": "⚠ Widely used by PMs; market shares not published", "price": "Not public", "positioning": "Distance weapon" },
+      { "name": "Domestic less-lethal industry", "presence": "⚠ To be mapped (likely national preference)", "price": "Variable", "positioning": "Full range" }
+    ],
+    "advantages": [
+      { "argument": "Favourable legal framework", "detail": "Law 13.060/2014 governs use of less-lethal instruments by public security agents [5]", "impact": "Use provided for by law" },
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Reducing police lethality", "detail": "Police lethality hit a record high in 2025 [6]", "impact": "Pressure for alternatives" }
+    ],
+    "complementarity": "The IEG complements distance electric weapons with a contact tool, useful for arrests and correctional settings.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be imported into Brazil and used by security forces.",
+      "classification": "Law 13.060/2014 governs use of less-lethal instruments by public security agents nationwide [5]. The Controlled Products Regulation (Decree 10.030/2019) subjects import of Army-controlled products (PCE) to prior Army Command authorisation [7]; the \"less-lethal products\" category was removed from the list by Decree 10.627/2021 [8]. ⚠ The current status of an electric contact device (PCE or not) is to be confirmed. Shipping from France requires an export authorisation under Regulation (EU) 2019/125, Annex III [9].",
+      "qa": [
+        { "question": "Is import into Brazil lawful?", "answer": "YES, with Army authorisation if classed as PCE [7] ⚠ and the French export authorisation [9]." },
+        { "question": "Can police and municipal guards use it?", "answer": "YES: Law 13.060/2014 provides for less-lethal instruments for public security agents [5]." },
+        { "question": "Is civilian sale permitted?", "answer": "Outside Netforce scope (commercial choice)." }
+      ],
+      "operationalUse": "Brazilian forces already use less-lethal instruments under Law 13.060/2014 [5]. Rising police lethality [6] is pushing towards alternatives to firearms.",
+      "keyPoint": "The legal framework explicitly provides for less-lethal instruments [5]: access goes through Army import authorisation (if PCE) [7] then state-by-state purchasing.",
+      "access": [
+        { "segment": "Military police", "status": "open", "conditions": "Law 13.060/2014 [5]; state purchase" },
+        { "segment": "Civil police", "status": "open", "conditions": "Law 13.060/2014 [5]; state purchase" },
+        { "segment": "Municipal guards", "status": "conditional", "conditions": "Municipal Guards Statute (Law 13.022/2014), municipal purchase [2]" },
+        { "segment": "Penal police", "status": "conditional", "conditions": "State or SENAPPEN purchase" },
+        { "segment": "Armed forces", "status": "evaluate", "conditions": "Ministry of Defence" }
+      ],
+      "pathway": [
+        { "step": "1. Export authorisation (France)", "content": "Regulation (EU) 2019/125, Annex III [9]", "timeline": "1–3 months" },
+        { "step": "2. Import authorisation", "content": "Army Command (if PCE) [7] ⚠", "timeline": "2–4 months" },
+        { "step": "3. Demonstration and trial", "content": "São Paulo / Rio PM, municipal guards", "timeline": "3–6 months" },
+        { "step": "4. Tender (pregão)", "content": "State or municipal purchase", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      { "parameter": "Export authorisation (France)", "analysis": "Regulation (EU) 2019/125, Annex III [9]" },
+      { "parameter": "Import authorisation", "analysis": "Army Command for PCE (Decree 10.030/2019, Portaria C/EX 2566/2025) [7][10] ⚠" },
+      { "parameter": "Import Duty", "analysis": "⚠ To confirm (Mercosur common external tariff; EU-Mercosur agreement)" },
+      { "parameter": "Taxes", "analysis": "⚠ To confirm (IPI, ICMS, PIS/COFINS, under reform)" },
+      { "parameter": "HS Code", "analysis": "9304 00 — other arms" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "State public security secretariats", "role": "PM and civil police purchasing [1]", "access": "Demonstration, tender" },
+      { "stakeholder": "Army Command (DFPC)", "role": "Controlled product import authorisations [7]", "access": "Authorisation file" },
+      { "stakeholder": "SENASP / Ministry of Justice", "role": "National policy, federal funding [1]", "access": "Doctrine file" },
+      { "stakeholder": "Municipalities", "role": "Municipal guards [2]", "access": "Phase 1 (major cities)" },
+      { "stakeholder": "SENAPPEN", "role": "Penitentiary policy [4]", "access": "Phase 2" }
+    ],
+    "procurement": "Decentralised purchasing through state and municipal tenders (pregão); federal funding possible via the Ministry of Justice. ⚠ National industry preference to be checked.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "LAAD Security (São Paulo, April of even years; 2026: 14–16 April); LAAD Defence & Security (Rio de Janeiro, Riocentro, 13–16 April 2027) [11].",
+    "attention": [
+      { "point": "PCE status of the device", "nature": "Regulatory", "action": "Consult the Army's DFPC [7][8]" },
+      { "point": "Decentralised purchasing (27 states, over 1,300 municipalities)", "nature": "Commercial", "action": "Target São Paulo and Rio first" },
+      { "point": "Heavy import taxation", "nature": "Financial", "action": "Consider local assembly" },
+      { "point": "Local less-lethal competition", "nature": "Competition", "action": "Map Brazilian manufacturers ⚠" }
+    ],
+    "accelerators": [
+      { "factor": "Law 13.060/2014 on less-lethal instruments [5]", "impact": "Use provided for by law" },
+      { "factor": "Growth of municipal guards (+12.9%) [2][3]", "impact": "New, expanding market" },
+      { "factor": "LAAD Defence & Security, April 2027 [11]", "impact": "Access to every force in the country" }
+    ],
+    "scores": {
+      "market": { "score": 5.0, "rationale": "Over 600,000 public security personnel [1][2]" },
+      "regulatory": { "score": 3.5, "rationale": "Favourable Law 13.060/2014, PCE status to confirm [5][7]" },
+      "commercial": { "score": 2.5, "rationale": "Decentralised purchasing, likely national preference" },
+      "context": { "score": 4.0, "rationale": "Record police lethality, pressure for alternatives [6]" },
+      "differentiation": { "score": 3.5, "rationale": "Only glove; electric weapon market already established" },
+      "solvency": { "score": 3.0, "rationale": "Variable state budgets" }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — high volume, state-by-state approach",
+    "conclusion": [
+      "Brazil offers the largest base in this study: 411,817 military police, 96,902 civil police and 107,457 municipal guards [1][2].",
+      "Law 13.060/2014 provides for less-lethal instruments [5]; import requires Army authorisation if the product is classed as PCE [7].",
+      "Recommendation: a Brazilian distributor established in São Paulo and Rio, a presence at LAAD 2027 [11], and priority targeting of the large PMs and municipal guards."
+    ],
+    "sources": [
+      { "text": "Ministry of Justice (SENASP) — Institutions Profile Survey 2026, base year 2025", "url": "https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/estatistica/pesquisaperfil/pesquisa_perfil_instituicoes_2026_ano-base_2025.pdf" },
+      { "text": "FBSP — Public Security Forces X-Ray 2026", "url": "https://forumseguranca.org.br/wp-content/uploads/2026/08/raio-x-forcas-seguranca-2026.pdf" },
+      { "text": "CNN Brasil — municipal guards become Brazil's 2nd largest security force", "url": "https://www.cnnbrasil.com.br/nacional/brasil/guardas-municipais-se-tornam-a-segunda-maior-forca-de-seguranca-do-brasil/" },
+      { "text": "Agência Gov — the prison system in the fight against organised crime (November 2025)", "url": "https://agenciagov.ebc.com.br/noticias/202511/diretor-de-politicas-penitenciarias-destaca-papel-estrategico-do-sistema-prisional-no-combate-ao-crime-organizado-em-audiencia-na-camara-dos-deputados" },
+      { "text": "Law 13.060/2014 — use of less-lethal instruments (Chamber of Deputies)", "url": "https://www2.camara.leg.br/legin/fed/lei/2014/lei-13060-22-dezembro-2014-779830-norma-pl.html" },
+      { "text": "O Povo — police lethality and femicides hit records (July 2026)", "url": "https://www.opovo.com.br/noticias/mundo/2026/07/24/amp/letalidade-policial-e-feminicidios-batem-recorde-no-brasil.html" },
+      { "text": "Decree 10.030/2019 — Controlled Products Regulation (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d10030.htm" },
+      { "text": "Decree 10.627/2021 (Planalto)", "url": "https://planalto.gov.br/ccivil_03/_Ato2019-2022/2021/Decreto/D10627.htm" },
+      { "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0125" },
+      { "text": "Portaria C/EX No. 2566 of 08/10/2025 — import of controlled products", "url": "https://www.normasbrasil.com.br/norma/portaria-2566-2025_484792.html" },
+      { "text": "LAAD Security — venue and dates", "url": "https://laadexpo.com.br/security/en/local-e-data/" }
+    ]
+  }
+}

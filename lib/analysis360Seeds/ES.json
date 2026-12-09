@@ -1,0 +1,242 @@
+{
+  "iso": "ES",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Espagne",
+    "territory": "Royaume d'Espagne (État, communautés autonomes, communes)",
+    "baseLabel": "Forces de l'ordre + pénitentiaire + armées",
+    "segments": [
+      { "name": "Policía Nacional et Guardia Civil", "headcount": 159075, "qualifier": "", "source": "Congreso de los Diputados, réponse parlementaire, décembre 2025 [1]", "accessible": true },
+      { "name": "Polices autonomes : Mossos d'Esquadra (Catalogne)", "headcount": 19885, "qualifier": "≈", "source": "Ara, fin 2025 (19 070 en février 2025 selon 3Cat) [2][3]", "accessible": true },
+      { "name": "Polices autonomes : Ertzaintza (Pays basque)", "headcount": 7500, "qualifier": "≈", "source": "Syndicats cités par The Objective, 2025 [4]", "accessible": true },
+      { "name": "Polices locales (municipales)", "headcount": 66250, "qualifier": "≈", "source": "Estimation non officielle (Campus Training) [5] ; ratio INAP d'un policier local pour 719 habitants [6]", "accessible": true },
+      { "name": "Instituciones Penitenciarias (surveillance)", "headcount": null, "qualifier": "", "source": "Pas de chiffre public consolidé trouvé ; 51 559 détenus fin 2025 [7]", "accessible": true },
+      { "name": "Forces armées (militaires d'active)", "headcount": 116739, "qualifier": "", "source": "Ministère de la Défense, 1er janvier 2025 [8]", "accessible": false }
+    ],
+    "baseNote": "Le chiffre des polices locales est une estimation non officielle ⚠ (le bulletin statistique du personnel public, BEPSAP, en donne le détail [6]). L'effectif pénitentiaire n'est pas compté faute de source. Les armées sont comptées comme dans le modèle v5, mais hors scénario ajusté.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Année 1", "targets": "Polices locales déjà équipées de TASER (plus de 200 communes [9]), Mossos et Ertzaintza", "objective": "Essais terrain, premières commandes municipales" },
+      { "phase": "Phase 2", "timing": "Année 2", "targets": "Policía Nacional et Guardia Civil (programmes TASER en cours [10])", "objective": "Évaluation par le ministère de l'Intérieur, accord-cadre" },
+      { "phase": "Phase 3", "timing": "Année 3", "targets": "Instituciones Penitenciarias, armées", "objective": "Généralisation" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER 7 et 10", "presence": "Policía Nacional : 1 600 TASER 7 en service et 1 400 TASER 10 livrés ; Guardia Civil : 400 TASER 7 et achat de 800 appareils prévu de 2025 à 2028 [10] ; plus de 200 polices locales [9]", "price": "Vitoria-Gasteiz : 7 TASER pour 81 659 € [11] ; Madrid : appel d'offres pour 92 TASER (2026) [12]", "positioning": "Arme à distance, base installée en forte croissance" },
+      { "name": "Matraques et tonfas", "presence": "Équipement réglementaire", "price": "Faible", "positioning": "Équipement de base" }
+    ],
+    "advantages": [
+      { "argument": "Format gant, mains libres", "detail": "Aucun concurrent ne propose ce concept", "impact": "Différenciation absolue" },
+      { "argument": "Prix", "detail": "Un TASER revient à plus de 11 000 € par unité dans le marché de Vitoria-Gasteiz (accessoires compris) [11]", "impact": "Le G.I.E reste accessible aux petites communes" },
+      { "argument": "Complément du TASER au contact", "detail": "Le TASER couvre la distance, le G.I.E le contact", "impact": "S'ajoute aux dotations existantes" },
+      { "argument": "Produit européen", "detail": "Fabrication française, normes CE", "impact": "Pas de droits de douane" }
+    ],
+    "complementarity": "Le TASER et le G.I.E sont complémentaires : le TASER couvre la distance, le G.I.E le contact.",
+    "regulatory": {
+      "intro": "Cette section indique si le G.I.E peut être vendu aux forces de l'ordre espagnoles et utilisé par elles.",
+      "classification": "Le règlement espagnol sur les armes (Real Decreto 137/1993) classe les « défenses électriques » parmi les armes prohibées. Leur détention est interdite aux particuliers, sauf aux fonctionnaires spécialement habilités [13][14]. Cette interdiction ne vise pas les forces et corps de sécurité dans l'exercice de leurs fonctions [15]. Les polices locales peuvent en disposer selon leurs règlements ; c'est le cas de Madrid avec le décret 60/2025 [15].",
+      "qa": [
+        { "question": "Le G.I.E peut-il être vendu en Espagne ?", "answer": "OUI, aux forces et corps de sécurité uniquement. ⚠ La fabrication, l'importation et le commerce d'armes prohibées sont soumis à l'autorisation de la Guardia Civil (Intervención de Armas) : point à confirmer avec un avocat espagnol [13]." },
+        { "question": "La police peut-elle l'utiliser ?", "answer": "OUI. Policía Nacional et Guardia Civil utilisent déjà des armes électriques [10] ; les polices locales selon les règlements de leur communauté autonome [15]." },
+        { "question": "La vente aux particuliers est-elle permise ?", "answer": "NON : les défenses électriques sont des armes prohibées pour les particuliers [14]." }
+      ],
+      "operationalUse": "L'usage de la force repose sur la loi organique 2/1986 sur les forces et corps de sécurité (principes de congruence, opportunité et proportionnalité). L'instruction 2/2025 du secrétariat d'État à la Sécurité impose de déclarer les usages des armes électriques [10]. Le Défenseur du peuple suit les plaintes pour mauvais traitements.",
+      "keyPoint": "Le cadre espagnol réserve les armes électriques aux forces de sécurité, qui les adoptent rapidement : programmes TASER de la Policía Nacional et de la Guardia Civil, plus de 200 polices locales équipées [9][10]. Il n'y a pas de réforme législative à obtenir : l'accès se joue par appel d'offres, sous réserve de l'autorisation commerciale des armes prohibées.",
+      "access": [
+        { "segment": "Policía Nacional", "status": "conditional", "conditions": "Évaluation du ministère de l'Intérieur et appel d'offres [10]" },
+        { "segment": "Guardia Civil", "status": "conditional", "conditions": "Programme 2025-2028 d'armes électriques [10]" },
+        { "segment": "Polices locales", "status": "open", "conditions": "Règlement d'armement de la communauté autonome (ex. Madrid, décret 60/2025) [15]" },
+        { "segment": "Polices autonomes (Mossos, Ertzaintza)", "status": "open", "conditions": "Décision du gouvernement régional" },
+        { "segment": "Pénitentiaire", "status": "evaluate", "conditions": "Secrétariat général des Instituciones Penitenciarias" },
+        { "segment": "Forces armées", "status": "evaluate", "conditions": "Doctrine du ministère de la Défense" },
+        { "segment": "Sécurité privée", "status": "closed", "conditions": "Moyens de défense limités par la réglementation de la sécurité privée [16]" },
+        { "segment": "Particuliers", "status": "closed", "conditions": "Armes prohibées [14]" }
+      ],
+      "pathway": [
+        { "step": "1. Autorisation commerciale", "content": "Autorisation de la Guardia Civil pour le commerce d'armes prohibées ⚠ [13]", "timeline": "2 à 4 mois" },
+        { "step": "2. Essais", "content": "Polices locales pionnières et Mossos", "timeline": "3 à 6 mois" },
+        { "step": "3. Appels d'offres", "content": "Communes (loi 9/2017 sur les contrats publics) puis ministère de l'Intérieur", "timeline": "6 à 12 mois" }
+      ],
+      "pathwayNote": "Délais estimés par Netforce, à valider."
+    },
+    "customs": [
+      { "parameter": "Régime", "analysis": "Échange intra-UE : pas de droits de douane" },
+      { "parameter": "Autorisation", "analysis": "Commerce d'armes prohibées soumis à l'autorisation de la Guardia Civil ⚠ [13]" },
+      { "parameter": "TVA (IVA)", "analysis": "21 %" },
+      { "parameter": "Code SH", "analysis": "9304 00 00 : autres armes" },
+      { "parameter": "Langue", "analysis": "Documentation en espagnol (et en catalan ou basque selon les polices)" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministère de l'Intérieur — secrétariat d'État à la Sécurité", "role": "Doctrine et équipement de la Policía Nacional et de la Guardia Civil [10]", "access": "Dossier technique, démonstration" },
+      { "stakeholder": "Direction générale de la Policía Nacional / de la Guardia Civil", "role": "Besoins et achats", "access": "Appels d'offres sur la plateforme des marchés publics" },
+      { "stakeholder": "Maires et chefs de police locale", "role": "Achat communal", "access": "Démonstrations, réseau des polices locales" },
+      { "stakeholder": "Conseillers de l'Intérieur de Catalogne et du Pays basque", "role": "Mossos et Ertzaintza", "access": "Démonstration régionale" },
+      { "stakeholder": "Guardia Civil — Intervención Central de Armas", "role": "Autorisations en matière d'armes [13]", "access": "Dossier d'autorisation" }
+    ],
+    "procurement": "Loi 9/2017 sur les contrats du secteur public (LCSP). Les communes achètent par appels d'offres publiés sur la plateforme des marchés publics ; les marchés de faible montant (contrats mineurs) sont possibles sous un seuil ⚠ à confirmer pour les fournitures. Exemples : Madrid (92 TASER, 2026) [12], Vitoria-Gasteiz [11].",
+    "budgetCycle": "Exercice civil. ⚠ Le budget général de l'État a été prorogé plusieurs années : vérifier les lignes disponibles. Les communes votent leur budget annuel.",
+    "exhibitions": "SICUR (IFEMA Madrid, tous les deux ans en février ; dernière édition du 24 au 27 février 2026, prochaine en février 2028 à confirmer) [17].",
+    "attention": [
+      { "point": "Statut d'arme prohibée", "nature": "Réglementaire", "action": "Avis d'un avocat espagnol et autorisation de la Guardia Civil [13][14]" },
+      { "point": "Concurrence TASER installée", "nature": "Commercial", "action": "Positionnement en complément au contact [10]" },
+      { "point": "Chiffres des polices locales non officiels", "nature": "Données", "action": "Consulter le bulletin BEPSAP [6]" },
+      { "point": "Règlements régionaux d'armement", "nature": "Réglementaire", "action": "Vérifier communauté par communauté [15]" }
+    ],
+    "accelerators": [
+      { "factor": "Record d'effectifs Policía Nacional et Guardia Civil (159 075) [1]", "impact": "Base en croissance" },
+      { "factor": "Programmes TASER nationaux [10]", "impact": "Doctrine des armes électriques acceptée" },
+      { "factor": "Plus de 200 polices locales équipées de TASER [9]", "impact": "Marché municipal actif" },
+      { "factor": "Objectif de 25 000 Mossos en 2030 [3]", "impact": "Besoin d'équipement en Catalogne" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "≈ 250 000 policiers et 116 739 militaires [1][2][5][8]" },
+      "regulatory": { "score": 3.5, "rationale": "Armes électriques réservées aux forces de sécurité ; autorisation commerciale à obtenir [13][15]" },
+      "commercial": { "score": 3.5, "rationale": "Marché municipal actif, appels d'offres réguliers [9][12]" },
+      "context": { "score": 4.0, "rationale": "Hausse des effectifs, adoption du TASER [1][10]" },
+      "differentiation": { "score": 4.0, "rationale": "Seul gant du marché, prix compétitif face au TASER [11]" },
+      "solvency": { "score": 4.5, "rationale": "Acheteurs publics de la zone euro" }
+    },
+    "recommendation": "PROCÉDER — via les polices locales",
+    "conclusion": [
+      "L'Espagne compte environ 250 000 policiers, entre corps d'État, polices autonomes et polices locales [1][2][5], et adopte rapidement les armes électriques [9][10].",
+      "Le cadre réserve ces armes aux forces de sécurité [14] : il n'y a pas de réforme législative à obtenir, mais l'autorisation commerciale des armes prohibées est à sécuriser [13].",
+      "Recommandation : un distributeur espagnol présent auprès des polices locales, qui achètent déjà des TASER, puis une démarche auprès du ministère de l'Intérieur pour la Policía Nacional et la Guardia Civil."
+    ],
+    "sources": [
+      { "text": "Congreso de los Diputados — réponse sur les effectifs de la Policía Nacional et de la Guardia Civil (décembre 2025)", "url": "https://www.congreso.es/l15p/e12/e_0120012_n_000.pdf" },
+      { "text": "Ara — « Doubler les effectifs en sept ans : la mission impossible des Mossos »", "url": "https://es.ara.cat/politica/doblar-plantilla-siete-anos-mision-imposible-mossos_1_5310012.html" },
+      { "text": "3Cat — accord pour porter les Mossos à 25 000 agents en 2030", "url": "https://www.3cat.cat/3catinfo/acord-per-ampliar-la-plantilla-dels-mossos-fins-als-25000-agents-el-2030/noticia/3337361/" },
+      { "text": "The Objective — manque d'agents à l'Ertzaintza (2025)", "url": "https://theobjective.com/espana/2025-02-25/ertzaintza-estalla-falta-agentes-sanchez-mossos/" },
+      { "text": "Campus Training — « Combien de policiers y a-t-il en Espagne ? » (estimation non officielle)", "url": "https://www.campustraining.es/noticias/cuantos-policias-hay-en-espana/" },
+      { "text": "INAP — Documentación Administrativa (ratio de policiers locaux), 2024", "url": "https://revistasonline.inap.es/index.php/DA/article/view/11288/12915" },
+      { "text": "CCOO — population pénitentiaire et effectifs (2025)", "url": "https://sae.fsc.ccoo.es/a0c992d263ce72612a7c3ab0f8556daa000050.pdf" },
+      { "text": "El Cronista — effectifs des forces armées au 1er janvier 2025", "url": "https://www.cronista.com/espana/actualidad-es/alerta-maxima-las-fuerzas-armadas-despiertan-escaso-interes-entre-los-espanoles-y-pierden-mas-de-13000-efectivos-desde-2010" },
+      { "text": "Defensa.com — les équipements TASER d'Axon (plus de 200 polices locales)", "url": "https://www.defensa.com/industria/los-equipos-taser-axon-sicur" },
+      { "text": "OKDiario — usages des TASER par la Policía Nacional et la Guardia Civil, instruction 2/2025", "url": "https://okdiario.com/espana/sanchez-da-municion-bildu-contra-policia-guardia-civil-revela-veces-que-usan-sus-pistolas-taser-14548628/amp" },
+      { "text": "El Salto — Vitoria-Gasteiz : sept TASER pour 81 659 €", "url": "https://www.elsaltodiario.com/euskal-herria/gasteiz-arma-pistolas-taser-policia-local-81000-euros" },
+      { "text": "TED — avis de marché 2026 (TASER, Ayuntamiento de Madrid)", "url": "https://ted.europa.eu/en/notice/244921-2026/pdf" },
+      { "text": "BOE — Real Decreto 137/1993, règlement sur les armes (texte consolidé)", "url": "https://boe.es/buscar/act.php?id=BOE-A-1993-6202" },
+      { "text": "Ministère de l'Intérieur — armes prohibées", "url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/seguridad/armas-y-explosivos/armas-prohibidas/" },
+      { "text": "BOME Melilla — règlement d'armement de la police locale (défenses électriques et FCS)", "url": "https://bomemelilla.es/bome/descargar/BOME-P-2019-517.pdf" },
+      { "text": "Ministère de l'Intérieur — sécurité privée : armes et moyens de défense", "url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/personal-de-seguridad-privada/vigilantes-de-seguridad/armas-de-fuego-medios-de-defensa-y-distintivos/" },
+      { "text": "IFEMA — SICUR 2026, bilan", "url": "https://www.ifema.es/en/sicur/news/balance-2026" }
+    ]
+  },
+  "en": {
+    "country": "Spain",
+    "territory": "Kingdom of Spain (State, autonomous communities, municipalities)",
+    "baseLabel": "LE + Correctional Services + Armed Forces",
+    "segments": [
+      { "name": "Policía Nacional and Guardia Civil", "headcount": 159075, "qualifier": "", "source": "Spanish Congress, parliamentary answer, December 2025 [1]", "accessible": true },
+      { "name": "Regional police: Mossos d'Esquadra (Catalonia)", "headcount": 19885, "qualifier": "≈", "source": "Ara, end of 2025 (19,070 in February 2025 per 3Cat) [2][3]", "accessible": true },
+      { "name": "Regional police: Ertzaintza (Basque Country)", "headcount": 7500, "qualifier": "≈", "source": "Unions cited by The Objective, 2025 [4]", "accessible": true },
+      { "name": "Local (municipal) police", "headcount": 66250, "qualifier": "≈", "source": "Unofficial estimate (Campus Training) [5]; INAP ratio of one local officer per 719 inhabitants [6]", "accessible": true },
+      { "name": "Prison service (Instituciones Penitenciarias)", "headcount": null, "qualifier": "", "source": "No consolidated public figure found; 51,559 inmates at end-2025 [7]", "accessible": true },
+      { "name": "Armed Forces (active military)", "headcount": 116739, "qualifier": "", "source": "Ministry of Defence, 1 January 2025 [8]", "accessible": false }
+    ],
+    "baseNote": "The local police figure is an unofficial estimate ⚠ (the public employment statistical bulletin, BEPSAP, gives the detail [6]). Prison staff are not counted for lack of a source. Armed Forces are counted as in the v5 template but excluded from the adjusted scenario.",
+    "phases": [
+      { "phase": "Phase 1", "timing": "Year 1", "targets": "Local police forces already equipped with TASER (over 200 municipalities [9]), Mossos and Ertzaintza", "objective": "Field trials, first municipal orders" },
+      { "phase": "Phase 2", "timing": "Year 2", "targets": "Policía Nacional and Guardia Civil (TASER programmes under way [10])", "objective": "Ministry of the Interior evaluation, framework agreement" },
+      { "phase": "Phase 3", "timing": "Year 3", "targets": "Prison service, Armed Forces", "objective": "Nationwide rollout" }
+    ],
+    "competitors": [
+      { "name": "Axon / TASER 7 and 10", "presence": "Policía Nacional: 1,600 TASER 7 in service and 1,400 TASER 10 delivered; Guardia Civil: 400 TASER 7 and 800 more planned for 2025–2028 [10]; over 200 local police forces [9]", "price": "Vitoria-Gasteiz: 7 TASERs for €81,659 [11]; Madrid: tender for 92 TASERs (2026) [12]", "positioning": "Distance weapon, fast-growing installed base" },
+      { "name": "Batons and tonfas", "presence": "Regulation equipment", "price": "Low", "positioning": "Basic equipment" }
+    ],
+    "advantages": [
+      { "argument": "Glove form factor, hands-free", "detail": "No competitor offers this concept", "impact": "Absolute differentiation" },
+      { "argument": "Price", "detail": "A TASER costs over €11,000 per unit in the Vitoria-Gasteiz contract (accessories included) [11]", "impact": "The IEG stays affordable for small municipalities" },
+      { "argument": "TASER complement at contact range", "detail": "TASER covers distance, the IEG covers contact", "impact": "Adds to existing allocations" },
+      { "argument": "European product", "detail": "Made in France, CE standards", "impact": "No customs duties" }
+    ],
+    "complementarity": "The IEG and TASER are complementary: TASER covers distance, the IEG covers close contact.",
+    "regulatory": {
+      "intro": "This section assesses whether the IEG can be sold to and used by Spanish law enforcement.",
+      "classification": "Spain's Weapons Regulation (Royal Decree 137/1993) lists \"electric defences\" among prohibited weapons: possession is banned for private persons, except specially authorised officials [13][14]. The ban does not cover the security forces in the exercise of their duties [15]. Local police may hold them under their own regulations, as Madrid does with Decree 60/2025 [15].",
+      "qa": [
+        { "question": "Can the IEG be sold in Spain?", "answer": "YES, to security forces only. ⚠ Manufacture, import and trade of prohibited weapons require Guardia Civil authorisation (Intervención de Armas): to be confirmed with Spanish counsel [13]." },
+        { "question": "Can the police use it?", "answer": "YES. Policía Nacional and Guardia Civil already use electric weapons [10]; local police according to their autonomous community's regulations [15]." },
+        { "question": "Is civilian sale permitted?", "answer": "NO: electric defences are prohibited weapons for private persons [14]." }
+      ],
+      "operationalUse": "Use of force is based on Organic Law 2/1986 on security forces (principles of congruence, opportunity and proportionality). Instruction 2/2025 of the Secretary of State for Security requires electric weapon use to be reported [10]. The Ombudsman monitors ill-treatment complaints.",
+      "keyPoint": "Spain reserves electric weapons for security forces, which are adopting them fast: TASER programmes in the Policía Nacional and Guardia Civil, and over 200 local police forces equipped [9][10]. No legislative reform is needed: access is through tenders, subject to the trade authorisation for prohibited weapons.",
+      "access": [
+        { "segment": "Policía Nacional", "status": "conditional", "conditions": "Ministry of the Interior evaluation and tender [10]" },
+        { "segment": "Guardia Civil", "status": "conditional", "conditions": "2025–2028 electric weapons programme [10]" },
+        { "segment": "Local police", "status": "open", "conditions": "Autonomous community weapons regulation (e.g. Madrid, Decree 60/2025) [15]" },
+        { "segment": "Regional police (Mossos, Ertzaintza)", "status": "open", "conditions": "Regional government decision" },
+        { "segment": "Prison service", "status": "evaluate", "conditions": "General Secretariat of Penitentiary Institutions" },
+        { "segment": "Armed Forces", "status": "evaluate", "conditions": "Ministry of Defence doctrine" },
+        { "segment": "Private security", "status": "closed", "conditions": "Defence equipment limited by private security rules [16]" },
+        { "segment": "Civilian sale", "status": "closed", "conditions": "Prohibited weapons [14]" }
+      ],
+      "pathway": [
+        { "step": "1. Trade authorisation", "content": "Guardia Civil authorisation for trade in prohibited weapons ⚠ [13]", "timeline": "2–4 months" },
+        { "step": "2. Trials", "content": "Leading local police forces and Mossos", "timeline": "3–6 months" },
+        { "step": "3. Tenders", "content": "Municipalities (Law 9/2017 on public contracts), then Ministry of the Interior", "timeline": "6–12 months" }
+      ],
+      "pathwayNote": "Timelines estimated by Netforce, to be validated."
+    },
+    "customs": [
+      { "parameter": "Regime", "analysis": "Intra-EU trade: no customs duties" },
+      { "parameter": "Authorisation", "analysis": "Trade in prohibited weapons subject to Guardia Civil authorisation ⚠ [13]" },
+      { "parameter": "VAT (IVA)", "analysis": "21%" },
+      { "parameter": "HS Code", "analysis": "9304 00 00 — other arms" },
+      { "parameter": "Language", "analysis": "Documentation in Spanish (and Catalan or Basque for regional forces)" }
+    ],
+    "decisionMakers": [
+      { "stakeholder": "Ministry of the Interior — Secretary of State for Security", "role": "Doctrine and equipment of Policía Nacional and Guardia Civil [10]", "access": "Technical dossier, demonstration" },
+      { "stakeholder": "Directorates-General of the Policía Nacional / Guardia Civil", "role": "Needs and purchasing", "access": "Tenders on the public procurement platform" },
+      { "stakeholder": "Mayors and local police chiefs", "role": "Municipal purchasing", "access": "Demonstrations, local police network" },
+      { "stakeholder": "Catalan and Basque interior departments", "role": "Mossos and Ertzaintza", "access": "Regional demonstration" },
+      { "stakeholder": "Guardia Civil — Central Weapons Office", "role": "Weapons authorisations [13]", "access": "Authorisation file" }
+    ],
+    "procurement": "Law 9/2017 on public sector contracts (LCSP). Municipalities buy through tenders published on the public procurement platform; low-value contracts (minor contracts) are possible below a threshold ⚠ to be confirmed for supplies. Examples: Madrid (92 TASERs, 2026) [12], Vitoria-Gasteiz [11].",
+    "budgetCycle": "Calendar year. ⚠ The State budget has been extended over several years: check available budget lines. Municipalities adopt annual budgets.",
+    "exhibitions": "SICUR (IFEMA Madrid, every two years in February; last edition 24–27 February 2026, next in February 2028 to be confirmed) [17].",
+    "attention": [
+      { "point": "Prohibited weapon status", "nature": "Regulatory", "action": "Spanish counsel opinion and Guardia Civil authorisation [13][14]" },
+      { "point": "Installed TASER competition", "nature": "Commercial", "action": "Position as a contact-range complement [10]" },
+      { "point": "Unofficial local police figures", "nature": "Data", "action": "Check the BEPSAP bulletin [6]" },
+      { "point": "Regional weapons regulations", "nature": "Regulatory", "action": "Check community by community [15]" }
+    ],
+    "accelerators": [
+      { "factor": "Record Policía Nacional and Guardia Civil headcount (159,075) [1]", "impact": "Growing base" },
+      { "factor": "National TASER programmes [10]", "impact": "Electric weapon doctrine accepted" },
+      { "factor": "Over 200 local police forces equipped with TASER [9]", "impact": "Active municipal market" },
+      { "factor": "Target of 25,000 Mossos by 2030 [3]", "impact": "Equipment needs in Catalonia" }
+    ],
+    "scores": {
+      "market": { "score": 4.0, "rationale": "≈ 250,000 police officers and 116,739 military [1][2][5][8]" },
+      "regulatory": { "score": 3.5, "rationale": "Electric weapons reserved for security forces; trade authorisation to obtain [13][15]" },
+      "commercial": { "score": 3.5, "rationale": "Active municipal market, regular tenders [9][12]" },
+      "context": { "score": 4.0, "rationale": "Headcount growth, TASER adoption [1][10]" },
+      "differentiation": { "score": 4.0, "rationale": "Only glove on the market, competitive price against TASER [11]" },
+      "solvency": { "score": 4.5, "rationale": "Euro area public buyers" }
+    },
+    "recommendation": "PROCEED — through local police forces",
+    "conclusion": [
+      "Spain has about 250,000 police officers across State, regional and local forces [1][2][5], and is adopting electric weapons fast [9][10].",
+      "The framework reserves these weapons for security forces [14]: no legislative reform is needed, but the trade authorisation for prohibited weapons must be secured [13].",
+      "Recommendation: a Spanish distributor active with local police forces, which already buy TASERs, followed by an approach to the Ministry of the Interior for the Policía Nacional and Guardia Civil."
+    ],
+    "sources": [
+      { "text": "Spanish Congress — answer on Policía Nacional and Guardia Civil headcount (December 2025)", "url": "https://www.congreso.es/l15p/e12/e_0120012_n_000.pdf" },
+      { "text": "Ara — \"Almost doubling the workforce in seven years: the impossible mission of the Mossos\"", "url": "https://en.ara.cat/politics/almost-doubling-the-workforce-in-seven-years-the-impossible-mission-of-the-mossos_1_5310014.html" },
+      { "text": "3Cat — agreement to raise the Mossos to 25,000 officers by 2030", "url": "https://www.3cat.cat/3catinfo/acord-per-ampliar-la-plantilla-dels-mossos-fins-als-25000-agents-el-2030/noticia/3337361/" },
+      { "text": "The Objective — Ertzaintza staff shortage (2025)", "url": "https://theobjective.com/espana/2025-02-25/ertzaintza-estalla-falta-agentes-sanchez-mossos/" },
+      { "text": "Campus Training — \"How many police officers are there in Spain?\" (unofficial estimate)", "url": "https://www.campustraining.es/noticias/cuantos-policias-hay-en-espana/" },
+      { "text": "INAP — Documentación Administrativa (local police ratio), 2024", "url": "https://revistasonline.inap.es/index.php/DA/article/view/11288/12915" },
+      { "text": "CCOO — prison population and staffing (2025)", "url": "https://sae.fsc.ccoo.es/a0c992d263ce72612a7c3ab0f8556daa000050.pdf" },
+      { "text": "El Cronista — Armed Forces headcount as of 1 January 2025", "url": "https://www.cronista.com/espana/actualidad-es/alerta-maxima-las-fuerzas-armadas-despiertan-escaso-interes-entre-los-espanoles-y-pierden-mas-de-13000-efectivos-desde-2010" },
+      { "text": "Defensa.com — Axon TASER equipment (over 200 local police forces)", "url": "https://www.defensa.com/industria/los-equipos-taser-axon-sicur" },
+      { "text": "OKDiario — TASER use by Policía Nacional and Guardia Civil, Instruction 2/2025", "url": "https://okdiario.com/espana/sanchez-da-municion-bildu-contra-policia-guardia-civil-revela-veces-que-usan-sus-pistolas-taser-14548628/amp" },
+      { "text": "El Salto — Vitoria-Gasteiz: seven TASERs for €81,659", "url": "https://www.elsaltodiario.com/euskal-herria/gasteiz-arma-pistolas-taser-policia-local-81000-euros" },
+      { "text": "TED — 2026 contract notice (TASER, Madrid City Council)", "url": "https://ted.europa.eu/en/notice/244921-2026/pdf" },
+      { "text": "BOE — Royal Decree 137/1993, Weapons Regulation (consolidated text)", "url": "https://boe.es/buscar/act.php?id=BOE-A-1993-6202" },
+      { "text": "Ministry of the Interior — prohibited weapons", "url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/seguridad/armas-y-explosivos/armas-prohibidas/" },
+      { "text": "BOME Melilla — local police weapons regulation (electric defences and security forces)", "url": "https://bomemelilla.es/bome/descargar/BOME-P-2019-517.pdf" },
+      { "text": "Ministry of the Interior — private security: weapons and means of defence", "url": "https://www.interior.gob.es/opencms/en/servicios-al-ciudadano/tramites-y-gestiones/personal-de-seguridad-privada/vigilantes-de-seguridad/armas-de-fuego-medios-de-defensa-y-distintivos/" },
+      { "text": "IFEMA — SICUR 2026 results", "url": "https://www.ifema.es/en/sicur/news/balance-2026" }
+    ]
+  }
+}

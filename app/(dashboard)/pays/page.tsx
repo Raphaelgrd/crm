@@ -15,6 +15,7 @@ import {
   type DossierOption,
   type DataField,
   computeProposal,
+  countryIso,
   countryName,
   fmtEuro,
   fmtNumber,
@@ -24,6 +25,8 @@ import {
   type MarketCountry,
   type ProposalSettings,
 } from "@/lib/distributorProposal";
+import { Analysis360List } from "@/components/pays/Analysis360List";
+import { Analysis360Summary } from "@/components/pays/Analysis360Summary";
 
 // Pays & distributeurs : quand un distributeur se présente pour un pays, on lui envoie le dossier du pays
 // (vision Netforce, marché, proposition commerciale sur 3 ans 10 / 30 / 60, accompagnement, étapes).
@@ -410,11 +413,10 @@ export default function CountriesPage() {
 
   const openDossier = () => {
     if (!selected) return;
-    const opts = pickedOptions.filter((id) => data?.settings.options.some((o) => o.id === id));
+    // Le dossier envoyé au distributeur est l'analyse de marché 360° du pays (créée par Claude si elle n'existe pas encore).
     const u =
-      `/dossier-pays?pays=${encodeURIComponent(selected.id)}&lang=${lang}` +
-      (recipient.trim() ? `&pour=${encodeURIComponent(recipient.trim())}` : "") +
-      (opts.length ? `&options=${opts.map(encodeURIComponent).join(",")}` : "");
+      `/analyse-360?pays=${encodeURIComponent(countryIso(selected) ?? selected.id)}&lang=${lang}` +
+      (recipient.trim() ? `&pour=${encodeURIComponent(recipient.trim())}` : "");
     window.open(u, "_blank", "noopener");
   };
 
@@ -555,7 +557,6 @@ export default function CountriesPage() {
       </span>
     </label>
   );
-  const proposal = selected && data && ready ? computeProposal(selected, data.settings) : null;
   const splitOk = Math.round(form.yearSplit[0] + form.yearSplit[1] + form.yearSplit[2]) === 100;
 
   return (
@@ -774,8 +775,8 @@ export default function CountriesPage() {
             </p>
           </section>
 
-          <aside className="border-border bg-card h-fit space-y-4 rounded-2xl border p-5 shadow-(--shadow-card)" aria-label="Dossier distributeur">
-            <h2 className="text-foreground text-base font-bold">Dossier distributeur</h2>
+          <aside className="border-border bg-card h-fit space-y-4 rounded-2xl border p-5 shadow-(--shadow-card)" aria-label="Analyse 360°">
+            <h2 className="text-foreground text-base font-bold">Analyse 360°</h2>
             {!selected ? (
               <p className="text-muted-foreground text-sm">Choisis un pays dans la liste.</p>
             ) : (
@@ -784,32 +785,7 @@ export default function CountriesPage() {
                   {selected.name}
                   {countryName(selected, "en") !== selected.name && <span className="text-muted-foreground ml-2 text-sm font-normal">({countryName(selected, "en")})</span>}
                 </p>
-                {proposal ? (
-                  <dl className="space-y-1.5 text-sm">
-                    {proposal.years.map((y) => (
-                      <div key={y.year} className="flex justify-between gap-3">
-                        <dt className="text-muted-foreground">
-                          Année {y.year} ({y.share} %)
-                        </dt>
-                        <dd className="tabular-nums">
-                          {fmtNumber(y.pairs, "fr")} paires · {fmtEuro(y.amount, "fr")}
-                        </dd>
-                      </div>
-                    ))}
-                    <div className="border-border flex justify-between gap-3 border-t pt-1.5 font-semibold">
-                      <dt>Total 3 ans</dt>
-                      <dd className="tabular-nums">{fmtEuro(proposal.contractAmount, "fr")}</dd>
-                    </div>
-                    <div className="flex justify-between gap-3">
-                      <dt className="text-muted-foreground">1ʳᵉ commande · acompte</dt>
-                      <dd className="tabular-nums">
-                        {fmtEuro(proposal.firstOrderAmount, "fr")} · {fmtEuro(proposal.deposit, "fr")}
-                      </dd>
-                    </div>
-                  </dl>
-                ) : (
-                  <p className="text-sm text-amber-900">Règle d&apos;abord les prix.</p>
-                )}
+                <Analysis360Summary pays={countryIso(selected) ?? selected.id} />
                 {selected.sources && Object.keys(selected.sources).length > 0 && (
                   <p className="text-muted-foreground text-xs">
                     Sources : {[...new Set(Object.values(selected.sources))].join(" · ")}
@@ -905,26 +881,6 @@ export default function CountriesPage() {
                     </select>
                   </label>
                 )}
-                {(data?.settings.options.length ?? 0) > 0 && (
-                  <fieldset className="space-y-1.5">
-                    <legend className="text-foreground mb-1 text-xs font-medium">Options à inclure</legend>
-                    {data!.settings.options.map((o) => (
-                      <label key={o.id} className="flex items-center gap-2 text-sm">
-                        <input
-                          type="checkbox"
-                          checked={pickedOptions.includes(o.id)}
-                          onChange={(e) => setPickedOptions((cur) => (e.target.checked ? [...cur, o.id] : cur.filter((x) => x !== o.id)))}
-                        />
-                        <span>
-                          {o.nameFr}{" "}
-                          <span className="text-muted-foreground text-xs">
-                            ({o.unit === "included" ? "inclus" : o.unit === "pair" ? `${fmtEuro(o.price, "fr")} / paire` : `${fmtEuro(o.price, "fr")} forfait`})
-                          </span>
-                        </span>
-                      </label>
-                    ))}
-                  </fieldset>
-                )}
                 <div className="flex gap-2" role="group" aria-label="Langue du dossier">
                   {(["en", "fr"] as const).map((l) => (
                     <button
@@ -943,12 +899,11 @@ export default function CountriesPage() {
                 </div>
                 <button
                   type="button"
-                  disabled={!ready}
                   onClick={openDossier}
                   className="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold hover:opacity-90 disabled:opacity-50"
                 >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  Ouvrir le dossier
+                  <Globe2 className="h-4 w-4" aria-hidden="true" />
+                  Ouvrir l&apos;analyse 360°
                 </button>
                 <button
                   type="button"
@@ -960,7 +915,7 @@ export default function CountriesPage() {
                   Noter comme envoyé
                 </button>
                 <p className="text-muted-foreground text-xs">
-                  Le dossier s&apos;ouvre dans un nouvel onglet : « Imprimer / Enregistrer en PDF », puis joins le PDF à ton email. Une fois envoyé, clique sur « Noter comme envoyé » : il
+                  L&apos;analyse 360° du pays s&apos;ouvre dans un nouvel onglet, en {lang === "fr" ? "français" : "anglais"} (si elle n&apos;existe pas encore, Claude la crée) : « Imprimer / PDF », puis joins le PDF à ton email. Une fois envoyé, clique sur « Noter comme envoyé » : il
                   passe dans le suivi, avec une relance dans {RELANCE_DAYS} jours.
                 </p>
               </>
@@ -968,6 +923,8 @@ export default function CountriesPage() {
           </aside>
         </div>
       )}
+
+      {data && <Analysis360List />}
 
       {data && (data.updates?.length ?? 0) > 0 && lastUpdate && (
         <section className="border-border bg-card overflow-hidden rounded-2xl border shadow-(--shadow-card)" aria-label="Évolution des données">
@@ -1189,7 +1146,7 @@ export default function CountriesPage() {
                               </button>
                             )}
                             <a
-                              href={`/dossier-pays?pays=${encodeURIComponent(p.countryId)}&lang=${p.lang}&pour=${encodeURIComponent(p.recipient)}${p.options?.length ? `&options=${p.options.map((o) => encodeURIComponent(o.id)).join(",")}` : ""}`}
+                              href={`/analyse-360?pays=${encodeURIComponent(p.countryId)}&lang=${p.lang}&pour=${encodeURIComponent(p.recipient)}`}
                               target="_blank"
                               rel="noopener"
                               title="Rouvrir le dossier (réglages actuels)"

@@ -1,0 +1,532 @@
+{
+  "iso": "MX",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Mexique",
+    "territory": "États-Unis du Mexique",
+    "baseLabel": "Garde nationale + polices des États et municipales",
+    "segments": [
+      {
+        "name": "Garde nationale",
+        "headcount": 121279,
+        "qualifier": "",
+        "source": "INEGI, recensement de la sécurité publique fédérale et des États (fin 2025) [1]",
+        "accessible": true
+      },
+      {
+        "name": "Polices des États",
+        "headcount": 155858,
+        "qualifier": "",
+        "source": "INEGI, même recensement (fin 2025) [1]",
+        "accessible": true
+      },
+      {
+        "name": "Polices municipales",
+        "headcount": 166091,
+        "qualifier": "",
+        "source": "INEGI, recensement des gouvernements municipaux 2025 (données 2024) [2]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées (SEDENA, Marine)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "Environ 443 000 agents de sécurité publique (Garde nationale, États, communes) [1][2]. Les achats sont répartis entre la fédération, 32 États et les communes.",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Polices des grands États (Mexico, Nuevo León, Jalisco)",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Garde nationale",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Polices municipales",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Armes à impulsion électrique importées",
+        "presence": "⚠ Non documenté",
+        "price": "Non public",
+        "positioning": "Arme à distance"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      },
+      {
+        "argument": "Accord UE-Mexique",
+        "detail": "⚠ Préférence tarifaire à vérifier",
+        "impact": "Prix"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu, dans un pays où les affrontements armés sont fréquents [1].",
+    "regulatory": {
+      "classification": "Les « inmovilizadores eléctricos » (immobilisateurs électriques) sont soumis à un permis ordinaire ou extraordinaire et à une inspection du ministère de la Défense (SEDENA) pour l'importation [3][4]. Au départ de la France, une autorisation d'exportation est nécessaire [7].",
+      "qa": [
+        {
+          "question": "L'importation au Mexique est-elle légale ?",
+          "answer": "OUI, avec un permis de la SEDENA [3][4] et l'autorisation française [7]."
+        },
+        {
+          "question": "Les polices peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de chaque institution."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Les forces mexicaines sont souvent engagées dans des affrontements armés (54 policiers tués en 2025 selon l'INEGI) [5].",
+      "keyPoint": "Le dispositif est explicitement soumis au permis de la SEDENA [3] : la voie est connue. Les achats sont très décentralisés.",
+      "access": [
+        {
+          "segment": "Garde nationale",
+          "status": "conditional",
+          "conditions": "Permis SEDENA, achat fédéral [3]"
+        },
+        {
+          "segment": "Polices des États",
+          "status": "conditional",
+          "conditions": "Permis SEDENA, achat par État [3]"
+        },
+        {
+          "segment": "Polices municipales",
+          "status": "conditional",
+          "conditions": "Permis SEDENA, achat municipal [3]"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [7]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Permis d'importation",
+          "content": "SEDENA : permis ordinaire ou extraordinaire, inspection [3][4]",
+          "timeline": "2 à 4 mois"
+        },
+        {
+          "step": "3. Essai",
+          "content": "Une police d'État",
+          "timeline": "3 à 6 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Mexique et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [7]"
+      },
+      {
+        "parameter": "Permis d'importation",
+        "analysis": "SEDENA (immobilisateurs électriques) [3][4]"
+      },
+      {
+        "parameter": "Droits et taxes",
+        "analysis": "⚠ À confirmer (accord UE-Mexique)"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Secrétariats de sécurité des États",
+        "role": "Achats des polices d'États [1]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "Garde nationale",
+        "role": "Équipement fédéral [1]",
+        "access": "Dossier technique"
+      },
+      {
+        "stakeholder": "SEDENA",
+        "role": "Permis d'importation [3]",
+        "access": "Via l'importateur"
+      }
+    ],
+    "procurement": "Appels d'offres fédéraux, d'États et municipaux. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Permis SEDENA",
+        "nature": "Réglementaire",
+        "action": "Importateur expérimenté [3]"
+      },
+      {
+        "point": "Achats décentralisés",
+        "nature": "Commercial",
+        "action": "Cibler les grands États"
+      },
+      {
+        "point": "Démissions nombreuses dans les polices",
+        "nature": "Marché",
+        "action": "Formation intégrée à l'offre [6]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Environ 443 000 agents [1][2]",
+        "impact": "Volume"
+      },
+      {
+        "factor": "Violence armée élevée [5]",
+        "impact": "Besoin d'options non létales"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.5,
+        "rationale": "Environ 443 000 agents [1][2]"
+      },
+      "regulatory": {
+        "score": 3.5,
+        "rationale": "Permis SEDENA prévu [3]"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Achats très décentralisés"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Violence armée [5]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Budgets locaux variables"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — grands États d'abord",
+    "conclusion": [
+      "Le Mexique compte environ 443 000 agents de sécurité publique [1][2].",
+      "L'importation passe par un permis de la SEDENA, explicitement prévu pour les immobilisateurs électriques [3].",
+      "Recommandation : un importateur habitué aux permis SEDENA et un premier essai dans un grand État."
+    ],
+    "sources": [
+      {
+        "text": "INEGI — recensement national de la sécurité publique fédérale et des États 2025 (communiqué)",
+        "url": "https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnspe/CNSPF-E2025_RR.pdf"
+      },
+      {
+        "text": "Expansión Política — communes sans police, INEGI 2025",
+        "url": "https://politica.expansion.mx/mexico/2026/03/20/municipios-sin-policias-mexico-inegi-2025"
+      },
+      {
+        "text": "SAT — accord de la SEDENA sur les marchandises soumises à permis",
+        "url": "https://www.sat.gob.mx/minisitio/PadronImportadoresExportadores/documentos/Acuerdo_SEDENA.pdf"
+      },
+      {
+        "text": "IDC Online — la SEDENA, autorité en restrictions non tarifaires (2024)",
+        "url": "https://idconline.mx/comercio-exterior/2024/11/27/sedena-autoridad-en-restricciones-y-regulaciones-no-arancelarias"
+      },
+      {
+        "text": "Grupo Animal — 54 policiers et 333 civils armés morts en affrontements en 2025 (INEGI)",
+        "url": "https://grupoanimal.mx/seguridad/2025-murieron-54-policias-333-civiles-enfrentamientos-inegi"
+      },
+      {
+        "text": "El Imparcial — près de 30 000 agents ont démissionné entre 2022 et 2024 (INEGI)",
+        "url": "https://www.elimparcial.com/mexico/2025/09/01/casi-30-mil-elementos-de-seguridad-renunciaron-entre-2022-y-2024-reporta-inegi/"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Mexico",
+    "territory": "United Mexican States",
+    "baseLabel": "National Guard + state and municipal police",
+    "segments": [
+      {
+        "name": "National Guard",
+        "headcount": 121279,
+        "qualifier": "",
+        "source": "INEGI, Federal and State Public Security Census (end 2025) [1]",
+        "accessible": true
+      },
+      {
+        "name": "State police",
+        "headcount": 155858,
+        "qualifier": "",
+        "source": "INEGI, same census (end 2025) [1]",
+        "accessible": true
+      },
+      {
+        "name": "Municipal police",
+        "headcount": 166091,
+        "qualifier": "",
+        "source": "INEGI, Municipal Government Census 2025 (2024 data) [2]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces (SEDENA, Navy)",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "About 443,000 public security personnel (National Guard, states, municipalities) [1][2]. Purchasing is split between the federation, 32 states and municipalities.",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Police of the large states (Mexico City, Nuevo León, Jalisco)",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "National Guard",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Municipal police",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Imported conducted energy weapons",
+        "presence": "⚠ Not documented",
+        "price": "Not public",
+        "positioning": "Distance weapon"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      },
+      {
+        "argument": "EU-Mexico agreement",
+        "detail": "⚠ Tariff preference to be checked",
+        "impact": "Price"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm, in a country where armed clashes are frequent [1].",
+    "regulatory": {
+      "classification": "\"Inmovilizadores eléctricos\" (electric immobilisers) require an ordinary or extraordinary permit and inspection by the Ministry of Defence (SEDENA) for import [3][4]. Shipping from France requires an export authorisation [7].",
+      "qa": [
+        {
+          "question": "Is import into Mexico lawful?",
+          "answer": "YES, with a SEDENA permit [3][4] and the French authorisation [7]."
+        },
+        {
+          "question": "Can the police use it?",
+          "answer": "YES, by decision of each institution."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Mexican forces frequently face armed clashes (54 police killed in 2025 according to INEGI) [5].",
+      "keyPoint": "The device is explicitly subject to a SEDENA permit [3]: the route is known. Purchasing is highly decentralised.",
+      "access": [
+        {
+          "segment": "National Guard",
+          "status": "conditional",
+          "conditions": "SEDENA permit, federal purchase [3]"
+        },
+        {
+          "segment": "State police",
+          "status": "conditional",
+          "conditions": "SEDENA permit, state purchase [3]"
+        },
+        {
+          "segment": "Municipal police",
+          "status": "conditional",
+          "conditions": "SEDENA permit, municipal purchase [3]"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [7]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import permit",
+          "content": "SEDENA: ordinary or extraordinary permit, inspection [3][4]",
+          "timeline": "2–4 months"
+        },
+        {
+          "step": "3. Trial",
+          "content": "One state police",
+          "timeline": "3–6 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Mexico and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [7]"
+      },
+      {
+        "parameter": "Import permit",
+        "analysis": "SEDENA (electric immobilisers) [3][4]"
+      },
+      {
+        "parameter": "Duties and taxes",
+        "analysis": "⚠ To confirm (EU-Mexico agreement)"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "State security secretariats",
+        "role": "State police purchasing [1]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "National Guard",
+        "role": "Federal equipment [1]",
+        "access": "Technical dossier"
+      },
+      {
+        "stakeholder": "SEDENA",
+        "role": "Import permits [3]",
+        "access": "Via the importer"
+      }
+    ],
+    "procurement": "Federal, state and municipal tenders. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "SEDENA permit",
+        "nature": "Regulatory",
+        "action": "Experienced importer [3]"
+      },
+      {
+        "point": "Decentralised purchasing",
+        "nature": "Commercial",
+        "action": "Target large states"
+      },
+      {
+        "point": "High police resignations",
+        "nature": "Market",
+        "action": "Build training into the offer [6]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "About 443,000 personnel [1][2]",
+        "impact": "Volume"
+      },
+      {
+        "factor": "High armed violence [5]",
+        "impact": "Need for less-lethal options"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 4.5,
+        "rationale": "About 443,000 personnel [1][2]"
+      },
+      "regulatory": {
+        "score": 3.5,
+        "rationale": "SEDENA permit provided for [3]"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Highly decentralised purchasing"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Armed violence [5]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Variable local budgets"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — large states first",
+    "conclusion": [
+      "Mexico has about 443,000 public security personnel [1][2].",
+      "Import requires a SEDENA permit, explicitly provided for electric immobilisers [3].",
+      "Recommendation: an importer used to SEDENA permits and a first trial in a large state."
+    ],
+    "sources": [
+      {
+        "text": "INEGI — National Federal and State Public Security Census 2025 (press release)",
+        "url": "https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnspe/CNSPF-E2025_RR.pdf"
+      },
+      {
+        "text": "Expansión Política — municipalities without police, INEGI 2025",
+        "url": "https://politica.expansion.mx/mexico/2026/03/20/municipios-sin-policias-mexico-inegi-2025"
+      },
+      {
+        "text": "SAT — SEDENA agreement on goods subject to permit",
+        "url": "https://www.sat.gob.mx/minisitio/PadronImportadoresExportadores/documentos/Acuerdo_SEDENA.pdf"
+      },
+      {
+        "text": "IDC Online — SEDENA, authority on non-tariff restrictions (2024)",
+        "url": "https://idconline.mx/comercio-exterior/2024/11/27/sedena-autoridad-en-restricciones-y-regulaciones-no-arancelarias"
+      },
+      {
+        "text": "Grupo Animal — 54 police and 333 armed civilians died in clashes in 2025 (INEGI)",
+        "url": "https://grupoanimal.mx/seguridad/2025-murieron-54-policias-333-civiles-enfrentamientos-inegi"
+      },
+      {
+        "text": "El Imparcial — nearly 30,000 officers resigned between 2022 and 2024 (INEGI)",
+        "url": "https://www.elimparcial.com/mexico/2025/09/01/casi-30-mil-elementos-de-seguridad-renunciaron-entre-2022-y-2024-reporta-inegi/"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
