@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Activity, ChevronRight, Download, ExternalLink, File as FileIcon, FileText, FileUp, FolderLock, FolderOpen, FolderPlus, Home, Loader2, Pencil, Plus, Search, Share2, Trash2, X } from "lucide-react";
+import { Activity, ArrowLeft, ChevronRight, Download, ExternalLink, File as FileIcon, FileText, FileUp, FolderLock, FolderOpen, FolderPlus, Home, Loader2, Pencil, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import JSZip from "jszip";
 import { FolderMeta, StoredFile, formatSize, useDataRoom } from "@/lib/dataroom";
 import { authFetch } from "@/lib/rapport";
@@ -355,9 +355,22 @@ export default function DataRoomPage() {
                 );
               })}
             </div>
-            <h1 className="text-foreground mt-1 text-2xl font-bold truncate">
-              {isAtRoot ? "Data Room" : pathSegments[pathSegments.length - 1]}
-            </h1>
+            <div className="mt-1 flex min-w-0 items-center gap-2">
+              {!isAtRoot && (
+                <button
+                  type="button"
+                  onClick={() => navigate(pathSegments.slice(0, -1).join("/"))}
+                  className="border-border bg-card text-foreground hover:bg-muted shrink-0 rounded-lg border p-1.5 transition-colors"
+                  aria-label={pathSegments.length > 1 ? `Retour à ${pathSegments[pathSegments.length - 2]}` : "Retour à la liste des Data Rooms"}
+                  title={pathSegments.length > 1 ? `Retour à ${pathSegments[pathSegments.length - 2]}` : "Retour aux Data Rooms"}
+                >
+                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+              )}
+              <h1 className="text-foreground truncate text-2xl font-bold">
+                {isAtRoot ? "Data Room" : pathSegments[pathSegments.length - 1]}
+              </h1>
+            </div>
             <p className="text-muted-foreground mt-0.5 text-sm">
               {isAtRoot
                 ? "Gérez vos espaces documentaires sécurisés"
