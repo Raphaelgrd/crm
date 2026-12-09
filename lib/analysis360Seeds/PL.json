@@ -1,0 +1,418 @@
+{
+  "iso": "PL",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Pologne",
+    "territory": "République de Pologne",
+    "baseLabel": "Police nationale (Policja)",
+    "segments": [
+      {
+        "name": "Policja",
+        "headcount": 102288,
+        "qualifier": "",
+        "source": "Quartier général de la police, cité au Sejm : 102 288 fonctionnaires au 31 décembre 2025 [2] ; recrutement record en 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Garde-frontières, Service pénitentiaire",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "102 288 policiers au 31 décembre 2025 pour 110 709 postes budgétés en 2025 ; 8 509 recrutements en 2025 [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Policja : unités de prévention (OPP), Varsovie",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Commandements de voïvodie",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Garde-frontières, Service pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER X2",
+        "presence": "En usage depuis des années dans les forces armées et les services de sécurité [3]",
+        "price": "Non public",
+        "positioning": "Arme à distance"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Fabrication européenne",
+        "detail": "Pas d'autorisation d'export dans l'UE",
+        "impact": "Délais courts"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "La Pologne est membre de l'UE : la livraison depuis la France ne demande pas d'autorisation au titre du règlement 2019/125 [4]. Les dispositifs à électrochocs relèvent de la loi sur les armes et munitions ; ⚠ le régime exact pour la police est à confirmer.",
+      "qa": [
+        {
+          "question": "La livraison en Pologne est-elle légale ?",
+          "answer": "OUI, dans le cadre du marché intérieur [4] et de la loi polonaise sur les armes ⚠."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "La police nationale achète par appels d'offres publiés au JOUE (TED).",
+      "keyPoint": "Marché européen sans autorisation d'export, avec une police nationale unique et des appels d'offres publics.",
+      "access": [
+        {
+          "segment": "Policja",
+          "status": "open",
+          "conditions": "Marché intérieur, appel d'offres"
+        },
+        {
+          "segment": "Garde-frontières",
+          "status": "open",
+          "conditions": "Appel d'offres"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Règles nationales",
+          "content": "Pas d'autorisation 2019/125 dans l'UE [4] ; vérifier le classement national",
+          "timeline": "1 à 2 mois"
+        },
+        {
+          "step": "2. Essai",
+          "content": "Unités de prévention de la Policja",
+          "timeline": "3 à 6 mois"
+        },
+        {
+          "step": "3. Appel d'offres",
+          "content": "Publication TED",
+          "timeline": "4 à 8 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Pologne et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Livraison dans l'Union européenne : pas d'autorisation au titre du règlement (UE) 2019/125, qui vise les exportations hors de l'UE [4] ; règles nationales du pays de destination"
+      },
+      {
+        "parameter": "Droits de douane",
+        "analysis": "Aucun (marché intérieur de l'UE)"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Quartier général de la police (KGP)",
+        "role": "Équipement [1]",
+        "access": "Démonstration, appel d'offres"
+      }
+    ],
+    "procurement": "Appels d'offres publics européens (TED).",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "MSPO (Kielce, septembre) [3].",
+    "attention": [
+      {
+        "point": "TASER déjà présent [3]",
+        "nature": "Concurrence",
+        "action": "Positionner en complément"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "8 509 recrutements en 2025 [2]",
+        "impact": "Nouveaux agents à équiper"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "102 288 policiers [2]"
+      },
+      "regulatory": {
+        "score": 4.0,
+        "rationale": "Marché intérieur de l'UE [4]"
+      },
+      "commercial": {
+        "score": 3.5,
+        "rationale": "Appels d'offres transparents"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Contexte sécuritaire à l'est de l'UE"
+      },
+      "differentiation": {
+        "score": 3.5,
+        "rationale": "Complément du TASER [3]"
+      },
+      "solvency": {
+        "score": 4.0,
+        "rationale": "Solvable"
+      }
+    },
+    "recommendation": "PROCÉDER — marché intérieur",
+    "conclusion": [
+      "La Pologne a une police nationale de 102 288 fonctionnaires [2], qui recrute fortement [1].",
+      "Pas d'autorisation d'export dans l'UE : l'accès passe par les appels d'offres publics.",
+      "Recommandation : un distributeur polonais et une présentation au salon MSPO [3]."
+    ],
+    "sources": [
+      {
+        "text": "TVP Info — emploi dans la police en 2025 : nombre record de recrues",
+        "url": "https://www.tvp.info/91356689/zatrudnienie-w-policji-w-2025-r-polska-policja-o-rekordowej-liczbie-przyjetych-do-sluzby-ilu-policjantow-sluzy-w-policji"
+      },
+      {
+        "text": "Sejm — interpellation n° 17052 (effectifs au 31 décembre 2025)",
+        "url": "https://api.sejm.gov.pl/sejm/term10/interpellations/17052/body"
+      },
+      {
+        "text": "Defence24 — Axon : nouvelle génération de TASER (salon MSPO)",
+        "url": "https://defence24.com/industry/axon-a-new-generation-of-taser-conducted-energy-devices-and-an-ecosystem-of-integrated-solutions-for-the-military-and-security-services"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Poland",
+    "territory": "Republic of Poland",
+    "baseLabel": "National police (Policja)",
+    "segments": [
+      {
+        "name": "Policja",
+        "headcount": 102288,
+        "qualifier": "",
+        "source": "Police headquarters, cited in the Sejm: 102,288 officers at 31 December 2025 [2]; record recruitment in 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Border Guard, Prison Service",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "102,288 police at 31 December 2025 for 110,709 budgeted posts in 2025; 8,509 recruits in 2025 [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Policja: prevention units (OPP), Warsaw",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Voivodeship commands",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Border Guard, Prison Service",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER X2",
+        "presence": "In use for years by the armed forces and security services [3]",
+        "price": "Not public",
+        "positioning": "Distance weapon"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "European manufacturing",
+        "detail": "No export authorisation within the EU",
+        "impact": "Short lead times"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "Poland is an EU member: delivery from France requires no authorisation under Regulation 2019/125 [4]. Electric-shock devices fall under the Weapons and Ammunition Act; ⚠ the exact regime for the police is to be confirmed.",
+      "qa": [
+        {
+          "question": "Is delivery to Poland lawful?",
+          "answer": "YES, within the internal market [4] and the Polish weapons law ⚠."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "The national police buys through tenders published in the OJEU (TED).",
+      "keyPoint": "EU market with no export authorisation, a single national police and public tenders.",
+      "access": [
+        {
+          "segment": "Policja",
+          "status": "open",
+          "conditions": "Internal market, tender"
+        },
+        {
+          "segment": "Border Guard",
+          "status": "open",
+          "conditions": "Tender"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. National rules",
+          "content": "No 2019/125 authorisation within the EU [4]; check national classification",
+          "timeline": "1–2 months"
+        },
+        {
+          "step": "2. Trial",
+          "content": "Policja prevention units",
+          "timeline": "3–6 months"
+        },
+        {
+          "step": "3. Tender",
+          "content": "TED publication",
+          "timeline": "4–8 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Poland and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Delivery within the European Union: no authorisation under Regulation (EU) 2019/125, which covers exports outside the EU [4]; national rules of the destination country apply"
+      },
+      {
+        "parameter": "Import Duty",
+        "analysis": "None (EU internal market)"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Police headquarters (KGP)",
+        "role": "Equipment [1]",
+        "access": "Demonstration, tender"
+      }
+    ],
+    "procurement": "EU public tenders (TED).",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "MSPO (Kielce, September) [3].",
+    "attention": [
+      {
+        "point": "TASER already present [3]",
+        "nature": "Competition",
+        "action": "Position as a complement"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "8,509 recruits in 2025 [2]",
+        "impact": "New officers to equip"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "102,288 police [2]"
+      },
+      "regulatory": {
+        "score": 4.0,
+        "rationale": "EU internal market [4]"
+      },
+      "commercial": {
+        "score": 3.5,
+        "rationale": "Transparent tenders"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Security context on the EU's eastern flank"
+      },
+      "differentiation": {
+        "score": 3.5,
+        "rationale": "TASER complement [3]"
+      },
+      "solvency": {
+        "score": 4.0,
+        "rationale": "Solvent"
+      }
+    },
+    "recommendation": "PROCEED — internal market",
+    "conclusion": [
+      "Poland has a national police of 102,288 officers [2], recruiting strongly [1].",
+      "No export authorisation within the EU: access is through public tenders.",
+      "Recommendation: a Polish distributor and a presentation at the MSPO exhibition [3]."
+    ],
+    "sources": [
+      {
+        "text": "TVP Info — police employment in 2025: record recruitment",
+        "url": "https://www.tvp.info/91356689/zatrudnienie-w-policji-w-2025-r-polska-policja-o-rekordowej-liczbie-przyjetych-do-sluzby-ilu-policjantow-sluzy-w-policji"
+      },
+      {
+        "text": "Sejm — interpellation No. 17052 (headcount at 31 December 2025)",
+        "url": "https://api.sejm.gov.pl/sejm/term10/interpellations/17052/body"
+      },
+      {
+        "text": "Defence24 — Axon: new generation of TASER devices (MSPO fair)",
+        "url": "https://defence24.com/industry/axon-a-new-generation-of-taser-conducted-energy-devices-and-an-ecosystem-of-integrated-solutions-for-the-military-and-security-services"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
