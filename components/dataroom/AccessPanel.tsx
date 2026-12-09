@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, Clock, Globe, Loader2, Lock, Trash2, UserPlus } from "lucide-react";
+import { Activity, Check, Clock, Globe, Loader2, Lock, Trash2, UserPlus } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
 import { useContacts, contactFullName } from "@/lib/contacts";
 import { ScopePicker, scopeText, type RoomFile } from "./GuestShareModal";
 import type { ScopeEdit } from "./scopeSelection";
+import { GuestActivityModal } from "./DataRoomJournal";
 
 // Panneau « Utilisateurs ayant accès » d'une Data Room (admins) : invités extérieurs regroupés par échéance,
 // durée modifiable, accès retirable, et membres de l'équipe qui voient la Data Room.
@@ -131,6 +132,8 @@ export function AccessPanel({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [hideEmpty, setHideEmpty] = useState(false);
+  /** Invité dont on affiche toute l'activité (fenêtre). */
+  const [activityOf, setActivityOf] = useState<{ email: string; name: string } | null>(null);
   const { contacts } = useContacts();
 
   const nameOf = useMemo(() => {
@@ -301,6 +304,15 @@ export function AccessPanel({
                             Accès : {scopeText(s, files)}
                           </p>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => setActivityOf({ email: s.email, name: nameOf(s.email) })}
+                          className="border-border text-foreground hover:bg-muted mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-semibold"
+                          title="Tout ce qu'il a ouvert, consulté et téléchargé : jour, heure, temps passé"
+                        >
+                          <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+                          Voir son activité
+                        </button>
                         <p className="text-muted-foreground mt-1 text-[11px]">
                           Partagé par {s.createdBy || "?"} le {fmt(s.createdAt)} ·{" "}
                           {s.opens ? `ouvert ${s.opens} fois, dernière fois le ${fmt(s.lastOpenedAt ?? s.createdAt)}` : "jamais ouvert"}
@@ -334,6 +346,9 @@ export function AccessPanel({
           </ul>
         </section>
       </div>
+      {activityOf && (
+        <GuestActivityModal folder={folder} email={activityOf.email} name={activityOf.name} totalFiles={files.length} onClose={() => setActivityOf(null)} />
+      )}
     </aside>
   );
 }

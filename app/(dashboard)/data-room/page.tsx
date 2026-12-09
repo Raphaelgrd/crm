@@ -8,7 +8,7 @@ import { authFetch } from "@/lib/rapport";
 import { GuestShareModal, type RoomFile, type ShareScope } from "@/components/dataroom/GuestShareModal";
 import { FilePreview, usePreviewPrefetch } from "@/components/dataroom/FilePreview";
 import { AccessPanel } from "@/components/dataroom/AccessPanel";
-import { DataRoomJournal } from "@/components/dataroom/DataRoomJournal";
+import { DataRoomJournal, DataRoomJournalModal } from "@/components/dataroom/DataRoomJournal";
 import { fileState, folderState, toggleFile, toggleFolder, useScopeEdit } from "@/components/dataroom/scopeSelection";
 
 const ACCENT_GRADIENTS = [
@@ -234,6 +234,7 @@ export default function DataRoomPage() {
   const relToRoom = (path: string) => path.split("/").slice(1).join("/");
   // Accès limité d'un invité réglé en direct : cases à cocher sur les dossiers et fichiers de la grille.
   const scopeEdit = useScopeEdit(() => setAccessRefresh((n) => n + 1));
+  const [journalOpen, setJournalOpen] = useState(false);
   const selecting = isAdmin && !!scopeEdit.editing;
   const stopScopeEdit = scopeEdit.stop;
   useEffect(() => {
@@ -407,7 +408,7 @@ export default function DataRoomPage() {
                 {isAdmin && currentRoomMeta && (
                   <button
                     type="button"
-                    onClick={() => document.getElementById("journal-invites")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    onClick={() => setJournalOpen(true)}
                     className="border-border bg-card text-foreground hover:bg-muted inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors"
                     title="Qui a ouvert, consulté et téléchargé quoi"
                   >
@@ -701,11 +702,12 @@ export default function DataRoomPage() {
                               e.stopPropagation();
                               shareScoped({ paths: [relToRoom(subPath)], fileIds: [] });
                             }}
-                            className="text-muted-foreground hover:bg-muted hover:text-foreground shrink-0 rounded-lg p-1.5 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                            className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
                             aria-label={`Partager le dossier ${name}`}
                             title="Partager ce dossier avec une personne extérieure"
                           >
                             <Share2 className="h-4 w-4" aria-hidden="true" />
+                            Partager
                           </button>
                         )}
                       </div>
@@ -779,18 +781,45 @@ export default function DataRoomPage() {
                         <p className="text-muted-foreground mt-0.5 text-xs">{formatSize(f.size)} — {formatDate(f.createdAt)}</p>
                         {f.local && <p className="mt-0.5 text-[10px] font-medium text-amber-600">Sur cet ordinateur uniquement</p>}
                       </div>
-                      <div className="absolute top-2 right-2 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-                        <button type="button" onClick={() => void openFile(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Ouvrir" title="Ouvrir"><ExternalLink className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
-                        {isAdmin && currentRoomMeta && !f.local && (
-                          <button type="button" onClick={() => shareScoped({ paths: [], fileIds: [f.id] })} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label={`Partager ${f.name}`} title="Partager ce fichier avec une personne extérieure"><Share2 className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
-                        )}
-                        <button type="button" onClick={() => { setEditingFile(f); setEditName(f.name); setEditFolder(f.folder); }} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Renommer" title="Renommer"><Pencil className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
-                        <button type="button" onClick={() => void downloadFile(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700" aria-label="Télécharger" title="Télécharger"><Download className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" /></button>
-                        {confirmDelete === f.id ? (
-                          <button type="button" onClick={() => { setConfirmDelete(null); void deleteFile(f.id); }} className="rounded-lg bg-red-500 px-2 py-1 text-[10px] font-semibold text-white shadow-sm hover:bg-red-600">Confirmer ?</button>
-                        ) : (
-                          <button type="button" onClick={() => setConfirmDelete(f.id)} className="rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm hover:bg-red-50 dark:border-gray-700 dark:bg-gray-800" aria-label="Supprimer" title="Supprimer"><Trash2 className="h-3.5 w-3.5 text-gray-500 hover:text-red-500" aria-hidden="true" /></button>
-                        )}
+                      {/* Actions du fichier, avec leur nom : visibles au survol (ou au clavier), par-dessus l'aperçu. */}
+                      <div
+                        className="pointer-events-none absolute inset-0 z-[5] flex cursor-pointer flex-wrap content-center items-center justify-center gap-1.5 bg-white/90 p-2 opacity-0 backdrop-blur-[2px] transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 dark:bg-gray-900/85"
+                        onClick={() => openPreview(f)}
+                      >
+                        {(() => {
+                          const act = "inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2 py-1 text-[11px] font-semibold text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700";
+                          const stop = (fn: () => void) => (e: React.MouseEvent) => {
+                            e.stopPropagation();
+                            fn();
+                          };
+                          return (
+                            <>
+                              <button type="button" onClick={stop(() => void openFile(f.id))} className={act} title="Ouvrir le fichier dans un nouvel onglet">
+                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /> Ouvrir
+                              </button>
+                              {isAdmin && currentRoomMeta && !f.local && (
+                                <button type="button" onClick={stop(() => shareScoped({ paths: [], fileIds: [f.id] }))} className={act} aria-label={`Partager ${f.name}`} title="Partager ce fichier avec une personne extérieure">
+                                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" /> Partager
+                                </button>
+                              )}
+                              <button type="button" onClick={stop(() => { setEditingFile(f); setEditName(f.name); setEditFolder(f.folder); })} className={act} title="Renommer ou déplacer le fichier">
+                                <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Renommer
+                              </button>
+                              <button type="button" onClick={stop(() => void downloadFile(f.id))} className={act} title="Télécharger le fichier sur cet ordinateur">
+                                <Download className="h-3.5 w-3.5" aria-hidden="true" /> Télécharger
+                              </button>
+                              {confirmDelete === f.id ? (
+                                <button type="button" onClick={stop(() => { setConfirmDelete(null); void deleteFile(f.id); })} className="inline-flex items-center gap-1 rounded-md bg-red-500 px-2 py-1 text-[11px] font-semibold text-white shadow-sm hover:bg-red-600">
+                                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Confirmer la suppression
+                                </button>
+                              ) : (
+                                <button type="button" onClick={stop(() => setConfirmDelete(f.id))} className={act + " hover:text-red-600"} title="Supprimer le fichier (il part à la corbeille)">
+                                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Supprimer
+                                </button>
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
                   );
@@ -818,6 +847,10 @@ export default function DataRoomPage() {
           </div>
         )}
       </div>
+
+      {journalOpen && isAdmin && currentRoomMeta && (
+        <DataRoomJournalModal folder={currentRoomMeta} totalFiles={roomFiles.length} onClose={() => setJournalOpen(false)} />
+      )}
 
       {/* Aperçu du fichier avant téléchargement */}
       {preview && (

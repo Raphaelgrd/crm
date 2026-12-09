@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, Download, Eye, FileDown, LogIn, RefreshCw } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
 import { contactFullName, useContacts } from "@/lib/contacts";
@@ -351,5 +351,224 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
         </>
       )}
     </section>
+  );
+}
+
+/** Fenêtre par-dessus la page (Échap ou clic à côté pour fermer). */
+function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="bg-card w-full max-w-4xl rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="border-border flex items-center justify-between gap-3 border-b px-5 py-3">
+          <h2 className="text-foreground text-base font-bold">{title}</h2>
+          <button type="button" onClick={onClose} className="text-muted-foreground hover:bg-muted rounded-lg px-2 py-1 text-sm font-semibold" title="Fermer (Échap)">
+            Fermer
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Le journal complet d'une Data Room, ouvert en grand (bouton « Activité des invités »). */
+export function DataRoomJournalModal({ folder, totalFiles, onClose }: { folder: { id: string; name: string }; totalFiles: number; onClose: () => void }) {
+  return (
+    <Modal title={`Activité des invités · ${folder.name}`} onClose={onClose}>
+      <div className="p-3">
+        <DataRoomJournal folder={folder} totalFiles={totalFiles} refreshKey={0} />
+      </div>
+    </Modal>
+  );
+}
+
+const dayLabel = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const hourLabel = (iso: string) => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+/** Tout ce qu'un invité a fait dans la Data Room : quel jour, à quelle heure, quel document, combien de temps. */
+export function GuestActivityModal({
+  folder,
+  email,
+  name,
+  totalFiles,
+  onClose,
+}: {
+  folder: { id: string; name: string };
+  email: string;
+  name?: string;
+  totalFiles: number;
+  onClose: () => void;
+}) {
+  const [events, setEvents] = useState<Ev[] | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    void (async () => {
+      try {
+        const r = await authFetch(`/api/dataroom/folders/${encodeURIComponent(folder.id)}/activity`, { cache: "no-store" });
+        const j = (await r.json()) as { events?: Ev[]; error?: string };
+        if (!r.ok || !j.events) throw new Error(j.error ?? `Erreur ${r.status}`);
+        setEvents(j.events.filter((e) => e.email.toLowerCase() === email.toLowerCase()));
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      }
+    })();
+  }, [folder.id, email]);
+
+  const s = useMemo(() => {
+    const list = events ?? [];
+    const views = list.filter((e) => e.type === "view");
+    return {
+      opens: list.filter((e) => e.type === "open").length,
+      docs: new Set(views.map((e) => e.fileId)).size,
+      downloads: list.filter((e) => e.type === "download").length,
+      downloadAll: list.filter((e) => e.type === "download_all").length,
+      seconds: views.reduce((t, e) => t + (e.seconds ?? 0), 0),
+      first: list.length ? list[list.length - 1].at : "",
+      last: list.length ? list[0].at : "",
+      devices: [...new Set(list.map((e) => e.device).filter(Boolean))] as string[],
+      ips: new Set(list.map((e) => e.ip).filter(Boolean)).size,
+      // Documents du plus regardé au moins regardé.
+      top: [...views.reduce((m, e) => m.set(docLabel(e), (m.get(docLabel(e)) ?? 0) + (e.seconds ?? 0)), new Map<string, number>())].sort((a, b) => b[1] - a[1]),
+    };
+  }, [events]);
+
+  // Chronologie regroupée par jour, du plus récent au plus ancien.
+  const days = useMemo(() => {
+    const m = new Map<string, Ev[]>();
+    for (const e of events ?? []) {
+      const k = e.at.slice(0, 10);
+      m.set(k, [...(m.get(k) ?? []), e]);
+    }
+    return [...m.entries()];
+  }, [events]);
+
+  const exportCsv = () => {
+    const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = (events ?? []).map((e) => [new Date(e.at).toLocaleDateString("fr-FR"), hourLabel(e.at), actionText(e), docLabel(e), e.seconds ?? "", e.device ?? "", e.ip ?? ""]);
+    const csv = "﻿" + [["Jour", "Heure", "Action", "Document", "Temps passé (s)", "Appareil", "Adresse IP"], ...rows].map((r) => r.map(q).join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `Activite ${email} ${new Date().toISOString().slice(0, 10)}.csv`.replace(/[^A-Za-z0-9 ._@-]/g, "");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+
+  const tile = "border-border rounded-xl border p-3";
+  return (
+    <Modal title={`Activité de ${name || email}`} onClose={onClose}>
+      <div className="space-y-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-muted-foreground text-sm">
+            {email} · Data Room « {folder.name} »
+          </p>
+          <button
+            type="button"
+            onClick={exportCsv}
+            disabled={!events?.length}
+            className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+          >
+            <FileDown className="h-3.5 w-3.5" aria-hidden="true" /> Exporter (CSV)
+          </button>
+        </div>
+        {error && <p className="text-sm text-red-700">{error}</p>}
+        {!events && !error && <p className="text-muted-foreground text-sm">Chargement…</p>}
+        {events && events.length === 0 && (
+          <p className="text-muted-foreground rounded-xl border border-dashed p-6 text-center text-sm">
+            Aucune activité enregistrée pour l&apos;instant : il n&apos;a pas encore ouvert la Data Room (ou seulement avant la mise en place du journal, le 9 décembre 2026).
+          </p>
+        )}
+        {events && events.length > 0 && (
+          <>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div className={tile}>
+                <p className="text-muted-foreground text-xs">Ouvertures</p>
+                <p className="text-foreground text-xl font-bold tabular-nums">{s.opens}</p>
+              </div>
+              <div className={tile}>
+                <p className="text-muted-foreground text-xs">Documents consultés</p>
+                <p className="text-foreground text-xl font-bold tabular-nums">
+                  {s.docs}
+                  {totalFiles ? <span className="text-muted-foreground text-sm font-normal"> / {totalFiles}</span> : null}
+                </p>
+              </div>
+              <div className={tile}>
+                <p className="text-muted-foreground text-xs">Téléchargements</p>
+                <p className="text-foreground text-xl font-bold tabular-nums">
+                  {s.downloads}
+                  {s.downloadAll ? <span className="text-muted-foreground text-sm font-normal"> + tout ×{s.downloadAll}</span> : null}
+                </p>
+              </div>
+              <div className={tile}>
+                <p className="text-muted-foreground text-xs">Temps passé</p>
+                <p className="text-foreground text-xl font-bold tabular-nums">{duration(s.seconds)}</p>
+              </div>
+              <div className={tile}>
+                <p className="text-muted-foreground text-xs">Première / dernière visite</p>
+                <p className="text-foreground text-xs font-semibold">
+                  {dt(s.first)}
+                  <br />
+                  {dt(s.last)}
+                </p>
+              </div>
+            </div>
+            {(s.devices.length > 1 || s.ips > 2) && (
+              <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                Plusieurs appareils ({s.devices.join(", ")}) et {s.ips} adresses IP : le lien a peut-être été transmis à quelqu&apos;un d&apos;autre.
+              </p>
+            )}
+            {s.top.length > 0 && (
+              <div>
+                <h3 className="text-foreground mb-1.5 text-sm font-bold">Documents les plus regardés</h3>
+                <ul className="space-y-1 text-sm">
+                  {s.top.slice(0, 5).map(([doc, sec]) => (
+                    <li key={doc} className="flex justify-between gap-3">
+                      <span className="text-foreground truncate">{doc}</span>
+                      <span className="text-muted-foreground shrink-0 tabular-nums">{duration(sec)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div>
+              <h3 className="text-foreground mb-1.5 text-sm font-bold">Tout ce qu&apos;il a fait, jour par jour</h3>
+              <div className="space-y-3">
+                {days.map(([day, list]) => (
+                  <section key={day} className="border-border overflow-hidden rounded-xl border">
+                    <p className="bg-muted text-foreground px-3 py-1.5 text-xs font-semibold first-letter:uppercase">{dayLabel(list[0].at)}</p>
+                    <ol className="divide-border divide-y">
+                      {list.map((e) => {
+                        const Icon = e.type === "open" ? LogIn : e.type === "view" ? Eye : Download;
+                        return (
+                          <li key={e.id} className="flex items-start gap-3 px-3 py-2 text-sm">
+                            <span className="text-muted-foreground w-12 shrink-0 tabular-nums">{hourLabel(e.at)}</span>
+                            <Icon className={"mt-0.5 h-4 w-4 shrink-0 " + (e.type === "view" ? "text-blue-600" : e.type === "open" ? "text-gray-400" : "text-emerald-600")} aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-foreground">{actionText(e)}</p>
+                              {(e.device || e.ip) && (
+                                <p className="text-muted-foreground text-xs">
+                                  {e.device}
+                                  {e.ip ? ` · IP ${e.ip}` : ""}
+                                </p>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </Modal>
   );
 }
