@@ -135,6 +135,9 @@ function Page() {
   if (missing && (!doc || !settings))
     return (
       <div style={{ maxWidth: 640, margin: "60px auto", padding: "0 16px", fontFamily: "system-ui, sans-serif", color: "#16223D" }}>
+        <a href="/pays" style={{ ...btn(false), textDecoration: "none", display: "inline-block", marginBottom: 16 }}>
+          ← Retour
+        </a>
         <h1 style={{ fontSize: 22, margin: "0 0 8px" }}>Analyse 360° — {missing.name}</h1>
         <p style={{ color: "#5B6680", margin: "0 0 16px" }}>
           Ce pays n&apos;a pas encore d&apos;analyse 360°. Claude peut la créer : recherche sur le web (effectifs, réglementation, douane, décideurs, concurrents, salons), rédaction en
@@ -156,6 +159,9 @@ function Page() {
       <style>{`@media print { .a360-bar { display: none !important; } }`}</style>
       <div className="a360-bar" style={{ position: "sticky", top: 0, zIndex: 10, background: "#fff", borderBottom: "1px solid #D9DEEA", fontFamily: "system-ui, sans-serif" }}>
         <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "10px 16px", display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+          <a href="/pays" style={{ ...btn(false), textDecoration: "none" }}>
+            ← Retour
+          </a>
           <div role="group" aria-label="Langue" style={{ display: "flex", gap: 6 }}>
             {(["fr", "en"] as const).map((l) => (
               <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} style={btn(lang === l)}>

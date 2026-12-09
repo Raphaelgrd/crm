@@ -83,8 +83,6 @@ export function Analysis360List() {
                         <a
                           key={l}
                           href={`/analyse-360?pays=${r.iso}&lang=${l}`}
-                          target="_blank"
-                          rel="noopener"
                           className="border-border text-foreground hover:bg-muted rounded-lg border px-2.5 py-1 text-xs font-semibold"
                         >
                           {l.toUpperCase()}

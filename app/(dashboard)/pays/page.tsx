@@ -26,6 +26,7 @@ import {
   type ProposalSettings,
 } from "@/lib/distributorProposal";
 import { Analysis360List } from "@/components/pays/Analysis360List";
+import { Analysis360Summary } from "@/components/pays/Analysis360Summary";
 
 // Pays & distributeurs : quand un distributeur se présente pour un pays, on lui envoie le dossier du pays
 // (vision Netforce, marché, proposition commerciale sur 3 ans 10 / 30 / 60, accompagnement, étapes).
@@ -556,7 +557,6 @@ export default function CountriesPage() {
       </span>
     </label>
   );
-  const proposal = selected && data && ready ? computeProposal(selected, data.settings) : null;
   const splitOk = Math.round(form.yearSplit[0] + form.yearSplit[1] + form.yearSplit[2]) === 100;
 
   return (
@@ -775,8 +775,8 @@ export default function CountriesPage() {
             </p>
           </section>
 
-          <aside className="border-border bg-card h-fit space-y-4 rounded-2xl border p-5 shadow-(--shadow-card)" aria-label="Dossier distributeur">
-            <h2 className="text-foreground text-base font-bold">Dossier distributeur</h2>
+          <aside className="border-border bg-card h-fit space-y-4 rounded-2xl border p-5 shadow-(--shadow-card)" aria-label="Analyse 360°">
+            <h2 className="text-foreground text-base font-bold">Analyse 360°</h2>
             {!selected ? (
               <p className="text-muted-foreground text-sm">Choisis un pays dans la liste.</p>
             ) : (
@@ -785,32 +785,7 @@ export default function CountriesPage() {
                   {selected.name}
                   {countryName(selected, "en") !== selected.name && <span className="text-muted-foreground ml-2 text-sm font-normal">({countryName(selected, "en")})</span>}
                 </p>
-                {proposal ? (
-                  <dl className="space-y-1.5 text-sm">
-                    {proposal.years.map((y) => (
-                      <div key={y.year} className="flex justify-between gap-3">
-                        <dt className="text-muted-foreground">
-                          Année {y.year} ({y.share} %)
-                        </dt>
-                        <dd className="tabular-nums">
-                          {fmtNumber(y.pairs, "fr")} paires · {fmtEuro(y.amount, "fr")}
-                        </dd>
-                      </div>
-                    ))}
-                    <div className="border-border flex justify-between gap-3 border-t pt-1.5 font-semibold">
-                      <dt>Total 3 ans</dt>
-                      <dd className="tabular-nums">{fmtEuro(proposal.contractAmount, "fr")}</dd>
-                    </div>
-                    <div className="flex justify-between gap-3">
-                      <dt className="text-muted-foreground">1ʳᵉ commande · acompte</dt>
-                      <dd className="tabular-nums">
-                        {fmtEuro(proposal.firstOrderAmount, "fr")} · {fmtEuro(proposal.deposit, "fr")}
-                      </dd>
-                    </div>
-                  </dl>
-                ) : (
-                  <p className="text-sm text-amber-900">Règle d&apos;abord les prix.</p>
-                )}
+                <Analysis360Summary pays={countryIso(selected) ?? selected.id} />
                 {selected.sources && Object.keys(selected.sources).length > 0 && (
                   <p className="text-muted-foreground text-xs">
                     Sources : {[...new Set(Object.values(selected.sources))].join(" · ")}
