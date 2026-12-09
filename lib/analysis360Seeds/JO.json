@@ -1,0 +1,384 @@
+{
+  "iso": "JO",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Jordanie",
+    "territory": "Royaume hachémite de Jordanie",
+    "baseLabel": "Direction de la sécurité publique (PSD)",
+    "segments": [
+      {
+        "name": "Direction de la sécurité publique",
+        "headcount": 40000,
+        "qualifier": "≈",
+        "source": "Wikipedia : environ 40 000 personnels (non daté) [1] ⚠",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ Environ 40 000 personnels selon une source non datée [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Forces d'intervention du ministère de l'Intérieur",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Police de la capitale",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs occidentaux et asiatiques",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement moderne"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Innovation",
+        "detail": "Premier gant électrique non létal",
+        "impact": "Attrait de la nouveauté"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ L'importation de matériels de sécurité demande une autorisation du ministère de l'Intérieur, à confirmer avec le distributeur. Au départ de la France, une autorisation d'exportation est nécessaire [3].",
+      "qa": [
+        {
+          "question": "L'importation en Jordanie est-elle légale ?",
+          "answer": "OUI pour le ministère de l'Intérieur, avec son autorisation ⚠ et l'autorisation française [3]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Forces centralisées sous le ministère de l'Intérieur.",
+      "keyPoint": "Petit marché très solvable, décision centralisée ; un agent local est indispensable.",
+      "access": [
+        {
+          "segment": "Ministère de l'Intérieur",
+          "status": "conditional",
+          "conditions": "Autorisation du ministère ⚠"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [3]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "Ministère de l'Intérieur ⚠",
+          "timeline": "1 à 3 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Jordanie et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [3]"
+      },
+      {
+        "parameter": "Droits",
+        "analysis": "⚠ Accord d'association UE-Jordanie : à vérifier"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministère de l'Intérieur",
+        "role": "Équipement des forces",
+        "access": "Agent local, démonstration"
+      }
+    ],
+    "procurement": "Achats directs du ministère, souvent via un agent local.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "Milipol Qatar (Doha, octobre des années paires ; 2026 : 20 au 22 octobre) [2].",
+    "attention": [
+      {
+        "point": "Effectifs non publiés",
+        "nature": "Données",
+        "action": "Obtenir une estimation auprès de l'agent"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [3]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Milipol Qatar, salon régional [2]",
+        "impact": "Rencontre des décideurs du Golfe"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 1.5,
+        "rationale": "Effectifs non publiés ou faibles"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Autorisation du ministère ⚠"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Décision centralisée"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Modernisation"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — agent local",
+    "conclusion": [
+      "Jordanie : marché de petite taille mais solvable, à décision centralisée.",
+      "Recommandation : un agent local et une présence à Milipol Qatar [2]."
+    ],
+    "sources": [
+      {
+        "text": "Wikipedia — Direction de la sécurité publique (Jordanie)",
+        "url": "https://en.wikipedia.org/wiki/Public_Security_Directorate"
+      },
+      {
+        "text": "Qatar Living — Milipol Qatar 2026 : dates et accès (20 au 22 octobre 2026)",
+        "url": "https://www.qatarliving.com/en/article/milipol-qatar-dates-access-visitor-registration"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Jordan",
+    "territory": "Hashemite Kingdom of Jordan",
+    "baseLabel": "Public Security Directorate (PSD)",
+    "segments": [
+      {
+        "name": "Public Security Directorate",
+        "headcount": 40000,
+        "qualifier": "≈",
+        "source": "Wikipedia: about 40,000 personnel (undated) [1] ⚠",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ About 40,000 personnel according to an undated source [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Ministry of Interior intervention forces",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Capital city police",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Western and Asian suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Modern equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Innovation",
+        "detail": "First non-lethal electric glove",
+        "impact": "Novelty appeal"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ Import of security equipment requires Ministry of Interior authorisation, to be confirmed with the distributor. Shipping from France requires an export authorisation [3].",
+      "qa": [
+        {
+          "question": "Is import into Jordan lawful?",
+          "answer": "YES for the Ministry of Interior, with its authorisation ⚠ and the French authorisation [3]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Forces centralised under the Ministry of Interior.",
+      "keyPoint": "Small, highly solvent market, centralised decision; a local agent is essential.",
+      "access": [
+        {
+          "segment": "Ministry of Interior",
+          "status": "conditional",
+          "conditions": "Ministry authorisation ⚠"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [3]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "Ministry of Interior ⚠",
+          "timeline": "1–3 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Jordan and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [3]"
+      },
+      {
+        "parameter": "Duties",
+        "analysis": "⚠ EU-Jordan Association Agreement: to check"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministry of Interior",
+        "role": "Forces equipment",
+        "access": "Local agent, demonstration"
+      }
+    ],
+    "procurement": "Direct ministry purchasing, often via a local agent.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "Milipol Qatar (Doha, October of even years; 2026: 20–22 October) [2].",
+    "attention": [
+      {
+        "point": "Headcounts not published",
+        "nature": "Data",
+        "action": "Get an estimate from the agent"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [3]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Milipol Qatar, regional exhibition [2]",
+        "impact": "Meeting Gulf decision makers"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 1.5,
+        "rationale": "Headcounts unpublished or small"
+      },
+      "regulatory": {
+        "score": 3.0,
+        "rationale": "Ministry authorisation ⚠"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Centralised decision"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Modernisation"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 3.0,
+        "rationale": "Solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — local agent",
+    "conclusion": [
+      "Jordan: small but solvent market with centralised decision-making.",
+      "Recommendation: a local agent and a presence at Milipol Qatar [2]."
+    ],
+    "sources": [
+      {
+        "text": "Wikipedia — Public Security Directorate (Jordan)",
+        "url": "https://en.wikipedia.org/wiki/Public_Security_Directorate"
+      },
+      {
+        "text": "Qatar Living — Milipol Qatar 2026: dates and access (20–22 October 2026)",
+        "url": "https://www.qatarliving.com/en/article/milipol-qatar-dates-access-visitor-registration"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
