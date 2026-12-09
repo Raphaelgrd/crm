@@ -1,0 +1,390 @@
+{
+  "iso": "CL",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Chili",
+    "territory": "République du Chili",
+    "baseLabel": "Carabineros du Chili",
+    "segments": [
+      {
+        "name": "Carabineros du Chili",
+        "headcount": 56509,
+        "qualifier": "",
+        "source": "Chiffres internes des Carabineros (avril 2026), cités par BioBioChile : 56 509 agents, 12 222 postes vacants [1]",
+        "accessible": true
+      },
+      {
+        "name": "Pénitentiaire",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "56 509 carabiniers en avril 2026, contre 59 894 en 2019, et 12 222 postes vacants [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Carabineros de Santiago, forces spéciales",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Régions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le régime d'importation des dispositifs à électrochocs (autorité nationale de contrôle des armes) est à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [2].",
+      "qa": [
+        {
+          "question": "L'importation au Chili est-elle légale ?",
+          "answer": "Probablement pour la police, régime à confirmer ⚠, avec l'autorisation française [2]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Police nationale unique, sous le ministère de l'Intérieur ou de la Sécurité.",
+      "keyPoint": "Police nationale unique : une seule décision d'équipement, à condition d'avoir un distributeur introduit.",
+      "access": [
+        {
+          "segment": "Carabineros du Chili",
+          "status": "conditional",
+          "conditions": "Régime d'importation ⚠, achat du ministère"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [2]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé au Chili et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [2]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministère de l'Intérieur / de la Sécurité",
+        "role": "Équipement de la police [1]",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Risque de paiement",
+        "nature": "Financier",
+        "action": "Acompte ou lettre de crédit confirmée"
+      },
+      {
+        "point": "Droits humains",
+        "nature": "Réputation",
+        "action": "Vérifier l'autorisation d'exportation française [2]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recrutements et réforme de la police",
+        "impact": "Nouveaux agents à équiper"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "56 509 agents [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Police nationale unique"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Insécurité, réformes de la police"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 3.5,
+        "rationale": "Budget correct"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — police nationale",
+    "conclusion": [
+      "Chili : 56 509 carabiniers en avril 2026, contre 59 894 en 2019, et 12 222 postes vacants [1].",
+      "Recommandation : un distributeur introduit auprès du ministère et un essai dans la capitale."
+    ],
+    "sources": [
+      {
+        "text": "BioBioChile — les Carabineros fonctionnent avec 12 222 postes vacants (avril 2026)",
+        "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/04/23/carabineros-opera-con-12-222-vacantes-y-perdio-cerca-de-5-mil-policias-de-calle-desde-2019.shtml"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Chile",
+    "territory": "Republic of Chile",
+    "baseLabel": "Carabineros de Chile",
+    "segments": [
+      {
+        "name": "Carabineros de Chile",
+        "headcount": 56509,
+        "qualifier": "",
+        "source": "Internal Carabineros figures (April 2026), cited by BioBioChile: 56,509 staff, 12,222 vacancies [1]",
+        "accessible": true
+      },
+      {
+        "name": "Prisons",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "56,509 Carabineros in April 2026, against 59,894 in 2019, with 12,222 vacancies [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Santiago Carabineros, special forces",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Regions",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The import regime for electric-shock devices (national arms control authority) is to be confirmed. Shipping from France requires an export authorisation [2].",
+      "qa": [
+        {
+          "question": "Is import into Chile lawful?",
+          "answer": "Probably for the police, regime to confirm ⚠, with the French authorisation [2]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Single national police, under the Interior or Security ministry.",
+      "keyPoint": "Single national police: one equipment decision, provided there is a well-connected distributor.",
+      "access": [
+        {
+          "segment": "Carabineros de Chile",
+          "status": "conditional",
+          "conditions": "Import regime ⚠, ministry purchase"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [2]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Chile and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [2]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministry of Interior / Security",
+        "role": "Police equipment [1]",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Payment risk",
+        "nature": "Financial",
+        "action": "Deposit or confirmed letter of credit"
+      },
+      {
+        "point": "Human rights",
+        "nature": "Reputation",
+        "action": "Check the French export authorisation [2]"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Police recruitment and reform",
+        "impact": "New officers to equip"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.5,
+        "rationale": "56,509 officers [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Single national police"
+      },
+      "context": {
+        "score": 3.5,
+        "rationale": "Insecurity, police reforms"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 3.5,
+        "rationale": "Fair budget"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — national police",
+    "conclusion": [
+      "Chile: 56,509 Carabineros in April 2026, against 59,894 in 2019, with 12,222 vacancies [1].",
+      "Recommendation: a distributor with ministry access and a trial in the capital."
+    ],
+    "sources": [
+      {
+        "text": "BioBioChile — Carabineros operating with 12,222 vacancies (April 2026)",
+        "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/04/23/carabineros-opera-con-12-222-vacantes-y-perdio-cerca-de-5-mil-policias-de-calle-desde-2019.shtml"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

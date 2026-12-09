@@ -1,0 +1,418 @@
+{
+  "iso": "AR",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Argentine",
+    "territory": "République argentine",
+    "baseLabel": "Police fédérale (polices provinciales non chiffrées)",
+    "segments": [
+      {
+        "name": "Police fédérale argentine (PFA)",
+        "headcount": 29948,
+        "qualifier": "",
+        "source": "Defensa.com : 29 948 agents [1] ⚠ date à vérifier",
+        "accessible": true
+      },
+      {
+        "name": "Polices provinciales, Gendarmerie, Préfecture navale",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Effectifs non retenus",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ Seule la police fédérale est chiffrée (29 948) [1] ; les 23 polices provinciales et la Gendarmerie nationale ne sont pas comptées : la base sous-estime fortement le marché. Le décret 383/2025 réforme la police fédérale [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police fédérale, police de la ville de Buenos Aires",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Police de la province de Buenos Aires",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Autres provinces, Gendarmerie",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "⚠ Le régime d'importation (ANMaC, agence nationale des matériels contrôlés) pour un dispositif électrique est à confirmer. Au départ de la France, une autorisation d'exportation est nécessaire [3].",
+      "qa": [
+        {
+          "question": "L'importation en Argentine est-elle légale ?",
+          "answer": "Probablement pour les forces, régime à confirmer ⚠, avec l'autorisation française [3]."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Le gouvernement a réformé la police fédérale en 2025 pour la recentrer sur la criminalité complexe [2].",
+      "keyPoint": "Marché fédéral modeste ; le volume est dans les provinces.",
+      "access": [
+        {
+          "segment": "Police fédérale",
+          "status": "conditional",
+          "conditions": "Ministère de la Sécurité nationale [2]"
+        },
+        {
+          "segment": "Polices provinciales",
+          "status": "conditional",
+          "conditions": "Achats provinciaux"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Autorisation d'exportation (France)",
+          "content": "Règlement (UE) 2019/125, annexe III [3]",
+          "timeline": "1 à 3 mois"
+        },
+        {
+          "step": "2. Autorisation d'importation",
+          "content": "⚠ À confirmer",
+          "timeline": "2 à 4 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Argentine et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Règlement (UE) 2019/125, annexe III [3]"
+      },
+      {
+        "parameter": "Importation et droits",
+        "analysis": "⚠ À confirmer"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministère de la Sécurité nationale",
+        "role": "Forces fédérales [2]",
+        "access": "Dossier"
+      },
+      {
+        "stakeholder": "Ministères provinciaux de la sécurité",
+        "role": "Polices provinciales",
+        "access": "Démonstration"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Base incomplète",
+        "nature": "Données",
+        "action": "Obtenir les effectifs provinciaux"
+      },
+      {
+        "point": "Risque de paiement",
+        "nature": "Financier",
+        "action": "Acompte ou lettre de crédit confirmée"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Réforme de la police fédérale [2]",
+        "impact": "Rééquipement"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.0,
+        "rationale": "PFA 29 948, provinces non chiffrées [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Régime à confirmer"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Achats éclatés"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Réforme [2]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 2.5,
+        "rationale": "Contraintes budgétaires"
+      }
+    },
+    "recommendation": "OPPORTUNISTE — provinces à cartographier",
+    "conclusion": [
+      "La police fédérale argentine compte 29 948 agents [1] ; les provinces concentrent le volume.",
+      "Recommandation : un distributeur à Buenos Aires et une cartographie des polices provinciales."
+    ],
+    "sources": [
+      {
+        "text": "Defensa.com — la nouvelle police fédérale argentine",
+        "url": "https://www.defensa.com/argentina/nueva-policia-federal-argentina"
+      },
+      {
+        "text": "Décret 383/2025 — nouveau statut de la police fédérale (Boletín Oficial)",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/norma-414065/texto"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Argentina",
+    "territory": "Argentine Republic",
+    "baseLabel": "Federal police (provincial police not counted)",
+    "segments": [
+      {
+        "name": "Argentine Federal Police (PFA)",
+        "headcount": 29948,
+        "qualifier": "",
+        "source": "Defensa.com: 29,948 officers [1] ⚠ date to check",
+        "accessible": true
+      },
+      {
+        "name": "Provincial police, Gendarmerie, Naval Prefecture",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Headcounts not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "⚠ Only the federal police is counted (29,948) [1]; the 23 provincial police forces and the National Gendarmerie are not: the base strongly underestimates the market. Decree 383/2025 reforms the federal police [2].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Federal police, Buenos Aires City police",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Buenos Aires Province police",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Other provinces, Gendarmerie",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "⚠ The import regime (ANMaC, national controlled materials agency) for an electric device is to be confirmed. Shipping from France requires an export authorisation [3].",
+      "qa": [
+        {
+          "question": "Is import into Argentina lawful?",
+          "answer": "Probably for the forces, regime to confirm ⚠, with the French authorisation [3]."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "The government reformed the federal police in 2025 to refocus it on complex crime [2].",
+      "keyPoint": "Modest federal market; the volume is in the provinces.",
+      "access": [
+        {
+          "segment": "Federal police",
+          "status": "conditional",
+          "conditions": "Ministry of National Security [2]"
+        },
+        {
+          "segment": "Provincial police",
+          "status": "conditional",
+          "conditions": "Provincial purchasing"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Export authorisation (France)",
+          "content": "Regulation (EU) 2019/125, Annex III [3]",
+          "timeline": "1–3 months"
+        },
+        {
+          "step": "2. Import authorisation",
+          "content": "⚠ To confirm",
+          "timeline": "2–4 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Argentina and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Regulation (EU) 2019/125, Annex III [3]"
+      },
+      {
+        "parameter": "Import and duties",
+        "analysis": "⚠ To confirm"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministry of National Security",
+        "role": "Federal forces [2]",
+        "access": "File"
+      },
+      {
+        "stakeholder": "Provincial security ministries",
+        "role": "Provincial police",
+        "access": "Demonstration"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Incomplete base",
+        "nature": "Data",
+        "action": "Obtain provincial headcounts"
+      },
+      {
+        "point": "Payment risk",
+        "nature": "Financial",
+        "action": "Deposit or confirmed letter of credit"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Federal police reform [2]",
+        "impact": "Re-equipment"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 3.0,
+        "rationale": "PFA 29,948, provinces not counted [1]"
+      },
+      "regulatory": {
+        "score": 2.5,
+        "rationale": "Regime to confirm"
+      },
+      "commercial": {
+        "score": 2.5,
+        "rationale": "Split purchasing"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Reform [2]"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 2.5,
+        "rationale": "Budget constraints"
+      }
+    },
+    "recommendation": "OPPORTUNISTIC — provinces to map",
+    "conclusion": [
+      "The Argentine federal police has 29,948 officers [1]; the provinces hold the volume.",
+      "Recommendation: a distributor in Buenos Aires and a map of provincial police forces."
+    ],
+    "sources": [
+      {
+        "text": "Defensa.com — the new Argentine Federal Police",
+        "url": "https://www.defensa.com/argentina/nueva-policia-federal-argentina"
+      },
+      {
+        "text": "Decree 383/2025 — new Federal Police charter (Boletín Oficial)",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/norma-414065/texto"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}

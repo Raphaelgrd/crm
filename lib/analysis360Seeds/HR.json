@@ -1,0 +1,390 @@
+{
+  "iso": "HR",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Croatie",
+    "territory": "République de Croatie",
+    "baseLabel": "Police (ministère de l'Intérieur)",
+    "segments": [
+      {
+        "name": "Police croate",
+        "headcount": 20146,
+        "qualifier": "",
+        "source": "Rapport sur le travail de la police 2024, présenté au Sabor [1]",
+        "accessible": true
+      },
+      {
+        "name": "Gendarmerie, pénitentiaire",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "20 146 policiers selon la source citée [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Police de la capitale, unités d'intervention",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Gendarmerie, grandes villes",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Fournisseurs internationaux d'équipements de police",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Équipement standard"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Contrôle au contact sans arme à feu",
+        "detail": "Interpellation, contrôle de détenus",
+        "impact": "Réduit l'escalade"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "La Croatie est membre de l'UE : la livraison depuis la France ne demande pas d'autorisation au titre du règlement 2019/125 [2]. ⚠ Le classement national du dispositif est à confirmer.",
+      "qa": [
+        {
+          "question": "La livraison en Croatie est-elle légale ?",
+          "answer": "OUI, dans le marché intérieur [2], sous réserve du classement national ⚠."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Achats centralisés par le ministère de tutelle.",
+      "keyPoint": "Marché de taille moyenne : un distributeur introduit et un paiement sécurisé sont les deux conditions.",
+      "access": [
+        {
+          "segment": "Police croate",
+          "status": "open",
+          "conditions": "Marché intérieur, appel d'offres"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Règles nationales",
+          "content": "Pas d'autorisation 2019/125 dans l'UE [2] ; vérifier le classement national",
+          "timeline": "1 à 2 mois"
+        },
+        {
+          "step": "2. Essai et appel d'offres",
+          "content": "Police croate",
+          "timeline": "4 à 8 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Croatie et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Livraison dans l'Union européenne : pas d'autorisation au titre du règlement (UE) 2019/125, qui vise les exportations hors de l'UE [2] ; règles nationales du pays de destination"
+      },
+      {
+        "parameter": "Droits de douane",
+        "analysis": "Aucun (marché intérieur de l'UE)"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Direction générale de la police",
+        "role": "Équipement [1]",
+        "access": "Démonstration"
+      },
+      {
+        "stakeholder": "Ministère de l'Intérieur / de la Sécurité",
+        "role": "Tutelle",
+        "access": "Dossier"
+      }
+    ],
+    "procurement": "Achats publics. ⚠ Règles à confirmer avec le distributeur.",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Petit marché",
+        "nature": "Marché",
+        "action": "Couplage avec les pays voisins"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recrutements et modernisation des forces",
+        "impact": "Besoin d'équipement"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 1.5,
+        "rationale": "20 146 policiers [1]"
+      },
+      "regulatory": {
+        "score": 4.0,
+        "rationale": "Marché intérieur de l'UE [2]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Appels d'offres publics"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Besoins de sécurité"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 4.0,
+        "rationale": "Solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — petit marché intérieur",
+    "conclusion": [
+      "Croatie : 20 146 policiers [1].",
+      "Recommandation : un distributeur introduit auprès de la police et un paiement sécurisé."
+    ],
+    "sources": [
+      {
+        "text": "Sabor — rapport sur le travail de la police en 2024",
+        "url": "https://sabor.hr/sites/default/files/uploads/sabor/2025-06-12/182601/IZVJ_RAD_POLICIJE_2024.pdf"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Croatia",
+    "territory": "Republic of Croatia",
+    "baseLabel": "Police (Ministry of Interior)",
+    "segments": [
+      {
+        "name": "Croatian Police",
+        "headcount": 20146,
+        "qualifier": "",
+        "source": "2024 report on police work, presented to the Sabor [1]",
+        "accessible": true
+      },
+      {
+        "name": "Gendarmerie, prisons",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "20,146 police according to the cited source [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Capital city police, intervention units",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Gendarmerie, large cities",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "International police equipment suppliers",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Standard equipment"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "Hands-on control without firearms",
+        "detail": "Arrests, inmate control",
+        "impact": "Reduces escalation"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "Croatia is an EU member: delivery from France requires no authorisation under Regulation 2019/125 [2]. ⚠ The national classification of the device is to be confirmed.",
+      "qa": [
+        {
+          "question": "Is delivery to Croatia lawful?",
+          "answer": "YES, within the internal market [2], subject to national classification ⚠."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Centralised purchasing by the supervising ministry.",
+      "keyPoint": "Mid-sized market: a well-connected distributor and secured payment are the two conditions.",
+      "access": [
+        {
+          "segment": "Croatian Police",
+          "status": "open",
+          "conditions": "Internal market, tender"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. National rules",
+          "content": "No 2019/125 authorisation within the EU [2]; check national classification",
+          "timeline": "1–2 months"
+        },
+        {
+          "step": "2. Trial and tender",
+          "content": "Croatian Police",
+          "timeline": "4–8 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Croatia and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Delivery within the European Union: no authorisation under Regulation (EU) 2019/125, which covers exports outside the EU [2]; national rules of the destination country apply"
+      },
+      {
+        "parameter": "Import Duty",
+        "analysis": "None (EU internal market)"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Police headquarters",
+        "role": "Equipment [1]",
+        "access": "Demonstration"
+      },
+      {
+        "stakeholder": "Ministry of Interior / Security",
+        "role": "Oversight",
+        "access": "File"
+      }
+    ],
+    "procurement": "Public procurement. ⚠ Rules to be confirmed with the distributor.",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Small market",
+        "nature": "Market",
+        "action": "Combine with neighbouring countries"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recruitment and force modernisation",
+        "impact": "Equipment need"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 1.5,
+        "rationale": "20,146 police [1]"
+      },
+      "regulatory": {
+        "score": 4.0,
+        "rationale": "EU internal market [2]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Public tenders"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Security needs"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 4.0,
+        "rationale": "Solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — small internal market",
+    "conclusion": [
+      "Croatia: 20,146 police [1].",
+      "Recommendation: a distributor with police access and secured payment."
+    ],
+    "sources": [
+      {
+        "text": "Sabor — report on police work in 2024",
+        "url": "https://sabor.hr/sites/default/files/uploads/sabor/2025-06-12/182601/IZVJ_RAD_POLICIJE_2024.pdf"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
