@@ -1,0 +1,378 @@
+{
+  "iso": "AT",
+  "date": "2026-12-09",
+  "fr": {
+    "country": "Autriche",
+    "territory": "République d'Autriche",
+    "baseLabel": "Police fédérale",
+    "segments": [
+      {
+        "name": "Police fédérale (Bundespolizei)",
+        "headcount": 32577,
+        "qualifier": "",
+        "source": "Réponse du ministère de l'Intérieur au Parlement : 32 577 policiers en service au 1er mars 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Forces armées",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Non retenu",
+        "accessible": false
+      }
+    ],
+    "baseNote": "32 577 policiers au 1er mars 2025 [1] ; 1 422 recrutements pour 798 départs à la retraite en 2025 [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Année 1",
+        "targets": "Cobra, police de Vienne",
+        "objective": "Autorisations, démonstration, essai"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Année 2",
+        "targets": "Directions régionales (Landespolizeidirektionen)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Année 3",
+        "targets": "Pénitentiaire",
+        "objective": "Couverture nationale"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER et autres armes à impulsion électrique",
+        "presence": "⚠ À confirmer",
+        "price": "Non public",
+        "positioning": "Arme à distance"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Format gant, mains libres",
+        "detail": "Aucun concurrent ne propose ce concept",
+        "impact": "Différenciation absolue"
+      },
+      {
+        "argument": "Fabrication européenne",
+        "detail": "Pas d'autorisation d'export dans l'UE",
+        "impact": "Délais courts"
+      }
+    ],
+    "complementarity": "Le G.I.E offre une option de contact entre le bâton et l'arme à feu.",
+    "regulatory": {
+      "classification": "Autriche est membre de l'UE : la livraison depuis la France ne demande pas d'autorisation au titre du règlement 2019/125 [2]. ⚠ Le classement national des dispositifs à électrochocs et les conditions d'usage par la police sont à confirmer.",
+      "qa": [
+        {
+          "question": "La livraison en Autriche est-elle légale ?",
+          "answer": "OUI, dans le marché intérieur [2], sous réserve du classement national ⚠."
+        },
+        {
+          "question": "Les forces de l'ordre peuvent-elles l'utiliser ?",
+          "answer": "OUI, sur décision de leur direction, avec une procédure d'emploi et une formation."
+        },
+        {
+          "question": "La vente aux particuliers est-elle permise ?",
+          "answer": "Hors périmètre Netforce."
+        }
+      ],
+      "operationalUse": "Achats publics des forces, appels d'offres publiés au JOUE (TED) au-delà des seuils européens.",
+      "keyPoint": "Marché européen sans autorisation d'export : la clé est la doctrine d'emploi de la force et l'appel d'offres.",
+      "access": [
+        {
+          "segment": "Forces de police",
+          "status": "conditional",
+          "conditions": "Classement national ⚠, appel d'offres"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. Règles nationales",
+          "content": "Pas d'autorisation 2019/125 dans l'UE [2] ; vérifier le classement national",
+          "timeline": "1 à 2 mois"
+        },
+        {
+          "step": "2. Essai",
+          "content": "Unités d'intervention",
+          "timeline": "3 à 6 mois"
+        },
+        {
+          "step": "3. Appel d'offres",
+          "content": "Publication TED",
+          "timeline": "4 à 8 mois"
+        }
+      ],
+      "intro": "Cette section indique si le G.I.E peut être importé en Autriche et utilisé par les forces de sécurité.",
+      "pathwayNote": "Délais estimés par Netforce, à valider avec le distributeur."
+    },
+    "customs": [
+      {
+        "parameter": "Autorisation d'exportation (France)",
+        "analysis": "Livraison dans l'Union européenne : pas d'autorisation au titre du règlement (UE) 2019/125, qui vise les exportations hors de l'UE [2] ; règles nationales du pays de destination"
+      },
+      {
+        "parameter": "Droits de douane",
+        "analysis": "Aucun (marché intérieur de l'UE)"
+      },
+      {
+        "parameter": "Code SH",
+        "analysis": "9304 00 : autres armes"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Ministère fédéral de l'Intérieur (BMI)",
+        "role": "Équipement de la police [1]",
+        "access": "Dossier, appel d'offres"
+      }
+    ],
+    "procurement": "Appels d'offres publics européens (TED).",
+    "budgetCycle": "Exercice civil.",
+    "exhibitions": "⚠ À confirmer.",
+    "attention": [
+      {
+        "point": "Doctrine d'emploi de la force",
+        "nature": "Réglementaire",
+        "action": "Dossier d'évaluation pour l'autorité nationale"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Recrutements supérieurs aux départs [1]",
+        "impact": "Nouveaux agents"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 2.5,
+        "rationale": "32 577 policiers [1]"
+      },
+      "regulatory": {
+        "score": 3.5,
+        "rationale": "Marché intérieur, classement à confirmer [2]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Appels d'offres transparents"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Marché mature"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Concept unique"
+      },
+      "solvency": {
+        "score": 4.5,
+        "rationale": "Solvable"
+      }
+    },
+    "recommendation": "PRIORITÉ SOUS CONDITION — doctrine nationale",
+    "conclusion": [
+      "Autriche : 32 577 policiers au 1er mars 2025 [1] ; 1 422 recrutements pour 798 départs à la retraite en 2025 [1].",
+      "Pas d'autorisation d'export dans l'UE : l'accès dépend de la doctrine nationale et des appels d'offres.",
+      "Recommandation : un distributeur local et un essai avec une unité d'intervention."
+    ],
+    "sources": [
+      {
+        "text": "Parlement autrichien — réponse à une question écrite (effectifs de la police, 2025)",
+        "url": "https://www.parlament.gv.at/dokument/XXVIII/AB/2946/imfname_1725946.pdf"
+      },
+      {
+        "text": "Règlement (UE) 2019/125 — biens pouvant servir à la torture, annexe III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  },
+  "en": {
+    "country": "Austria",
+    "territory": "Republic of Austria",
+    "baseLabel": "Federal police",
+    "segments": [
+      {
+        "name": "Federal Police (Bundespolizei)",
+        "headcount": 32577,
+        "qualifier": "",
+        "source": "Interior Ministry reply to Parliament: 32,577 police officers in service at 1 March 2025 [1]",
+        "accessible": true
+      },
+      {
+        "name": "Armed forces",
+        "headcount": null,
+        "qualifier": "",
+        "source": "Not included",
+        "accessible": false
+      }
+    ],
+    "baseNote": "32,577 police officers at 1 March 2025 [1]; 1,422 hires for 798 retirements in 2025 [1].",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "timing": "Year 1",
+        "targets": "Cobra, Vienna police",
+        "objective": "Authorisations, demonstration, trial"
+      },
+      {
+        "phase": "Phase 2",
+        "timing": "Year 2",
+        "targets": "Regional directorates (Landespolizeidirektionen)",
+        "objective": "Extension"
+      },
+      {
+        "phase": "Phase 3",
+        "timing": "Year 3",
+        "targets": "Prisons",
+        "objective": "National coverage"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Axon / TASER and other conducted energy weapons",
+        "presence": "⚠ To confirm",
+        "price": "Not public",
+        "positioning": "Distance weapon"
+      }
+    ],
+    "advantages": [
+      {
+        "argument": "Glove form factor, hands-free",
+        "detail": "No competitor offers this concept",
+        "impact": "Absolute differentiation"
+      },
+      {
+        "argument": "European manufacturing",
+        "detail": "No export authorisation within the EU",
+        "impact": "Short lead times"
+      }
+    ],
+    "complementarity": "The IEG offers a contact option between the baton and the firearm.",
+    "regulatory": {
+      "classification": "Austria is an EU member: delivery from France requires no authorisation under Regulation 2019/125 [2]. ⚠ The national classification of electric-shock devices and police use conditions are to be confirmed.",
+      "qa": [
+        {
+          "question": "Is delivery to Austria lawful?",
+          "answer": "YES, within the internal market [2], subject to national classification ⚠."
+        },
+        {
+          "question": "Can law enforcement use it?",
+          "answer": "YES, by decision of their leadership, with a use procedure and training."
+        },
+        {
+          "question": "Is civilian sale permitted?",
+          "answer": "Outside Netforce scope."
+        }
+      ],
+      "operationalUse": "Public procurement by the forces, tenders published in the OJEU (TED) above EU thresholds.",
+      "keyPoint": "EU market with no export authorisation: the key is use-of-force doctrine and the tender.",
+      "access": [
+        {
+          "segment": "Police forces",
+          "status": "conditional",
+          "conditions": "National classification ⚠, tender"
+        }
+      ],
+      "pathway": [
+        {
+          "step": "1. National rules",
+          "content": "No 2019/125 authorisation within the EU [2]; check national classification",
+          "timeline": "1–2 months"
+        },
+        {
+          "step": "2. Trial",
+          "content": "Intervention units",
+          "timeline": "3–6 months"
+        },
+        {
+          "step": "3. Tender",
+          "content": "TED publication",
+          "timeline": "4–8 months"
+        }
+      ],
+      "intro": "This section assesses whether the IEG can be imported into Austria and used by security forces.",
+      "pathwayNote": "Timelines estimated by Netforce, to be validated with the distributor."
+    },
+    "customs": [
+      {
+        "parameter": "Export authorisation (France)",
+        "analysis": "Delivery within the European Union: no authorisation under Regulation (EU) 2019/125, which covers exports outside the EU [2]; national rules of the destination country apply"
+      },
+      {
+        "parameter": "Import Duty",
+        "analysis": "None (EU internal market)"
+      },
+      {
+        "parameter": "HS Code",
+        "analysis": "9304 00 — other arms"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "stakeholder": "Federal Ministry of the Interior (BMI)",
+        "role": "Police equipment [1]",
+        "access": "File, tender"
+      }
+    ],
+    "procurement": "EU public tenders (TED).",
+    "budgetCycle": "Calendar year.",
+    "exhibitions": "⚠ To be confirmed.",
+    "attention": [
+      {
+        "point": "Use-of-force doctrine",
+        "nature": "Regulatory",
+        "action": "Evaluation file for the national authority"
+      }
+    ],
+    "accelerators": [
+      {
+        "factor": "Hiring above departures [1]",
+        "impact": "New officers"
+      }
+    ],
+    "scores": {
+      "market": {
+        "score": 2.5,
+        "rationale": "32,577 police [1]"
+      },
+      "regulatory": {
+        "score": 3.5,
+        "rationale": "Internal market, classification to confirm [2]"
+      },
+      "commercial": {
+        "score": 3.0,
+        "rationale": "Transparent tenders"
+      },
+      "context": {
+        "score": 3.0,
+        "rationale": "Mature market"
+      },
+      "differentiation": {
+        "score": 4.0,
+        "rationale": "Unique concept"
+      },
+      "solvency": {
+        "score": 4.5,
+        "rationale": "Solvent"
+      }
+    },
+    "recommendation": "CONDITIONAL PRIORITY — national doctrine",
+    "conclusion": [
+      "Austria: 32,577 police officers at 1 March 2025 [1]; 1,422 hires for 798 retirements in 2025 [1].",
+      "No export authorisation within the EU: access depends on national doctrine and tenders.",
+      "Recommendation: a local distributor and a trial with an intervention unit."
+    ],
+    "sources": [
+      {
+        "text": "Austrian Parliament — reply to a written question (police headcount, 2025)",
+        "url": "https://www.parlament.gv.at/dokument/XXVIII/AB/2946/imfname_1725946.pdf"
+      },
+      {
+        "text": "Regulation (EU) 2019/125 — goods which could be used for torture, Annex III",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/125"
+      }
+    ]
+  }
+}
