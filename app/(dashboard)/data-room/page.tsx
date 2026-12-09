@@ -1,25 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Loader2,
-  ChevronRight,
-  Download,
-  ExternalLink,
-  File as FileIcon,
-  FileText,
-  FileUp,
-  FolderLock,
-  FolderOpen,
-  FolderPlus,
-  Home,
-  Pencil,
-  Plus,
-  Search,
-  Share2,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Activity, ChevronRight, Download, ExternalLink, File as FileIcon, FileText, FileUp, FolderLock, FolderOpen, FolderPlus, Home, Loader2, Pencil, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import JSZip from "jszip";
 import { FolderMeta, StoredFile, formatSize, useDataRoom } from "@/lib/dataroom";
 import { authFetch } from "@/lib/rapport";
@@ -408,6 +390,17 @@ export default function DataRoomPage() {
               )
             ) : (
               <>
+                {isAdmin && currentRoomMeta && (
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById("journal-invites")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    className="border-border bg-card text-foreground hover:bg-muted inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors"
+                    title="Qui a ouvert, consulté et téléchargé quoi"
+                  >
+                    <Activity className="h-4 w-4" aria-hidden="true" />
+                    Activité des invités
+                  </button>
+                )}
                 {isAdmin && currentRoomMeta && (
                   <button
                     type="button"
@@ -800,7 +793,11 @@ export default function DataRoomPage() {
               scopeEdit={scopeEdit}
             />
           )}
-          {isAdmin && currentRoomMeta && <DataRoomJournal folder={currentRoomMeta} totalFiles={roomFiles.length} refreshKey={accessRefresh} />}
+          {isAdmin && currentRoomMeta && (
+            <div id="journal-invites" className="scroll-mt-4 xl:col-span-2">
+              <DataRoomJournal folder={currentRoomMeta} totalFiles={roomFiles.length} refreshKey={accessRefresh} />
+            </div>
+          )}
           </div>
         )}
       </div>
