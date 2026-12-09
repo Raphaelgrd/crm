@@ -345,3 +345,40 @@ export async function POST(req: NextRequest) {
     if (run) await recordUsage({ email: user.email, feature: `pays-analyse360-${step}`, provider: "claude", model: run.model, premium: false, ...run.usage });
   }
 }
+
+/**
+ * PUT { pays, lang, analysis } : enregistre l'analyse modifiée à la main ou avec l'assistant.
+ * Une modification de la version française marque l'anglaise comme à retraduire.
+ */
+export async function PUT(req: NextRequest) {
+  const user = await verifyCrmUser(req);
+  if (!user) return unauthorized();
+  if (!isOwnerEmail(user.email)) return hidden();
+  const body = (await req.json().catch(() => null)) as { pays?: string; lang?: string; analysis?: unknown; summary?: string } | null;
+  const lang = body?.lang === "en" ? "en" : body?.lang === "fr" ? "fr" : null;
+  if (!lang || !body?.analysis) return Response.json({ error: "Requête incomplète." }, { status: 400 });
+  const { iso } = await resolveIso(String(body.pays ?? ""));
+  if (!iso) return Response.json({ error: "Pays non reconnu." }, { status: 404 });
+  const doc = await loadAnalysis(iso);
+  if (!doc?.fr) return Response.json({ error: "Pas encore d'analyse 360° pour ce pays." }, { status: 404 });
+  let analysis: Analysis360;
+  try {
+    analysis = cleanAnalysis(body.analysis);
+  } catch (e) {
+    return Response.json({ error: e instanceof Error ? e.message : "Analyse illisible." }, { status: 400 });
+  }
+  const at = new Date().toISOString();
+  const summary = (String(body.summary ?? "").trim() || `Modification manuelle (${lang === "fr" ? "version française" : "version anglaise"}).`).slice(0, 600);
+  const next: StoredAnalysis = {
+    ...doc,
+    [lang]: analysis,
+    enStale: lang === "fr" ? true : doc.enStale,
+    updatedAt: at,
+    updatedBy: user.email,
+    changeSummary: summary,
+    seed: false,
+    history: [{ at, by: user.email, summary }, ...(doc.history ?? [])].slice(0, 20),
+  };
+  await saveAnalysis(next);
+  return Response.json({ doc: next });
+}

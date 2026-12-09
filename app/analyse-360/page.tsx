@@ -7,6 +7,9 @@ import { cleanSettings, type Lang, type ProposalSettings } from "@/lib/distribut
 import { cleanAnalysis, type Analysis360Doc } from "@/lib/analysis360";
 import { Analysis360View } from "@/components/pays/Analysis360View";
 import { copyElementText } from "@/lib/copyText";
+import { setPath, typedValue } from "@/lib/analysis360Edit";
+import { Analysis360Assistant, type AssistantTurn } from "@/components/pays/Analysis360Assistant";
+import type { Analysis360 } from "@/lib/analysis360";
 
 // Analyse de marché 360° d'un pays (FR / EN), prête à imprimer ou à enregistrer en PDF.
 // Ouverte depuis « Pays & distributeurs » : /analyse-360?pays=<code ISO ou id de la fiche>&lang=fr|en
@@ -45,6 +48,21 @@ function Page() {
   const [missing, setMissing] = useState<{ name: string } | null>(null);
   const recipient = (q.get("pour") ?? "").slice(0, 120);
   const [copied, setCopied] = useState<"" | "ok" | "ko">("");
+  // Mode modification : brouillon de la langue affichée, modifiable à la main ou par l'assistant Claude.
+  const [draft, setDraft] = useState<Analysis360 | null>(null);
+  const [undo, setUndo] = useState<Analysis360[]>([]);
+  const [changed, setChanged] = useState<string[]>([]);
+  const [asked, setAsked] = useState<string[]>([]);
+  const [turns, setTurns] = useState<AssistantTurn[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [editError, setEditError] = useState("");
+  const dirty = undo.length > 0;
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
 
   const load = useCallback(async () => {
     const r = await authFetch(`/api/pays/analyse360?pays=${encodeURIComponent(key)}`, { cache: "no-store" });
@@ -72,7 +90,8 @@ function Page() {
     load().catch((e) => setError(e instanceof Error ? e.message : String(e)));
   }, [user, loading, key, load]);
 
-  const a = doc ? (lang === "en" ? (doc.en ?? doc.fr) : (doc.fr ?? doc.en)) : null;
+  const shown = doc ? (lang === "en" ? (doc.en ?? doc.fr) : (doc.fr ?? doc.en)) : null;
+  const a = draft ?? shown;
   useEffect(() => {
     if (a) document.title = `${lang === "fr" ? "Analyse 360°" : "360° Analysis"} — ${a.country} — NETFORCE`;
   }, [a, lang]);
@@ -155,6 +174,58 @@ function Page() {
   if (error) return <p style={{ padding: 40, fontFamily: "system-ui, sans-serif" }}>{error}</p>;
   if (!doc || !settings || !a) return <p style={{ padding: 40, fontFamily: "system-ui, sans-serif", color: "#5B6680" }}>Préparation de l&apos;analyse…</p>;
 
+  const startEdit = () => {
+    setDraft(shown);
+    setUndo([]);
+    setChanged([]);
+    setAsked([]);
+    setTurns([]);
+    setEditError("");
+  };
+  const stopEdit = () => {
+    if (dirty && !window.confirm("Abandonner les modifications non enregistrées ?")) return;
+    setDraft(null);
+    setUndo([]);
+    setChanged([]);
+    setEditError("");
+  };
+  const change = (next: Analysis360, paths: string[]) => {
+    setUndo((u) => [...u, a!].slice(-30));
+    setDraft(next);
+    setChanged((c) => [...new Set([...c, ...paths])]);
+  };
+  const onEdit = (path: string, text: string) => {
+    try {
+      change(cleanAnalysis(setPath(a, path, typedValue(path, text))), [path]);
+      setEditError("");
+    } catch (e) {
+      setEditError(e instanceof Error ? e.message : String(e));
+    }
+  };
+  const save = async () => {
+    if (!draft) return;
+    setSaving(true);
+    setEditError("");
+    try {
+      const summary = asked.length ? `Modifié avec l'assistant : ${asked.join(" · ")}` : "";
+      const r = await authFetch("/api/pays/analyse360", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pays: key, lang, analysis: draft, summary }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { doc?: Analysis360Doc; error?: string };
+      if (!r.ok || !j.doc) throw new Error(j.error ?? `Erreur ${r.status}`);
+      setDoc({ ...j.doc, fr: j.doc.fr ? cleanAnalysis(j.doc.fr) : null, en: j.doc.en ? cleanAnalysis(j.doc.en) : null });
+      setDraft(null);
+      setUndo([]);
+      setChanged([]);
+    } catch (e) {
+      setEditError(`Enregistrement impossible : ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const updated = new Date(doc.updatedAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
   return (
     <>
@@ -166,14 +237,42 @@ function Page() {
           </a>
           <div role="group" aria-label="Langue" style={{ display: "flex", gap: 6 }}>
             {(["fr", "en"] as const).map((l) => (
-              <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} style={btn(lang === l)}>
+              <button key={l} type="button" aria-pressed={lang === l} disabled={!!draft} onClick={() => setLang(l)} style={{ ...btn(lang === l), opacity: draft && lang !== l ? 0.5 : 1 }}>
                 {l === "fr" ? "Français" : "English"}
               </button>
             ))}
           </div>
-          <button type="button" disabled={!!running} onClick={() => void run()} style={{ ...btn(true), background: "#1E7ED9", opacity: running ? 0.6 : 1 }}>
-            {running ? "Mise à jour en cours…" : "Mettre à jour"}
-          </button>
+          {draft ? (
+            <>
+              <button type="button" disabled={saving || !dirty} onClick={() => void save()} style={{ ...btn(true), background: "#1C7C3A", opacity: saving || !dirty ? 0.6 : 1 }}>
+                {saving ? "Enregistrement…" : "Enregistrer"}
+              </button>
+              <button
+                type="button"
+                disabled={!dirty}
+                onClick={() => {
+                  setDraft(undo[undo.length - 1]);
+                  setUndo((u) => u.slice(0, -1));
+                }}
+                style={{ ...btn(false), opacity: dirty ? 1 : 0.5 }}
+                title="Revenir à l'état d'avant la dernière modification"
+              >
+                ↶ Annuler la dernière modif
+              </button>
+              <button type="button" onClick={stopEdit} style={btn(false)}>
+                Fermer sans enregistrer
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" disabled={!!running} onClick={startEdit} style={btn(true)} title="Modifier le texte directement, ou demander à l'assistant Claude">
+                Modifier
+              </button>
+              <button type="button" disabled={!!running} onClick={() => void run()} style={{ ...btn(true), background: "#1E7ED9", opacity: running ? 0.6 : 1 }}>
+                {running ? "Mise à jour en cours…" : "Mettre à jour"}
+              </button>
+            </>
+          )}
           <button type="button" onClick={() => window.print()} style={btn(false)} title="Ouvre l'impression : choisis « Enregistrer en PDF » pour télécharger le fichier">
             Télécharger / Imprimer (PDF)
           </button>
@@ -200,6 +299,14 @@ function Page() {
             {!doc.seed && doc.searches ? ` · ${doc.searches} recherches web` : ""}
           </span>
         </div>
+        {draft && (
+          <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13 }}>
+            <p style={{ margin: 0, color: "#5B6680" }}>
+              Clique sur un texte pour le modifier (Entrée pour valider, Échap pour annuler). {dirty ? <b style={{ color: "#B36B00" }}>Modifications non enregistrées.</b> : null}
+            </p>
+            {editError && <p style={{ margin: "6px 0 0", color: "#B42318" }}>{editError}</p>}
+          </div>
+        )}
         {progress && <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px" }}>{progress}</div>}
         {(doc.changeSummary || (lang === "en" && doc.enStale)) && (
           <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13, color: "#16223D" }}>
@@ -217,7 +324,21 @@ function Page() {
           </div>
         )}
       </div>
-      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} />
+      {draft && (
+        <div className="a360-bar" style={{ maxWidth: "190mm", margin: "12px auto 0", padding: "0 16px", fontFamily: "system-ui, sans-serif", color: "#16223D" }}>
+          <Analysis360Assistant
+            lang={lang}
+            analysis={draft}
+            turns={turns}
+            setTurns={setTurns}
+            onResult={(next, paths, instruction) => {
+              if (paths.length) change(next, paths);
+              setAsked((x) => [...x, instruction.slice(0, 160)]);
+            }}
+          />
+        </div>
+      )}
+      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} edit={draft ? { onEdit, changed } : undefined} />
     </>
   );
 }

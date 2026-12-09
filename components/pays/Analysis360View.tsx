@@ -35,6 +35,52 @@ function Cite({ text }: { text: string }) {
   );
 }
 
+/** Mode modification : chaque texte devient modifiable sur place (comme dans un traitement de texte). */
+export interface EditMode {
+  /** Appelé quand on quitte un champ modifié (chemin « competitors.2.price », texte saisi). */
+  onEdit: (path: string, text: string) => void;
+  /** Chemins changés par l'assistant ou à la main, surlignés en jaune. */
+  changed?: string[];
+}
+
+function Ed({ path, value, mode, placeholder }: { path: string; value: string; mode: EditMode; placeholder?: string }) {
+  const hit = mode.changed?.some((c) => c === "" || path === c || path.startsWith(`${c}.`) || c.startsWith(`${path}.`));
+  return (
+    <span
+      key={value}
+      className={`a360-ed${hit ? " a360-changed" : ""}`}
+      contentEditable
+      suppressContentEditableWarning
+      spellCheck
+      role="textbox"
+      aria-label={path}
+      data-path={path}
+      data-ph={placeholder ?? "…"}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).blur();
+        }
+        if (e.key === "Escape") {
+          e.currentTarget.textContent = value;
+          (e.currentTarget as HTMLElement).blur();
+        }
+      }}
+      onPaste={(e) => {
+        // Collage en texte brut : pas de mise en forme venue d'ailleurs.
+        e.preventDefault();
+        document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s*\n\s*/g, " "));
+      }}
+      onBlur={(e) => {
+        const text = (e.currentTarget.textContent ?? "").replace(/ /g, " ");
+        if (text.trim() !== value.trim()) mode.onEdit(path, text);
+      }}
+    >
+      {value}
+    </span>
+  );
+}
+
 function Table({ head, rows, widths, total }: { head: string[]; rows: ReactNode[][]; widths?: string[]; total?: ReactNode[] }) {
   return (
     <table className="a360-table">
@@ -78,6 +124,7 @@ export function Analysis360View({
   lang,
   updatedAt,
   recipient = "",
+  edit,
 }: {
   a: Analysis360;
   settings: ProposalSettings;
@@ -85,8 +132,14 @@ export function Analysis360View({
   updatedAt: string;
   /** Distributeur à qui le document est adressé (facultatif). */
   recipient?: string;
+  /** Mode modification (absent : lecture seule). */
+  edit?: EditMode;
 }) {
   const t = L360[lang];
+  /** Texte d'un tableau : modifiable en mode modification, sinon tel quel (renvois [n] cliquables). */
+  const f = (path: string, value: string): ReactNode => (edit ? <Ed path={path} value={value} mode={edit} /> : value);
+  /** Texte d'un paragraphe. */
+  const fc = (path: string, value: string): ReactNode => (edit ? <Ed path={path} value={value} mode={edit} /> : <Cite text={value} />);
   const N = (n: number) => fmtNumber(n, lang);
   const pct = (n: number) => (lang === "fr" ? `${n} %` : `${n}%`);
   const E = (n: number) => fmtEuro(n, lang);
@@ -127,14 +180,14 @@ export function Analysis360View({
         </div>
         <div className="a360-title">{t.title}</div>
         <div className="a360-product">{t.product}</div>
-        <div className="a360-country">{a.country.toUpperCase()}</div>
+        <div className="a360-country">{edit ? <Ed path="country" value={a.country} mode={edit} /> : a.country.toUpperCase()}</div>
       </header>
 
       <Table
         head={[t.field, t.details]}
         widths={["28%", "72%"]}
         rows={[
-          [t.territory, a.territory],
+          [t.territory, f("territory", a.territory)],
           [t.date, date],
           [t.recipient, recipient ? `${recipient} — ${lang === "fr" ? "document confidentiel" : "confidential document"}` : t.recipientValue],
           [t.distribution, t.distributionValue],
@@ -146,7 +199,7 @@ export function Analysis360View({
         <div className="a360-kpi">
           <b>{base ? N(base) : "—"}</b>
           <span>{t.kBase}</span>
-          <i>{a.baseLabel}</i>
+          <i>{f("baseLabel", a.baseLabel)}</i>
         </div>
         <div className="a360-kpi">
           <b>{base && !closed ? N(p.units) : "—"}</b>
@@ -185,11 +238,25 @@ export function Analysis360View({
       <Table
         head={[t.segment, t.headcount, t.source]}
         widths={["34%", "18%", "48%"]}
-        rows={a.segments.map((x) => [x.name + (x.accessible ? "" : " *"), head(x.headcount, x.qualifier), x.source])}
+        rows={a.segments.map((x, i) =>
+          edit
+            ? [
+                <>
+                  {f(`segments.${i}.name`, x.name)}
+                  {x.accessible ? "" : " *"}
+                </>,
+                <>
+                  {x.qualifier ? `${x.qualifier} ` : ""}
+                  <Ed path={`segments.${i}.headcount`} value={x.headcount === null ? "" : String(x.headcount)} mode={edit} placeholder={lang === "fr" ? "Non publié" : "Not published"} />
+                </>,
+                f(`segments.${i}.source`, x.source),
+              ]
+            : [x.name + (x.accessible ? "" : " *"), head(x.headcount, x.qualifier), x.source],
+        )}
         total={[t.totalBase, base ? N(base) : "—", t.totalBaseSrc]}
       />
       <p className="a360-note">
-        <Cite text={a.baseNote} />
+        {fc("baseNote", a.baseNote)}
         {a.segments.some((x) => !x.accessible) && (
           <>
             {" "}
@@ -216,80 +283,96 @@ export function Analysis360View({
       )}
 
       <h3>{t.s14}</h3>
-      <Table head={[t.phase, t.timing, t.targets, t.objective]} widths={["12%", "14%", "40%", "34%"]} rows={a.phases.map((x) => [x.phase, x.timing, x.targets, x.objective])} />
+      <Table head={[t.phase, t.timing, t.targets, t.objective]} widths={["12%", "14%", "40%", "34%"]} rows={a.phases.map((x, i) => [f(`phases.${i}.phase`, x.phase), f(`phases.${i}.timing`, x.timing), f(`phases.${i}.targets`, x.targets), f(`phases.${i}.objective`, x.objective)])} />
 
       <h2>{t.s2}</h2>
       <Table
         head={[t.competitor, t.presence(a.country), t.price, t.positioning]}
         widths={["22%", "36%", "18%", "24%"]}
-        rows={a.competitors.map((x) => [x.name, x.presence, x.price, x.positioning])}
+        rows={a.competitors.map((x, i) => [f(`competitors.${i}.name`, x.name), f(`competitors.${i}.presence`, x.presence), f(`competitors.${i}.price`, x.price), f(`competitors.${i}.positioning`, x.positioning)])}
       />
       <h3>{t.advTitle}</h3>
-      <Table head={[t.argument, t.detail, t.impact]} widths={["26%", "48%", "26%"]} rows={a.advantages.map((x) => [x.argument, x.detail, x.impact])} />
-      {a.complementarity && (
+      <Table head={[t.argument, t.detail, t.impact]} widths={["26%", "48%", "26%"]} rows={a.advantages.map((x, i) => [f(`advantages.${i}.argument`, x.argument), f(`advantages.${i}.detail`, x.detail), f(`advantages.${i}.impact`, x.impact)])} />
+      {(edit || a.complementarity) && (
         <p className="a360-note">
-          <Cite text={a.complementarity} />
+          {fc("complementarity", a.complementarity)}
         </p>
       )}
 
       <h2>{t.s3(a.country)}</h2>
       <p>
-        <Cite text={a.regulatory.intro} />
+        {fc("regulatory.intro", a.regulatory.intro)}
       </p>
       <h3>{t.s31}</h3>
       <p>
-        <Cite text={a.regulatory.classification} />
+        {fc("regulatory.classification", a.regulatory.classification)}
       </p>
-      <Table head={[t.question, t.assessment]} widths={["34%", "66%"]} rows={a.regulatory.qa.map((x) => [x.question, x.answer])} />
+      <Table head={[t.question, t.assessment]} widths={["34%", "66%"]} rows={a.regulatory.qa.map((x, i) => [f(`regulatory.qa.${i}.question`, x.question), f(`regulatory.qa.${i}.answer`, x.answer)])} />
       <h3>{t.s32}</h3>
       <p>
-        <Cite text={a.regulatory.operationalUse} />
+        {fc("regulatory.operationalUse", a.regulatory.operationalUse)}
       </p>
-      {a.regulatory.keyPoint && (
+      {(edit || a.regulatory.keyPoint) && (
         <div className="a360-key">
-          <b>{t.keyPoint}</b> <Cite text={a.regulatory.keyPoint} />
+          <b>{t.keyPoint}</b> {fc("regulatory.keyPoint", a.regulatory.keyPoint)}
         </div>
       )}
       <h3>{t.s33}</h3>
       <Table
         head={[t.segment, t.access, t.legal]}
         widths={["30%", "18%", "52%"]}
-        rows={a.regulatory.access.map((x) => [
-          x.segment,
-          <b key="s" style={{ color: STATUS_COLOR[x.status] }}>
-            {t.status[x.status]}
-          </b>,
-          x.conditions,
+        rows={a.regulatory.access.map((x, i) => [
+          f(`regulatory.access.${i}.segment`, x.segment),
+          edit ? (
+            <select
+              key="s"
+              aria-label={t.access}
+              value={x.status}
+              onChange={(e) => edit.onEdit(`regulatory.access.${i}.status`, e.target.value)}
+              style={{ color: STATUS_COLOR[x.status], fontWeight: 700, font: "inherit", border: "1px dashed #9FB3D9", borderRadius: 4, background: "#fff" }}
+            >
+              {(Object.keys(STATUS_COLOR) as AccessStatus[]).map((k) => (
+                <option key={k} value={k}>
+                  {t.status[k]}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <b key="s" style={{ color: STATUS_COLOR[x.status] }}>
+              {t.status[x.status]}
+            </b>
+          ),
+          f(`regulatory.access.${i}.conditions`, x.conditions),
         ])}
       />
       <h3>{t.s34}</h3>
-      <Table head={[t.step, t.content, t.timeline]} widths={["32%", "48%", "20%"]} rows={a.regulatory.pathway.map((x) => [x.step, x.content, x.timeline])} />
-      {a.regulatory.pathwayNote && (
+      <Table head={[t.step, t.content, t.timeline]} widths={["32%", "48%", "20%"]} rows={a.regulatory.pathway.map((x, i) => [f(`regulatory.pathway.${i}.step`, x.step), f(`regulatory.pathway.${i}.content`, x.content), f(`regulatory.pathway.${i}.timeline`, x.timeline)])} />
+      {(edit || a.regulatory.pathwayNote) && (
         <p className="a360-note">
-          <Cite text={a.regulatory.pathwayNote} />
+          {fc("regulatory.pathwayNote", a.regulatory.pathwayNote)}
         </p>
       )}
 
       <h2>{t.s4}</h2>
-      <Table head={[t.parameter, t.analysis]} widths={["30%", "70%"]} rows={a.customs.map((x) => [x.parameter, x.analysis])} />
+      <Table head={[t.parameter, t.analysis]} widths={["30%", "70%"]} rows={a.customs.map((x, i) => [f(`customs.${i}.parameter`, x.parameter), f(`customs.${i}.analysis`, x.analysis)])} />
 
       <h2>{t.s5}</h2>
-      <Table head={[t.stakeholder, t.role, t.approach]} widths={["32%", "40%", "28%"]} rows={a.decisionMakers.map((x) => [x.stakeholder, x.role, x.access])} />
+      <Table head={[t.stakeholder, t.role, t.approach]} widths={["32%", "40%", "28%"]} rows={a.decisionMakers.map((x, i) => [f(`decisionMakers.${i}.stakeholder`, x.stakeholder), f(`decisionMakers.${i}.role`, x.role), f(`decisionMakers.${i}.access`, x.access)])} />
       <p>
-        <b>{t.procurement}</b> <Cite text={a.procurement} />
+        <b>{t.procurement}</b> {fc("procurement", a.procurement)}
       </p>
       <p>
-        <b>{t.budget}</b> <Cite text={a.budgetCycle} />
+        <b>{t.budget}</b> {fc("budgetCycle", a.budgetCycle)}
       </p>
       <p>
-        <b>{t.shows}</b> <Cite text={a.exhibitions} />
+        <b>{t.shows}</b> {fc("exhibitions", a.exhibitions)}
       </p>
 
       <h2>{t.s6}</h2>
-      <Table head={[t.point, t.nature, t.action]} widths={["36%", "18%", "46%"]} rows={a.attention.map((x) => [x.point, x.nature, x.action])} />
+      <Table head={[t.point, t.nature, t.action]} widths={["36%", "18%", "46%"]} rows={a.attention.map((x, i) => [f(`attention.${i}.point`, x.point), f(`attention.${i}.nature`, x.nature), f(`attention.${i}.action`, x.action)])} />
 
       <h2>{t.s7}</h2>
-      <Table head={[t.factor, t.factorImpact]} widths={["50%", "50%"]} rows={a.accelerators.map((x) => [x.factor, x.impact])} />
+      <Table head={[t.factor, t.factorImpact]} widths={["50%", "50%"]} rows={a.accelerators.map((x, i) => [f(`accelerators.${i}.factor`, x.factor), f(`accelerators.${i}.impact`, x.impact)])} />
 
       <h2>{t.s8}</h2>
       <Table
@@ -298,9 +381,13 @@ export function Analysis360View({
         rows={SCORE_KEYS.map((k) => [
           t.criteria[k],
           pct(SCORE_WEIGHTS[k]),
-          a.scores[k].score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 1 }),
+          edit ? (
+            <Ed key="n" path={`scores.${k}.score`} value={a.scores[k].score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 1 })} mode={edit} />
+          ) : (
+            a.scores[k].score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 1 })
+          ),
           ((SCORE_WEIGHTS[k] / 100) * a.scores[k].score).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
-          a.scores[k].rationale,
+          f(`scores.${k}.rationale`, a.scores[k].rationale),
         ])}
         total={[t.global, pct(100), "", <b key="g">{score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 2 })} / 5</b>, ""]}
       />
@@ -310,13 +397,11 @@ export function Analysis360View({
 
       <h2>{t.s9}</h2>
       {a.conclusion.map((c, i) => (
-        <p key={i}>
-          <Cite text={c} />
-        </p>
+        <p key={i}>{fc(`conclusion.${i}`, c)}</p>
       ))}
-      {a.recommendation && (
+      {(edit || a.recommendation) && (
         <div className="a360-reco">
-          <b>{t.recommendation}</b> {a.recommendation}
+          <b>{t.recommendation}</b> {f("recommendation", a.recommendation)}
         </div>
       )}
 
@@ -337,8 +422,14 @@ export function Analysis360View({
             <tr key={i} id={`src-${i + 1}`}>
               <td>[{i + 1}]</td>
               <td>
-                {x.text}
-                {x.url && (
+                {f(`sources.${i}.text`, x.text)}
+                {edit && (
+                  <>
+                    {" — "}
+                    <Ed path={`sources.${i}.url`} value={x.url ?? ""} mode={edit} placeholder="https://…" />
+                  </>
+                )}
+                {!edit && x.url && (
                   <>
                     {" — "}
                     <a href={x.url} target="_blank" rel="noopener noreferrer">
@@ -386,6 +477,12 @@ const CSS = `
 .a360-warn { background: #FFF4E5; border: 1px solid #F2C27B; padding: 6px 8px; font-size: 9pt; }
 .a360-key { background: ${SOFT}; border-left: 4px solid ${BLUE}; padding: 8px 10px; margin: 8px 0; }
 .a360-reco { background: ${NAVY}; color: #fff; padding: 9px 12px; margin: 10px 0; font-size: 10.5pt; }
+.a360-ed { box-shadow: inset 0 -1px 0 #B9C8E6; border-radius: 2px; cursor: text; min-width: 1.5em; display: inline-block; }
+.a360-ed:hover { background: #EEF4FF; }
+.a360-ed:focus { outline: 2px solid ${BLUE}; background: #fff; }
+.a360-ed:empty::before { content: attr(data-ph); color: #9AA3B5; }
+.a360-changed { background: #FFF4C2; }
+@media print { .a360-ed { box-shadow: none; } .a360-changed { background: none; } }
 .a360-ref { color: ${BLUE}; text-decoration: none; font-size: 8pt; vertical-align: super; }
 .a360-sources td a { color: ${BLUE}; word-break: break-all; }
 .a360-footer { margin-top: 18px; border-top: 1px solid ${LINE}; padding-top: 6px; color: ${MUTED}; font-size: 8pt; text-align: center; }
