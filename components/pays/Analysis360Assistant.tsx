@@ -13,7 +13,7 @@ export type AssistantTurn = { role: "user" | "assistant"; text: string; error?: 
 const EXAMPLES = [
   "Raccourcis la conclusion en deux paragraphes",
   "Ajoute un concurrent : …",
-  "Mets le score réglementaire à 3,5 et explique pourquoi",
+  "Ajoute Milipol Paris aux salons",
   "Rends le ton plus commercial dans la section 2",
 ];
 
@@ -72,9 +72,9 @@ export function Analysis360Assistant({
   return (
     <section aria-label="Assistant Claude" style={{ border: "1px solid #D9DEEA", borderRadius: 10, background: "#F7F9FD", padding: 12 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6 }}>
-        <b style={{ fontSize: 14 }}>Assistant Claude</b>
+        <b style={{ fontSize: 14 }}>✦ Demander à Claude</b>
         <span style={{ fontSize: 12, color: "#5B6680" }}>
-          Dis-lui quoi changer dans la version {lang === "fr" ? "française" : "anglaise"} ; rien n&apos;est enregistré avant « Enregistrer ».
+          Les passages changés apparaissent en jaune ; rien n&apos;est enregistré avant « Enregistrer ».
         </span>
       </div>
       {turns.length > 0 && (

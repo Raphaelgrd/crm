@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { authFetch, useCrmUser } from "@/lib/rapport";
 import { cleanSettings, type Lang, type ProposalSettings } from "@/lib/distributorProposal";
@@ -32,6 +32,64 @@ const btn = (on: boolean) => ({
   fontSize: 14,
   cursor: "pointer",
 });
+
+/** Menu « Exporter » : PDF, copie du texte, proposition commerciale. */
+function ExportMenu({ copied, onPrint, onCopy, proposalHref }: { copied: "" | "ok" | "ko"; onPrint: () => void; onCopy: () => void; proposalHref: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+  return (
+    <div ref={ref} style={{ position: "relative" }}>
+      <button type="button" className="tb-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} style={btn(false)}>
+        {copied === "ok" ? "✓ Texte copié" : copied === "ko" ? "Copie impossible" : "Exporter ▾"}
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="a360-menu"
+          style={{ position: "absolute", right: 0, top: "calc(100% + 6px)", width: 270, background: "#fff", border: "1px solid #D9DEEA", borderRadius: 10, boxShadow: "0 8px 24px rgba(11,23,51,.12)", padding: 6, zIndex: 20 }}
+        >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onPrint();
+            }}
+          >
+            Télécharger en PDF
+            <small>Choisis « Enregistrer en PDF » dans la fenêtre d&apos;impression</small>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onCopy();
+            }}
+          >
+            Copier le texte
+            <small>À coller dans un e-mail ou un document</small>
+          </button>
+          <a role="menuitem" href={proposalHref}>
+            Proposition commerciale →<small>Contrat 3 ans, première commande, options</small>
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Page() {
   const q = useSearchParams();
@@ -234,104 +292,112 @@ function Page() {
     }
   };
 
-  const updated = new Date(doc.updatedAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+  const updated = new Date(doc.updatedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const proposalHref = `/proposition-pays?pays=${encodeURIComponent(doc.countryId)}&lang=${lang}${recipient ? `&pour=${encodeURIComponent(recipient)}` : ""}`;
+  const copy = async () => {
+    setCopied((await copyElementText("article.a360")) ? "ok" : "ko");
+    setTimeout(() => setCopied(""), 2500);
+  };
+  const undoLast = () => {
+    setDraft(undo[undo.length - 1]);
+    setUndo((u) => u.slice(0, -1));
+  };
+  const inner = { maxWidth: 1000, margin: "0 auto", padding: "0 16px" } as const;
   return (
     <>
-      <style>{`@media print { .a360-bar { display: none !important; } }`}</style>
-      <div className="a360-bar" style={{ position: "sticky", top: 0, zIndex: 10, background: "#fff", borderBottom: "1px solid #D9DEEA", fontFamily: "system-ui, sans-serif" }}>
-        <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "10px 16px", display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-          <a href="/pays" style={{ ...btn(false), textDecoration: "none" }}>
-            ← Retour
-          </a>
-          <div role="group" aria-label="Langue" style={{ display: "flex", gap: 6 }}>
-            {(["fr", "en"] as const).map((l) => (
-              <button key={l} type="button" aria-pressed={lang === l} disabled={!!draft} onClick={() => setLang(l)} style={{ ...btn(lang === l), opacity: draft && lang !== l ? 0.5 : 1 }}>
-                {l === "fr" ? "Français" : "English"}
-              </button>
-            ))}
+      <style>{`@media print { .a360-bar { display: none !important; } }
+.a360-tb button:disabled { cursor: default; }
+.a360-tb .tb-btn:hover:not(:disabled) { background: #F3F6FB; }
+.a360-menu a, .a360-menu button { display: block; width: 100%; text-align: left; padding: 8px 12px; border: none; background: none; font: inherit; font-size: 14px; color: #16223D; text-decoration: none; cursor: pointer; border-radius: 6px; }
+.a360-menu a:hover, .a360-menu button:hover { background: #F3F6FB; }
+.a360-menu small { display: block; color: #5B6680; font-size: 12px; }`}</style>
+      <div className="a360-bar a360-tb" style={{ position: "sticky", top: 0, zIndex: 10, background: draft ? "#FFFBEB" : "#fff", borderBottom: `1px solid ${draft ? "#F3D58A" : "#D9DEEA"}`, fontFamily: "system-ui, sans-serif", color: "#16223D" }}>
+        {draft ? (
+          <div style={{ ...inner, paddingTop: 10, paddingBottom: 10, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+            <span style={{ background: "#B36B00", color: "#fff", fontSize: 12, fontWeight: 700, padding: "3px 9px", borderRadius: 999, textTransform: "uppercase", letterSpacing: 0.4 }}>Modification</span>
+            <span style={{ fontWeight: 600 }}>
+              {a.country} · {lang === "fr" ? "version française" : "version anglaise"}
+            </span>
+            <span style={{ fontSize: 13, color: dirty ? "#B36B00" : "#5B6680" }}>
+              {dirty ? `● ${undo.length} modification${undo.length > 1 ? "s" : ""} non enregistrée${undo.length > 1 ? "s" : ""}` : "Aucune modification"}
+            </span>
+            <span style={{ flex: 1 }} />
+            <button type="button" className="tb-btn" disabled={!dirty} onClick={undoLast} style={{ ...btn(false), opacity: dirty ? 1 : 0.45 }} title="Revenir à l'état d'avant la dernière modification">
+              ↶ Annuler
+            </button>
+            <button type="button" className="tb-btn" onClick={stopEdit} style={btn(false)} title={dirty ? "Quitter sans enregistrer les modifications" : "Revenir à la lecture"}>
+              Quitter
+            </button>
+            <button type="button" disabled={saving || !dirty} onClick={() => void save()} style={{ ...btn(true), background: "#1C7C3A", opacity: saving || !dirty ? 0.5 : 1 }}>
+              {saving ? "Enregistrement…" : "Enregistrer"}
+            </button>
+            <div style={{ flexBasis: "100%", fontSize: 12.5, color: "#7A5A12" }}>
+              Clique sur n&apos;importe quel texte pour le modifier, ou demande à Claude ci-dessous. « + » et « × » ajoutent ou retirent des lignes.
+              {editError && <span style={{ color: "#B42318", marginLeft: 8 }}>{editError}</span>}
+            </div>
           </div>
-          {draft ? (
-            <>
-              <button type="button" disabled={saving || !dirty} onClick={() => void save()} style={{ ...btn(true), background: "#1C7C3A", opacity: saving || !dirty ? 0.6 : 1 }}>
-                {saving ? "Enregistrement…" : "Enregistrer"}
-              </button>
-              <button
-                type="button"
-                disabled={!dirty}
-                onClick={() => {
-                  setDraft(undo[undo.length - 1]);
-                  setUndo((u) => u.slice(0, -1));
-                }}
-                style={{ ...btn(false), opacity: dirty ? 1 : 0.5 }}
-                title="Revenir à l'état d'avant la dernière modification"
-              >
-                ↶ Annuler la dernière modif
-              </button>
-              <button type="button" onClick={stopEdit} style={btn(false)}>
-                Fermer sans enregistrer
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" disabled={!!running} onClick={startEdit} style={btn(true)} title="Modifier le texte directement, ou demander à l'assistant Claude">
-                Modifier
-              </button>
-              <button type="button" disabled={!!running} onClick={() => void run()} style={{ ...btn(true), background: "#1E7ED9", opacity: running ? 0.6 : 1 }}>
-                {running ? "Mise à jour en cours…" : "Mettre à jour"}
-              </button>
-            </>
-          )}
-          <button type="button" onClick={() => window.print()} style={btn(false)} title="Ouvre l'impression : choisis « Enregistrer en PDF » pour télécharger le fichier">
-            Télécharger / Imprimer (PDF)
-          </button>
-          <button
-            type="button"
-            onClick={async () => {
-              setCopied((await copyElementText("article.a360")) ? "ok" : "ko");
-              setTimeout(() => setCopied(""), 2500);
-            }}
-            style={btn(false)}
-            title="Copie tout le texte de l'analyse, à coller dans un e-mail ou un document"
-          >
-            {copied === "ok" ? "✓ Texte copié" : copied === "ko" ? "Copie impossible" : "Copier le texte"}
-          </button>
-          <a
-            href={`/proposition-pays?pays=${encodeURIComponent(doc.countryId)}&lang=${lang}${recipient ? `&pour=${encodeURIComponent(recipient)}` : ""}`}
-            style={{ ...btn(false), textDecoration: "none" }}
-            title="Proposition commerciale du pays : contrat 3 ans 10 / 30 / 60, première commande, options"
-          >
-            Proposition commerciale
-          </a>
-          <span style={{ color: "#5B6680", fontSize: 13, marginLeft: "auto" }}>
-            {doc.seed ? "Version initiale" : "Mise à jour"} du {updated}
-            {!doc.seed && doc.searches ? ` · ${doc.searches} recherches web` : ""}
-          </span>
-        </div>
-        {draft && (
-          <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13 }}>
-            <p style={{ margin: 0, color: "#5B6680" }}>
-              Tout le texte se modifie en cliquant dessus, titres et en-têtes compris (Entrée pour valider, Échap pour annuler ; un titre vidé reprend le texte d&apos;origine). Les boutons « + » et « × » ajoutent ou suppriment des lignes. {dirty ? <b style={{ color: "#B36B00" }}>Modifications non enregistrées.</b> : null}
-            </p>
-            {editError && <p style={{ margin: "6px 0 0", color: "#B42318" }}>{editError}</p>}
+        ) : (
+          <div style={{ ...inner, paddingTop: 10, paddingBottom: 10, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+            <a href="/pays" className="tb-btn" style={{ ...btn(false), textDecoration: "none", padding: "7px 10px" }} title="Retour à Pays & distributeurs" aria-label="Retour à Pays & distributeurs">
+              ←
+            </a>
+            <div style={{ minWidth: 0, marginRight: "auto" }}>
+              <div style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.2 }}>Analyse 360° — {doc.fr?.country ?? a.country}</div>
+              <div style={{ fontSize: 12.5, color: "#5B6680" }} title={doc.changeSummary || undefined}>
+                {doc.seed ? "Version initiale" : "Mise à jour"} du {updated}
+                {!doc.seed && doc.searches ? ` · ${doc.searches} recherches web` : ""}
+              </div>
+            </div>
+            <div role="group" aria-label="Langue" style={{ display: "flex", border: "1px solid #D9DEEA", borderRadius: 8, overflow: "hidden" }}>
+              {(["fr", "en"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={lang === l}
+                  onClick={() => setLang(l)}
+                  style={{ padding: "7px 12px", border: "none", background: lang === l ? "#0B1733" : "#fff", color: lang === l ? "#fff" : "#16223D", fontWeight: 600, fontSize: 14, cursor: "pointer" }}
+                  title={l === "fr" ? "Version française" : "Version anglaise"}
+                >
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="tb-btn"
+              disabled={!!running}
+              onClick={() => void run()}
+              style={{ ...btn(false), opacity: running ? 0.6 : 1 }}
+              title="Claude cherche les dernières informations sur le web, réécrit l'analyse puis la traduit (quelques minutes)"
+            >
+              {running ? "Mise à jour…" : "↻ Mettre à jour"}
+            </button>
+            <ExportMenu
+              copied={copied}
+              onPrint={() => window.print()}
+              onCopy={() => void copy()}
+              proposalHref={proposalHref}
+            />
+            <button type="button" disabled={!!running} onClick={startEdit} style={{ ...btn(true), opacity: running ? 0.6 : 1 }} title="Modifier le texte, ou demander à Claude de le faire">
+              ✎ Modifier
+            </button>
           </div>
         )}
-        {progress && <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px" }}>{progress}</div>}
-        {(doc.changeSummary || (lang === "en" && doc.enStale)) && (
-          <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13, color: "#16223D" }}>
-            {lang === "en" && doc.enStale && <p style={{ margin: "0 0 4px", color: "#B36B00" }}>La version anglaise est antérieure à la dernière mise à jour française : relance la traduction.</p>}
-            {doc.changeSummary && (
-              <p style={{ margin: 0 }}>
-                <b>Dernière mise à jour :</b> {doc.changeSummary}
-              </p>
-            )}
-            {lang === "en" && doc.enStale && (
-              <button type="button" disabled={!!running} onClick={() => void run("translate")} style={{ ...btn(false), marginTop: 6, padding: "3px 10px", fontSize: 13 }}>
-                Traduire maintenant
-              </button>
-            )}
+        {progress && <div style={{ ...inner, paddingBottom: 10 }}>{progress}</div>}
+        {!draft && lang === "en" && doc.enStale && (
+          <div style={{ ...inner, paddingBottom: 10, fontSize: 13, color: "#B36B00", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            La version anglaise date d&apos;avant la dernière modification en français.
+            <button type="button" className="tb-btn" disabled={!!running} onClick={() => void run("translate")} style={{ ...btn(false), padding: "3px 10px", fontSize: 13 }}>
+              Retraduire
+            </button>
           </div>
         )}
       </div>
+      {!draft && doc.changeSummary && (
+        <div className="a360-bar" style={{ ...inner, maxWidth: "190mm", marginTop: 12, fontFamily: "system-ui, sans-serif", fontSize: 13, color: "#5B6680" }}>
+          <b style={{ color: "#16223D" }}>Dernière modification :</b> {doc.changeSummary}
+        </div>
+      )}
       {draft && (
         <div className="a360-bar" style={{ maxWidth: "190mm", margin: "12px auto 0", padding: "0 16px", fontFamily: "system-ui, sans-serif", color: "#16223D" }}>
           <Analysis360Assistant

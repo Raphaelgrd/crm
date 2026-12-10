@@ -115,7 +115,7 @@ function Table({ head, rows, widths, total, rowEdit }: { head: ReactNode[]; rows
               <td key={j}>
                 {typeof c === "string" ? <Cite text={c} /> : c}
                 {rowEdit && j === r.length - 1 && (
-                  <button type="button" className="a360-del" title="Supprimer cette ligne" aria-label="Supprimer cette ligne" onClick={() => rowEdit.onRemove(i)}>
+                  <button type="button" className="a360-del a360-rowdel" title="Supprimer cette ligne" aria-label="Supprimer cette ligne" onClick={() => rowEdit.onRemove(i)}>
                     ×
                   </button>
                 )}
@@ -538,6 +538,10 @@ const CSS = `
 .a360-changed { background: #FFF4C2; }
 .a360-del { margin-left: 6px; border: 1px solid #E3B4AE; background: #fff; color: #B42318; border-radius: 4px; font-size: 9pt; line-height: 1; padding: 1px 5px; cursor: pointer; vertical-align: middle; }
 .a360-add { border: 1px dashed #9FB3D9; background: #F3F6FB; color: ${BLUE}; border-radius: 4px; font-size: 9pt; padding: 3px 10px; cursor: pointer; margin: 4px 0; }
+.a360-table td:last-child { position: relative; }
+.a360-rowdel { position: absolute; right: -30px; top: 6px; margin: 0; opacity: 0; transition: opacity .12s; }
+.a360-table tr:hover .a360-rowdel, .a360-rowdel:focus { opacity: 1; }
+@media (hover: none), (max-width: 820px) { .a360-rowdel { opacity: 1; position: static; margin-left: 6px; } }
 .a360-addrow td { background: #fff !important; border-top: none; }
 .a360-hint { color: ${MUTED}; font-size: 9pt; font-style: italic; }
 @media print { .a360-del, .a360-add, .a360-addrow, .a360-hint { display: none !important; } .a360-ed { box-shadow: none; } .a360-changed { background: none; } }
