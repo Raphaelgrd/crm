@@ -24,7 +24,11 @@ const siegeHeaders = securityHeaders.map((h) =>
 const nextConfig = {
   poweredByHeader: false,
   // Lecture des PDF (pdf.js) : chargée telle quelle par Node plutôt que regroupée par Next (sinon le worker est introuvable).
-  serverExternalPackages: ["pdf-parse"],
+  serverExternalPackages: ["pdf-parse", "@sparticuz/chromium", "puppeteer-core"],
+  // Fichiers lus à l'exécution par la création des PDF : Chromium compressé et polices intégrées au document.
+  outputFileTracingIncludes: {
+    "/api/pdf": ["./node_modules/@sparticuz/chromium/bin/**", "./lib/server/pdf-fonts/**", "./public/netforce-logo.svg"],
+  },
   async headers() {
     return [
       { source: "/((?!siege/|apercu-pptx).*)", headers: securityHeaders },

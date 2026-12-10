@@ -7,6 +7,7 @@ import { cleanSettings, type Lang, type ProposalSettings } from "@/lib/distribut
 import { cleanAnalysis, type Analysis360Doc } from "@/lib/analysis360";
 import { Analysis360View } from "@/components/pays/Analysis360View";
 import { copyElementText } from "@/lib/copyText";
+import { downloadPdf } from "@/lib/downloadPdf";
 import { setPath, typedValue } from "@/lib/analysis360Edit";
 import { Analysis360Assistant, type AssistantTurn } from "@/components/pays/Analysis360Assistant";
 import type { Analysis360 } from "@/lib/analysis360";
@@ -34,7 +35,7 @@ const btn = (on: boolean) => ({
 });
 
 /** Menu « Exporter » : PDF, copie du texte, proposition commerciale. */
-function ExportMenu({ copied, onPrint, onCopy, proposalHref }: { copied: "" | "ok" | "ko"; onPrint: () => void; onCopy: () => void; proposalHref: string }) {
+function ExportMenu({ copied, pdf, onPdf, onPrint, onCopy, proposalHref }: { copied: "" | "ok" | "ko"; pdf: string; onPdf: () => void; onPrint: () => void; onCopy: () => void; proposalHref: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -52,7 +53,7 @@ function ExportMenu({ copied, onPrint, onCopy, proposalHref }: { copied: "" | "o
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <button type="button" className="tb-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} style={btn(false)}>
-        {copied === "ok" ? "✓ Texte copié" : copied === "ko" ? "Copie impossible" : "Exporter ▾"}
+        {pdf === "busy" ? "Préparation du PDF…" : copied === "ok" ? "✓ Texte copié" : copied === "ko" ? "Copie impossible" : "Exporter ▾"}
       </button>
       {open && (
         <div
@@ -65,11 +66,11 @@ function ExportMenu({ copied, onPrint, onCopy, proposalHref }: { copied: "" | "o
             role="menuitem"
             onClick={() => {
               setOpen(false);
-              onPrint();
+              onPdf();
             }}
           >
             Télécharger en PDF
-            <small>Choisis « Enregistrer en PDF » dans la fenêtre d&apos;impression</small>
+            <small>Le fichier se télécharge directement</small>
           </button>
           <button
             type="button"
@@ -81,6 +82,17 @@ function ExportMenu({ copied, onPrint, onCopy, proposalHref }: { copied: "" | "o
           >
             Copier le texte
             <small>À coller dans un e-mail ou un document</small>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onPrint();
+            }}
+          >
+            Imprimer
+            <small>Fenêtre d&apos;impression du navigateur</small>
           </button>
           <a role="menuitem" href={proposalHref}>
             Proposition commerciale →<small>Contrat 3 ans, première commande, options</small>
@@ -106,6 +118,8 @@ function Page() {
   const [missing, setMissing] = useState<{ name: string } | null>(null);
   const recipient = (q.get("pour") ?? "").slice(0, 120);
   const [copied, setCopied] = useState<"" | "ok" | "ko">("");
+  /** « busy » pendant la création du PDF, sinon message d'erreur (vide : rien). */
+  const [pdf, setPdf] = useState("");
   // Mode modification : brouillon de la langue affichée, modifiable à la main ou par l'assistant Claude.
   const [draft, setDraft] = useState<Analysis360 | null>(null);
   const [undo, setUndo] = useState<Analysis360[]>([]);
@@ -298,6 +312,15 @@ function Page() {
     setCopied((await copyElementText("article.a360")) ? "ok" : "ko");
     setTimeout(() => setCopied(""), 2500);
   };
+  const pdfDownload = async () => {
+    setPdf("busy");
+    try {
+      await downloadPdf("article.a360", `Analyse-360-${a.country}-${lang.toUpperCase()}`);
+      setPdf("");
+    } catch (e) {
+      setPdf(e instanceof Error ? e.message : String(e));
+    }
+  };
   const undoLast = () => {
     setDraft(undo[undo.length - 1]);
     setUndo((u) => u.slice(0, -1));
@@ -374,12 +397,25 @@ function Page() {
             </button>
             <ExportMenu
               copied={copied}
+              pdf={pdf}
+              onPdf={() => void pdfDownload()}
               onPrint={() => window.print()}
               onCopy={() => void copy()}
               proposalHref={proposalHref}
             />
             <button type="button" disabled={!!running} onClick={startEdit} style={{ ...btn(true), opacity: running ? 0.6 : 1 }} title="Modifier le texte, ou demander à Claude de le faire">
               ✎ Modifier
+            </button>
+          </div>
+        )}
+        {pdf && pdf !== "busy" && (
+          <div style={{ ...inner, paddingBottom: 10, fontSize: 13, color: "#B42318", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            {pdf}
+            <button type="button" className="tb-btn" onClick={() => window.print()} style={{ ...btn(false), padding: "3px 10px", fontSize: 13 }}>
+              Imprimer à la place
+            </button>
+            <button type="button" className="tb-btn" onClick={() => setPdf("")} style={{ ...btn(false), padding: "3px 10px", fontSize: 13 }}>
+              Fermer
             </button>
           </div>
         )}

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { copyElementText } from "@/lib/copyText";
+import { downloadPdf } from "@/lib/downloadPdf";
 import Link from "next/link";
 import {
   CONTINENT_EN,
@@ -46,6 +47,8 @@ export function DossierView({
   const p = useMemo(() => computeProposal(c, s), [c, s]);
   const name = countryName(c, lang);
   const [copied, setCopied] = useState<"" | "ok" | "ko">("");
+  /** « busy » pendant la création du PDF, sinon message d'erreur (vide : rien). */
+  const [pdf, setPdf] = useState("");
   useEffect(() => {
     document.title = `${t.docTitle} — ${name} — NETFORCE`;
   }, [t, name]);
@@ -166,7 +169,7 @@ export function DossierView({
         .band { background: ${NAVY2}; color: #fff; padding: 7mm 18mm; }
         .band h2 { color: #fff; margin: 0; }
         .note { font-size: 8pt; color: ${MUTED}; line-height: 1.45; margin-top: 4mm; }
-        @media print { html, body { background: #fff; } .bar { display: none; } .page { margin: 0; box-shadow: none; } }
+        @media print { html, body { background: #fff; } .bar { display: none; } h1 { background: none; color: #E4E9F7; } .page { margin: 0; box-shadow: none; } }
       `}</style>
 
       <div className="bar">
@@ -179,11 +182,28 @@ export function DossierView({
         </span>
         <button
           type="button"
-          onClick={() => window.print()}
-          title="Ouvre l'impression : choisis « Enregistrer en PDF » pour télécharger le fichier"
+          disabled={pdf === "busy"}
+          onClick={async () => {
+            setPdf("busy");
+            try {
+              await downloadPdf(".dossier", `Proposition-commerciale-${name}-${lang.toUpperCase()}`);
+              setPdf("");
+            } catch (e) {
+              setPdf(e instanceof Error ? e.message : String(e));
+            }
+          }}
+          title="Télécharge directement le fichier PDF"
         >
-          Télécharger / Imprimer (PDF)
+          {pdf === "busy" ? "Préparation du PDF…" : "Télécharger le PDF"}
         </button>
+        {pdf && pdf !== "busy" && (
+          <span style={{ color: "#B42318", fontSize: 13 }}>
+            {pdf}{" "}
+            <button type="button" className="ghost" onClick={() => window.print()}>
+              Imprimer à la place
+            </button>
+          </span>
+        )}
         <button
           type="button"
           className="ghost"
