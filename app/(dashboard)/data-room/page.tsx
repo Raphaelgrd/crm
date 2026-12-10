@@ -639,6 +639,7 @@ export default function DataRoomPage() {
 
         {/* Inside a Data Room — subfolders + files (+ panneau des accès pour les admins) */}
         {!isAtRoot && (
+          <>
           <div className={isAdmin && currentRoomMeta ? "grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]" : ""}>
           <div className="min-w-0 space-y-6">
             {selecting && (
@@ -839,12 +840,14 @@ export default function DataRoomPage() {
               scopeEdit={scopeEdit}
             />
           )}
+          </div>
+          {/* Journal sous la grille : le panneau des accès (collant) ne peut pas descendre dessus. */}
           {isAdmin && currentRoomMeta && (
-            <div id="journal-invites" className="scroll-mt-4 xl:col-span-2">
+            <div id="journal-invites" className="mt-6 scroll-mt-4">
               <DataRoomJournal folder={currentRoomMeta} totalFiles={roomFiles.length} refreshKey={accessRefresh} />
             </div>
           )}
-          </div>
+          </>
         )}
       </div>
 

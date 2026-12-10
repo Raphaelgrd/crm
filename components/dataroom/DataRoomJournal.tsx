@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, Download, Eye, FileDown, LogIn, RefreshCw } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Activity, Download, Eye, LogIn, RefreshCw } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
 import { contactFullName, useContacts } from "@/lib/contacts";
 
 // Journal d'activité d'une Data Room (admins) : ce que chaque invité a ouvert, consulté (et combien de temps)
-// et téléchargé. Trois vues : par investisseur, par document, chronologie complète ; export CSV.
+// et téléchargé. Trois vues : par investisseur, par document, chronologie complète.
 
 type EventType = "open" | "view" | "download" | "download_all";
 interface Ev {
@@ -131,25 +132,6 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
 
   const log = useMemo(() => (events ?? []).filter((e) => (!who || e.email.toLowerCase() === who) && (!kind || e.type === kind)), [events, who, kind]);
 
-  const exportCsv = () => {
-    const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const head = ["Date", "Investisseur", "E-mail", "Action", "Document", "Temps passé (s)", "Appareil", "Adresse IP"];
-    const rows = log.map((e) => [new Date(e.at).toLocaleString("fr-FR"), nameOf(e.email)?.name ?? "", e.email, actionText(e), docLabel(e), e.seconds ?? "", e.device ?? "", e.ip ?? ""]);
-    const csv = "﻿" + [head, ...rows].map((r) => r.map(q).join(";")).join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    // Nom de fichier sans accents ni caractères spéciaux : certains navigateurs l'ignorent sinon.
-    const safe = `Journal Data Room ${folder.name} ${new Date().toISOString().slice(0, 10)}`
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^A-Za-z0-9 ._-]/g, "")
-      .trim();
-    a.download = `${safe}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  };
 
   const tabBtn = (k: typeof tab, label: string) => (
     <button
@@ -179,14 +161,6 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
         <div className="flex gap-2">
           <button type="button" onClick={() => void load()} className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold">
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> Actualiser
-          </button>
-          <button
-            type="button"
-            onClick={exportCsv}
-            disabled={!log.length}
-            className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
-          >
-            <FileDown className="h-3.5 w-3.5" aria-hidden="true" /> Exporter (CSV)
           </button>
         </div>
       </div>
@@ -361,8 +335,10 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [onClose]);
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8" onClick={onClose}>
+  // Rendue à la racine de la page : au-dessus de l'en-tête du CRM, quel que soit l'endroit d'où elle s'ouvre.
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} className="bg-card w-full max-w-4xl rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="border-border flex items-center justify-between gap-3 border-b px-5 py-3">
           <h2 className="text-foreground text-base font-bold">{title}</h2>
@@ -372,7 +348,8 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -447,18 +424,6 @@ export function GuestActivityModal({
     return [...m.entries()];
   }, [events]);
 
-  const exportCsv = () => {
-    const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const rows = (events ?? []).map((e) => [new Date(e.at).toLocaleDateString("fr-FR"), hourLabel(e.at), actionText(e), docLabel(e), e.seconds ?? "", e.device ?? "", e.ip ?? ""]);
-    const csv = "﻿" + [["Jour", "Heure", "Action", "Document", "Temps passé (s)", "Appareil", "Adresse IP"], ...rows].map((r) => r.map(q).join(";")).join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    a.download = `Activite ${email} ${new Date().toISOString().slice(0, 10)}.csv`.replace(/[^A-Za-z0-9 ._@-]/g, "");
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  };
 
   const tile = "border-border rounded-xl border p-3";
   return (
@@ -468,14 +433,6 @@ export function GuestActivityModal({
           <p className="text-muted-foreground text-sm">
             {email} · Data Room « {folder.name} »
           </p>
-          <button
-            type="button"
-            onClick={exportCsv}
-            disabled={!events?.length}
-            className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
-          >
-            <FileDown className="h-3.5 w-3.5" aria-hidden="true" /> Exporter (CSV)
-          </button>
         </div>
         {error && <p className="text-sm text-red-700">{error}</p>}
         {!events && !error && <p className="text-muted-foreground text-sm">Chargement…</p>}
