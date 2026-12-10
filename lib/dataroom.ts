@@ -46,6 +46,11 @@ const mo = (n: number) => (n >= 1024 ** 3 ? `${Math.round((n / 1024 ** 3) * 10) 
 const KEEP_LOCAL_MAX = 500 * 1024 * 1024;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const CHUNK = 900_000;
+/** Limite de l'ancien envoi (par le CRM, morceaux de 900 Ko) : secours si l'envoi direct à o2switch est bloqué. */
+const RELAY_MAX = 500 * 1024 * 1024;
+
+/** L'envoi direct n'a pas pu joindre o2switch (aucun morceau passé) : le navigateur est probablement bloqué (CORS, pare-feu). */
+class DirectBlocked extends Error {}
 
 
 function makeId() {
@@ -101,12 +106,14 @@ async function uploadDirect(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?
   const report = () => onBytes?.(Math.min(blob.size, sent.reduce((a, b) => a + b, 0)));
   const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+  let stopped = false;
   const putChunk = async (i: number) => {
     const part = blob.size ? blob.slice(i * chunkSize, (i + 1) * chunkSize) : new Blob([new Uint8Array(1)]);
     const buf = await part.arrayBuffer();
     const sha = hex(await crypto.subtle.digest("SHA-256", buf));
     let fresh = false;
     for (let attempt = 0; attempt < 8; attempt++) {
+      if (stopped) throw new Error("Envoi arrêté.");
       let wait = Math.min(30_000, 1000 * 2 ** attempt);
       try {
         const r = await fetch(await urlFor(i, fresh), { method: "POST", body: buf, headers: { "Content-Type": "application/octet-stream" } });
@@ -130,7 +137,8 @@ async function uploadDirect(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?
         }
       } catch (e) {
         if (e instanceof Error && !(e instanceof TypeError)) throw e;
-        // Coupure réseau : on réessaie.
+        // Coupure réseau : on réessaie. Si rien n'est jamais passé, o2switch bloque le navigateur : inutile d'insister.
+        if (attempt >= 2 && sent.every((n) => n === 0)) throw new DirectBlocked("o2switch refuse l'envoi direct depuis le navigateur");
       }
       await sleep(wait);
     }
@@ -146,13 +154,24 @@ async function uploadDirect(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?
     const res = await post({ action: "finish", id });
     return ((await res.json()) as { file: FileMeta }).file;
   } catch (e) {
+    stopped = true;
     void post({ action: "cancel", id }).catch(() => {});
     throw e;
   }
 }
 
 async function uploadOne(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?: (sent: number) => void): Promise<FileMeta> {
-  if (directUpload) return uploadDirect(meta, blob, onBytes);
+  if (directUpload) {
+    try {
+      return await uploadDirect(meta, blob, onBytes);
+    } catch (e) {
+      if (!(e instanceof DirectBlocked)) throw e;
+      // Secours : on passe par le CRM (jusqu'à 500 Mo) le temps que l'envoi direct soit réparé.
+      directUpload = false;
+      if (blob.size > RELAY_MAX) throw new Error(`${e.message} : les fichiers de plus de ${mo(RELAY_MAX)} ne peuvent pas passer pour l'instant`);
+      console.warn("[Data Room] Envoi direct bloqué, passage par le CRM.");
+    }
+  }
   const chunks = Math.max(1, Math.ceil(blob.size / CHUNK));
   for (let i = 0; i < chunks; i++) {
     const part = blob.size ? blob.slice(i * CHUNK, (i + 1) * CHUNK) : new Blob([new Uint8Array(1)]);
@@ -314,6 +333,7 @@ export function useDataRoom() {
   const onlineIds = new Set(metas.map((m) => m.id));
   const pendingLocal = localFiles.filter((m) => !onlineIds.has(m.id));
   const localCount = pendingLocal.length;
+  const localList = pendingLocal.map((m) => ({ id: m.id, name: m.name, folder: m.folder, size: m.size }));
   const files: StoredFile[] = [
     ...metas.map(({ chunks: _c, ...m }) => ({ ...m, url: thumbs[m.id] })),
     ...pendingLocal.map(({ chunks: _c, ...m }) => ({ ...m, url: thumbs[m.id], local: true })),
@@ -722,6 +742,7 @@ export function useDataRoom() {
     busy,
     localCount,
     migrateLocal,
+    localList,
     fileBlob,
     prefetchBlob,
     uploadFiles,

@@ -1,6 +1,6 @@
 "use client";
 
-import { notify } from "@/lib/ui/dialogs";
+import { askConfirm, notify } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Activity, ArrowLeft, ChevronRight, Download, ExternalLink, File as FileIcon, FileText, FileUp, FolderLock, FolderOpen, FolderPlus, Home, Loader2, Pencil, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import JSZip from "jszip";
@@ -144,6 +144,7 @@ export default function DataRoomPage() {
     busy,
     localCount,
     migrateLocal,
+    localList,
     fileBlob,
     prefetchBlob,
   } = useDataRoom();
@@ -512,26 +513,59 @@ export default function DataRoomPage() {
           </div>
         )}
         {localCount > 0 && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
-            <span>
-              {localCount} fichier{localCount > 1 ? "s sont" : " est"} encore seulement sur cet ordinateur : l&apos;équipe ne {localCount > 1 ? "les" : "le"} voit pas.
-            </span>
-            <button
-              type="button"
-              disabled={migrating || !!busy}
-              onClick={async () => {
-                setMigrating(true);
-                try {
-                  const n = await migrateLocal();
-                  if (n) notify(`${n} fichier${n > 1 ? "s" : ""} mis en ligne.`, "success");
-                } finally {
-                  setMigrating(false);
-                }
-              }}
-              className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
-            >
-              {migrating ? "Mise en ligne…" : "Mettre en ligne pour l'équipe"}
-            </button>
+          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>
+                {localCount} fichier{localCount > 1 ? "s sont" : " est"} encore seulement sur cet ordinateur : l&apos;équipe ne {localCount > 1 ? "les" : "le"} voit pas.
+              </span>
+              <button
+                type="button"
+                disabled={migrating || !!busy}
+                onClick={async () => {
+                  setMigrating(true);
+                  try {
+                    const n = await migrateLocal();
+                    if (n) notify(`${n} fichier${n > 1 ? "s" : ""} mis en ligne.`, "success");
+                  } finally {
+                    setMigrating(false);
+                  }
+                }}
+                className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+              >
+                {migrating ? "Mise en ligne…" : "Mettre en ligne pour l'équipe"}
+              </button>
+            </div>
+            <ul className="mt-2 divide-y divide-amber-200/70 border-t border-amber-200/70 dark:divide-amber-800/60 dark:border-amber-800/60">
+              {localList.map((f) => (
+                <li key={f.id} className="flex items-center justify-between gap-3 py-1.5">
+                  <span className="min-w-0 truncate">
+                    <span className="font-medium">{f.name}</span>
+                    <span className="opacity-70">
+                      {" "}
+                      · {f.folder || "Racine"} · {f.size >= 1024 ** 3 ? `${(f.size / 1024 ** 3).toFixed(1)} Go` : f.size >= 1024 ** 2 ? `${Math.round(f.size / 1024 ** 2)} Mo` : `${Math.max(1, Math.round(f.size / 1024))} Ko`}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    disabled={migrating || !!busy}
+                    onClick={async () => {
+                      const ok = await askConfirm(`« ${f.name} » n'a jamais été mis en ligne : il sera supprimé de ce navigateur. Ton fichier d'origine sur ton ordinateur n'est pas touché.`, {
+                        title: "Retirer ce fichier de cet ordinateur ?",
+                        confirmLabel: "Supprimer",
+                        danger: true,
+                      });
+                      if (ok) {
+                        await deleteFile(f.id);
+                        notify(`« ${f.name} » supprimé.`, "success");
+                      }
+                    }}
+                    className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50 dark:text-amber-200 dark:hover:bg-amber-900/40"
+                  >
+                    Supprimer
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
         {busy && (
