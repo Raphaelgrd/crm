@@ -23,6 +23,8 @@ interface Ev {
   seconds?: number;
   ip?: string;
   device?: string;
+  /** Ouverture d'avant le journal (9 décembre 2026) : seule la date est connue. */
+  legacy?: boolean;
 }
 interface ShareInfo {
   id: string;
@@ -30,6 +32,8 @@ interface ShareInfo {
   createdAt: string;
   expiresAt: string;
   revoked: boolean;
+  /** Ouvertures d'avant le journal dont la date n'a pas été gardée. */
+  undatedOpens?: number;
 }
 
 const dt = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -45,7 +49,7 @@ export function duration(sec: number): string {
 }
 const docLabel = (e: Ev) => (e.path ? `${e.path}/${e.fileName}` : (e.fileName ?? ""));
 function actionText(e: Ev): string {
-  if (e.type === "open") return "A ouvert la Data Room";
+  if (e.type === "open") return e.legacy ? "A ouvert la Data Room (avant le journal : documents consultés non enregistrés)" : "A ouvert la Data Room";
   if (e.type === "download_all") return `A tout téléchargé (${e.count ?? 0} document${(e.count ?? 0) > 1 ? "s" : ""})`;
   if (e.type === "download") return `A téléchargé « ${docLabel(e)} »`;
   return `A consulté « ${docLabel(e)} »${e.seconds ? ` pendant ${duration(e.seconds)}` : ""}`;
@@ -93,6 +97,7 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
     for (const s of shares) {
       const k = s.email.toLowerCase();
       if (!m.has(k)) m.set(k, { email: s.email, opens: 0, viewed: new Set(), views: 0, downloads: 0, downloadAll: 0, seconds: 0, last: "", devices: new Set(), ips: new Set() });
+      m.get(k)!.opens += s.undatedOpens ?? 0;
     }
     for (const e of events ?? []) {
       const k = e.email.toLowerCase();
@@ -156,7 +161,10 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
             <Activity className="h-4 w-4 text-gray-400" aria-hidden="true" />
             Journal d&apos;activité des invités
           </h2>
-          <p className="text-muted-foreground text-xs">Qui a ouvert la Data Room, quels documents ont été consultés (et combien de temps), et ce qui a été téléchargé.</p>
+          <p className="text-muted-foreground text-xs">
+            Qui a ouvert la Data Room, quels documents ont été consultés (et combien de temps), et ce qui a été téléchargé.
+            {(events?.some((e) => e.legacy) || shares.some((x) => x.undatedOpens)) && " Avant le 9 décembre 2026, seules les ouvertures étaient notées."}
+          </p>
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => void load()} className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold">
@@ -382,14 +390,16 @@ export function GuestActivityModal({
   onClose: () => void;
 }) {
   const [events, setEvents] = useState<Ev[] | null>(null);
+  const [undated, setUndated] = useState(0);
   const [error, setError] = useState("");
   useEffect(() => {
     void (async () => {
       try {
         const r = await authFetch(`/api/dataroom/folders/${encodeURIComponent(folder.id)}/activity`, { cache: "no-store" });
-        const j = (await r.json()) as { events?: Ev[]; error?: string };
+        const j = (await r.json()) as { events?: Ev[]; shares?: ShareInfo[]; error?: string };
         if (!r.ok || !j.events) throw new Error(j.error ?? `Erreur ${r.status}`);
         setEvents(j.events.filter((e) => e.email.toLowerCase() === email.toLowerCase()));
+        setUndated((j.shares ?? []).filter((x) => x.email.toLowerCase() === email.toLowerCase()).reduce((t, x) => t + (x.undatedOpens ?? 0), 0));
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       }
@@ -400,7 +410,7 @@ export function GuestActivityModal({
     const list = events ?? [];
     const views = list.filter((e) => e.type === "view");
     return {
-      opens: list.filter((e) => e.type === "open").length,
+      opens: list.filter((e) => e.type === "open").length + undated,
       docs: new Set(views.map((e) => e.fileId)).size,
       downloads: list.filter((e) => e.type === "download").length,
       downloadAll: list.filter((e) => e.type === "download_all").length,
@@ -412,7 +422,7 @@ export function GuestActivityModal({
       // Documents du plus regardé au moins regardé.
       top: [...views.reduce((m, e) => m.set(docLabel(e), (m.get(docLabel(e)) ?? 0) + (e.seconds ?? 0)), new Map<string, number>())].sort((a, b) => b[1] - a[1]),
     };
-  }, [events]);
+  }, [events, undated]);
 
   // Chronologie regroupée par jour, du plus récent au plus ancien.
   const days = useMemo(() => {
@@ -436,12 +446,18 @@ export function GuestActivityModal({
         </div>
         {error && <p className="text-sm text-red-700">{error}</p>}
         {!events && !error && <p className="text-muted-foreground text-sm">Chargement…</p>}
-        {events && events.length === 0 && (
+        {events && events.length === 0 && !undated && (
           <p className="text-muted-foreground rounded-xl border border-dashed p-6 text-center text-sm">
-            Aucune activité enregistrée pour l&apos;instant : il n&apos;a pas encore ouvert la Data Room (ou seulement avant la mise en place du journal, le 9 décembre 2026).
+            Aucune activité : il n&apos;a pas encore ouvert la Data Room.
           </p>
         )}
-        {events && events.length > 0 && (
+        {(events?.some((e) => e.legacy) || undated > 0) && (
+          <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            Avant le 9 décembre 2026, la Data Room ne notait que les ouvertures, pas les documents consultés ni les téléchargements.
+            {undated > 0 ? ` ${undated} ouverture${undated > 1 ? "s" : ""} de cette période n'${undated > 1 ? "ont" : "a"} pas de date enregistrée.` : ""}
+          </p>
+        )}
+        {events && (events.length > 0 || undated > 0) && (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               <div className={tile}>
