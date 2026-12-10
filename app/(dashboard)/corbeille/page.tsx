@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, RotateCcw, Search, Trash2 } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
@@ -126,8 +127,8 @@ export default function TrashPage() {
           <button
             type="button"
             disabled={!!busy}
-            onClick={() => {
-              if (window.confirm(`Vider la corbeille ? Les ${entries.length} éléments seront supprimés définitivement, sans retour possible.`)) {
+            onClick={async () => {
+              if (await askConfirm(`Les ${entries.length} éléments seront supprimés définitivement, sans retour possible.`, { title: "Vider la corbeille ?", confirmLabel: "Vider la corbeille", danger: true })) {
                 void act("empty", [], "empty");
               }
             }}
@@ -212,8 +213,8 @@ export default function TrashPage() {
                   <button
                     type="button"
                     disabled={!!busy}
-                    onClick={() => {
-                      if (window.confirm(`Supprimer définitivement « ${e.label} » ? Impossible de revenir en arrière.`)) {
+                    onClick={async () => {
+                      if (await askConfirm(`« ${e.label} » sera supprimé définitivement. Impossible de revenir en arrière.`, { title: "Supprimer définitivement ?", confirmLabel: "Supprimer", danger: true })) {
                         void act("purge", [e.id], `p:${e.id}`);
                       }
                     }}

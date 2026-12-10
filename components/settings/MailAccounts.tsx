@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useState } from "react";
 import { Copy, Mail, Plus, Trash2 } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
@@ -65,7 +66,7 @@ export function MailAccounts() {
   };
 
   const remove = async (a: Account) => {
-    if (!window.confirm(`Débrancher ${a.email} ? Claude et le CRM ne liront plus cette boîte.`)) return;
+    if (!(await askConfirm(`Claude et le CRM ne liront plus ${a.email}. Tu pourras la rebrancher plus tard.`, { title: "Débrancher la boîte ?", confirmLabel: "Débrancher", danger: true }))) return;
     const r = await authFetch(`/api/outlook?id=${a.id}`, { method: "DELETE" });
     setMsg(r.ok ? { ok: true, text: `${a.email} débranchée.` } : { ok: false, text: "Impossible de débrancher la boîte." });
     await load();

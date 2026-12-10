@@ -1,5 +1,6 @@
 "use client";
 
+import { notify } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Download, Eye, FileText, Folder, FolderLock, Loader2 } from "lucide-react";
 import JSZip from "jszip";
@@ -166,7 +167,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
     try {
       await fn();
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Erreur, réessayez.");
+      notify(e instanceof Error ? e.message : "Erreur, réessayez.", "error");
     } finally {
       setBusy(null);
     }

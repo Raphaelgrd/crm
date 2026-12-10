@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Settings, Filter, Mail, Calendar, Eye, Send } from "lucide-react";
 import SendEmailModal from "@/components/contacts/SendEmailModal";
+import { PipelineTabs } from "@/components/pipeline/PipelineTabs";
 import {
   Contact,
   STAGES,
@@ -81,8 +82,9 @@ export default function ClosingPage() {
         <div className="flex items-start gap-3">
           <div className="flex min-w-0 flex-1 items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
+              <PipelineTabs active="commercial" />
               <h1 className="text-foreground text-xl font-bold sm:text-2xl">
-                Pipeline de Closing
+                Pipeline commercial (closing)
               </h1>
               <p className="text-muted-foreground mt-1 text-sm">
                 Visualisez et gérez vos opportunités commerciales

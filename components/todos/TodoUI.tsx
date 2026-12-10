@@ -1,5 +1,6 @@
 "use client";
 
+import { useNouveau } from "@/lib/ui/nouveau";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, Check, Hash, Star, Trash2, UserRound, X } from "lucide-react";
 import {
@@ -181,6 +182,11 @@ export function QuickAdd({
   const [value, setValue] = useState("");
   const ref = useRef<HTMLInputElement>(null);
   const parsed = useMemo(() => parseQuickAdd(value, people), [value, people]);
+  // « Nouvelle tâche » depuis la recherche ⌘K : le champ se remplit avec le texte tapé.
+  useNouveau("tache", (text) => {
+    if (text) setValue(text);
+    setTimeout(() => ref.current?.focus(), 0);
+  });
   const assignee = people.find((p) => p.uid === parsed.assigneeId);
 
   useEffect(() => {

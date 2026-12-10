@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useState } from "react";
 import { MessageCircle, Trash2 } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
@@ -74,7 +75,7 @@ export function WhatsAppAccess() {
     }
   };
   const remove = async (n: string) => {
-    if (!window.confirm(`Retirer l'accès WhatsApp du ${pretty(n)} ?`)) return;
+    if (!(await askConfirm(`Le ${pretty(n)} ne pourra plus écrire à l'assistant WhatsApp.`, { title: "Retirer l'accès WhatsApp ?", confirmLabel: "Retirer", danger: true }))) return;
     await authFetch(`/api/admin/whatsapp?number=${n}`, { method: "DELETE" });
     await load();
   };

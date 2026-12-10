@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm, notify } from "@/lib/ui/dialogs";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, FileText, FolderOpen, Loader2, Send, UserX, X } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
@@ -146,13 +147,13 @@ export function GuestShareModal({
   }
 
   async function revoke(s: Share) {
-    if (!confirm(`Retirer l'accès de ${s.email} à « ${folderName} » ?`)) return;
+    if (!(await askConfirm(`${s.email} ne pourra plus ouvrir « ${folderName} ».`, { title: "Retirer l'accès ?", confirmLabel: "Retirer l'accès", danger: true }))) return;
     try {
       const r = await authFetch(`/api/dataroom/shares/${s.id}`, { method: "DELETE" });
       if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error || "Retrait impossible.");
       await load();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Retrait impossible.");
+      notify(err instanceof Error ? err.message : "Retrait impossible.", "error");
     }
   }
 

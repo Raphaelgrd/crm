@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { copyElementText } from "@/lib/copyText";
 import { downloadPdf } from "@/lib/downloadPdf";
@@ -186,8 +187,8 @@ export function DossierView({
     setTurns([]);
     setEditError("");
   };
-  const stopEdit = () => {
-    if (dirty && !window.confirm("Abandonner les modifications non enregistrées ?")) return;
+  const stopEdit = async () => {
+    if (dirty && !(await askConfirm("Les modifications non enregistrées seront perdues.", { title: "Quitter sans enregistrer ?", confirmLabel: "Quitter sans enregistrer", danger: true }))) return;
     setDraft(null);
     setUndo([]);
     setChanged([]);

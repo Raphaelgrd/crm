@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { useContacts, STAGES, contactFullName, contactInitial, StageName, type Contact } from "@/lib/contacts";
 import ContactDetailModal from "@/components/contacts/ContactDetailModal";
 import { TrendingUp, Euro } from "lucide-react";
+import { useEngagement } from "@/lib/useEngagement";
+import { PipelineTabs } from "@/components/pipeline/PipelineTabs";
+import { HEAT_LABEL, durationText, heatOf } from "@/lib/dataroomHeat";
 
 function formatEur(n: number) {
   return new Intl.NumberFormat("fr-FR", {
@@ -36,6 +39,8 @@ export default function InvestisseursPage() {
   const opened = contacts.find((c) => c.id === openId) ?? null;
   const toContacts = (c: Contact) => router.push(`/contacts?q=${encodeURIComponent(contactFullName(c) || c.email)}`);
   const [dragging, setDragging] = useState<string | null>(null);
+  // Intérêt Data Room de chaque investisseur (admins) : chaud / tiède / froid sur sa carte.
+  const engagement = useEngagement();
 
   const investors = useMemo(
     () => contacts.filter((c) => c.category === "Investisseur" && parseInvest(c) > 0),
@@ -70,7 +75,8 @@ export default function InvestisseursPage() {
       <div className="border-b border-border bg-background px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-foreground text-xl font-bold sm:text-2xl">Pipeline investisseurs</h1>
+            <PipelineTabs active="levee" />
+            <h1 className="text-foreground text-xl font-bold sm:text-2xl">Pipeline levée de fonds</h1>
             <p className="text-muted-foreground mt-1 text-sm">
               {investors.length} investisseur{investors.length > 1 ? "s" : ""} · {formatEur(totalInvest)} d&apos;intentions
             </p>
@@ -161,6 +167,26 @@ export default function InvestisseursPage() {
                             )}
                           </div>
                         </div>
+                        {(() => {
+                          const e = c.email ? engagement?.[c.email.toLowerCase()] : undefined;
+                          if (!e) return null;
+                          const h = HEAT_LABEL[heatOf(e)];
+                          return (
+                            <div
+                              className={`mt-2 flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] ${h.cls}`}
+                              title={`${h.hint} · ${e.opens} ouverture${e.opens > 1 ? "s" : ""}, ${e.docs} document${e.docs > 1 ? "s" : ""} lu${e.docs > 1 ? "s" : ""}, ${e.downloads} téléchargement${e.downloads > 1 ? "s" : ""}`}
+                            >
+                              <span className={`h-2 w-2 shrink-0 rounded-full ${h.dot}`} aria-hidden="true" />
+                              <span className="font-bold">Data Room : {h.label}</span>
+                              {e.last && (
+                                <span className="ml-auto truncate opacity-80">
+                                  {new Date(e.last).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}
+                                  {e.seconds ? ` · ${durationText(e.seconds)}` : ""}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
                         {amount > 0 && (
                           <div className="mt-2 flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-1 dark:bg-amber-950/30">
                             <Euro className="h-3 w-3 text-amber-600 dark:text-amber-400" aria-hidden="true" />

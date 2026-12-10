@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useState } from "react";
 import { Copy } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
@@ -88,7 +89,7 @@ export function DuplicateFiles() {
 
   const remove = async () => {
     if (!sets?.length) return;
-    if (!window.confirm(`Supprimer définitivement ${total} copie${total > 1 ? "s" : ""} en double (${formatSize(bytes)}) ? L'exemplaire le plus ancien de chaque fichier est conservé.`)) return;
+    if (!(await askConfirm(`${total} copie${total > 1 ? "s" : ""} en double (${formatSize(bytes)}) seront supprimées définitivement. L'exemplaire le plus ancien de chaque fichier est conservé.`, { title: "Supprimer les doublons ?", confirmLabel: "Supprimer", danger: true }))) return;
     setBusy(true);
     setError("");
     let removed = 0;

@@ -1,5 +1,6 @@
 "use client";
 
+import { notify } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Activity, ArrowLeft, ChevronRight, Download, ExternalLink, File as FileIcon, FileText, FileUp, FolderLock, FolderOpen, FolderPlus, Home, Loader2, Pencil, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import JSZip from "jszip";
@@ -202,7 +203,7 @@ export default function DataRoomPage() {
         }
       }
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Téléchargement impossible.");
+      notify(e instanceof Error ? e.message : "Téléchargement impossible.", "error");
       return;
     }
     const blob = await zip.generateAsync({ type: "blob" });
@@ -291,7 +292,7 @@ export default function DataRoomPage() {
     try {
       await dropItems(e);
     } catch (err) {
-      alert(`Import impossible : ${err instanceof Error ? err.message : err}`);
+      notify(`Import impossible : ${err instanceof Error ? err.message : err}`, "error");
     }
   };
 
@@ -454,7 +455,7 @@ export default function DataRoomPage() {
               onChange={(e) => {
                 if (e.target.files?.length) {
                   void uploadFiles(e.target.files, currentPath)
-                    .catch((err) => alert(`Envoi impossible : ${err instanceof Error ? err.message : err}`))
+                    .catch((err) => notify(`Envoi impossible : ${err instanceof Error ? err.message : err}`, "error"))
                     .finally(() => {
                       if (fileInput.current) fileInput.current.value = "";
                     });
@@ -471,7 +472,7 @@ export default function DataRoomPage() {
                     })),
                     currentPath,
                   )
-                    .catch((err) => alert(`Import impossible : ${err instanceof Error ? err.message : err}`))
+                    .catch((err) => notify(`Import impossible : ${err instanceof Error ? err.message : err}`, "error"))
                     .finally(() => {
                       if (folderInput.current) folderInput.current.value = "";
                     });
@@ -518,7 +519,7 @@ export default function DataRoomPage() {
                 setMigrating(true);
                 try {
                   const n = await migrateLocal();
-                  if (n) alert(`${n} fichier${n > 1 ? "s" : ""} mis en ligne.`);
+                  if (n) notify(`${n} fichier${n > 1 ? "s" : ""} mis en ligne.`, "success");
                 } finally {
                   setMigrating(false);
                 }

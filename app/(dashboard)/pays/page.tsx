@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, BellRing, CheckCircle2, FileText, Globe2, Loader2, Search, Send, Sparkles, Trash2, Upload } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
@@ -487,7 +488,7 @@ export default function CountriesPage() {
   };
 
   const removeProposal = async (p: DistributorProposal) => {
-    if (!window.confirm(`Retirer du suivi le dossier ${p.recipient} · ${p.countryName} ?`)) return;
+    if (!(await askConfirm(`Retirer du suivi le dossier ${p.recipient} · ${p.countryName} ?`, { confirmLabel: "Retirer", danger: true }))) return;
     const r = await authFetch(`/api/pays/suivi?id=${encodeURIComponent(p.id)}`, { method: "DELETE" });
     if (r.ok) setProposals((list) => list.filter((x) => x.id !== p.id));
   };

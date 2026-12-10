@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useRef, useState } from "react";
 import { Plus, Pencil, Trash2, Check, X, Upload, Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -79,7 +80,7 @@ export default function ModelesPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Supprimer ce modèle ?")) return;
+    if (!(await askConfirm("Ce modèle sera supprimé.", { title: "Supprimer ce modèle ?", confirmLabel: "Supprimer", danger: true }))) return;
     await deleteTemplate(id);
   }
 

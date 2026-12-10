@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Building2, CornerDownLeft, Search, User } from "lucide-react";
+import { Building2, CalendarPlus, CornerDownLeft, ListPlus, ScanLine, Search, User, UserPlus } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { requestNouveau, type NouveauKind } from "@/lib/ui/nouveau";
 import { contactFullName, useContacts, type Contact } from "@/lib/contacts";
 import { useOrganizations } from "@/lib/organizations";
 import { useCrmUser } from "@/lib/rapport";
@@ -30,6 +32,7 @@ const matches = (hay: string, q: string) => {
 };
 
 type Item =
+  | { kind: "action"; id: string; label: string; sub?: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; run: () => void }
   | { kind: "page"; id: string; label: string; href: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }
   | { kind: "contact"; id: string; label: string; sub: string; contact: Contact }
   | { kind: "org"; id: string; label: string; sub: string };
@@ -40,6 +43,7 @@ export const showCommandPalette = () => openPalette();
 
 export function CommandPalette() {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -78,15 +82,43 @@ export function CommandPalette() {
 
   const pages = useMemo(
     () =>
-      [...NAV_GROUPS.flatMap((g) => g.items), { href: "/corbeille", label: "Corbeille" }, { href: "/settings", label: "Paramètres" }]
+      [
+        ...NAV_GROUPS.flatMap((g) => g.items).flatMap((i) =>
+          i.href === "/investisseurs"
+            ? [
+                { ...i, label: "Pipeline levée de fonds (investisseurs)" },
+                { ...i, href: "/closing", label: "Pipeline commercial (closing)" },
+              ]
+            : [i],
+        ),
+        { href: "/corbeille", label: "Corbeille" },
+        { href: "/settings", label: "Paramètres" },
+      ]
         .filter((i) => !("adminOnly" in i && i.adminOnly && !isAdmin) && !("ownerOnly" in i && i.ownerOnly && !owner))
         .map((i) => ({ kind: "page" as const, id: i.href, label: i.label, href: i.href, icon: "icon" in i ? i.icon : Search })),
     [isAdmin, owner],
   );
 
+  // Actions rapides : la page s'ouvre directement sur la création (formulaire ou champ prêt).
+  const go = (path: string, kind: NouveauKind, text = "") => {
+    if (pathname === path) requestNouveau(kind, text);
+    else router.push(`${path}?nouveau=${kind}${text ? `&texte=${encodeURIComponent(text)}` : ""}`);
+  };
+  const actions: Item[] = useMemo(
+    () => [
+      { kind: "action", id: "a-contact", label: "Nouveau contact", icon: UserPlus, run: () => go("/contacts", "contact") },
+      { kind: "action", id: "a-tache", label: "Nouvelle tâche", icon: ListPlus, run: () => go("/taches", "tache") },
+      { kind: "action", id: "a-rdv", label: "Nouveau rendez-vous", icon: CalendarPlus, run: () => go("/agenda", "rdv") },
+      { kind: "action", id: "a-scan", label: "Scanner une carte de visite", icon: ScanLine, run: () => router.push("/scan") },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pathname],
+  );
+
   const items: Item[] = useMemo(() => {
     const t = q.trim();
-    if (!t) return pages.slice(0, 8);
+    if (!t) return [...actions, ...pages.slice(0, 8)];
+    const a = actions.filter((x) => matches(x.label, t));
     const p = pages.filter((x) => matches(x.label, t)).slice(0, 5);
     const c: Item[] = contacts
       .filter((x) => matches([contactFullName(x), x.company, x.email, x.phone, x.category].filter(Boolean).join(" "), t))
@@ -103,8 +135,11 @@ export function CommandPalette() {
         const count = contacts.filter((x) => norm(x.company ?? "") === norm(n)).length;
         return { kind: "org", id: n, label: n, sub: `${count} contact${count > 1 ? "s" : ""}` };
       });
-    return [...p, ...c, ...o];
-  }, [q, pages, contacts, organizations]);
+    // Toujours possible : créer une tâche avec le texte tapé (« appeler Mutares vendredi »).
+    const task: Item = { kind: "action", id: "a-tache-texte", label: `Créer la tâche « ${t} »`, sub: "Dans Mes tâches, prête à valider", icon: ListPlus, run: () => go("/taches", "tache", t) };
+    return [...a, ...p, ...c, ...o, task];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, pages, contacts, organizations, actions]);
 
   useEffect(() => setSel(0), [q]);
   useEffect(() => {
@@ -114,7 +149,8 @@ export function CommandPalette() {
   const choose = (it: Item | undefined) => {
     if (!it) return;
     setOpen(false);
-    if (it.kind === "page") router.push(it.href);
+    if (it.kind === "action") it.run();
+    else if (it.kind === "page") router.push(it.href);
     else if (it.kind === "org") router.push(`/organisations?q=${encodeURIComponent(it.label)}`);
     else setContactId(it.id);
   };
@@ -125,7 +161,7 @@ export function CommandPalette() {
     router.push(`/contacts?q=${encodeURIComponent(contactFullName(c) || c.email)}`);
   };
 
-  const groupTitle: Record<Item["kind"], string> = { page: "Pages", contact: "Contacts", org: "Organisations" };
+  const groupTitle: Record<Item["kind"], string> = { action: "Actions", page: "Pages", contact: "Contacts", org: "Organisations" };
 
   return (
     <>
@@ -172,7 +208,7 @@ export function CommandPalette() {
                 {items.map((it, i) => (
                   <div key={`${it.kind}-${it.id}`}>
                     {(i === 0 || items[i - 1].kind !== it.kind) && (
-                      <p className="text-muted-foreground px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase">{q.trim() ? groupTitle[it.kind] : "Aller à"}</p>
+                      <p className="text-muted-foreground px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase">{q.trim() || it.kind === "action" ? groupTitle[it.kind] : "Aller à"}</p>
                     )}
                     <button
                       type="button"
@@ -183,8 +219,8 @@ export function CommandPalette() {
                       onClick={() => choose(it)}
                       className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm ${i === sel ? "bg-primary/10 text-foreground" : "text-foreground"}`}
                     >
-                      {it.kind === "page" ? (
-                        <it.icon className="text-muted-foreground h-4 w-4 shrink-0" aria-hidden="true" />
+                      {it.kind === "page" || it.kind === "action" ? (
+                        <it.icon className={`h-4 w-4 shrink-0 ${it.kind === "action" ? "text-primary" : "text-muted-foreground"}`} aria-hidden="true" />
                       ) : it.kind === "contact" ? (
                         <User className="text-muted-foreground h-4 w-4 shrink-0" aria-hidden="true" />
                       ) : (

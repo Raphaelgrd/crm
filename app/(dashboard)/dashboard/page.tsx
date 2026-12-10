@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useContacts } from "@/lib/contacts";
+import { TodayPanel } from "@/components/dashboard/TodayPanel";
 import { useAgenda } from "@/lib/agenda";
 import { useStock } from "@/lib/stock";
 import {
@@ -143,6 +144,9 @@ export default function DashboardPage() {
       </div>
 
       <div className="p-4 sm:p-6">
+        {/* Ce qu'il faut faire aujourd'hui */}
+        <TodayPanel />
+
         {/* Investment banner */}
         <div className="relative mb-4 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-5 shadow-sm dark:border-amber-900/40 dark:from-amber-950/30 dark:to-orange-950/20">
           <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-amber-400 to-orange-400" />

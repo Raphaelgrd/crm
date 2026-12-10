@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { authFetch, useCrmUser } from "@/lib/rapport";
@@ -254,8 +255,8 @@ function Page() {
     setTurns([]);
     setEditError("");
   };
-  const stopEdit = () => {
-    if (dirty && !window.confirm("Abandonner les modifications non enregistrées ?")) return;
+  const stopEdit = async () => {
+    if (dirty && !(await askConfirm("Les modifications non enregistrées seront perdues.", { title: "Quitter sans enregistrer ?", confirmLabel: "Quitter sans enregistrer", danger: true }))) return;
     setDraft(null);
     setUndo([]);
     setChanged([]);

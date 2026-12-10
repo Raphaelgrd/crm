@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useState } from "react";
 import Link from "next/link";
 import { Download, Loader2, RefreshCw, XCircle } from "lucide-react";
@@ -21,7 +22,7 @@ function Row({ s }: { s: SignatureRequest }) {
   const status = SIGNATURE_STATUS[s.status] ?? { label: s.status, tone: "neutral" };
 
   async function run(kind: "refresh" | "cancel" | "download") {
-    if (kind === "cancel" && !confirm(`Annuler la demande de signature « ${s.title} » ? Les signataires ne pourront plus signer.`)) return;
+    if (kind === "cancel" && !(await askConfirm(`Les signataires de « ${s.title} » ne pourront plus signer.`, { title: "Annuler la demande de signature ?", confirmLabel: "Annuler la demande", cancelLabel: "Garder", danger: true }))) return;
     setBusy(kind);
     setError("");
     try {

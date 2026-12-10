@@ -10,6 +10,7 @@ import {
   useAgenda,
 } from "@/lib/agenda";
 import EventModal from "@/components/agenda/EventModal";
+import { useNouveau } from "@/lib/ui/nouveau";
 
 const WEEKDAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
@@ -50,6 +51,9 @@ export default function AgendaPage() {
     setDefaults({ date: todayKey, ...extra });
     setModalOpen(true);
   };
+
+  // « Nouveau rendez-vous » depuis la recherche ⌘K.
+  useNouveau("rdv", () => openCreate({ type: "rdv" }));
 
   const openEdit = (event: AgendaEvent) => {
     setEditing(event);

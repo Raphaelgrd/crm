@@ -1,5 +1,6 @@
 "use client";
 
+import { notify } from "@/lib/ui/dialogs";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -104,7 +105,7 @@ export default function AutomationsPage() {
     const template = templates.find((t) => t.id === templateId);
     if (!contact || !template || !contact.email) return;
     if (contact.unsubscribedAt) {
-      alert(`${contact.firstName} ${contact.lastName} s'est désabonné des emails : envoi annulé.`);
+      notify(`${contact.firstName} ${contact.lastName} s'est désabonné des emails : envoi annulé.`);
       void removeFromQueue(queueId);
       return;
     }
@@ -178,7 +179,7 @@ export default function AutomationsPage() {
                       role="switch"
                       aria-checked={a.active}
                       aria-label={a.active ? "Désactiver" : "Activer"} title={a.active ? "Désactiver" : "Activer"}
-                      onClick={() => void updateAutomation(a.id, { active: !a.active }).catch((e) => alert(e instanceof Error ? e.message : "Modification impossible."))}
+                      onClick={() => void updateAutomation(a.id, { active: !a.active }).catch((e) => notify(e instanceof Error ? e.message : "Modification impossible.", "error"))}
                       className={
                         "relative h-6 w-11 shrink-0 rounded-full transition-colors " +
                         (a.active ? "bg-emerald-500" : "bg-gray-300")
@@ -232,7 +233,7 @@ export default function AutomationsPage() {
                           type="button"
                           onClick={() => {
                             setConfirmDeleteId(null);
-                            void deleteAutomation(a.id).catch((e) => alert(e instanceof Error ? e.message : "Suppression impossible."));
+                            void deleteAutomation(a.id).catch((e) => notify(e instanceof Error ? e.message : "Suppression impossible.", "error"));
                           }}
                           onBlur={() => setConfirmDeleteId(null)}
                           className="rounded-lg bg-red-500 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-red-600"
@@ -281,7 +282,7 @@ export default function AutomationsPage() {
                     <button
                       type="button"
                       disabled={already}
-                      onClick={() => void addAutomation({ ...p, active: false }).catch((e) => alert(e instanceof Error ? e.message : "Ajout impossible."))}
+                      onClick={() => void addAutomation({ ...p, active: false }).catch((e) => notify(e instanceof Error ? e.message : "Ajout impossible.", "error"))}
                       className={
                         "shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors " +
                         (already

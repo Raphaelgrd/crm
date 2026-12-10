@@ -44,6 +44,7 @@ import GenerateDocumentModal from "@/components/documents/GenerateDocumentModal"
 import { authFetch } from "@/lib/rapport";
 import { PhoneFlag } from "@/components/PhoneFlag";
 import { ContactMails } from "@/components/contacts/ContactMails";
+import { ContactDataRoom } from "@/components/contacts/ContactDataRoom";
 
 const ACT_ICON: Record<ActivityType, typeof Mail> = {
   note: StickyNote,
@@ -392,6 +393,7 @@ export default function ContactDetailModal({
           )}
 
           {/* Mails Outlook échangés avec la personne (boîtes branchées au CRM) */}
+          {contact.email && <ContactDataRoom key={`dr-${contact.id}`} email={contact.email} name={`${contact.firstName ?? ""} ${contact.lastName ?? ""}`.trim()} />}
           {contact.email && <ContactMails key={contact.id} email={contact.email} />}
 
           {/* Timeline d'activité */}

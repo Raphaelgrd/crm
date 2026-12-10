@@ -1,30 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bell, CalendarClock, FolderLock, Hand, ListTodo, PhoneCall, TimerReset } from "lucide-react";
-import { authFetch, useCrmUser } from "@/lib/rapport";
-import { contactFullName, todayKey, useContacts } from "@/lib/contacts";
-import { useTodos } from "@/lib/todos";
-import { useAgenda } from "@/lib/agenda";
-import { useLoans } from "@/lib/loans";
+import { useTodayItems, type TodayKind } from "@/lib/ui/useTodayItems";
 
-// La cloche de l'en-tête : ce qui demande une action aujourd'hui (relances, tâches, rendez-vous, gants à récupérer)
-// et, pour les admins, ce que les invités ont fait dans les Data Rooms. Les notifications déjà vues ne comptent plus.
+// La cloche de l'en-tête : ce qui demande une action aujourd'hui (calcul partagé avec le bloc « Aujourd'hui »
+// du tableau de bord, voir lib/ui/useTodayItems.ts). Les notifications déjà vues ne comptent plus.
 
-type Kind = "relance" | "tache" | "rdv" | "pret" | "dataroom" | "expiring";
-interface Notif {
-  id: string;
-  kind: Kind;
-  title: string;
-  detail: string;
-  href: string;
-  /** En retard : affichée en rouge. */
-  late?: boolean;
-  at?: string;
-}
-
-const ICON: Record<Kind, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
+export const TODAY_ICON: Record<TodayKind, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   relance: PhoneCall,
   tache: ListTodo,
   rdv: CalendarClock,
@@ -33,106 +17,23 @@ const ICON: Record<Kind, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   expiring: TimerReset,
 };
 
-const frDate = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-const ago = (iso: string) => {
-  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
-  if (m < 60) return `il y a ${Math.max(1, m)} min`;
-  const h = Math.round(m / 60);
-  if (h < 24) return `il y a ${h} h`;
-  const d = Math.round(h / 24);
-  return `il y a ${d} jour${d > 1 ? "s" : ""}`;
-};
-
 export function NotificationBell() {
   const router = useRouter();
-  const { user, isAdmin } = useCrmUser();
-  const { contacts } = useContacts();
-  const { todos } = useTodos();
-  const { events } = useAgenda();
-  const { loans } = useLoans();
+  const { items: all, reload: loadServer, uid } = useTodayItems();
   const [open, setOpen] = useState(false);
-  const [server, setServer] = useState<Notif[]>([]);
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const ref = useRef<HTMLDivElement>(null);
-  const seenKey = `nf-notifs-vues-${user?.uid ?? ""}`;
+  const seenKey = `nf-notifs-vues-${uid}`;
 
   useEffect(() => {
-    if (!user) return;
+    if (!uid) return;
     try {
       setSeen(new Set(JSON.parse(localStorage.getItem(seenKey) ?? "[]") as string[]));
     } catch {
       setSeen(new Set());
     }
-  }, [user, seenKey]);
+  }, [uid, seenKey]);
 
-  const loadServer = useCallback(async () => {
-    if (!isAdmin) return;
-    try {
-      const r = await authFetch("/api/notifications", { cache: "no-store" });
-      const j = (await r.json()) as { items?: { id: string; kind: "dataroom" | "expiring"; at: string; title: string; detail: string; room: string }[] };
-      if (!r.ok || !j.items) return;
-      setServer(
-        j.items.map((x) => ({
-          id: x.id,
-          kind: x.kind,
-          title: x.title,
-          detail: x.kind === "dataroom" ? `${x.detail} · ${ago(x.at)}` : x.detail,
-          href: `/data-room?dossier=${encodeURIComponent(x.room)}`,
-          at: x.at,
-        })),
-      );
-    } catch {
-      // Hors ligne ou serveur indisponible : la cloche garde ce qu'elle a.
-    }
-  }, [isAdmin]);
-
-  // Au chargement, puis toutes les 5 minutes et à chaque ouverture de la cloche.
-  useEffect(() => {
-    void loadServer();
-    const t = setInterval(() => void loadServer(), 5 * 60_000);
-    return () => clearInterval(t);
-  }, [loadServer]);
-
-  const local = useMemo<Notif[]>(() => {
-    const today = todayKey();
-    const out: Notif[] = [];
-    for (const c of contacts) {
-      const d = c.nextFollowUpAt;
-      if (!d || d > today) continue;
-      const name = contactFullName(c) || c.email || "Contact";
-      out.push({
-        id: `relance|${c.id}|${d}`,
-        kind: "relance",
-        title: `Relancer ${name}`,
-        detail: `${c.company ? `${c.company} · ` : ""}${d < today ? `prévue le ${frDate(d)}` : "aujourd'hui"}`,
-        href: `/contacts?q=${encodeURIComponent(contactFullName(c) || c.email)}`,
-        late: d < today,
-      });
-    }
-    for (const t of todos) {
-      if (t.ownerId !== user?.uid || t.status === "done" || !t.due || t.due > today) continue;
-      out.push({ id: `tache|${t.id}|${t.due}`, kind: "tache", title: t.title, detail: t.due < today ? `Tâche en retard (prévue le ${frDate(t.due)})` : "Tâche pour aujourd'hui", href: "/taches", late: t.due < today });
-    }
-    for (const e of events) {
-      if (e.type !== "rdv" || e.date !== today) continue;
-      out.push({ id: `rdv|${e.id}|${e.date}|${e.startTime}`, kind: "rdv", title: e.title, detail: `Rendez-vous aujourd'hui${e.startTime ? ` à ${e.startTime}` : ""}${e.contactName ? ` · ${e.contactName}` : ""}`, href: "/agenda" });
-    }
-    for (const l of loans) {
-      if (l.kind !== "loan" || l.status !== "out" || !l.dueAt || l.dueAt >= today) continue;
-      out.push({
-        id: `pret|${l.id}|${l.dueAt}`,
-        kind: "pret",
-        title: `Gants à récupérer : ${l.contactName || l.company}`,
-        detail: `${l.qty} paire${l.qty > 1 ? "s" : ""} · retour prévu le ${frDate(l.dueAt)}`,
-        href: "/prets",
-        late: true,
-      });
-    }
-    // Les retards d'abord.
-    return out.sort((a, b) => Number(!!b.late) - Number(!!a.late));
-  }, [contacts, todos, events, loans, user?.uid]);
-
-  const all = useMemo(() => [...server.filter((x) => x.kind === "dataroom"), ...local, ...server.filter((x) => x.kind === "expiring")], [server, local]);
   const unseen = all.filter((n) => !seen.has(n.id)).length;
 
   const markAll = () => {
@@ -196,7 +97,7 @@ export function NotificationBell() {
           <div className="overflow-y-auto">
             {all.length === 0 && <p className="text-muted-foreground px-4 py-8 text-center text-sm">Rien à signaler. Aucune relance, tâche ou rendez-vous pour aujourd&apos;hui.</p>}
             {all.map((n) => {
-              const Icon = ICON[n.kind];
+              const Icon = TODAY_ICON[n.kind];
               const isNew = !seen.has(n.id);
               return (
                 <button

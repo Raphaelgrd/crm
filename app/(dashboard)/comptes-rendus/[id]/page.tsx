@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { use, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -117,7 +118,7 @@ export default function MeetingDetailPage({ params }: { params: Promise<{ id: st
           </button>
           <button
             onClick={async () => {
-              if (!confirm("Supprimer ce compte rendu ?")) return;
+              if (!(await askConfirm("Ce compte rendu sera placé dans la corbeille.", { title: "Supprimer ce compte rendu ?", confirmLabel: "Supprimer", danger: true }))) return;
               setDeleting(true);
               await deleteMeeting(meeting.id);
               router.push("/comptes-rendus");

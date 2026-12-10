@@ -1,5 +1,6 @@
 "use client";
 
+import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, Check, Clock, Globe, Loader2, Lock, Trash2, UserPlus } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
@@ -175,8 +176,8 @@ export function AccessPanel({
     act(s.id, () =>
       authFetch(`/api/dataroom/shares/${s.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ days }) }),
     );
-  const revoke = (s: Share) => {
-    if (!window.confirm(`Retirer l'accès de ${s.email} à « ${folder.name} » ? Son lien ne fonctionnera plus.`)) return;
+  const revoke = async (s: Share) => {
+    if (!(await askConfirm(`${s.email} ne pourra plus ouvrir « ${folder.name} » : son lien ne fonctionnera plus.`, { title: "Retirer l'accès ?", confirmLabel: "Retirer l'accès", danger: true }))) return;
     void act(s.id, () => authFetch(`/api/dataroom/shares/${s.id}`, { method: "DELETE" }));
   };
 

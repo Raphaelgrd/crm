@@ -12,7 +12,6 @@ import {
   Users,
   Building2,
   Calendar,
-  Columns3,
   Zap,
   Clock,
   FileText,
@@ -44,7 +43,7 @@ import { TodoBadge } from "@/components/todos/TodoBadge";
 
 export const NAV_GROUPS: {
   label: string | null;
-  items: { href: string; label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; adminOnly?: boolean; ownerOnly?: boolean }[];
+  items: { href: string; label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; adminOnly?: boolean; ownerOnly?: boolean; also?: string[] }[];
 }[] = [
   {
     label: null,
@@ -58,8 +57,8 @@ export const NAV_GROUPS: {
     items: [
       { href: "/contacts", label: "Contacts", icon: Users },
       { href: "/scan", label: "Scanner une carte", icon: ScanLine },
-      { href: "/investisseurs", label: "Pipeline levée", icon: TrendingUp },
-      { href: "/closing", label: "Closing", icon: Columns3 },
+      // Levée de fonds et commercial (closing) : une seule entrée, onglets en haut des deux pages.
+      { href: "/investisseurs", label: "Pipelines", icon: TrendingUp, also: ["/closing"] },
       { href: "/organisations", label: "Organisations", icon: Building2 },
     ],
   },
@@ -168,8 +167,8 @@ export function Sidebar() {
               {group.label && !expanded && gi > 0 && (
                 <div className="my-2 mx-2 border-t border-sidebar-border/50" />
               )}
-              {group.items.filter((item) => (!item.adminOnly || isAdmin) && (!item.ownerOnly || isOwner)).map(({ href, label, icon: Icon }) => {
-                const active = pathname === href || pathname.startsWith(href + "/");
+              {group.items.filter((item) => (!item.adminOnly || isAdmin) && (!item.ownerOnly || isOwner)).map(({ href, label, icon: Icon, also }) => {
+                const active = [href, ...(also ?? [])].some((h) => pathname === h || pathname.startsWith(h + "/"));
                 return (
                   <Link
                     key={href}

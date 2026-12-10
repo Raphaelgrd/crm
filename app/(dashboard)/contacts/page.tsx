@@ -36,6 +36,7 @@ import {
   useSegments,
 } from "@/lib/contacts";
 import ContactFormModal from "@/components/contacts/ContactFormModal";
+import { useNouveau } from "@/lib/ui/nouveau";
 import ImportCsvModal from "@/components/contacts/ImportCsvModal";
 import SendEmailModal from "@/components/contacts/SendEmailModal";
 import ContactDetailModal from "@/components/contacts/ContactDetailModal";
@@ -98,6 +99,11 @@ export default function ContactsPage() {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [stageFilter, setStageFilter] = useState("all");
   const [formOpen, setFormOpen] = useState(false);
+  // « Nouveau contact » depuis la recherche ⌘K.
+  useNouveau("contact", () => {
+    setEditing(null);
+    setFormOpen(true);
+  });
   const [importOpen, setImportOpen] = useState(false);
   const [editing, setEditing] = useState<Contact | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
