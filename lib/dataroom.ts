@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BlobMemory, PREFETCH_MAX_BYTES, fetchChunks } from "@/lib/chunkFetch";
 import { authFetch, useCrmUser } from "@/lib/rapport";
+import { notify } from "@/lib/ui/dialogs";
 
 // Fichiers de la Data Room enregistrés en ligne (Firebase) via les routes /api/dataroom du serveur :
 // visibles par toute l'équipe, depuis n'importe quel ordinateur. Contenu envoyé en morceaux de 900 Ko.
@@ -23,6 +24,8 @@ export interface StoredFile {
 
 interface FileMeta extends Omit<StoredFile, "url" | "local"> {
   chunks: number;
+  /** Gros fichier envoyé directement à o2switch : lu et téléchargé par un lien signé (pas par morceaux de 900 Ko). */
+  chunkSize?: number;
 }
 
 export interface FolderMeta {
@@ -36,7 +39,11 @@ export interface FolderMeta {
 /** Taille maximale d'un fichier (donnée par le serveur : 500 Mo sur o2switch, 50 Mo sur Firebase). */
 export const MAX_FILE_SIZE = 50 * 1024 * 1024;
 let maxFileSize = MAX_FILE_SIZE;
-const mo = (n: number) => `${Math.round(n / 1024 / 1024)} Mo`;
+/** o2switch accepte l'envoi direct depuis le navigateur (script version 2) : gros fichiers jusqu'à 20 Go. */
+let directUpload = false;
+const mo = (n: number) => (n >= 1024 ** 3 ? `${Math.round((n / 1024 ** 3) * 10) / 10} Go` : `${Math.round(n / 1024 / 1024)} Mo`);
+/** Au-delà, un fichier qui n'a pas pu être envoyé n'est pas gardé dans le navigateur (place limitée). */
+const KEEP_LOCAL_MAX = 500 * 1024 * 1024;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const CHUNK = 900_000;
 
@@ -74,7 +81,78 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
   throw new Error(`${last}. Réessaie dans un instant.`);
 }
 
+/**
+ * Envoi direct à o2switch (gros fichiers) : le CRM donne des liens signés, le navigateur envoie les morceaux
+ * (2 à la fois, chacun vérifié par son empreinte SHA-256), puis le CRM vérifie que tout est arrivé.
+ */
+async function uploadDirect(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?: (sent: number) => void): Promise<FileMeta> {
+  const post = (body: Record<string, unknown>) => api("/api/dataroom/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const start = (await (await post({ action: "start", name: meta.name, size: blob.size, mime: meta.mime, folder: meta.folder })).json()) as { id: string; chunkSize: number; chunks: number };
+  const { id, chunkSize, chunks } = start;
+  const urls: (string | undefined)[] = new Array(chunks);
+  const urlFor = async (i: number, fresh = false): Promise<string> => {
+    if (!fresh && urls[i]) return urls[i]!;
+    const from = fresh ? i : Math.floor(i / 200) * 200;
+    const got = ((await (await post({ action: "urls", id, from, count: 200 })).json()) as { urls: string[] }).urls;
+    got.forEach((u, k) => (urls[from + k] = u));
+    return urls[i]!;
+  };
+  const sent = new Array<number>(chunks).fill(0);
+  const report = () => onBytes?.(Math.min(blob.size, sent.reduce((a, b) => a + b, 0)));
+  const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+  const putChunk = async (i: number) => {
+    const part = blob.size ? blob.slice(i * chunkSize, (i + 1) * chunkSize) : new Blob([new Uint8Array(1)]);
+    const buf = await part.arrayBuffer();
+    const sha = hex(await crypto.subtle.digest("SHA-256", buf));
+    let fresh = false;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      let wait = Math.min(30_000, 1000 * 2 ** attempt);
+      try {
+        const r = await fetch(await urlFor(i, fresh), { method: "POST", body: buf, headers: { "Content-Type": "application/octet-stream" } });
+        if (r.ok) {
+          const j = (await r.json()) as { size?: number; sha256?: string };
+          if (j.size === buf.byteLength && j.sha256 === sha) {
+            sent[i] = Math.min(buf.byteLength, blob.size - i * chunkSize);
+            report();
+            return;
+          }
+          // Morceau abîmé en route : on le renvoie.
+        } else if (r.status === 401) {
+          fresh = true; // lien expiré (envoi très long) : on en demande un neuf
+          wait = 0;
+        } else if (r.status < 500 && r.status !== 429) {
+          throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? `o2switch a refusé le morceau ${i + 1} (${r.status})`);
+        } else {
+          // o2switch surchargé : on respecte la pause demandée.
+          const ra = Number(r.headers.get("retry-after"));
+          if (Number.isFinite(ra) && ra > 0) wait = Math.min(120_000, ra * 1000);
+        }
+      } catch (e) {
+        if (e instanceof Error && !(e instanceof TypeError)) throw e;
+        // Coupure réseau : on réessaie.
+      }
+      await sleep(wait);
+    }
+    throw new Error(`Envoi interrompu au morceau ${i + 1}/${chunks} (connexion ou o2switch indisponible)`);
+  };
+
+  try {
+    let next = 0;
+    const worker = async () => {
+      while (next < chunks) await putChunk(next++);
+    };
+    await Promise.all([worker(), worker()]);
+    const res = await post({ action: "finish", id });
+    return ((await res.json()) as { file: FileMeta }).file;
+  } catch (e) {
+    void post({ action: "cancel", id }).catch(() => {});
+    throw e;
+  }
+}
+
 async function uploadOne(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?: (sent: number) => void): Promise<FileMeta> {
+  if (directUpload) return uploadDirect(meta, blob, onBytes);
   const chunks = Math.max(1, Math.ceil(blob.size / CHUNK));
   for (let i = 0; i < chunks; i++) {
     const part = blob.size ? blob.slice(i * CHUNK, (i + 1) * CHUNK) : new Blob([new Uint8Array(1)]);
@@ -93,7 +171,19 @@ async function uploadOne(meta: Omit<FileMeta, "chunks">, blob: Blob, onBytes?: (
 
 const blobCache = new BlobMemory();
 
+/** Lien signé (1 h) vers le fichier entier sur o2switch, pour un gros fichier envoyé directement. */
+async function directUrl(meta: FileMeta, disposition: "attachment" | "inline"): Promise<string> {
+  return ((await (await api(`/api/dataroom/${meta.id}/url?d=${disposition}`)).json()) as { url: string }).url;
+}
+
 function downloadBlob(meta: FileMeta): Promise<Blob> {
+  if (meta.chunkSize) {
+    return blobCache.get(meta.id, meta.size, async () => {
+      const r = await fetch(await directUrl(meta, "inline"));
+      if (!r.ok) throw new Error(`Lecture impossible (o2switch ${r.status}).`);
+      return (await r.blob()).slice(0, meta.size, meta.mime);
+    });
+  }
   return blobCache.get(meta.id, meta.size, async () => {
     const parts = await fetchChunks(meta.chunks, async (i) => (await api(`/api/dataroom/${meta.id}/chunks/${i}`)).arrayBuffer());
     // Un fichier vide est stocké comme un octet nul : on le tronque à sa vraie taille.
@@ -151,6 +241,8 @@ export function useDataRoom() {
   const [loading, setLoading] = useState(true);
   /** Où partent les nouveaux fichiers : o2switch (grand espace) ou Firebase (1 Go gratuit). */
   const [storage, setStorage] = useState<"o2switch" | "firestore" | null>(null);
+  /** Taille maximale d'un fichier (20 Go avec l'envoi direct o2switch). */
+  const [maxUpload, setMaxUpload] = useState(MAX_FILE_SIZE);
   const [loadError, setLoadError] = useState("");
   const [localFiles, setLocalFiles] = useState<FileMeta[]>([]);
   const [busy, setBusy] = useState<{ done: number; total: number; pct?: number } | null>(null);
@@ -161,8 +253,10 @@ export function useDataRoom() {
   const refresh = useCallback(async () => {
     try {
       const res = await api("/api/dataroom");
-      const { files, maxFileSize: max, storage: where } = (await res.json()) as { files: FileMeta[]; maxFileSize?: number; storage?: "o2switch" | "firestore" };
+      const { files, maxFileSize: max, storage: where, direct } = (await res.json()) as { files: FileMeta[]; maxFileSize?: number; storage?: "o2switch" | "firestore"; direct?: boolean };
       if (max) maxFileSize = max;
+      directUpload = direct === true;
+      if (max) setMaxUpload(max);
       if (where) setStorage(where);
       setMetas(files.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
       setLoadError("");
@@ -299,7 +393,7 @@ export function useDataRoom() {
         const rest = ok.slice(uploaded.length);
         if (keepLocalOnFailure) {
           // Rien n'est perdu : on garde ces fichiers dans ce navigateur, comme avant.
-          for (const x of rest) {
+          for (const x of rest.filter((r) => r.file.size <= KEEP_LOCAL_MAX)) {
             await localPut({
               id: x.id ?? makeId(),
               name: x.name,
@@ -312,15 +406,17 @@ export function useDataRoom() {
           }
           await refreshLocal();
         }
-        alert(
-          `Mise en ligne impossible pour ${rest.length} fichier${rest.length > 1 ? "s" : ""}${keepLocalOnFailure ? " (gardé" + (rest.length > 1 ? "s" : "") + " sur cet ordinateur)" : ""} : ${reason}`,
+        const kept = keepLocalOnFailure && rest.every((r) => r.file.size <= KEEP_LOCAL_MAX);
+        notify(
+          `Mise en ligne impossible pour ${rest.length} fichier${rest.length > 1 ? "s" : ""}${kept ? " (gardé" + (rest.length > 1 ? "s" : "") + " sur cet ordinateur)" : ""} : ${reason}`,
+          "error",
         );
       } finally {
         setBusy(null);
         await refresh();
       }
       if (tooBig.length) {
-        alert(`Trop lourd (${mo(maxFileSize)} max), non envoyé : ${tooBig.map((x) => x.name).join(", ")}`);
+        notify(`Trop lourd (${mo(maxFileSize)} max), non envoyé : ${tooBig.map((x) => x.name).join(", ")}`, "error");
       }
       return uploaded;
     },
@@ -362,7 +458,7 @@ export function useDataRoom() {
         await api(`/api/dataroom/${id}`, { method: "DELETE" });
         blobCache.delete(id);
       } catch (e) {
-        alert(e instanceof Error ? e.message : "Suppression impossible.");
+        notify(e instanceof Error ? e.message : "Suppression impossible.", "error");
       }
       await refresh();
     },
@@ -380,7 +476,7 @@ export function useDataRoom() {
       try {
         await api(`/api/dataroom/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
       } catch (e) {
-        alert(e instanceof Error ? e.message : "Modification impossible.");
+        notify(e instanceof Error ? e.message : "Modification impossible.", "error");
       }
       await refresh();
     },
@@ -415,6 +511,14 @@ export function useDataRoom() {
     // Fenêtre ouverte tout de suite : sinon le navigateur la bloque après le téléchargement.
     const win = window.open("", "_blank");
     try {
+      // Gros fichier : le navigateur l'ouvre directement depuis o2switch (lecture progressive, pas de mémoire).
+      const big = findMeta(id);
+      if (big?.chunkSize) {
+        const url = await directUrl(big, "inline");
+        if (win) win.location.href = url;
+        else window.open(url, "_blank");
+        return;
+      }
       const blob = await blobOf(id);
       if (!blob) throw new Error("Fichier introuvable.");
       const url = URL.createObjectURL(blob);
@@ -423,7 +527,7 @@ export function useDataRoom() {
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (e) {
       win?.close();
-      alert(e instanceof Error ? e.message : "Ouverture impossible.");
+      notify(e instanceof Error ? e.message : "Ouverture impossible.", "error");
     }
   }, []);
 
@@ -431,6 +535,17 @@ export function useDataRoom() {
     const name = findMeta(id)?.name ?? localRef.current.find((m) => m.id === id)?.name;
     if (!name) return;
     try {
+      // Gros fichier : vrai téléchargement du navigateur, directement depuis o2switch (reprise possible, aucune limite de mémoire).
+      const big = findMeta(id);
+      if (big?.chunkSize) {
+        const a = document.createElement("a");
+        a.href = await directUrl(big, "attachment");
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
       const blob = await blobOf(id);
       if (!blob) throw new Error("Fichier introuvable.");
       const url = URL.createObjectURL(blob);
@@ -440,7 +555,7 @@ export function useDataRoom() {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch (e) {
-      alert(e instanceof Error ? e.message : "Téléchargement impossible.");
+      notify(e instanceof Error ? e.message : "Téléchargement impossible.", "error");
     }
   }, []);
 
@@ -451,7 +566,7 @@ export function useDataRoom() {
         await api(path, init);
         return true;
       } catch (e) {
-        alert(`${fail} : ${e instanceof Error ? e.message : "erreur inconnue"}`);
+        notify(`${fail} : ${e instanceof Error ? e.message : "erreur inconnue"}`, "error");
         return false;
       } finally {
         await refreshFolders();
@@ -613,6 +728,7 @@ export function useDataRoom() {
     importFolder,
     deleteFile,
     downloadFile,
+    maxUpload,
     renameFile,
     moveFile,
     openFile,

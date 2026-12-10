@@ -4,6 +4,7 @@ import {
   CHUNK_SIZE,
   currentStorage,
   maxFileSize,
+  maxUploadSize,
   folderAccess,
   hasChunk,
   listFiles,
@@ -23,7 +24,8 @@ export async function GET(req: NextRequest) {
   if (!user) return unauthorized();
   try {
     const [files, canSee] = await Promise.all([listFiles(), folderAccess(user)]);
-    return Response.json({ files: files.filter((f) => canSee(f.folder)), maxFileSize: maxFileSize(), storage: currentStorage() });
+    const up = await maxUploadSize();
+    return Response.json({ files: files.filter((f) => canSee(f.folder)), maxFileSize: up.max, direct: up.direct, storage: currentStorage() });
   } catch (e) {
     return storageError(e);
   }

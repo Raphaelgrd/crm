@@ -19,6 +19,8 @@ interface SharedFile {
   mime: string;
   size: number;
   chunks: number;
+  /** Gros fichier : lu et téléchargé par un lien direct (o2switch), pas par morceaux. */
+  direct?: boolean;
   path: string;
   createdAt: string;
 }
@@ -131,9 +133,41 @@ export default function GuestDataRoom({ token }: { token: string }) {
   }, [preview, track, flushTime]);
 
   const memory = useRef(new BlobMemory());
+  /** Lien signé (1 h) vers un gros fichier du partage. */
+  const directUrl = useCallback(
+    async (f: SharedFile, d: "attachment" | "inline") => {
+      const r = await fetch(`/api/partage/${encodeURIComponent(token)}/url/${f.id}?d=${d}`, { cache: "no-store" });
+      const j = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!r.ok || !j.url) throw new Error(j.error ?? "Téléchargement impossible.");
+      return j.url;
+    },
+    [token],
+  );
+  /** Téléchargement : gros fichier → vrai téléchargement du navigateur ; sinon le fichier reconstitué. */
+  const download = useCallback(
+    async (f: SharedFile) => {
+      if (f.direct) {
+        const a = document.createElement("a");
+        a.href = await directUrl(f, "attachment");
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+      save(await blobOf(f), f.name);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [directUrl],
+  );
   const blobOf = useCallback(
     (f: SharedFile): Promise<Blob> =>
       memory.current.get(f.id, f.size, async () => {
+        if (f.direct) {
+          const r = await fetch(await directUrl(f, "inline"));
+          if (!r.ok) throw new Error("Téléchargement impossible.");
+          return (await r.blob()).slice(0, f.size, f.mime);
+        }
         const parts = await fetchChunks(f.chunks, async (i) => {
           const r = await fetch(`/api/partage/${encodeURIComponent(token)}/files/${f.id}/${i}`, { cache: "no-store" });
           if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error || "Téléchargement impossible.");
@@ -187,8 +221,11 @@ export default function GuestDataRoom({ token }: { token: string }) {
       if (!data) return;
       void track({ type: "download_all" });
       const zip = new JSZip();
-      for (const f of data.files) zip.file(f.path ? `${f.path}/${f.name}` : f.name, await blobOf(f));
+      // Les très gros fichiers ne tiennent pas dans un zip préparé par le navigateur : à télécharger un par un.
+      const huge = data.files.filter((f) => f.size > 1024 ** 3);
+      for (const f of data.files.filter((x) => x.size <= 1024 ** 3)) zip.file(f.path ? `${f.path}/${f.name}` : f.name, await blobOf(f));
       save(await zip.generateAsync({ type: "blob" }), `${data.folder}.zip`);
+      if (huge.length) notify(`Non inclus dans le zip (plus de 1 Go, à télécharger un par un) : ${huge.map((f) => f.name).join(", ")}`);
     });
 
   return (
@@ -274,7 +311,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
                             onClick={() =>
                               void run(`dl:${f.id}`, async () => {
                                 void track({ type: "download", fileId: f.id });
-                                save(await blobOf(f), f.name);
+                                await download(f);
                               })
                             }
                             disabled={!!busy}
@@ -307,7 +344,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
           onDownload={() =>
             void run(`dl:${preview.id}`, async () => {
               void track({ type: "download", fileId: preview.id });
-              save(await blobOf(preview), preview.name);
+              await download(preview);
             })
           }
           onClose={closePreview}

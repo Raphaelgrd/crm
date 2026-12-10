@@ -130,6 +130,7 @@ export default function DataRoomPage() {
     importFolder,
     deleteFile,
     downloadFile,
+    maxUpload,
     renameFile,
     moveFile,
     openFile,
@@ -193,7 +194,10 @@ export default function DataRoomPage() {
       (f) => f.folder === folderName || f.folder.startsWith(folderName + "/"),
     );
     try {
-      for (const f of folderFiles) {
+      // Les très gros fichiers ne tiennent pas dans un zip préparé par le navigateur : à télécharger un par un.
+      const huge = folderFiles.filter((f) => f.size > 1024 ** 3);
+      if (huge.length) notify(`${huge.length} fichier${huge.length > 1 ? "s" : ""} de plus de 1 Go non inclus dans le zip (à télécharger un par un) : ${huge.map((f) => f.name).join(", ")}`);
+      for (const f of folderFiles.filter((x) => x.size <= 1024 ** 3)) {
         const blob = await fileBlob(f.id);
         if (blob) {
           const subPath = f.folder.startsWith(folderName + "/")
@@ -541,6 +545,7 @@ export default function DataRoomPage() {
           <p className="text-muted-foreground mb-4 text-xs">
             Espace utilisé : {formatSize(totalSize)}
             {storage === "o2switch" ? " · stockage o2switch (l'espace libre est indiqué dans Paramètres)" : storage === "firestore" ? " sur 1 Go gratuits (Firebase)" : ""}
+            {` · jusqu'à ${maxUpload >= 1024 ** 3 ? `${Math.round(maxUpload / 1024 ** 3)} Go` : `${Math.round(maxUpload / 1024 ** 2)} Mo`} par fichier`}
           </p>
         )}
 

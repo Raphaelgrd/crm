@@ -25,6 +25,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
       mime: f.mime,
       size: f.size,
       chunks: f.chunks,
+      // Gros fichier envoyé directement à o2switch : téléchargé par un lien signé.
+      direct: !!f.chunkSize,
       // Chemin relatif à la Data Room ("" = racine).
       path: f.folder === folder.name ? "" : f.folder.slice(folder.name.length + 1),
       createdAt: f.createdAt,

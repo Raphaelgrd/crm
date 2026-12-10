@@ -10,13 +10,15 @@ export function remoteFilesConfigured(): boolean {
   return !!(process.env.FILES_URL?.trim() && (process.env.FILES_SECRET?.trim().length ?? 0) >= 32);
 }
 
-function signedUrl(op: string, id = "", i = 0): string {
+function signedUrl(op: string, id = "", i = 0, ttl = 300, extra?: { n: string; s: string; d: string; t: string }): string {
   const base = process.env.FILES_URL!.trim();
   const secret = process.env.FILES_SECRET!.trim();
-  const exp = Math.floor(Date.now() / 1000) + 300;
-  const sig = createHmac("sha256", secret).update(`${op}\n${id}\n${i}\n${exp}`).digest("hex");
+  // Le script refuse un lien valable plus d'une heure.
+  const exp = Math.floor(Date.now() / 1000) + Math.min(ttl, 3590);
+  const payload = `${op}\n${id}\n${i}\n${exp}` + (extra ? `\n${extra.n}\n${extra.s}\n${extra.d}\n${extra.t}` : "");
+  const sig = createHmac("sha256", secret).update(payload).digest("hex");
   const u = new URL(base);
-  u.search = new URLSearchParams({ op, id, i: String(i), exp: String(exp), sig }).toString();
+  u.search = new URLSearchParams({ op, id, i: String(i), exp: String(exp), ...(extra ?? {}), sig }).toString();
   return u.toString();
 }
 
@@ -92,14 +94,54 @@ export async function remoteDelete(id: string): Promise<void> {
   if (!res.ok) throw new RemoteFilesError(`Suppression impossible sur o2switch : ${await errorOf(res)}`);
 }
 
-/** Vérifie la connexion (secret, dossier de stockage) et renvoie l'espace libre. */
-export async function remotePing(): Promise<{ ok: true; free: number | null } | { ok: false; error: string }> {
+/** Vérifie la connexion (secret, dossier de stockage) et renvoie l'espace libre et la version du script. */
+export async function remotePing(): Promise<{ ok: true; free: number | null; version: number; postMax: number } | { ok: false; error: string }> {
   try {
     const res = await call("ping", "", 0);
     if (!res.ok) return { ok: false, error: await errorOf(res) };
-    const j = (await res.json()) as { free?: number | null };
-    return { ok: true, free: j.free ?? null };
+    const j = (await res.json()) as { free?: number | null; version?: number; postMax?: number };
+    return { ok: true, free: j.free ?? null, version: Number(j.version) || 1, postMax: Number(j.postMax) || 0 };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };
   }
+}
+
+// --- Envoi et téléchargement directs (navigateur ↔ o2switch), script version 2 ---
+
+/** Gros fichiers : jusqu'à 20 Go, envoyés et téléchargés directement entre le navigateur et o2switch. */
+export const MAX_DIRECT_SIZE = 20 * 1024 ** 3;
+
+let info: { at: number; direct: boolean; chunkSize: number } | null = null;
+
+/**
+ * Le script o2switch accepte-t-il l'envoi direct (version 2) ? Avec quelle taille de morceau (selon post_max_size,
+ * entre 1 et 8 Mo) ? Gardé 5 minutes.
+ */
+export async function directInfo(): Promise<{ direct: boolean; chunkSize: number }> {
+  if (!remoteFilesConfigured()) return { direct: false, chunkSize: 0 };
+  if (info && Date.now() - info.at < 5 * 60_000) return info;
+  const p = await remotePing();
+  const MiB = 1024 * 1024;
+  const fromPost = p.ok && p.postMax ? Math.floor((p.postMax - 64 * 1024) / MiB) * MiB : 4 * MiB;
+  const chunkSize = Math.max(MiB, Math.min(8 * MiB, fromPost));
+  info = { at: Date.now(), direct: p.ok && p.version >= 2, chunkSize };
+  return info;
+}
+
+/** Lien signé pour que le navigateur envoie le morceau i directement à o2switch (POST, valable 1 h). */
+export function directPutUrl(id: string, i: number): string {
+  return signedUrl("put", id, i, 3600);
+}
+
+/** Lien signé de téléchargement (ou de lecture, d = inline) du fichier entier, valable 1 h ; accepte les plages (Range). */
+export function directFileUrl(meta: { id: string; chunks: number; name: string; size: number; mime: string }, disposition: "attachment" | "inline"): string {
+  return signedUrl("file", meta.id, meta.chunks, 3600, { n: meta.name, s: String(meta.size), d: disposition, t: meta.mime || "application/octet-stream" });
+}
+
+/** Morceaux présents à la suite et taille totale (vérification de fin d'envoi direct). */
+export async function remoteStat(id: string): Promise<{ count: number; bytes: number }> {
+  const res = await call("stat", id, 0);
+  if (!res.ok) throw new RemoteFilesError(`o2switch : ${await errorOf(res)}`);
+  const j = (await res.json()) as { count?: number; bytes?: number };
+  return { count: Number(j.count) || 0, bytes: Number(j.bytes) || 0 };
 }

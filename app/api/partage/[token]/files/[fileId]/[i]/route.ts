@@ -19,6 +19,7 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     if (!meta || !inside || !Number.isInteger(n) || n < 0 || n >= meta.chunks) {
       return Response.json({ error: "Fichier introuvable." }, { status: 404 });
     }
+    if (meta.chunkSize) return Response.json({ error: "Fichier à télécharger par lien direct." }, { status: 409 });
     const bytes = await readChunk(meta, n);
     if (!bytes) return Response.json({ error: "Contenu manquant." }, { status: 404 });
     return new Response(new Uint8Array(bytes), {

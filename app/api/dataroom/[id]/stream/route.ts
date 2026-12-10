@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { folderAccess, getMeta, storageError } from "@/lib/server/dataroom";
 import { checkStreamToken, rangeResponse, streamToken } from "@/lib/server/fileStream";
+import { directFileUrl } from "@/lib/server/remoteFiles";
 
 // Lecture en continu d'un fichier de la Data Room (vidéos) par un membre de l'équipe.
 // POST (session du CRM, droits vérifiés) → lien signé valable 1 h ; GET ?t=… → plages d'octets demandées par le lecteur.
@@ -28,6 +29,8 @@ export async function GET(req: NextRequest, ctx: Ctx) {
   try {
     const meta = await getMeta(id);
     if (!meta) return Response.json({ error: "Fichier introuvable." }, { status: 404 });
+    // Gros fichier envoyé directement : le lecteur lit directement sur o2switch (plages d'octets comprises).
+    if (meta.chunkSize) return Response.redirect(directFileUrl(meta, "inline"), 302);
     return await rangeResponse(req, meta);
   } catch (e) {
     return storageError(e);

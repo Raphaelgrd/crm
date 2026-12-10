@@ -1,7 +1,7 @@
 import type { Bytes } from "firebase/firestore/lite";
 import type { CrmUser } from "./auth";
 import { store } from "./store";
-import { RemoteFilesError, remoteDelete, remoteFilesConfigured, remoteGet, remoteHas, remotePut } from "./remoteFiles";
+import { MAX_DIRECT_SIZE, RemoteFilesError, directInfo, remoteDelete, remoteFilesConfigured, remoteGet, remoteHas, remotePut } from "./remoteFiles";
 
 // Data Room côté serveur : les fichiers passent par les routes /api/dataroom. Métadonnées dans dataroom_files,
 // contenu en morceaux de 900 Ko dans dataroom_chunks (un document Firestore est limité à 1 Mo).
@@ -23,11 +23,22 @@ export interface FileMeta {
   uploadedBy?: string;
   /** Où est rangé le contenu : "o2switch", ou Firestore (absent ou "firestore"). */
   storage?: "o2switch" | "firestore";
+  /**
+   * Fichier envoyé directement à o2switch par le navigateur (gros fichiers) : taille de ses morceaux.
+   * Il se télécharge et se lit avec un lien signé vers o2switch, pas par les routes de morceaux (900 Ko) du CRM.
+   */
+  chunkSize?: number;
 }
 
 /** Emplacement des nouveaux fichiers : o2switch dès que FILES_URL et FILES_SECRET sont configurés. */
 export const currentStorage = (): "o2switch" | "firestore" => (remoteFilesConfigured() ? "o2switch" : "firestore");
 export const maxFileSize = () => (currentStorage() === "o2switch" ? MAX_FILE_SIZE : MAX_FILE_SIZE_FIRESTORE);
+/** Taille maximale d'un envoi : 20 Go si o2switch accepte l'envoi direct (script version 2), sinon comme avant. */
+export async function maxUploadSize(): Promise<{ max: number; direct: boolean }> {
+  if (currentStorage() !== "o2switch") return { max: MAX_FILE_SIZE_FIRESTORE, direct: false };
+  const d = await directInfo().catch(() => ({ direct: false }));
+  return d.direct ? { max: MAX_DIRECT_SIZE, direct: true } : { max: MAX_FILE_SIZE, direct: false };
+}
 
 interface FolderMeta {
   name: string;
