@@ -17,18 +17,25 @@ const EXAMPLES = [
   "Rends le ton plus commercial dans la section 2",
 ];
 
-export function Analysis360Assistant({
-  lang,
-  analysis,
+/** Réponse de l'assistant : son message et le nombre de passages changés (déjà appliqués par la page). */
+export type AskResult = { reply: string; changed: number };
+
+/**
+ * Panneau « Demander à Claude » réutilisable : la page fournit `ask`, qui envoie la demande à son API
+ * et applique les changements ; le panneau gère la conversation et les messages d'erreur.
+ */
+export function EditAssistant({
   turns,
   setTurns,
-  onResult,
+  ask,
+  examples = EXAMPLES,
+  placeholder = "Ex. : modifie le prix de Taser dans les concurrents, ajoute Milipol Paris aux salons, raccourcis la conclusion…",
 }: {
-  lang: Lang;
-  analysis: Analysis360;
   turns: AssistantTurn[];
   setTurns: (f: (t: AssistantTurn[]) => AssistantTurn[]) => void;
-  onResult: (a: Analysis360, changed: string[], instruction: string) => void;
+  ask: (instruction: string, history: { role: "user" | "assistant"; text: string }[]) => Promise<AskResult>;
+  examples?: string[];
+  placeholder?: string;
 }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,19 +53,10 @@ export function Analysis360Assistant({
     const history = turns.filter((t) => !t.error).map(({ role, text }) => ({ role, text }));
     setTurns((t) => [...t, { role: "user", text: instruction }]);
     try {
-      const r = await authFetch("/api/pays/analyse360/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang, analysis, instruction, history }),
-      });
-      const j = (await r.json().catch(() => ({}))) as { reply?: string; analysis?: unknown; changed?: string[]; error?: string };
-      if (!r.ok || !j.analysis) throw new Error(j.error ?? `Erreur ${r.status}`);
-      const changed = Array.isArray(j.changed) ? j.changed : [];
-      onResult(cleanAnalysis(j.analysis), changed, instruction);
-      const n = changed.length;
+      const { reply, changed: n } = await ask(instruction, history);
       setTurns((t) => [
         ...t,
-        { role: "assistant", text: `${j.reply ?? "C'est fait."}${n ? `\n(${n} passage${n > 1 ? "s" : ""} modifié${n > 1 ? "s" : ""}, surligné${n > 1 ? "s" : ""} en jaune.)` : ""}` },
+        { role: "assistant", text: `${reply || "C'est fait."}${n ? `\n(${n} passage${n > 1 ? "s" : ""} modifié${n > 1 ? "s" : ""}, surligné${n > 1 ? "s" : ""} en jaune.)` : ""}` },
       ]);
     } catch (e) {
       // La demande qui a échoué n'est pas renvoyée à Claude dans l'historique.
@@ -111,7 +109,7 @@ export function Analysis360Assistant({
             }
           }}
           rows={2}
-          placeholder="Ex. : modifie le prix de Taser dans les concurrents, ajoute Milipol Paris aux salons, raccourcis la conclusion…"
+          placeholder={placeholder}
           aria-label="Demande à l'assistant"
           style={{ flex: 1, resize: "vertical", font: "inherit", fontSize: 14, padding: "8px 10px", borderRadius: 8, border: "1px solid #D9DEEA" }}
         />
@@ -126,7 +124,7 @@ export function Analysis360Assistant({
       </div>
       {turns.length === 0 && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
-          {EXAMPLES.map((x) => (
+          {examples.map((x) => (
             <button
               key={x}
               type="button"
@@ -139,5 +137,40 @@ export function Analysis360Assistant({
         </div>
       )}
     </section>
+  );
+}
+
+
+/** Assistant de l'analyse 360° : Claude renvoie l'analyse modifiée. */
+export function Analysis360Assistant({
+  lang,
+  analysis,
+  turns,
+  setTurns,
+  onResult,
+}: {
+  lang: Lang;
+  analysis: Analysis360;
+  turns: AssistantTurn[];
+  setTurns: (f: (t: AssistantTurn[]) => AssistantTurn[]) => void;
+  onResult: (a: Analysis360, changed: string[], instruction: string) => void;
+}) {
+  return (
+    <EditAssistant
+      turns={turns}
+      setTurns={setTurns}
+      ask={async (instruction, history) => {
+        const r = await authFetch("/api/pays/analyse360/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lang, analysis, instruction, history }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { reply?: string; analysis?: unknown; changed?: string[]; error?: string };
+        if (!r.ok || !j.analysis) throw new Error(j.error ?? `Erreur ${r.status}`);
+        const changed = Array.isArray(j.changed) ? j.changed : [];
+        onResult(cleanAnalysis(j.analysis), changed, instruction);
+        return { reply: j.reply ?? "", changed: changed.length };
+      }}
+    />
   );
 }

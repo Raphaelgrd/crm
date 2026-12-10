@@ -28,6 +28,7 @@ function Dossier() {
   const [data, setData] = useState<{
     country: MarketCountry;
     settings: ProposalSettings;
+    labels: Record<string, string>;
   } | null>(null);
   const [error, setError] = useState("");
 
@@ -55,12 +56,16 @@ function Dossier() {
           throw new Error(
             "Pays introuvable : réimporte la fiche pays ou choisis un autre pays.",
           );
-        setData({ country, settings: cleanSettings(j.settings) });
+        // Textes déjà modifiés pour ce pays et cette langue (sinon ceux du modèle).
+        const t = await authFetch(`/api/pays/proposition-textes?pays=${encodeURIComponent(country.id)}&lang=${lang}`, { cache: "no-store" })
+          .then((x) => (x.ok ? (x.json() as Promise<{ labels?: Record<string, string> }>) : {}))
+          .catch(() => ({}) as { labels?: Record<string, string> });
+        setData({ country, settings: cleanSettings(j.settings), labels: (t as { labels?: Record<string, string> }).labels ?? {} });
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       }
     })();
-  }, [id, user, loading]);
+  }, [id, lang, user, loading]);
 
   if (error)
     return (
@@ -85,6 +90,7 @@ function Dossier() {
       country={data.country}
       settings={data.settings}
       lang={lang}
+      labels={data.labels}
       recipient={recipient}
       optionIds={optionIds}
     />

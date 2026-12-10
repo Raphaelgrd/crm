@@ -18,7 +18,7 @@ service cloud.firestore {
           'dataroom_files', 'dataroom_folders', 'dataroom_chunks', 'dataroom_shares', 'dataroom_events',
           'aiUsage', 'aiUsageMonth', 'aiSettings',
           'whatsappUsers', 'whatsappChats', 'whatsappSeen',
-          'marketCountries', 'distributorSettings', 'distributorProposals', 'marketUpdates', 'marketAnalyses'
+          'marketCountries', 'distributorSettings', 'distributorProposals', 'marketUpdates', 'marketAnalyses', 'proposalTexts'
         ]);
     }
 

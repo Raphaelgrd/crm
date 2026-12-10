@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { copyElementText } from "@/lib/copyText";
 import { downloadPdf } from "@/lib/downloadPdf";
+import { authFetch } from "@/lib/rapport";
+import { Ed, type EditMode } from "@/components/pays/Analysis360View";
+import { EditAssistant, type AssistantTurn } from "@/components/pays/Analysis360Assistant";
+import { FACT_SEP } from "@/lib/proposalTexts";
 import Link from "next/link";
 import {
   CONTINENT_EN,
@@ -28,6 +32,8 @@ const INK = "#16223D";
 const MUTED = "#5B6680";
 const LINE = "#D9DEEA";
 
+const NO_LABELS: Record<string, string> = {};
+
 /** Rendu du dossier (3 pages A4) à partir d'un pays et des réglages. */
 export function DossierView({
   country: c,
@@ -35,6 +41,7 @@ export function DossierView({
   lang,
   recipient,
   optionIds = [],
+  labels: initialLabels = NO_LABELS,
 }: {
   country: MarketCountry;
   settings: ProposalSettings;
@@ -42,6 +49,8 @@ export function DossierView({
   recipient: string;
   /** Options choisies pour ce dossier (dans l'ordre des réglages). */
   optionIds?: string[];
+  /** Textes déjà modifiés pour ce pays et cette langue (les autres sont ceux du modèle). */
+  labels?: Record<string, string>;
 }) {
   const t = TEXTS[lang];
   const p = useMemo(() => computeProposal(c, s), [c, s]);
@@ -49,6 +58,25 @@ export function DossierView({
   const [copied, setCopied] = useState<"" | "ok" | "ko">("");
   /** « busy » pendant la création du PDF, sinon message d'erreur (vide : rien). */
   const [pdf, setPdf] = useState("");
+  // Textes modifiés : enregistrés, et brouillon en mode modification (à la main ou avec l'assistant Claude).
+  const [saved, setSaved] = useState<Record<string, string>>(initialLabels);
+  const [draft, setDraft] = useState<Record<string, string> | null>(null);
+  const [undo, setUndo] = useState<Record<string, string>[]>([]);
+  const [changed, setChanged] = useState<string[]>([]);
+  const [asked, setAsked] = useState<string[]>([]);
+  const [turns, setTurns] = useState<AssistantTurn[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [editError, setEditError] = useState("");
+  const dirty = undo.length > 0;
+  useEffect(() => setSaved(initialLabels), [initialLabels]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+  /** Textes affichés dans cette version (identifiant → texte), envoyés à l'assistant. */
+  const shown = useRef<Record<string, string>>({});
   useEffect(() => {
     document.title = `${t.docTitle} — ${name} — NETFORCE`;
   }, [t, name]);
@@ -65,7 +93,72 @@ export function DossierView({
     lang === "fr" ? "fr-FR" : "en-GB",
     { day: "numeric", month: "long", year: "numeric" },
   );
-  const continent =
+  const L = draft ?? saved;
+  shown.current = {};
+  const change = (next: Record<string, string>, paths: string[]) => {
+    setUndo((u) => [...u, L].slice(-30));
+    setDraft(next);
+    setChanged((x) => [...new Set([...x, ...paths])]);
+  };
+  const setLabel = (id: string, value: string | null) => {
+    const next = { ...L };
+    if (value === null || !value.trim()) delete next[id];
+    else next[id] = value.trim();
+    change(next, [id]);
+  };
+  /** Texte simple : celui modifié, sinon celui du modèle ; modifiable en mode modification (vide : texte du modèle). */
+  const lb = (id: string, def: string): ReactNode => {
+    const v = L[id] ?? def;
+    shown.current[id] = v;
+    return draft ? <Ed path={id} value={v} mode={mode} placeholder={def} /> : v;
+  };
+  /** Même texte, sans zone modifiable (pied de page, titre de l'onglet). */
+  const txt = (id: string, def: string) => L[id] ?? def;
+  /** Liste (une ligne par élément). */
+  const list = (id: string, def: string[]): string[] => {
+    const v = L[id] !== undefined ? L[id].split("\n").filter((x) => x.trim()) : def;
+    shown.current[id] = v.join("\n");
+    return v;
+  };
+  const setList = (id: string, items: string[]) => setLabel(id, items.filter((x) => x.trim()).join("\n") || null);
+  const mode: EditMode = {
+    changed,
+    onSet: () => undefined,
+    onEdit: (path, text) => {
+      const [id, i, part] = path.split(".");
+      if (i === undefined) return setLabel(id, text);
+      if (id === "facts") {
+        const items = facts.map(([a, b], k) => (k === Number(i) ? (part === "0" ? [text.trim(), b] : [a, text.trim()]) : [a, b]));
+        return setList("facts", items.filter(([a]) => a).map(([a, b]) => (b ? `${a}${FACT_SEP}${b}` : a)));
+      }
+      const cur = id === "support" ? support : steps;
+      setList(id, cur.map((x, k) => (k === Number(i) ? text : x)));
+    },
+  };
+  const NEW = lang === "fr" ? "À compléter" : "To be completed";
+  const facts: [string, string][] = list(
+    "facts",
+    t.facts.map(([a, b]) => `${a}${FACT_SEP}${b}`),
+  ).map((x) => {
+    const [a, ...b] = x.split(FACT_SEP);
+    return [a.trim(), b.join(FACT_SEP).trim()];
+  });
+  const support = list("support", t.support);
+  const steps = list("steps", t.steps);
+  const delBtn = (onClick: () => void, label: string) =>
+    draft ? (
+      <button type="button" className="ed-del" title={label} aria-label={label} onClick={onClick}>
+        ×
+      </button>
+    ) : null;
+  const addBtn = (onClick: () => void, label: string) =>
+    draft ? (
+      <button type="button" className="ed-add" onClick={onClick}>
+        {label}
+      </button>
+    ) : null;
+  const addLine = lang === "fr" ? "+ Ajouter" : "+ Add";
+  const continentDef =
     lang === "en" ? (CONTINENT_EN[c.continent] ?? c.continent) : c.continent;
   const N = (n: number) => fmtNumber(n, lang);
   const E = (n: number) => fmtEuro(n, lang);
@@ -73,17 +166,71 @@ export function DossierView({
   const hasOptions = options.length > 0;
   // Avec des options : elles suivent la proposition (04) ; l'accompagnement et les étapes passent sur une 4e page.
   const num = (n: number) => String(hasOptions ? n + 1 : n).padStart(2, "0");
-  const optionPrice = (o: (typeof options)[number]) =>
-    o.unit === "included"
-      ? t.included
-      : o.unit === "pair"
-        ? `${E(o.price)} ${t.perPair}`
-        : `${E(o.price)} (${t.flat})`;
-  const market: [string, string][] = [
-    [t.population, c.population ? N(c.population) : "—"],
-    [t.police, c.police ? N(c.police) : "—"],
-    [t.military, c.military ? N(c.military) : "—"],
-    [t.security, c.security ? N(c.security) : "—"],
+  const optionPrice = (o: (typeof options)[number]): ReactNode =>
+    o.unit === "included" ? (
+      lb("included", t.included)
+    ) : o.unit === "pair" ? (
+      <>
+        {E(o.price)} {lb("perPair", t.perPair)}
+      </>
+    ) : (
+      <>
+        {E(o.price)} ({lb("flat", t.flat)})
+      </>
+    );
+  const startEdit = () => {
+    setDraft({ ...saved });
+    setUndo([]);
+    setChanged([]);
+    setAsked([]);
+    setTurns([]);
+    setEditError("");
+  };
+  const stopEdit = () => {
+    if (dirty && !window.confirm("Abandonner les modifications non enregistrées ?")) return;
+    setDraft(null);
+    setUndo([]);
+    setChanged([]);
+  };
+  const undoLast = () => {
+    setDraft(undo[undo.length - 1]);
+    setUndo((u) => u.slice(0, -1));
+  };
+  const save = async () => {
+    if (!draft) return;
+    setSaving(true);
+    setEditError("");
+    try {
+      const r = await authFetch("/api/pays/proposition-textes", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pays: c.id, lang, labels: draft, summary: asked.length ? `Modifié avec l'assistant : ${asked.join(" · ")}` : "" }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { labels?: Record<string, string>; error?: string };
+      if (!r.ok || !j.labels) throw new Error(j.error ?? `Erreur ${r.status}`);
+      setSaved(j.labels);
+      setDraft(null);
+      setUndo([]);
+      setChanged([]);
+    } catch (e) {
+      setEditError(`Enregistrement impossible : ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+  /** Chiffres calculés, pour que l'assistant sache de quoi parle le texte (il ne les modifie pas). */
+  const figures = () =>
+    [
+      `Forces de sûreté : ${N(p.forces)} ; potentiel : ${N(p.potential)} paires`,
+      `Contrat 3 ans : ${N(p.contractPairs)} paires, ${E(p.contractAmount)} ; ${p.years.map((y) => `année ${y.year} : ${y.share} %, ${N(y.pairs)} paires`).join(" ; ")}`,
+      `Première commande : ${E(p.firstOrderAmount)} ; acompte ${E(p.deposit)}`,
+      `Prix distributeur ${E(s.distributorPrice)}, prix de revente conseillé ${E(s.resalePrice)} ; marge brute distributeur ${E(p.distributorMargin)} (${Math.round(p.marginRate * 100)} %)`,
+    ].join("\n");
+  const market: [string, ReactNode, string][] = [
+    ["population", lb("population", t.population), c.population ? N(c.population) : "—"],
+    ["police", lb("police", t.police), c.police ? N(c.police) : "—"],
+    ["military", lb("military", t.military), c.military ? N(c.military) : "—"],
+    ["security", lb("security", t.security), c.security ? N(c.security) : "—"],
   ];
 
   // Accompagnement, étapes, mention et contact : fin de la page 3, ou page 4 quand il y a des options.
@@ -92,28 +239,36 @@ export function DossierView({
       <div className="two" style={{ marginTop: hasOptions ? 0 : "8mm" }}>
         <div>
           <div className="eyebrow">{num(4)}</div>
-          <h2>{t.supportTitle}</h2>
+          <h2>{lb("supportTitle", t.supportTitle)}</h2>
           <ul className="ticks">
-            {t.support.map((x) => (
-              <li key={x}>{x}</li>
+            {support.map((x, i) => (
+              <li key={i}>
+                {draft ? <Ed path={`support.${i}`} value={x} mode={mode} /> : x}
+                {delBtn(() => setList("support", support.filter((_, k) => k !== i)), "Supprimer")}
+              </li>
             ))}
           </ul>
+          {addBtn(() => setList("support", [...support, NEW]), addLine)}
         </div>
         <div>
           <div className="eyebrow">{num(5)}</div>
-          <h2>{t.stepsTitle}</h2>
+          <h2>{lb("stepsTitle", t.stepsTitle)}</h2>
           <ol className="steps">
-            {t.steps.map((x) => (
-              <li key={x}>{x}</li>
+            {steps.map((x, i) => (
+              <li key={i}>
+                {draft ? <Ed path={`steps.${i}`} value={x} mode={mode} /> : x}
+                {delBtn(() => setList("steps", steps.filter((_, k) => k !== i)), "Supprimer")}
+              </li>
             ))}
           </ol>
+          {addBtn(() => setList("steps", [...steps, NEW]), addLine)}
         </div>
       </div>
-      <p className="note">{t.disclaimer}</p>
+      <p className="note">{lb("disclaimer", t.disclaimer)}</p>
       {(s.contactName || s.contactEmail || s.contactPhone) && (
         <div style={{ marginTop: "5mm", fontSize: "10pt" }}>
           <span className="eyebrow" style={{ marginRight: "3mm" }}>
-            {t.contact}
+            {lb("contact", t.contact)}
           </span>
           {[s.contactName, s.contactEmail, s.contactPhone]
             .filter(Boolean)
@@ -124,7 +279,7 @@ export function DossierView({
   );
 
   return (
-    <div className="dossier">
+    <div className={draft ? "dossier editing" : "dossier"}>
       <style>{`
         @page { size: A4; margin: 0; }
         html, body { background: #E9ECF3; margin: 0; }
@@ -169,63 +324,138 @@ export function DossierView({
         .band { background: ${NAVY2}; color: #fff; padding: 7mm 18mm; }
         .band h2 { color: #fff; margin: 0; }
         .note { font-size: 8pt; color: ${MUTED}; line-height: 1.45; margin-top: 4mm; }
+        .editing h1 { background: none; color: #E4E9F7; }
+        .bar .save { background: #1C7C3A; }
+        .bar button:disabled { opacity: .5; cursor: default; }
+        .edit-bar { background: #FFFBEB; color: ${INK}; border-bottom: 1px solid #F3D58A; flex-wrap: wrap; justify-content: flex-start; max-width: none; padding: 10px max(16px, calc((100% - 1000px) / 2)); }
+        .edit-bar .ghost { color: ${INK}; border-color: ${LINE}; background: #fff; }
+        .edit-bar .ghost:hover { background: #F3F6FB; }
+        .ed-badge { background: #B36B00; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .4px; }
+        .ed-hint { flex-basis: 100%; font-size: 12.5px; color: #7A5A12; }
+        .ed-assistant { width: 210mm; max-width: calc(100% - 32px); margin: 12px auto 0; font-family: system-ui, sans-serif; color: ${INK}; }
+        .a360-ed { box-shadow: inset 0 -1px 0 #B9C8E6; border-radius: 2px; cursor: text; min-width: 1.5em; display: inline-block; }
+        .a360-ed:hover { background: rgba(30,126,217,.08); }
+        .a360-ed:focus { outline: 2px solid ${BLUE}; outline-offset: 1px; }
+        .a360-ed:empty::before { content: attr(data-ph); color: #9AA3B5; }
+        .a360-changed { background: #FFF4C2; color: ${INK}; -webkit-text-fill-color: ${INK}; }
+        .cover .a360-ed, .kpi .a360-ed { box-shadow: inset 0 -1px 0 rgba(255,255,255,.35); }
+        .cover .a360-ed:hover, .kpi .a360-ed:hover { background: rgba(255,255,255,.08); }
+        .ed-del { margin-left: 6px; border: 1px solid #E3B4AE; background: #fff; color: #B42318; border-radius: 4px; font-size: 9pt; line-height: 1; padding: 1px 5px; cursor: pointer; vertical-align: middle; }
+        .ed-add { border: 1px dashed #9FB3D9; background: #F3F6FB; color: ${BLUE}; border-radius: 4px; font-size: 9pt; padding: 3px 10px; cursor: pointer; margin: 3mm 0 0; }
+        @media print { .ed-del, .ed-add, .ed-assistant, .edit-bar { display: none !important; } .a360-ed { box-shadow: none; } .a360-changed { background: none; } }
         @media print { html, body { background: #fff; } .bar { display: none; } h1 { background: none; color: #E4E9F7; } .page { margin: 0; box-shadow: none; } }
       `}</style>
 
-      <div className="bar">
-        <Link className="back" href="/pays">
-          ← Retour
-        </Link>
-        <span>
-          {name} · {lang.toUpperCase()}
-          {recipient ? ` · ${recipient}` : ""}
-        </span>
-        <button
-          type="button"
-          disabled={pdf === "busy"}
-          onClick={async () => {
-            setPdf("busy");
-            try {
-              await downloadPdf(".dossier", `Proposition-commerciale-${name}-${lang.toUpperCase()}`);
-              setPdf("");
-            } catch (e) {
-              setPdf(e instanceof Error ? e.message : String(e));
-            }
-          }}
-          title="Télécharge directement le fichier PDF"
-        >
-          {pdf === "busy" ? "Préparation du PDF…" : "Télécharger le PDF"}
-        </button>
-        {pdf && pdf !== "busy" && (
-          <span style={{ color: "#B42318", fontSize: 13 }}>
-            {pdf}{" "}
-            <button type="button" className="ghost" onClick={() => window.print()}>
-              Imprimer à la place
-            </button>
+      {draft ? (
+        <div className="bar edit-bar">
+          <span className="ed-badge">Modification</span>
+          <span style={{ fontWeight: 600 }}>
+            {name} · {lang === "fr" ? "version française" : "version anglaise"}
           </span>
-        )}
-        <button
-          type="button"
-          className="ghost"
-          onClick={async () => {
-            setCopied((await copyElementText(".dossier-pages")) ? "ok" : "ko");
-            setTimeout(() => setCopied(""), 2500);
-          }}
-          title="Copie tout le texte de la proposition, à coller dans un e-mail ou un document"
-        >
-          {copied === "ok"
-            ? "✓ Texte copié"
-            : copied === "ko"
-              ? "Copie impossible"
-              : "Copier le texte"}
-        </button>
-        <a
-          className="ghost"
-          href={`/analyse-360?pays=${encodeURIComponent(countryIso(c) ?? c.id)}&lang=${lang}${recipient ? `&pour=${encodeURIComponent(recipient)}` : ""}`}
-        >
-          Analyse 360°
-        </a>
-      </div>
+          <span style={{ fontSize: 13, color: dirty ? "#B36B00" : "#5B6680" }}>
+            {dirty ? `● ${undo.length} modification${undo.length > 1 ? "s" : ""} non enregistrée${undo.length > 1 ? "s" : ""}` : "Aucune modification"}
+          </span>
+          <span style={{ flex: 1 }} />
+          <button type="button" className="ghost" disabled={!dirty} onClick={undoLast} title="Revenir à l'état d'avant la dernière modification">
+            ↶ Annuler
+          </button>
+          <button type="button" className="ghost" onClick={stopEdit}>
+            Quitter
+          </button>
+          <button type="button" className="save" disabled={saving || !dirty} onClick={() => void save()}>
+            {saving ? "Enregistrement…" : "Enregistrer"}
+          </button>
+          <div className="ed-hint">
+            Clique sur n&apos;importe quel texte pour le modifier (vidé, il reprend le texte d&apos;origine), ou demande à Claude ci-dessous. Les chiffres se calculent à partir des prix et des effectifs.
+            {editError && <span style={{ color: "#B42318", marginLeft: 8 }}>{editError}</span>}
+          </div>
+        </div>
+      ) : (
+        <div className="bar">
+          <Link className="back" href="/pays">
+            ← Retour
+          </Link>
+          <span>
+            {name} · {lang.toUpperCase()}
+            {recipient ? ` · ${recipient}` : ""}
+          </span>
+          <button
+            type="button"
+            disabled={pdf === "busy"}
+            onClick={async () => {
+              setPdf("busy");
+              try {
+                await downloadPdf(".dossier", `Proposition-commerciale-${name}-${lang.toUpperCase()}`);
+                setPdf("");
+              } catch (e) {
+                setPdf(e instanceof Error ? e.message : String(e));
+              }
+            }}
+            title="Télécharge directement le fichier PDF"
+          >
+            {pdf === "busy" ? "Préparation du PDF…" : "Télécharger le PDF"}
+          </button>
+          {pdf && pdf !== "busy" && (
+            <span style={{ color: "#B42318", fontSize: 13 }}>
+              {pdf}{" "}
+              <button type="button" className="ghost" onClick={() => window.print()}>
+                Imprimer à la place
+              </button>
+            </span>
+          )}
+          <button
+            type="button"
+            className="ghost"
+            onClick={async () => {
+              setCopied((await copyElementText(".dossier-pages")) ? "ok" : "ko");
+              setTimeout(() => setCopied(""), 2500);
+            }}
+            title="Copie tout le texte de la proposition, à coller dans un e-mail ou un document"
+          >
+            {copied === "ok"
+              ? "✓ Texte copié"
+              : copied === "ko"
+                ? "Copie impossible"
+                : "Copier le texte"}
+          </button>
+          <a
+            className="ghost"
+            href={`/analyse-360?pays=${encodeURIComponent(countryIso(c) ?? c.id)}&lang=${lang}${recipient ? `&pour=${encodeURIComponent(recipient)}` : ""}`}
+          >
+            Analyse 360°
+          </a>
+          <button type="button" onClick={startEdit} title="Modifier le texte, ou demander à Claude de le faire">
+            ✎ Modifier
+          </button>
+        </div>
+      )}
+      {draft && (
+        <div className="ed-assistant">
+          <EditAssistant
+            turns={turns}
+            setTurns={setTurns}
+            examples={
+              lang === "fr"
+                ? ["Rends l'introduction plus percutante", "Ajoute une étape : visite de l'usine", "Raccourcis la mention en bas de page", "Ton plus formel sur toute la page 3"]
+                : ["Make the introduction punchier", "Add a step: factory visit", "Shorten the disclaimer", "More formal tone on page 3"]
+            }
+            placeholder={lang === "fr" ? "Ex. : reformule l'introduction, ajoute une étape, raccourcis la mention…" : "E.g. rephrase the introduction, add a step, shorten the disclaimer…"}
+            ask={async (instruction, history) => {
+              const r = await authFetch("/api/pays/proposition-textes/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lang, country: txt("name", name), texts: shown.current, figures: figures(), instruction, history }),
+              });
+              const j = (await r.json().catch(() => ({}))) as { reply?: string; changes?: Record<string, string>; error?: string };
+              if (!r.ok || !j.changes) throw new Error(j.error ?? `Erreur ${r.status}`);
+              const ids = Object.keys(j.changes);
+              if (ids.length) change({ ...L, ...j.changes }, ids);
+              setAsked((x) => [...x, instruction.slice(0, 160)]);
+              return { reply: j.reply ?? "", changed: ids.length };
+            }}
+          />
+        </div>
+      )}
 
       <div className="dossier-pages">
         {/* 1. Couverture */}
@@ -255,15 +485,15 @@ export function DossierView({
                 color: "#C3CCEA",
               }}
             >
-              HIGH-TECH TACTICAL GLOVE
+              {lb("tagline", "HIGH-TECH TACTICAL GLOVE")}
             </div>
             <div style={{ marginTop: "auto", marginBottom: "22mm" }}>
-              <div className="eyebrow">{t.docTitle}</div>
-              <h1>{name}</h1>
+              <div className="eyebrow">{lb("docTitle", t.docTitle)}</div>
+              <h1>{lb("name", name)}</h1>
               <div
                 style={{ fontSize: "12pt", color: "#C3CCEA", marginTop: "3mm" }}
               >
-                {continent}
+                {lb("continent", continentDef)}
               </div>
               <div
                 style={{
@@ -274,13 +504,13 @@ export function DossierView({
               >
                 {recipient && (
                   <div>
-                    <span style={{ color: "#9FC2FF" }}>{t.preparedFor} : </span>
+                    <span style={{ color: "#9FC2FF" }}>{lb("preparedFor", t.preparedFor)} : </span>
                     {recipient}
                   </div>
                 )}
                 <div>
-                  <span style={{ color: "#9FC2FF" }}>{t.date} : </span>
-                  {date}
+                  <span style={{ color: "#9FC2FF" }}>{lb("date", t.date)} : </span>
+                  {lb("dateValue", date)}
                 </div>
               </div>
             </div>
@@ -292,7 +522,7 @@ export function DossierView({
                 textTransform: "uppercase",
               }}
             >
-              {t.confidential}
+              {lb("confidential", t.confidential)}
             </div>
           </div>
         </section>
@@ -301,45 +531,49 @@ export function DossierView({
         <section className="page">
           <div className="in">
             <div className="eyebrow">01</div>
-            <h2>{t.visionTitle}</h2>
-            <p className="lead">{t.visionLead}</p>
+            <h2>{lb("visionTitle", t.visionTitle)}</h2>
+            <p className="lead">{lb("visionLead", t.visionLead)}</p>
             <div className="facts">
-              {t.facts.map(([a, b]) => (
-                <div key={a} className="fact">
-                  <b>{a}</b>
-                  <span>{b}</span>
+              {facts.map(([a, b], i) => (
+                <div key={i} className="fact">
+                  <b>
+                    {draft ? <Ed path={`facts.${i}.0`} value={a} mode={mode} /> : a}
+                    {delBtn(() => setList("facts", facts.filter((_, k) => k !== i).map(([x, y]) => (y ? `${x}${FACT_SEP}${y}` : x))), "Supprimer")}
+                  </b>
+                  <span>{draft ? <Ed path={`facts.${i}.1`} value={b} mode={mode} /> : b}</span>
                 </div>
               ))}
             </div>
+            {addBtn(() => setList("facts", [...facts.map(([x, y]) => (y ? `${x}${FACT_SEP}${y}` : x)), `${NEW}${FACT_SEP}${NEW}`]), addLine)}
             <p className="lead muted" style={{ marginBottom: "10mm" }}>
-              {t.visionClose}
+              {lb("visionClose", t.visionClose)}
             </p>
 
             <div className="eyebrow">02</div>
-            <h2>{t.marketTitle}</h2>
-            <p className="lead muted">{t.marketLead(name)}</p>
+            <h2>{lb("marketTitle", t.marketTitle)}</h2>
+            <p className="lead muted">{lb("marketLead", t.marketLead(txt("name", name)))}</p>
             <table style={{ marginTop: "3mm" }}>
               <tbody>
-                {market.map(([k, v]) => (
+                {market.map(([k, l, v]) => (
                   <tr key={k}>
-                    <td>{k}</td>
+                    <td>{l}</td>
                     <td className="r">{v}</td>
                   </tr>
                 ))}
                 <tr className="total">
-                  <td>{t.forces}</td>
+                  <td>{lb("forces", t.forces)}</td>
                   <td className="r">{N(p.forces)}</td>
                 </tr>
               </tbody>
             </table>
             <div className="kpis">
               <div className="kpi">
-                <div className="l">{t.potential}</div>
+                <div className="l">{lb("potential", t.potential)}</div>
                 <div className="v">{N(p.potential)}</div>
-                <div className="n">{t.potentialNote(s.potentialRate)}</div>
+                <div className="n">{lb("potentialNote", t.potentialNote(s.potentialRate))}</div>
               </div>
               <div className="kpi">
-                <div className="l">{t.crime}</div>
+                <div className="l">{lb("crime", t.crime)}</div>
                 <div className="v">
                   {c.crimeIndex != null
                     ? `${c.crimeIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100`
@@ -347,7 +581,7 @@ export function DossierView({
                 </div>
               </div>
               <div className="kpi">
-                <div className="l">{t.safety}</div>
+                <div className="l">{lb("safety", t.safety)}</div>
                 <div className="v">
                   {c.safetyIndex != null
                     ? `${c.safetyIndex.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} / 100`
@@ -357,8 +591,10 @@ export function DossierView({
             </div>
             {c.sources && Object.keys(c.sources).length > 0 && (
               <p className="muted" style={{ fontSize: 11, marginTop: 14 }}>
-                Sources{lang === "fr" ? " :" : ":"}{" "}
-                {[...new Set(Object.values(c.sources))]
+                {lb(
+                  "sources",
+                  `Sources${lang === "fr" ? " :" : ":"} ` +
+                    [...new Set(Object.values(c.sources))]
                   .map((x) =>
                     lang === "en"
                       ? String(x)
@@ -367,15 +603,16 @@ export function DossierView({
                           .replace(/mi-année/g, "mid-year")
                       : x,
                   )
-                  .join(" · ")}
+                  .join(" · "),
+                )}
               </p>
             )}
           </div>
           <div className="foot">
             <span>
-              NETFORCE · {t.docTitle} · {name}
+              NETFORCE · {txt("docTitle", t.docTitle)} · {txt("name", name)}
             </span>
-            <span>{t.confidential}</span>
+            <span>{txt("confidential", t.confidential)}</span>
           </div>
         </section>
 
@@ -383,22 +620,22 @@ export function DossierView({
         <section className="page">
           <div className="in">
             <div className="eyebrow">03</div>
-            <h2>{t.offerTitle}</h2>
-            <p className="lead muted">{t.offerLead(s.exclusivityYears)}</p>
+            <h2>{lb("offerTitle", t.offerTitle)}</h2>
+            <p className="lead muted">{lb("offerLead", t.offerLead(s.exclusivityYears))}</p>
             <table style={{ marginTop: "3mm" }}>
               <thead>
                 <tr>
-                  <th>{t.year}</th>
-                  <th className="r">{t.share}</th>
-                  <th className="r">{t.pairs}</th>
-                  <th className="r">{t.amount}</th>
+                  <th>{lb("year", t.year)}</th>
+                  <th className="r">{lb("share", t.share)}</th>
+                  <th className="r">{lb("pairs", t.pairs)}</th>
+                  <th className="r">{lb("amount", t.amount)}</th>
                 </tr>
               </thead>
               <tbody>
                 {p.years.map((y) => (
                   <tr key={y.year}>
                     <td>
-                      {t.year} {y.year}
+                      {txt("year", t.year)} {y.year}
                     </td>
                     <td className="r">{y.share} %</td>
                     <td className="r">{N(y.pairs)}</td>
@@ -406,7 +643,7 @@ export function DossierView({
                   </tr>
                 ))}
                 <tr className="total">
-                  <td>{t.total}</td>
+                  <td>{lb("total", t.total)}</td>
                   <td className="r">100 %</td>
                   <td className="r">{N(p.contractPairs)}</td>
                   <td className="r">{E(p.contractAmount)}</td>
@@ -415,42 +652,40 @@ export function DossierView({
             </table>
             <div className="kpis">
               <div className="kpi">
-                <div className="l">{t.firstOrder}</div>
+                <div className="l">{lb("firstOrder", t.firstOrder)}</div>
                 <div className="v">{E(p.firstOrderAmount)}</div>
                 <div className="n">
-                  {N(p.firstOrderPairs)} {t.pairs.toLowerCase()} ·{" "}
-                  {t.deposit(s.depositRate)} : {E(p.deposit)}
+                  {N(p.firstOrderPairs)} {txt("pairs", t.pairs).toLowerCase()} · {lb("deposit", t.deposit(s.depositRate))} : {E(p.deposit)}
                 </div>
               </div>
               <div className="kpi">
-                <div className="l">{t.turnover}</div>
+                <div className="l">{lb("turnover", t.turnover)}</div>
                 <div className="v">{E(p.resaleTurnover)}</div>
                 <div className="n">
-                  {t.resalePrice} : {E(s.resalePrice)} {t.perPair}
+                  {lb("resalePrice", t.resalePrice)} : {E(s.resalePrice)} {lb("perPair", t.perPair)}
                 </div>
               </div>
               <div className="kpi">
-                <div className="l">{t.margin}</div>
+                <div className="l">{lb("margin", t.margin)}</div>
                 <div className="v">{E(p.distributorMargin)}</div>
                 <div className="n">
-                  {t.marginRate} {Math.round(p.marginRate * 100)} % ·{" "}
-                  {t.unitPrice} : {E(s.distributorPrice)}
+                  {lb("marginRate", t.marginRate)} {Math.round(p.marginRate * 100)} % · {lb("unitPrice", t.unitPrice)} : {E(s.distributorPrice)}
                 </div>
               </div>
             </div>
-            <p className="note">{t.basis(s.contractRate)}</p>
+            <p className="note">{lb("basis", t.basis(s.contractRate))}</p>
 
             {hasOptions ? (
               <div style={{ marginTop: "9mm" }}>
                 <div className="eyebrow">04</div>
-                <h2>{t.optionsTitle}</h2>
-                <p className="lead muted">{t.optionsLead}</p>
+                <h2>{lb("optionsTitle", t.optionsTitle)}</h2>
+                <p className="lead muted">{lb("optionsLead", t.optionsLead)}</p>
                 <table style={{ marginTop: "3mm" }}>
                   <thead>
                     <tr>
-                      <th>{t.option}</th>
-                      <th className="r">{t.price}</th>
-                      <th className="r">{t.over3}</th>
+                      <th>{lb("option", t.option)}</th>
+                      <th className="r">{lb("price", t.price)}</th>
+                      <th className="r">{lb("over3", t.over3)}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -462,9 +697,9 @@ export function DossierView({
                         <tr key={o.id}>
                           <td>
                             <b style={{ color: NAVY }}>
-                              {lang === "en" ? o.nameEn : o.nameFr}
+                              {lb(`opt_${o.id.replace(/[^A-Za-z0-9_]/g, "_")}_name`, lang === "en" ? o.nameEn : o.nameFr)}
                             </b>
-                            {desc && (
+                            {(desc || draft) && (
                               <div
                                 style={{
                                   fontSize: "8.5pt",
@@ -472,7 +707,7 @@ export function DossierView({
                                   marginTop: "0.6mm",
                                 }}
                               >
-                                {desc}
+                                {lb(`opt_${o.id.replace(/[^A-Za-z0-9_]/g, "_")}_desc`, desc)}
                               </div>
                             )}
                           </td>
@@ -494,7 +729,7 @@ export function DossierView({
           </div>
           <div className="foot">
             <span>NETFORCE · netforce-defense.com</span>
-            <span>{t.confidential}</span>
+            <span>{txt("confidential", t.confidential)}</span>
           </div>
         </section>
 
@@ -503,7 +738,7 @@ export function DossierView({
             <div className="in">{closing}</div>
             <div className="foot">
               <span>NETFORCE · netforce-defense.com</span>
-              <span>{t.confidential}</span>
+              <span>{txt("confidential", t.confidential)}</span>
             </div>
           </section>
         )}

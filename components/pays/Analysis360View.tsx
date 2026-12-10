@@ -47,7 +47,7 @@ export interface EditMode {
   changed?: string[];
 }
 
-function Ed({ path, value, mode, placeholder }: { path: string; value: string; mode: EditMode; placeholder?: string }) {
+export function Ed({ path, value, mode, placeholder }: { path: string; value: string; mode: EditMode; placeholder?: string }) {
   const hit = mode.changed?.some((c) => c === "" || path === c || path.startsWith(`${c}.`) || c.startsWith(`${path}.`));
   return (
     <span
