@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { setMobileNav, useMobileNav } from "@/lib/ui/mobileNav";
 import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -41,7 +42,7 @@ import {
 } from "lucide-react";
 import { TodoBadge } from "@/components/todos/TodoBadge";
 
-const NAV_GROUPS: {
+export const NAV_GROUPS: {
   label: string | null;
   items: { href: string; label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; adminOnly?: boolean; ownerOnly?: boolean }[];
 }[] = [
@@ -105,11 +106,36 @@ export function Sidebar() {
   // Pages cachées : visibles seulement des propriétaires du CRM (Gérard et Laurent).
   const isOwner = !loading && isOwnerEmail(user?.email);
   const userInitial = initials(name) || "?";
-  const [expanded, setExpanded] = useState(true);
+  // Menu réduit ou ouvert (ordinateur) : gardé d'une visite à l'autre.
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("nf-sidebar") === "reduit") setWide(false);
+    } catch {}
+  }, []);
+  const setExpanded = (v: boolean) => {
+    setWide(v);
+    try {
+      localStorage.setItem("nf-sidebar", v ? "ouvert" : "reduit");
+    } catch {}
+  };
+  // Téléphone : le menu s'ouvre par-dessus la page avec le bouton ☰ de l'en-tête.
+  const mobileOpen = useMobileNav();
+  const expanded = wide || mobileOpen;
+  useEffect(() => setMobileNav(false), [pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setMobileNav(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [mobileOpen]);
 
   return (
+    <>
+    {mobileOpen && <div className="fixed inset-0 z-[45] bg-black/40 lg:hidden" onClick={() => setMobileNav(false)} aria-hidden="true" />}
     <div
-      className={`border-sidebar-border bg-sidebar text-sidebar-foreground fixed top-0 left-0 z-40 flex h-screen flex-col border-r shadow-(--shadow-card) transition-all duration-300 ease-(--ease-standard) lg:relative -translate-x-full lg:translate-x-0 ${expanded ? "w-64" : "w-16"}`}
+      id="menu-principal"
+      className={`border-sidebar-border bg-sidebar text-sidebar-foreground fixed top-0 left-0 z-50 flex h-[100dvh] flex-col border-r shadow-(--shadow-card) transition-all duration-300 ease-(--ease-standard) lg:relative lg:z-40 lg:h-screen lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"} ${expanded ? "w-64" : "w-16"}`}
     >
       {/* Logo */}
       <div className="border-sidebar-border flex h-16 items-center justify-center border-b px-2">
@@ -199,9 +225,9 @@ export function Sidebar() {
       </nav>
 
       {/* Toggle */}
-      <div className="border-sidebar-border border-t p-2">
+      <div className="border-sidebar-border hidden border-t p-2 lg:block">
         <button
-          onClick={() => setExpanded(!expanded)}
+          onClick={() => setExpanded(!wide)}
           title={expanded ? "Réduire la navigation" : "Développer la navigation"}
           aria-label={expanded ? "Réduire la navigation" : "Développer la navigation"}
           className="text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex w-full cursor-pointer items-center gap-3 rounded-lg py-2 text-sm font-medium transition-colors duration-150 justify-center px-2"
@@ -237,5 +263,6 @@ export function Sidebar() {
         </div>
       </div>
     </div>
+    </>
   );
 }

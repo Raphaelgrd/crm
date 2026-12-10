@@ -151,7 +151,8 @@ export default function DataRoomPage() {
   const folderInput = useRef<HTMLInputElement>(null);
 
   // currentPath: "" = root, "Kit Marketing FR" = inside Data Room, "Kit Marketing FR/Brochures" = subfolder
-  const [currentPath, setCurrentPath] = useState("");
+  // ?dossier=<nom de la Data Room> : ouverte directement (lien depuis une notification).
+  const [currentPath, setCurrentPath] = useState(() => (typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("dossier") ?? "")));
   const [search, setSearch] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [newFolderOpen, setNewFolderOpen] = useState(false);

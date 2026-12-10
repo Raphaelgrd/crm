@@ -21,7 +21,8 @@ export default function OrganisationsPage() {
   const { organizations, addOrganization, updateOrganization, deleteOrganization } =
     useOrganizations();
 
-  const [search, setSearch] = useState("");
+  // ?q=… : recherche déjà remplie (lien depuis la recherche ⌘K).
+  const [search, setSearch] = useState(() => (typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("q") ?? "")));
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Organization | null>(null);
   const [presetName, setPresetName] = useState("");
