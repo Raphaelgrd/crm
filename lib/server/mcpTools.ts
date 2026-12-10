@@ -11,6 +11,7 @@ import { store } from "./store";
 import { runAutomationsSafely } from "./automations";
 import { listFiles, listFolders } from "./dataroom";
 import { SIEGE_TOOLS } from "./siegeTools";
+import { listAccounts, outlookConfigured, readMail, searchMail } from "./outlook";
 
 type Args = Record<string, unknown>;
 type Doc = Record<string, unknown> & { id: string };
@@ -651,6 +652,58 @@ export const TOOLS: ToolDef[] = [
       };
       await (await store()).set("organizations", id, org);
       return { created: org };
+    },
+  },
+  // ── Boîtes mail Outlook branchées au CRM (lecture seule) ──
+  {
+    name: "list_mailboxes",
+    description: "Boîtes mail Outlook de Netforce branchées au CRM (adresse, nom, état). À appeler avant search_emails pour savoir quelles boîtes existent.",
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: "object", properties: {} },
+    async run() {
+      if (!outlookConfigured()) return { mailboxes: [], note: "Connexion Outlook non configurée dans le CRM (Paramètres → Boîtes mail)." };
+      return {
+        mailboxes: (await listAccounts()).map((a) => ({ email: a.email, name: a.name, connectedBy: a.connectedBy, ok: !a.lastError, error: a.lastError ?? null })),
+      };
+    },
+  },
+  {
+    name: "search_emails",
+    description:
+      "Cherche dans toutes les boîtes Outlook branchées (ou une seule) : texte libre (mots du sujet, du corps, nom), échanges avec une adresse (contact_email), ou les plus récents si rien n'est précisé. Renvoie sujet, expéditeur, destinataires, date, aperçu, boîte et identifiant (pour read_email).",
+    annotations: { readOnlyHint: true },
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Mots à chercher (ex. « term sheet », « BPI », « devis gendarmerie »)" },
+        contact_email: { type: "string", description: "Adresse d'une personne : mails envoyés à elle ou reçus d'elle" },
+        mailbox: { type: "string", description: "Adresse d'une boîte précise (sinon toutes)" },
+        limit: { type: "number", description: "Nombre max de mails (défaut 20, max 50)" },
+      },
+    },
+    async run(a) {
+      if (!outlookConfigured()) throw new ToolError("Connexion Outlook non configurée dans le CRM (Paramètres → Boîtes mail).");
+      const contact = str(a.contact_email);
+      if (contact && !/^[^\s@"]+@[^\s@"]+$/.test(contact)) throw new ToolError("contact_email invalide.");
+      return searchMail({ query: str(a.query) || undefined, participant: contact || undefined, mailbox: str(a.mailbox) || undefined, limit: num(a.limit, 20) });
+    },
+  },
+  {
+    name: "read_email",
+    description: "Lit un mail complet (texte, destinataires, copie) d'une boîte Outlook branchée, à partir de la boîte et de l'identifiant donnés par search_emails.",
+    annotations: { readOnlyHint: true },
+    inputSchema: {
+      type: "object",
+      properties: { mailbox: { type: "string" }, id: { type: "string" } },
+      required: ["mailbox", "id"],
+    },
+    async run(a) {
+      if (!outlookConfigured()) throw new ToolError("Connexion Outlook non configurée dans le CRM.");
+      try {
+        return await readMail(str(a.mailbox), str(a.id));
+      } catch (e) {
+        throw new ToolError(e instanceof Error ? e.message : String(e));
+      }
     },
   },
   // Siège IA : agents, projets, livrables (voir lib/server/siegeTools.ts)

@@ -20,6 +20,7 @@ const CORS = {
 
 const INSTRUCTIONS = `CRM de Netforce (gants de protection pour forces de l'ordre et défense).
 Données : contacts (pipeline commercial et levée de fonds), organisations, agenda, comptes rendus de réunion, prêts/envois de gants, stock, dossiers de la Data Room, activité de l'équipe et rapport d'heures.
+Boîtes mail Outlook de l'équipe (lecture seule) : list_mailboxes, search_emails (texte libre ou contact_email), read_email.
 Avant de créer un contact, cherche-le avec search_contacts pour éviter les doublons. Les dates sont au format YYYY-MM-DD.
 
 ${SIEGE_GUIDE}`;
