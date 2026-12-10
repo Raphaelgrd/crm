@@ -12,6 +12,11 @@ export const SCORE_WEIGHTS: Record<ScoreKey, number> = { market: 25, regulatory:
 
 /** Une version linguistique de l'analyse. */
 export interface Analysis360 {
+  /**
+   * Textes fixes du modèle remplacés à la main (titres, en-têtes de colonnes, mentions…),
+   * par identifiant (« s1 », « field », « crit_market »…). Absent : texte du modèle.
+   */
+  labels?: Record<string, string>;
   /** Nom du pays tel qu'il apparaît sur la couverture. */
   country: string;
   /** Territoire précis (ex. « Émirats arabes unis — focus Dubaï »). */
@@ -131,6 +136,13 @@ export function cleanAnalysis(raw: unknown): Analysis360 {
   };
   // Les chaînes du tableau « conclusion » arrivent telles quelles (pas d'objet).
   if (Array.isArray(r.conclusion)) a.conclusion = r.conclusion.filter((x) => typeof x === "string").slice(0, 6).map((x) => String(x).trim().slice(0, 1500)).filter(Boolean);
+  const labels = Object.fromEntries(
+    Object.entries(r.labels && typeof r.labels === "object" && !Array.isArray(r.labels) ? (r.labels as Record<string, unknown>) : {})
+      .filter(([k, v]) => /^[A-Za-z0-9_]{1,40}$/.test(k) && typeof v === "string" && v.trim())
+      .slice(0, 200)
+      .map(([k, v]) => [k, String(v).trim().slice(0, 1200)]),
+  );
+  if (Object.keys(labels).length) a.labels = labels;
   if (!a.country || !a.segments.length) throw new Error("Analyse incomplète (pays ou segments manquants).");
   return a;
 }
@@ -279,9 +291,9 @@ export const L360 = {
       differentiation: "Différenciation concurrentielle",
       solvency: "Solvabilité et paiement",
     } as Record<ScoreKey, string>,
-    s9: "9. CONCLUSION ET RECOMMANDATION",
+    s9: "8. CONCLUSION",
     recommendation: "RECOMMANDATION :",
-    s10: "10. SOURCES ET RÉFÉRENCES",
+    s10: "9. SOURCES ET RÉFÉRENCES",
     ref: "Réf.",
     footer: "Confidentiel — Netforce — Diffusion restreinte — Analyse de marché 360° v5",
     updated: "Mise à jour",
@@ -385,9 +397,9 @@ export const L360 = {
       differentiation: "Competitive Differentiation",
       solvency: "Solvency and Payment",
     } as Record<ScoreKey, string>,
-    s9: "9. EXECUTIVE CONCLUSION AND RECOMMENDATION",
+    s9: "8. EXECUTIVE CONCLUSION",
     recommendation: "RECOMMENDATION:",
-    s10: "10. SOURCES AND REFERENCES",
+    s10: "9. SOURCES AND REFERENCES",
     ref: "Ref.",
     footer: "Confidential — Netforce — Restricted Circulation — 360° Market Analysis v5",
     updated: "Updated",

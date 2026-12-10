@@ -1,11 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { L360, SCORE_KEYS, SCORE_WEIGHTS, baseTotal, globalScore, project, scoreClass, type AccessStatus, type Analysis360 } from "@/lib/analysis360";
+import { L360, baseTotal, project, type AccessStatus, type Analysis360 } from "@/lib/analysis360";
 import { fmtEuro, fmtNumber, settingsReady, type Lang, type ProposalSettings } from "@/lib/distributorProposal";
 
 // Analyse de marché 360° d'un pays, mise en page du modèle Netforce v5 (A4, prête à imprimer ou à enregistrer en PDF).
-// Les chiffres de projection et le score global sont recalculés ici à partir des effectifs et des prix des réglages.
+// Les chiffres de projection sont recalculés ici à partir des effectifs et des prix des réglages.
+// Le score stratégique et la recommandation sont internes : ils restent sur la fiche du pays et ne figurent pas dans ce document,
+// qui est envoyé aux distributeurs.
 
 const NAVY = "#0B1733";
 const BLUE = "#1E7ED9";
@@ -39,6 +41,8 @@ function Cite({ text }: { text: string }) {
 export interface EditMode {
   /** Appelé quand on quitte un champ modifié (chemin « competitors.2.price », texte saisi). */
   onEdit: (path: string, text: string) => void;
+  /** Remplace une valeur entière (ajout ou suppression de lignes). */
+  onSet: (path: string, value: unknown) => void;
   /** Chemins changés par l'assistant ou à la main, surlignés en jaune. */
   changed?: string[];
 }
@@ -81,7 +85,13 @@ function Ed({ path, value, mode, placeholder }: { path: string; value: string; m
   );
 }
 
-function Table({ head, rows, widths, total }: { head: string[]; rows: ReactNode[][]; widths?: string[]; total?: ReactNode[] }) {
+interface RowEdit {
+  onAdd: () => void;
+  onRemove: (i: number) => void;
+  addLabel: string;
+}
+
+function Table({ head, rows, widths, total, rowEdit }: { head: ReactNode[]; rows: ReactNode[][]; widths?: string[]; total?: ReactNode[]; rowEdit?: RowEdit }) {
   return (
     <table className="a360-table">
       {widths && (
@@ -102,10 +112,26 @@ function Table({ head, rows, widths, total }: { head: string[]; rows: ReactNode[
         {rows.map((r, i) => (
           <tr key={i}>
             {r.map((c, j) => (
-              <td key={j}>{typeof c === "string" ? <Cite text={c} /> : c}</td>
+              <td key={j}>
+                {typeof c === "string" ? <Cite text={c} /> : c}
+                {rowEdit && j === r.length - 1 && (
+                  <button type="button" className="a360-del" title="Supprimer cette ligne" aria-label="Supprimer cette ligne" onClick={() => rowEdit.onRemove(i)}>
+                    ×
+                  </button>
+                )}
+              </td>
             ))}
           </tr>
         ))}
+        {rowEdit && (
+          <tr className="a360-addrow">
+            <td colSpan={head.length}>
+              <button type="button" className="a360-add" onClick={rowEdit.onAdd}>
+                {rowEdit.addLabel}
+              </button>
+            </td>
+          </tr>
+        )}
         {total && (
           <tr className="a360-total">
             {total.map((c, j) => (
@@ -138,6 +164,21 @@ export function Analysis360View({
   const t = L360[lang];
   /** Texte d'un tableau : modifiable en mode modification, sinon tel quel (renvois [n] cliquables). */
   const f = (path: string, value: string): ReactNode => (edit ? <Ed path={path} value={value} mode={edit} /> : value);
+  /** Texte fixe du modèle (titre, en-tête, mention) : modifiable, remplacé par labels[id] s'il a été changé. */
+  const lb = (id: string, def: string): ReactNode => {
+    const v = a.labels?.[id] ?? def;
+    return edit ? <Ed path={`labels.${id}`} value={v} mode={edit} placeholder={def} /> : v;
+  };
+  const NEW = lang === "fr" ? "À compléter" : "To be completed";
+  /** Ajout et suppression de lignes d'un tableau en mode modification. */
+  const rowsOf = (path: string, list: unknown[], blank: unknown): RowEdit | undefined =>
+    edit
+      ? {
+          onAdd: () => edit.onSet(path, [...list, blank]),
+          onRemove: (i: number) => edit.onSet(path, list.filter((_, j) => j !== i)),
+          addLabel: lang === "fr" ? "+ Ajouter une ligne" : "+ Add a row",
+        }
+      : undefined;
   /** Texte d'un paragraphe. */
   const fc = (path: string, value: string): ReactNode => (edit ? <Ed path={path} value={value} mode={edit} /> : <Cite text={value} />);
   const N = (n: number) => fmtNumber(n, lang);
@@ -150,7 +191,6 @@ export function Analysis360View({
   const accessible = baseTotal(a, true);
   const p = project(base, s);
   const pa = project(accessible, s);
-  const score = globalScore(a);
   /** Tous les segments fermés (embargo, interdiction) : pas de projection commerciale. */
   const closed = a.regulatory.access.length > 0 && a.regulatory.access.every((x) => x.status === "closed");
   const showMoney = ready && base > 0 && !closed;
@@ -159,7 +199,7 @@ export function Analysis360View({
 
   const projRows = (pr: typeof p) =>
     pr.years.map((y) => [
-      `${t.year} ${y.year}`,
+      lb(`proj_year${y.year}`, `${t.year} ${y.year}`),
       pct(y.share),
       N(y.units),
       ready ? E(y.revenue) : "—",
@@ -167,7 +207,7 @@ export function Analysis360View({
       ready ? E(y.margin) : "—",
     ]);
   const projHead = [t.year, t.phasing, t.units, t.revenue(ready ? E(s.resalePrice) : "—"), t.purchase(ready ? E(s.distributorPrice) : "—"), t.margin];
-  const projTotal = (pr: typeof p) => [t.total3, pct(100), N(pr.units), ready ? E(pr.revenue) : "—", ready ? E(pr.purchase) : "—", ready ? E(pr.margin) : "—"];
+  const projTotal = (pr: typeof p) => [lb("proj_total", t.total3), pct(100), N(pr.units), ready ? E(pr.revenue) : "—", ready ? E(pr.purchase) : "—", ready ? E(pr.margin) : "—"];
 
   return (
     <article className="a360">
@@ -178,66 +218,70 @@ export function Analysis360View({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/netforce-logo.svg" alt="Netforce" className="a360-logo" />
         </div>
-        <div className="a360-title">{t.title}</div>
-        <div className="a360-product">{t.product}</div>
+        <div className="a360-title">{lb("title", t.title)}</div>
+        <div className="a360-product">{lb("product", t.product)}</div>
         <div className="a360-country">{edit ? <Ed path="country" value={a.country} mode={edit} /> : a.country.toUpperCase()}</div>
       </header>
 
       <Table
-        head={[t.field, t.details]}
+        head={[lb("field", t.field), lb("details", t.details)]}
         widths={["28%", "72%"]}
         rows={[
-          [t.territory, f("territory", a.territory)],
-          [t.date, date],
-          [t.recipient, recipient ? `${recipient} — ${lang === "fr" ? "document confidentiel" : "confidential document"}` : t.recipientValue],
-          [t.distribution, t.distributionValue],
+          [lb("territory", t.territory), f("territory", a.territory)],
+          [lb("date", t.date), lb("dateValue", date)],
+          [lb("recipient", t.recipient), lb("recipientValue", recipient ? `${recipient} — ${lang === "fr" ? "document confidentiel" : "confidential document"}` : t.recipientValue)],
+          [lb("distribution", t.distribution), lb("distributionValue", t.distributionValue)],
         ]}
       />
 
-      <h2>{t.s1}</h2>
+      <h2>{lb("s1", t.s1)}</h2>
       <div className="a360-kpis">
         <div className="a360-kpi">
           <b>{base ? N(base) : "—"}</b>
-          <span>{t.kBase}</span>
+          <span>{lb("kBase", t.kBase)}</span>
           <i>{f("baseLabel", a.baseLabel)}</i>
         </div>
         <div className="a360-kpi">
           <b>{base && !closed ? N(p.units) : "—"}</b>
           <span>
-            {t.kUnits} ({pct(rate)})
+            {lb("kUnits", t.kUnits)} ({pct(rate)})
           </span>
-          <i>{t.kUnitsSub}</i>
+          <i>{lb("kUnitsSub", t.kUnitsSub)}</i>
         </div>
         <div className="a360-kpi">
           <b>{showMoney ? E(p.revenue) : "—"}</b>
-          <span>{t.kRevenue}</span>
-          <i>{ready ? t.atPair(E(s.resalePrice)) : ""}</i>
+          <span>{lb("kRevenue", t.kRevenue)}</span>
+          <i>{ready ? lb("atPair", t.atPair(E(s.resalePrice))) : ""}</i>
         </div>
         <div className="a360-kpi">
           <b>{showMoney ? E(p.margin) : "—"}</b>
-          <span>{t.kMargin}</span>
-          <i>{ready ? t.atPair(E(s.resalePrice - s.distributorPrice)) : ""}</i>
+          <span>{lb("kMargin", t.kMargin)}</span>
+          <i>{ready ? lb("atPair_2", t.atPair(E(s.resalePrice - s.distributorPrice))) : ""}</i>
         </div>
       </div>
+      {edit && (
+        <p className="a360-hint">
+          {lang === "fr"
+            ? "Les chiffres des encadrés et des tableaux de projection sont calculés automatiquement : modifie les effectifs du tableau 1.1, ou les prix dans Pays & distributeurs → Réglages."
+            : "Figures in the boxes and projection tables are calculated automatically: edit the headcounts in table 1.1, or the prices in Countries & distributors → Settings."}
+        </p>
+      )}
       {closed && (
         <p className="a360-warn">
-          {lang === "fr"
-            ? "Marché fermé à Netforce (voir section 3) : aucune projection commerciale n'est calculée."
-            : "Market closed to Netforce (see section 3): no commercial projection is calculated."}
+          {lb("warnClosed", lang === "fr" ? "Marché fermé à Netforce (voir section 3) : aucune projection commerciale n'est calculée." : "Market closed to Netforce (see section 3): no commercial projection is calculated.")}
         </p>
       )}
       {!ready && !closed && (
         <p className="a360-warn">
-          {lang === "fr"
-            ? "Les prix ne sont pas encore réglés (Pays & distributeurs → Réglages) : les montants s'afficheront ensuite."
-            : "Prices are not set yet (Countries & distributors → Settings): amounts will appear once they are."}
+          {lb("warnPrices", lang === "fr" ? "Les prix ne sont pas encore réglés (Pays & distributeurs → Réglages) : les montants s'afficheront ensuite." : "Prices are not set yet (Countries & distributors → Settings): amounts will appear once they are.")}
         </p>
       )}
 
-      <h3>{t.s11(a.country)}</h3>
+      <h3>{lb("s11", t.s11(a.country))}</h3>
       <Table
-        head={[t.segment, t.headcount, t.source]}
+        head={[lb("segment", t.segment), lb("headcount", t.headcount), lb("source", t.source)]}
         widths={["34%", "18%", "48%"]}
+        rowEdit={rowsOf("segments", a.segments, { name: NEW, headcount: null, qualifier: "", source: "", accessible: true })}
         rows={a.segments.map((x, i) =>
           edit
             ? [
@@ -253,74 +297,79 @@ export function Analysis360View({
               ]
             : [x.name + (x.accessible ? "" : " *"), head(x.headcount, x.qualifier), x.source],
         )}
-        total={[t.totalBase, base ? N(base) : "—", t.totalBaseSrc]}
+        total={[lb("totalBase", t.totalBase), base ? N(base) : "—", lb("totalBaseSrc", t.totalBaseSrc)]}
       />
       <p className="a360-note">
         {fc("baseNote", a.baseNote)}
         {a.segments.some((x) => !x.accessible) && (
           <>
             {" "}
-            {lang === "fr" ? "* Segment non retenu dans le scénario ajusté (1.3)." : "* Segment excluded from the adjusted scenario (1.3)."}
+            {lb("starNote", lang === "fr" ? "* Segment non retenu dans le scénario ajusté (1.3)." : "* Segment excluded from the adjusted scenario (1.3).")}
           </>
         )}
       </p>
 
       {base > 0 && !closed && (
         <>
-          <h3>{t.s12(rate)}</h3>
-          <p>{t.s12Lead(rate, split, ready ? E(s.resalePrice) : "—", ready ? E(s.distributorPrice) : "—")}</p>
-          <Table head={projHead} rows={projRows(p)} total={projTotal(p)} />
-          {ready && <p className="a360-note">{t.marginNote(E(s.resalePrice), E(s.distributorPrice))}</p>}
+          <h3>{lb("s12", t.s12(rate))}</h3>
+          <p>{lb("s12Lead", t.s12Lead(rate, split, ready ? E(s.resalePrice) : "—", ready ? E(s.distributorPrice) : "—"))}</p>
+          <Table head={projHead.map((h, j) => lb(`proj_h${j}`, h))} rows={projRows(p)} total={projTotal(p)} />
+          {ready && <p className="a360-note">{lb("marginNote", t.marginNote(E(s.resalePrice), E(s.distributorPrice)))}</p>}
         </>
       )}
 
       {accessible > 0 && accessible !== base && (
         <>
-          <h3>{t.s13}</h3>
-          <p>{t.s13Lead(N(accessible))}</p>
-          <Table head={projHead} rows={projRows(pa)} total={projTotal(pa)} />
+          <h3>{lb("s13", t.s13)}</h3>
+          <p>{lb("s13Lead", t.s13Lead(N(accessible)))}</p>
+          <Table head={projHead.map((h, j) => lb(`proj_h${j}`, h))} rows={projRows(pa)} total={projTotal(pa)} />
         </>
       )}
 
-      <h3>{t.s14}</h3>
-      <Table head={[t.phase, t.timing, t.targets, t.objective]} widths={["12%", "14%", "40%", "34%"]} rows={a.phases.map((x, i) => [f(`phases.${i}.phase`, x.phase), f(`phases.${i}.timing`, x.timing), f(`phases.${i}.targets`, x.targets), f(`phases.${i}.objective`, x.objective)])} />
+      <h3>{lb("s14", t.s14)}</h3>
+      <Table head={[lb("phase", t.phase), lb("timing", t.timing), lb("targets", t.targets), lb("objective", t.objective)]} widths={["12%", "14%", "40%", "34%"]} rowEdit={rowsOf("phases", a.phases, { phase: NEW, timing: "", targets: "", objective: "" })}
+        rows={a.phases.map((x, i) => [f(`phases.${i}.phase`, x.phase), f(`phases.${i}.timing`, x.timing), f(`phases.${i}.targets`, x.targets), f(`phases.${i}.objective`, x.objective)])} />
 
-      <h2>{t.s2}</h2>
+      <h2>{lb("s2", t.s2)}</h2>
       <Table
-        head={[t.competitor, t.presence(a.country), t.price, t.positioning]}
+        head={[lb("competitor", t.competitor), lb("presence", t.presence(a.country)), lb("price", t.price), lb("positioning", t.positioning)]}
         widths={["22%", "36%", "18%", "24%"]}
+        rowEdit={rowsOf("competitors", a.competitors, { name: NEW, presence: "", price: "", positioning: "" })}
         rows={a.competitors.map((x, i) => [f(`competitors.${i}.name`, x.name), f(`competitors.${i}.presence`, x.presence), f(`competitors.${i}.price`, x.price), f(`competitors.${i}.positioning`, x.positioning)])}
       />
-      <h3>{t.advTitle}</h3>
-      <Table head={[t.argument, t.detail, t.impact]} widths={["26%", "48%", "26%"]} rows={a.advantages.map((x, i) => [f(`advantages.${i}.argument`, x.argument), f(`advantages.${i}.detail`, x.detail), f(`advantages.${i}.impact`, x.impact)])} />
+      <h3>{lb("advTitle", t.advTitle)}</h3>
+      <Table head={[lb("argument", t.argument), lb("detail", t.detail), lb("impact", t.impact)]} widths={["26%", "48%", "26%"]} rowEdit={rowsOf("advantages", a.advantages, { argument: NEW, detail: "", impact: "" })}
+        rows={a.advantages.map((x, i) => [f(`advantages.${i}.argument`, x.argument), f(`advantages.${i}.detail`, x.detail), f(`advantages.${i}.impact`, x.impact)])} />
       {(edit || a.complementarity) && (
         <p className="a360-note">
           {fc("complementarity", a.complementarity)}
         </p>
       )}
 
-      <h2>{t.s3(a.country)}</h2>
+      <h2>{lb("s3", t.s3(a.country))}</h2>
       <p>
         {fc("regulatory.intro", a.regulatory.intro)}
       </p>
-      <h3>{t.s31}</h3>
+      <h3>{lb("s31", t.s31)}</h3>
       <p>
         {fc("regulatory.classification", a.regulatory.classification)}
       </p>
-      <Table head={[t.question, t.assessment]} widths={["34%", "66%"]} rows={a.regulatory.qa.map((x, i) => [f(`regulatory.qa.${i}.question`, x.question), f(`regulatory.qa.${i}.answer`, x.answer)])} />
-      <h3>{t.s32}</h3>
+      <Table head={[lb("question", t.question), lb("assessment", t.assessment)]} widths={["34%", "66%"]} rowEdit={rowsOf("regulatory.qa", a.regulatory.qa, { question: NEW, answer: "" })}
+        rows={a.regulatory.qa.map((x, i) => [f(`regulatory.qa.${i}.question`, x.question), f(`regulatory.qa.${i}.answer`, x.answer)])} />
+      <h3>{lb("s32", t.s32)}</h3>
       <p>
         {fc("regulatory.operationalUse", a.regulatory.operationalUse)}
       </p>
       {(edit || a.regulatory.keyPoint) && (
         <div className="a360-key">
-          <b>{t.keyPoint}</b> {fc("regulatory.keyPoint", a.regulatory.keyPoint)}
+          <b>{lb("keyPoint", t.keyPoint)}</b> {fc("regulatory.keyPoint", a.regulatory.keyPoint)}
         </div>
       )}
-      <h3>{t.s33}</h3>
+      <h3>{lb("s33", t.s33)}</h3>
       <Table
-        head={[t.segment, t.access, t.legal]}
+        head={[lb("segment_2", t.segment), lb("access", t.access), lb("legal", t.legal)]}
         widths={["30%", "18%", "52%"]}
+        rowEdit={rowsOf("regulatory.access", a.regulatory.access, { segment: NEW, status: "evaluate", conditions: "" })}
         rows={a.regulatory.access.map((x, i) => [
           f(`regulatory.access.${i}.segment`, x.segment),
           edit ? (
@@ -345,67 +394,58 @@ export function Analysis360View({
           f(`regulatory.access.${i}.conditions`, x.conditions),
         ])}
       />
-      <h3>{t.s34}</h3>
-      <Table head={[t.step, t.content, t.timeline]} widths={["32%", "48%", "20%"]} rows={a.regulatory.pathway.map((x, i) => [f(`regulatory.pathway.${i}.step`, x.step), f(`regulatory.pathway.${i}.content`, x.content), f(`regulatory.pathway.${i}.timeline`, x.timeline)])} />
+      <h3>{lb("s34", t.s34)}</h3>
+      <Table head={[lb("step", t.step), lb("content", t.content), lb("timeline", t.timeline)]} widths={["32%", "48%", "20%"]} rowEdit={rowsOf("regulatory.pathway", a.regulatory.pathway, { step: NEW, content: "", timeline: "" })}
+        rows={a.regulatory.pathway.map((x, i) => [f(`regulatory.pathway.${i}.step`, x.step), f(`regulatory.pathway.${i}.content`, x.content), f(`regulatory.pathway.${i}.timeline`, x.timeline)])} />
       {(edit || a.regulatory.pathwayNote) && (
         <p className="a360-note">
           {fc("regulatory.pathwayNote", a.regulatory.pathwayNote)}
         </p>
       )}
 
-      <h2>{t.s4}</h2>
-      <Table head={[t.parameter, t.analysis]} widths={["30%", "70%"]} rows={a.customs.map((x, i) => [f(`customs.${i}.parameter`, x.parameter), f(`customs.${i}.analysis`, x.analysis)])} />
+      <h2>{lb("s4", t.s4)}</h2>
+      <Table head={[lb("parameter", t.parameter), lb("analysis", t.analysis)]} widths={["30%", "70%"]} rowEdit={rowsOf("customs", a.customs, { parameter: NEW, analysis: "" })}
+        rows={a.customs.map((x, i) => [f(`customs.${i}.parameter`, x.parameter), f(`customs.${i}.analysis`, x.analysis)])} />
 
-      <h2>{t.s5}</h2>
-      <Table head={[t.stakeholder, t.role, t.approach]} widths={["32%", "40%", "28%"]} rows={a.decisionMakers.map((x, i) => [f(`decisionMakers.${i}.stakeholder`, x.stakeholder), f(`decisionMakers.${i}.role`, x.role), f(`decisionMakers.${i}.access`, x.access)])} />
+      <h2>{lb("s5", t.s5)}</h2>
+      <Table head={[lb("stakeholder", t.stakeholder), lb("role", t.role), lb("approach", t.approach)]} widths={["32%", "40%", "28%"]} rowEdit={rowsOf("decisionMakers", a.decisionMakers, { stakeholder: NEW, role: "", access: "" })}
+        rows={a.decisionMakers.map((x, i) => [f(`decisionMakers.${i}.stakeholder`, x.stakeholder), f(`decisionMakers.${i}.role`, x.role), f(`decisionMakers.${i}.access`, x.access)])} />
       <p>
-        <b>{t.procurement}</b> {fc("procurement", a.procurement)}
+        <b>{lb("procurement", t.procurement)}</b> {fc("procurement", a.procurement)}
       </p>
       <p>
-        <b>{t.budget}</b> {fc("budgetCycle", a.budgetCycle)}
+        <b>{lb("budget", t.budget)}</b> {fc("budgetCycle", a.budgetCycle)}
       </p>
       <p>
-        <b>{t.shows}</b> {fc("exhibitions", a.exhibitions)}
+        <b>{lb("shows", t.shows)}</b> {fc("exhibitions", a.exhibitions)}
       </p>
 
-      <h2>{t.s6}</h2>
-      <Table head={[t.point, t.nature, t.action]} widths={["36%", "18%", "46%"]} rows={a.attention.map((x, i) => [f(`attention.${i}.point`, x.point), f(`attention.${i}.nature`, x.nature), f(`attention.${i}.action`, x.action)])} />
+      <h2>{lb("s6", t.s6)}</h2>
+      <Table head={[lb("point", t.point), lb("nature", t.nature), lb("action", t.action)]} widths={["36%", "18%", "46%"]} rowEdit={rowsOf("attention", a.attention, { point: NEW, nature: "", action: "" })}
+        rows={a.attention.map((x, i) => [f(`attention.${i}.point`, x.point), f(`attention.${i}.nature`, x.nature), f(`attention.${i}.action`, x.action)])} />
 
-      <h2>{t.s7}</h2>
-      <Table head={[t.factor, t.factorImpact]} widths={["50%", "50%"]} rows={a.accelerators.map((x, i) => [f(`accelerators.${i}.factor`, x.factor), f(`accelerators.${i}.impact`, x.impact)])} />
+      <h2>{lb("s7", t.s7)}</h2>
+      <Table head={[lb("factor", t.factor), lb("factorImpact", t.factorImpact)]} widths={["50%", "50%"]} rowEdit={rowsOf("accelerators", a.accelerators, { factor: NEW, impact: "" })}
+        rows={a.accelerators.map((x, i) => [f(`accelerators.${i}.factor`, x.factor), f(`accelerators.${i}.impact`, x.impact)])} />
 
-      <h2>{t.s8}</h2>
-      <Table
-        head={[t.criterion, t.weight, t.score5, t.weighted, t.rationale]}
-        widths={["24%", "11%", "10%", "11%", "44%"]}
-        rows={SCORE_KEYS.map((k) => [
-          t.criteria[k],
-          pct(SCORE_WEIGHTS[k]),
-          edit ? (
-            <Ed key="n" path={`scores.${k}.score`} value={a.scores[k].score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 1 })} mode={edit} />
-          ) : (
-            a.scores[k].score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 1 })
-          ),
-          ((SCORE_WEIGHTS[k] / 100) * a.scores[k].score).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
-          f(`scores.${k}.rationale`, a.scores[k].rationale),
-        ])}
-        total={[t.global, pct(100), "", <b key="g">{score.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: 2 })} / 5</b>, ""]}
-      />
-      <div className="a360-key">
-        <b>{t.classification}</b> {scoreClass(score, lang)}
-      </div>
-
-      <h2>{t.s9}</h2>
+      <h2>{lb("s9", t.s9)}</h2>
       {a.conclusion.map((c, i) => (
-        <p key={i}>{fc(`conclusion.${i}`, c)}</p>
+        <p key={i}>
+          {fc(`conclusion.${i}`, c)}
+          {edit && (
+            <button type="button" className="a360-del" title="Supprimer ce paragraphe" aria-label="Supprimer ce paragraphe" onClick={() => edit.onSet("conclusion", a.conclusion.filter((_, j) => j !== i))}>
+              ×
+            </button>
+          )}
+        </p>
       ))}
-      {(edit || a.recommendation) && (
-        <div className="a360-reco">
-          <b>{t.recommendation}</b> {f("recommendation", a.recommendation)}
-        </div>
+      {edit && (
+        <button type="button" className="a360-add" onClick={() => edit.onSet("conclusion", [...a.conclusion, NEW])}>
+          {lang === "fr" ? "+ Ajouter un paragraphe" : "+ Add a paragraph"}
+        </button>
       )}
 
-      <h2>{t.s10}</h2>
+      <h2>{lb("s10", t.s10)}</h2>
       <table className="a360-table a360-sources">
         <colgroup>
           <col style={{ width: "8%" }} />
@@ -413,8 +453,8 @@ export function Analysis360View({
         </colgroup>
         <thead>
           <tr>
-            <th>{t.ref}</th>
-            <th>{t.source}</th>
+            <th>{lb("ref", t.ref)}</th>
+            <th>{lb("source_2", t.source)}</th>
           </tr>
         </thead>
         <tbody>
@@ -429,6 +469,11 @@ export function Analysis360View({
                     <Ed path={`sources.${i}.url`} value={x.url ?? ""} mode={edit} placeholder="https://…" />
                   </>
                 )}
+                {edit && (
+                  <button type="button" className="a360-del" title="Supprimer cette source" aria-label="Supprimer cette source" onClick={() => edit.onSet("sources", a.sources.filter((_, j) => j !== i))}>
+                    ×
+                  </button>
+                )}
                 {!edit && x.url && (
                   <>
                     {" — "}
@@ -440,11 +485,20 @@ export function Analysis360View({
               </td>
             </tr>
           ))}
+          {edit && (
+            <tr className="a360-addrow">
+              <td colSpan={2}>
+                <button type="button" className="a360-add" onClick={() => edit.onSet("sources", [...a.sources, { text: NEW }])}>
+                  {lang === "fr" ? "+ Ajouter une source" : "+ Add a source"}
+                </button>
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
 
       <footer className="a360-footer">
-        {t.footer} — {t.updated} : {date}
+        {lb("footer", t.footer)} — {lb("updated", t.updated)} : {lb("footerDate", date)}
       </footer>
     </article>
   );
@@ -482,7 +536,11 @@ const CSS = `
 .a360-ed:focus { outline: 2px solid ${BLUE}; background: #fff; }
 .a360-ed:empty::before { content: attr(data-ph); color: #9AA3B5; }
 .a360-changed { background: #FFF4C2; }
-@media print { .a360-ed { box-shadow: none; } .a360-changed { background: none; } }
+.a360-del { margin-left: 6px; border: 1px solid #E3B4AE; background: #fff; color: #B42318; border-radius: 4px; font-size: 9pt; line-height: 1; padding: 1px 5px; cursor: pointer; vertical-align: middle; }
+.a360-add { border: 1px dashed #9FB3D9; background: #F3F6FB; color: ${BLUE}; border-radius: 4px; font-size: 9pt; padding: 3px 10px; cursor: pointer; margin: 4px 0; }
+.a360-addrow td { background: #fff !important; border-top: none; }
+.a360-hint { color: ${MUTED}; font-size: 9pt; font-style: italic; }
+@media print { .a360-del, .a360-add, .a360-addrow, .a360-hint { display: none !important; } .a360-ed { box-shadow: none; } .a360-changed { background: none; } }
 .a360-ref { color: ${BLUE}; text-decoration: none; font-size: 8pt; vertical-align: super; }
 .a360-sources td a { color: ${BLUE}; word-break: break-all; }
 .a360-footer { margin-top: 18px; border-top: 1px solid ${LINE}; padding-top: 6px; color: ${MUTED}; font-size: 8pt; text-align: center; }

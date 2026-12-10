@@ -33,6 +33,7 @@ Règles :
 - Les renvois [n] du texte pointent vers sources[n-1] : garde-les cohérents si tu ajoutes, retires ou déplaces une source.
 - Les projections (unités, chiffre d'affaires, marge) et le score global sont calculés par le CRM : modifie seulement les effectifs (segments[i].headcount, nombre entier ou null) et les notes (scores.<critère>.score, de 0 à 5).
 - regulatory.access[i].status vaut open, conditional, closed ou evaluate.
+- Les titres, en-têtes de colonnes et mentions fixes du modèle ne sont pas dans ce JSON (sauf ceux déjà remplacés, dans "labels") : si on te demande d'en changer un, explique qu'il suffit de cliquer dessus dans la page pour le modifier.
 - Si on te pose une simple question, réponds sans rien modifier.
 
 Réponds par une phrase ou deux (ce que tu as changé, ou la réponse à la question), puis termine par un seul bloc JSON, sans rien après :

@@ -202,6 +202,14 @@ function Page() {
       setEditError(e instanceof Error ? e.message : String(e));
     }
   };
+  const onSet = (path: string, value: unknown) => {
+    try {
+      change(cleanAnalysis(setPath(a, path, value)), [path]);
+      setEditError("");
+    } catch (e) {
+      setEditError(e instanceof Error ? e.message : String(e));
+    }
+  };
   const save = async () => {
     if (!draft) return;
     setSaving(true);
@@ -302,7 +310,7 @@ function Page() {
         {draft && (
           <div style={{ maxWidth: "190mm", margin: "0 auto", padding: "0 16px 10px", fontSize: 13 }}>
             <p style={{ margin: 0, color: "#5B6680" }}>
-              Clique sur un texte pour le modifier (Entrée pour valider, Échap pour annuler). {dirty ? <b style={{ color: "#B36B00" }}>Modifications non enregistrées.</b> : null}
+              Tout le texte se modifie en cliquant dessus, titres et en-têtes compris (Entrée pour valider, Échap pour annuler ; un titre vidé reprend le texte d&apos;origine). Les boutons « + » et « × » ajoutent ou suppriment des lignes. {dirty ? <b style={{ color: "#B36B00" }}>Modifications non enregistrées.</b> : null}
             </p>
             {editError && <p style={{ margin: "6px 0 0", color: "#B42318" }}>{editError}</p>}
           </div>
@@ -338,7 +346,7 @@ function Page() {
           />
         </div>
       )}
-      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} edit={draft ? { onEdit, changed } : undefined} />
+      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} edit={draft ? { onEdit, onSet, changed } : undefined} />
     </>
   );
 }
