@@ -2,10 +2,12 @@ import { NextRequest } from "next/server";
 import { apiKeyOk } from "@/lib/server/apiKey";
 import { TOOLS, callTool } from "@/lib/server/mcpTools";
 import { SIEGE_GUIDE } from "@/lib/server/siegeTools";
+import { origin, readAccess } from "@/lib/server/oauth";
 
 // Serveur MCP (transport « Streamable HTTP », réponses JSON sans SSE) :
 // permet à Claude, ChatGPT ou tout client MCP de lire et modifier le CRM.
-// Clé : CRM_API_KEY ou CHATGPT_API_KEY (Vercel), passée en `Authorization: Bearer`, `x-api-key` ou `?key=`.
+// Accès : soit une clé CRM_API_KEY ou CHATGPT_API_KEY (Vercel), passée en `Authorization: Bearer`, `x-api-key` ou `?key=` ;
+// soit une connexion OAuth où chaque personne tape l'e-mail et le mot de passe de son compte CRM (voir lib/server/oauth.ts).
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +18,13 @@ const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
   "Access-Control-Allow-Headers": "Authorization, Content-Type, x-api-key, Mcp-Session-Id, Mcp-Protocol-Version",
+  "Access-Control-Expose-Headers": "WWW-Authenticate",
 };
+
+function oauthUser(req: NextRequest) {
+  const auth = req.headers.get("authorization") ?? "";
+  return auth.toLowerCase().startsWith("bearer ") ? readAccess(auth.slice(7).trim()) : null;
+}
 
 const INSTRUCTIONS = `CRM de Netforce (gants de protection pour forces de l'ordre et défense).
 Données : contacts (pipeline commercial et levée de fonds), organisations, agenda, comptes rendus de réunion, prêts/envois de gants, stock, dossiers de la Data Room, activité de l'équipe et rapport d'heures.
@@ -65,8 +73,14 @@ async function handle(msg: JsonRpc) {
 
 export async function POST(req: NextRequest) {
   // CRM_API_KEY (Claude, scripts) ou CHATGPT_API_KEY (connecteur ChatGPT, valable uniquement ici).
-  if (!apiKeyOk(req, { allowQuery: true, envNames: ["CRM_API_KEY", "CHATGPT_API_KEY"] })) {
-    return Response.json(err(null, -32001, "Clé API invalide ou manquante"), { status: 401, headers: CORS });
+  // Sinon : jeton OAuth obtenu en se connectant avec son compte CRM.
+  if (!apiKeyOk(req, { allowQuery: true, envNames: ["CRM_API_KEY", "CHATGPT_API_KEY"] }) && !oauthUser(req)) {
+    // Le lien vers les métadonnées déclenche chez Claude la page de connexion (e-mail + mot de passe du CRM).
+    const meta = `${origin(req)}/.well-known/oauth-protected-resource/api/mcp`;
+    return Response.json(err(null, -32001, "Connexion au CRM requise"), {
+      status: 401,
+      headers: { ...CORS, "WWW-Authenticate": `Bearer resource_metadata="${meta}"` },
+    });
   }
   let body: JsonRpc | JsonRpc[];
   try {

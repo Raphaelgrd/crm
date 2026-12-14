@@ -5,7 +5,7 @@ import { MEMBERS_CUTOFF, isOwnerEmail } from "@/lib/owners";
 import { rapportAdminApp } from "./admin";
 
 // Clé web publique du projet des comptes (même valeur que lib/rapport.ts).
-const RAPPORT_WEB_KEY = "AIzaSyABOcipg9S2LNSx-MBYa66xYBJA2E2MYdM";
+export const RAPPORT_WEB_KEY = "AIzaSyABOcipg9S2LNSx-MBYa66xYBJA2E2MYdM";
 
 export interface CrmUser {
   uid: string;
