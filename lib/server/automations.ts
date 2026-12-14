@@ -1,3 +1,4 @@
+import { MAIL_FROM, MAIL_REPLY_TO } from "@/lib/mailSender";
 import { Resend } from "resend";
 import { contactVariables, fillHtmlVariables, fillVariables, renderEmailHtml, renderEmailText, type EmailTemplate } from "@/lib/templateRender";
 import { store } from "./store";
@@ -202,7 +203,8 @@ async function sendTemplate(a: Automation, tpl: EmailTemplate, c: ContactDoc, op
   const html = fillHtmlVariables(renderEmailHtml(tpl), vars).replace("</body>", `${footer}</body>`);
   const text = `${fillVariables(renderEmailText(tpl), vars)}\n\n—\nSe désabonner : ${unsub}`;
   const { error } = await new Resend(key).emails.send({
-    from: "Netforce <contact@mail.netforce-defense.com>",
+    from: MAIL_FROM,
+    replyTo: MAIL_REPLY_TO,
     to: email,
     subject: fillVariables(tpl.subject || tpl.name, vars),
     html,

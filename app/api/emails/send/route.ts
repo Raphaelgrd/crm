@@ -1,3 +1,4 @@
+import { MAIL_FROM, MAIL_REPLY_TO } from "@/lib/mailSender";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
@@ -18,7 +19,8 @@ export interface SendEmailPayload {
   recipients: EmailRecipient[];
   subject: string;
   html: string;
-  fromName: string;
+  /** Ignoré : l'expéditeur est toujours « Netforce ». */
+  fromName?: string;
   replyTo?: string;
 }
 
@@ -47,7 +49,8 @@ export async function POST(req: NextRequest) {
   const resend = new Resend(process.env.RESEND_API_KEY);
 
   const body: SendEmailPayload = await req.json();
-  const { recipients, subject, html, fromName, replyTo } = body;
+  // Expéditeur imposé : « Netforce », réponses chez Laurent (les valeurs envoyées par l'écran sont ignorées).
+  const { recipients, subject, html } = body;
 
   if (!recipients?.length || !subject || !html) {
     return NextResponse.json({ error: "Paramètres manquants" }, { status: 400 });
@@ -89,9 +92,9 @@ export async function POST(req: NextRequest) {
 
     try {
       const { error } = await resend.emails.send({
-        from: `${fromName} <contact@mail.netforce-defense.com>`,
+        from: MAIL_FROM,
         to: recipient.email,
-        replyTo: replyTo || undefined,
+        replyTo: MAIL_REPLY_TO,
         subject,
         html: fullHtml,
         text: htmlToText(fullHtml),

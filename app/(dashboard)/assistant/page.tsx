@@ -1,5 +1,6 @@
 "use client";
 
+import { MAIL_FROM_NAME, MAIL_REPLY_TO } from "@/lib/mailSender";
 import { useEffect, useRef, useState } from "react";
 import { Bot, Check, Copy, Download, ExternalLink, FolderLock, Loader2, Mail, PenLine, RotateCcw, Send, User, X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -302,7 +303,7 @@ export default function AssistantPage() {
                 )}
                 {msg.actions?.map((a, j) =>
                   a.type === "email_draft" ? (
-                    <EmailDraftCard key={j} draft={a} fromName={`${name || "Netforce"} · Netforce`} replyTo={user?.email ?? ""} />
+                    <EmailDraftCard key={j} draft={a} fromName={MAIL_FROM_NAME} replyTo={MAIL_REPLY_TO} />
                   ) : a.type === "contract_draft" ? (
                     <ContractDraftCard key={j} draft={a} />
                   ) : (

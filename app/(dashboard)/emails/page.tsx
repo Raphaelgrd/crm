@@ -5,6 +5,7 @@ import { Send, Users, ChevronDown, ChevronUp, CheckCircle, XCircle, Loader2, Mai
 import { useContacts, DEFAULT_CATEGORIES, type Contact } from "@/lib/contacts";
 import type { SendEmailPayload } from "@/app/api/emails/send/route";
 import { authFetch } from "@/lib/rapport";
+import { MAIL_FROM_ADDRESS, MAIL_FROM_NAME, MAIL_REPLY_TO } from "@/lib/mailSender";
 
 type Segment = "tous" | "investisseurs" | `cat:${string}` | `tag:${string}`;
 
@@ -41,8 +42,8 @@ export default function EmailsPage() {
   const { contacts } = useContacts();
 
   const [segment, setSegment] = useState<Segment>("tous");
-  const [fromName, setFromName] = useState("Raphaël — Netforce Défense");
-  const [replyTo, setReplyTo] = useState("raphael@netforce-defense.com");
+  const fromName = MAIL_FROM_NAME;
+  const replyTo = MAIL_REPLY_TO;
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [step, setStep] = useState<"compose" | "preview" | "sending" | "done">("compose");
@@ -195,7 +196,7 @@ export default function EmailsPage() {
           <div className="mb-3 space-y-1 text-sm">
             <div className="flex gap-2">
               <span className="text-muted-foreground w-20 shrink-0">De :</span>
-              <span className="text-foreground">{fromName} &lt;contact@mail.netforce-defense.com&gt;</span>
+              <span className="text-foreground">{fromName} &lt;{MAIL_FROM_ADDRESS}&gt;</span>
             </div>
             {replyTo && (
               <div className="flex gap-2">
@@ -275,26 +276,15 @@ export default function EmailsPage() {
         {/* Expéditeur */}
         <div className="bg-card border-border rounded-xl border p-5 shadow-sm">
           <p className="text-foreground mb-3 block text-sm font-semibold">Expéditeur</p>
-          <div className="space-y-3">
-            <div>
-              <label className="text-muted-foreground mb-1 block text-xs">Nom affiché</label>
-              <input
-                type="text"
-                value={fromName}
-                onChange={(e) => setFromName(e.target.value)}
-                className="bg-background border-border text-foreground w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="text-muted-foreground mb-1 block text-xs">Adresse de réponse (optionnel)</label>
-              <input
-                type="email"
-                value={replyTo}
-                onChange={(e) => setReplyTo(e.target.value)}
-                placeholder="raphael@netforce-defense.com"
-                className="bg-background border-border text-foreground w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
+          <div className="space-y-1 text-sm">
+            <p>
+              <span className="text-muted-foreground">Envoyé par : </span>
+              <span className="text-foreground font-medium">{fromName}</span>
+            </p>
+            <p>
+              <span className="text-muted-foreground">Les réponses arrivent chez : </span>
+              <span className="text-foreground">{replyTo}</span>
+            </p>
           </div>
         </div>
 
