@@ -22,9 +22,20 @@ const HEADERS = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "no-store",
   "X-Frame-Options": "DENY",
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
   "Referrer-Policy": "no-referrer",
 };
+
+/** form-action s'applique aussi à la redirection qui suit l'envoi : l'adresse de retour (Claude) doit y figurer. */
+function headersFor(redirectUri?: string) {
+  let back = "";
+  try {
+    if (redirectUri) back = " " + new URL(redirectUri).origin;
+  } catch {}
+  return {
+    ...HEADERS,
+    "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; form-action 'self'${back}; frame-ancestors 'none'`,
+  };
+}
 
 function check(p: Params): string | null {
   const client = readClient(p.client_id);
@@ -63,13 +74,13 @@ ${hidden}
 <button type="submit">Se connecter et autoriser</button>
 <small>Mêmes identifiants que sur le site du CRM.</small>
 </form></body></html>`;
-  return new Response(html, { status, headers: HEADERS });
+  return new Response(html, { status, headers: headersFor(p.redirect_uri) });
 }
 
 function errorPage(message: string) {
   return new Response(
     `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Erreur</title><body style="font-family:system-ui;padding:40px"><h1>Connexion impossible</h1><p>${esc(message)}</p></body></html>`,
-    { status: 400, headers: HEADERS },
+    { status: 400, headers: headersFor() },
   );
 }
 
