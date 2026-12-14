@@ -1,8 +1,9 @@
 import { Resend } from "resend";
 import { escapeHtml } from "@/lib/escapeHtml";
+import { defaultNotify, getNotify } from "./notifySettings";
 
 // Alerte email à chaque formulaire reçu du site (nouveau prospect ou prospect déjà connu qui réécrit).
-// Destinataires : LEAD_NOTIFY_TO (adresses séparées par des virgules), sinon DAILY_REPORT_TO, sinon l'adresse par défaut.
+// Destinataires : réglés dans Paramètres → Notifications par email ; par défaut LEAD_NOTIFY_TO (ou DAILY_REPORT_TO) et Laurent.
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://crm.netforce-defense.com";
 
@@ -19,11 +20,8 @@ export interface LeadInfo {
   details: string; // note complète (montant, ville, pays, message…)
 }
 
-export function leadRecipients(): string[] {
-  return (process.env.LEAD_NOTIFY_TO || process.env.DAILY_REPORT_TO || "gerardraphael01@gmail.com")
-    .split(",")
-    .map((e) => e.trim())
-    .filter(Boolean);
+export async function leadRecipients(): Promise<string[]> {
+  return (await getNotify().catch(() => defaultNotify())).leadTo;
 }
 
 /** Construit l'email d'alerte (exporté pour les tests). */
@@ -66,10 +64,12 @@ export async function notifyNewLead(l: LeadInfo): Promise<{ sent: boolean; error
   const key = process.env.RESEND_API_KEY;
   if (!key) return { sent: false, error: "RESEND_API_KEY manquante" };
   try {
+    const to = await leadRecipients();
+    if (!to.length) return { sent: false, error: "aucun destinataire" };
     const { subject, html, text } = leadEmail(l);
     const { error } = await new Resend(key).emails.send({
       from: "CRM Netforce <contact@mail.netforce-defense.com>",
-      to: leadRecipients(),
+      to,
       replyTo: l.email,
       subject,
       html,

@@ -40,6 +40,7 @@ import {
   Globe2,
 } from "lucide-react";
 import { TodoBadge } from "@/components/todos/TodoBadge";
+import { usePermissions } from "@/lib/ui/usePermissions";
 
 export const NAV_GROUPS: {
   label: string | null;
@@ -104,6 +105,7 @@ export function Sidebar() {
   const isAdmin = !loading && admin;
   // Pages cachées : visibles seulement des propriétaires du CRM (Gérard et Laurent).
   const isOwner = !loading && isOwnerEmail(user?.email);
+  const { can, loading: permsLoading } = usePermissions();
   const userInitial = initials(name) || "?";
   // Menu réduit ou ouvert (ordinateur) : gardé d'une visite à l'autre.
   const [wide, setWide] = useState(true);
@@ -167,7 +169,7 @@ export function Sidebar() {
               {group.label && !expanded && gi > 0 && (
                 <div className="my-2 mx-2 border-t border-sidebar-border/50" />
               )}
-              {group.items.filter((item) => (!item.adminOnly || isAdmin) && (!item.ownerOnly || isOwner)).map(({ href, label, icon: Icon, also }) => {
+              {group.items.filter((item) => (permsLoading ? (!item.adminOnly || isAdmin) && (!item.ownerOnly || isOwner) : can(item.href))).map(({ href, label, icon: Icon, also }) => {
                 const active = [href, ...(also ?? [])].some((h) => pathname === h || pathname.startsWith(h + "/"));
                 return (
                   <Link

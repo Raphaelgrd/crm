@@ -13,6 +13,8 @@ import {
 import { collection, deleteDoc, doc, getCountFromServer, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { TeamAccess } from "@/components/settings/TeamAccess";
+import { RolesPermissions } from "@/components/settings/RolesPermissions";
+import { NotifySettings } from "@/components/settings/NotifySettings";
 import { FileStorage } from "@/components/settings/FileStorage";
 import { DuplicateFiles } from "@/components/settings/DuplicateFiles";
 import { RulesRepair } from "@/components/settings/RulesRepair";
@@ -121,6 +123,10 @@ export default function SettingsPage() {
         )}
 
         <TeamAccess />
+
+        <RolesPermissions />
+
+        <NotifySettings />
 
         <RulesRepair />
 

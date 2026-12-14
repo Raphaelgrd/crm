@@ -1,3 +1,4 @@
+import { defaultNotify, getNotify } from "@/lib/server/notifySettings";
 import { NextRequest } from "next/server";
 import { collection, doc, getDocs, query, setDoc, where } from "firebase/firestore/lite";
 import { Resend } from "resend";
@@ -64,7 +65,7 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  const to = (process.env.DAILY_REPORT_TO ?? "gerardraphael01@gmail.com").split(",").map((e) => e.trim()).filter(Boolean);
+  const to = (await getNotify().catch(() => defaultNotify())).dailyTo;
   let emailed = false;
   if (process.env.RESEND_API_KEY && to.length) {
     const label = new Date(`${date}T12:00:00`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });

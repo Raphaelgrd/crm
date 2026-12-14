@@ -4,6 +4,7 @@ import AutomationRunner from "@/components/automation/AutomationRunner";
 import MigrationBanner from "@/components/MigrationBanner";
 import AuthGate from "@/components/AuthGate";
 import SyncBanner from "@/components/SyncBanner";
+import SectionGuard from "@/components/SectionGuard";
 import type { ReactNode } from "react";
 
 export default function DashboardLayout({
@@ -21,7 +22,9 @@ export default function DashboardLayout({
         <Header />
         <SyncBanner />
         <div className="flex-1 overflow-y-auto">
-          <div className="h-full">{children}</div>
+          <div className="h-full">
+            <SectionGuard>{children}</SectionGuard>
+          </div>
         </div>
       </main>
     </div>

@@ -12,6 +12,7 @@ import { useCrmUser } from "@/lib/rapport";
 import { isOwnerEmail } from "@/lib/owners";
 import ContactDetailModal from "@/components/contacts/ContactDetailModal";
 import { NAV_GROUPS } from "@/components/Sidebar";
+import { usePermissions } from "@/lib/ui/usePermissions";
 
 // Recherche globale (⌘K / Ctrl+K ou la barre « Rechercher… » de l'en-tête) :
 // pages du CRM, contacts (fiche ouverte sur place) et organisations, au clavier ou à la souris.
@@ -53,6 +54,7 @@ export function CommandPalette() {
   const { contacts, updateContact } = useContacts();
   const { organizations } = useOrganizations();
   const { loading, isAdmin, user } = useCrmUser();
+  const { can, loading: permsLoading } = usePermissions();
   const owner = !loading && isOwnerEmail(user?.email);
 
   useEffect(() => {
@@ -94,9 +96,9 @@ export function CommandPalette() {
         { href: "/corbeille", label: "Corbeille" },
         { href: "/settings", label: "Paramètres" },
       ]
-        .filter((i) => !("adminOnly" in i && i.adminOnly && !isAdmin) && !("ownerOnly" in i && i.ownerOnly && !owner))
+        .filter((i) => (permsLoading ? !("adminOnly" in i && i.adminOnly && !isAdmin) && !("ownerOnly" in i && i.ownerOnly && !owner) : can(i.href)))
         .map((i) => ({ kind: "page" as const, id: i.href, label: i.label, href: i.href, icon: "icon" in i ? i.icon : Search })),
-    [isAdmin, owner],
+    [isAdmin, owner, permsLoading, can],
   );
 
   // Actions rapides : la page s'ouvre directement sur la création (formulaire ou champ prêt).
