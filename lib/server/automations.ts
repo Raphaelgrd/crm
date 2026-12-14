@@ -1,5 +1,4 @@
-import { MAIL_FROM, MAIL_REPLY_TO } from "@/lib/mailSender";
-import { Resend } from "resend";
+import { mailConfigured, sendContactMail } from "./sendMail";
 import { contactVariables, fillHtmlVariables, fillVariables, renderEmailHtml, renderEmailText, type EmailTemplate } from "@/lib/templateRender";
 import { store } from "./store";
 import { unsubscribeUrl, unsubscribedEmails } from "./unsubscribe";
@@ -180,13 +179,12 @@ async function logActivity(contactId: string, type: string, text: string) {
   await (await store()).set("activities", id, { id, contactId, type, text, at: t, auto: true, createdAt: t, updatedAt: t });
 }
 
-/** Envoie le modèle au contact via Resend ; sinon le met en file d'attente (envoi manuel depuis l'écran). */
+/** Envoie le modèle au contact (boîte de Laurent, sinon Resend) ; sinon le met en file d'attente (envoi manuel depuis l'écran). */
 async function sendTemplate(a: Automation, tpl: EmailTemplate, c: ContactDoc, optedOut: Set<string>): Promise<string> {
   const email = (c.email ?? "").trim();
   if (!email) return `Email « ${tpl.name} » non envoyé : pas d'adresse`;
   if (c.unsubscribedAt || optedOut.has(email.toLowerCase())) return `Email « ${tpl.name} » non envoyé : désabonné`;
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
+  if (!(await mailConfigured())) {
     const id = makeId("q");
     await (await store()).set("emailQueue", id, { id, contactId: c.id, templateId: tpl.id, automationName: a.name, at: new Date().toISOString() });
     return `Email « ${tpl.name} » mis en file d'attente (envoi automatique non configuré)`;
@@ -202,16 +200,13 @@ async function sendTemplate(a: Automation, tpl: EmailTemplate, c: ContactDoc, op
   const footer = `<p style="font-family:Arial,sans-serif;font-size:11px;color:#888;text-align:center;margin:16px 0">Vous recevez cet email car vous êtes en relation avec Netforce. <a href="${unsub}" style="color:#888">Se désabonner</a></p>`;
   const html = fillHtmlVariables(renderEmailHtml(tpl), vars).replace("</body>", `${footer}</body>`);
   const text = `${fillVariables(renderEmailText(tpl), vars)}\n\n—\nSe désabonner : ${unsub}`;
-  const { error } = await new Resend(key).emails.send({
-    from: MAIL_FROM,
-    replyTo: MAIL_REPLY_TO,
+  await sendContactMail({
     to: email,
     subject: fillVariables(tpl.subject || tpl.name, vars),
     html,
     text,
     headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   });
-  if (error) throw new Error(error.message);
   await logActivity(c.id, "email", `Email automatique envoyé : « ${tpl.name} » (automatisation « ${a.name} »)`);
   return `Email « ${tpl.name} » envoyé à ${email}`;
 }

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { listAccounts, outlookConfigured, removeAccount } from "@/lib/server/outlook";
+import { MAIL_REPLY_TO } from "@/lib/mailSender";
 
 // Boîtes Outlook branchées au CRM (Paramètres → Boîtes mail). Réservé aux admins.
 // GET : configuration et boîtes ; DELETE ?id= : débrancher une boîte.
@@ -15,7 +16,8 @@ export async function GET(req: NextRequest) {
     {
       configured: outlookConfigured(),
       redirectUri: `${req.nextUrl.origin}/api/outlook/callback`,
-      accounts: accounts.map(({ id, email, name, connectedBy, connectedAt, lastError, lastUsedAt }) => ({ id, email, name, connectedBy, connectedAt, lastError: lastError ?? null, lastUsedAt: lastUsedAt ?? null })),
+      senderEmail: MAIL_REPLY_TO,
+      accounts: accounts.map(({ id, email, name, connectedBy, connectedAt, lastError, lastUsedAt, canSend }) => ({ id, email, name, connectedBy, connectedAt, lastError: lastError ?? null, lastUsedAt: lastUsedAt ?? null, canSend: !!canSend })),
     },
     { headers: { "Cache-Control": "no-store" } },
   );

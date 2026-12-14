@@ -1,6 +1,5 @@
-import { MAIL_FROM, MAIL_REPLY_TO } from "@/lib/mailSender";
 import { randomBytes } from "node:crypto";
-import { Resend } from "resend";
+import { mailConfigured, sendContactMail } from "./sendMail";
 import { escapeHtml } from "@/lib/escapeHtml";
 import { getShare, listFiles, listFolders, saveShare, updateShare, type FileMeta, type FolderRecord, type ShareRecord } from "./dataroom";
 
@@ -97,7 +96,7 @@ export async function recordOpen(share: ShareRecord) {
 export const SHARE_DURATIONS = [1, 3, 7, 14, 30, 90];
 
 /**
- * Crée l'accès invité à une Data Room et envoie l'invitation par email (Resend).
+ * Crée l'accès invité à une Data Room et envoie l'invitation par email (boîte de Laurent, sinon Resend).
  * L'accès existe même si l'email ne part pas : le lien est renvoyé pour être transmis à la main.
  */
 export async function createGuestShare(opts: {
@@ -131,7 +130,7 @@ export async function createGuestShare(opts: {
 
   let emailed = false;
   let emailError = "";
-  if (process.env.RESEND_API_KEY) {
+  if (await mailConfigured()) {
     const until = new Date(share.expiresAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
     const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#0f172a">
 <p style="font-size:16px">Bonjour,</p>
@@ -153,21 +152,18 @@ ${message ? `<p style="font-size:15px;line-height:1.55;background:#f1f5f9;border
       "Les documents sont confidentiels : merci de ne pas transférer ce lien.",
     ].join("\n");
     try {
-      const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
-        from: MAIL_FROM,
+      await sendContactMail({
         to: email,
-        replyTo: MAIL_REPLY_TO,
         subject: partial ? `Documents partagés — Data Room « ${folder.name} » — Netforce` : `Accès à la Data Room « ${folder.name} » — Netforce`,
         html,
         text,
       });
-      if (error) emailError = error.message;
-      else emailed = true;
+      emailed = true;
     } catch (e) {
       emailError = e instanceof Error ? e.message : "service d'email injoignable";
     }
   } else {
-    emailError = "envoi d'emails non configuré (RESEND_API_KEY)";
+    emailError = "envoi d'emails non configuré (Resend ou boîte d'envoi Outlook)";
   }
   return { share, url, emailed, emailError };
 }

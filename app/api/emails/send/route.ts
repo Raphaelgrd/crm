@@ -1,6 +1,5 @@
-import { MAIL_FROM, MAIL_REPLY_TO } from "@/lib/mailSender";
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { mailConfigured, sendContactMail } from "@/lib/server/sendMail";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { escapeHtml } from "@/lib/escapeHtml";
 import { unsubscribeUrl, unsubscribedEmails } from "@/lib/server/unsubscribe";
@@ -41,16 +40,19 @@ function htmlToText(html: string): string {
     .trim();
 }
 
+const BULK_FROM = 25;
+
 export async function POST(req: NextRequest) {
   if (!(await verifyCrmUser(req))) return unauthorized();
-  if (!process.env.RESEND_API_KEY) {
-    return NextResponse.json({ error: "RESEND_API_KEY non configurée" }, { status: 500 });
+  if (!(await mailConfigured())) {
+    return NextResponse.json({ error: "Envoi de mails non configuré (Resend ou boîte d'envoi Outlook)." }, { status: 500 });
   }
-  const resend = new Resend(process.env.RESEND_API_KEY);
 
   const body: SendEmailPayload = await req.json();
-  // Expéditeur imposé : « Netforce », réponses chez Laurent (les valeurs envoyées par l'écran sont ignorées).
+  // Expéditeur imposé : Laurent (les valeurs envoyées par l'écran sont ignorées).
   const { recipients, subject, html } = body;
+  // Jusqu'à 25 destinataires : depuis la vraie boîte de Laurent. Au-delà : Resend (Microsoft limite les envois en nombre).
+  const bulk = recipients.length > BULK_FROM;
 
   if (!recipients?.length || !subject || !html) {
     return NextResponse.json({ error: "Paramètres manquants" }, { status: 400 });
@@ -91,18 +93,15 @@ export async function POST(req: NextRequest) {
 </p>`;
 
     try {
-      const { error } = await resend.emails.send({
-        from: MAIL_FROM,
+      await sendContactMail({
         to: recipient.email,
-        replyTo: MAIL_REPLY_TO,
         subject,
         html: fullHtml,
         text: htmlToText(fullHtml),
         // Bouton « Se désabonner » natif de Gmail / Outlook (désabonnement en un clic).
         headers: { "List-Unsubscribe": `<${unsubLink}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+        bulk,
       });
-      // Resend ne lève pas d'exception : l'échec arrive dans `error`.
-      if (error) throw new Error(error.message);
       results.push({ email: recipient.email, success: true });
       sent++;
     } catch (err) {
@@ -111,7 +110,7 @@ export async function POST(req: NextRequest) {
       failed++;
     }
 
-    // Pause 100ms entre chaque mail pour ne pas dépasser le rate limit Resend
+    // Petite pause entre deux mails (limites d'envoi de Resend et de Microsoft)
     await new Promise((r) => setTimeout(r, 100));
   }
 

@@ -10,6 +10,8 @@ export async function POST(req: NextRequest) {
   if (!user) return unauthorized();
   if (!user.isAdmin) return Response.json({ error: "Réservé aux admins." }, { status: 403 });
   if (!outlookConfigured()) return Response.json({ error: "Ajoute d'abord MS_CLIENT_ID et MS_CLIENT_SECRET sur Vercel (voir les étapes ci-dessous)." }, { status: 503 });
-  const state = signState({ uid: user.uid, email: user.email ?? "" });
-  return Response.json({ url: authorizeUrl(`${req.nextUrl.origin}/api/outlook/callback`, state) });
+  // { send: true } : boîte d'envoi (Laurent) — Microsoft demande aussi l'autorisation d'envoyer des mails.
+  const send = ((await req.json().catch(() => ({}))) as { send?: unknown }).send === true;
+  const state = signState({ uid: user.uid, email: user.email ?? "", send });
+  return Response.json({ url: authorizeUrl(`${req.nextUrl.origin}/api/outlook/callback`, state, send) });
 }

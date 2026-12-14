@@ -285,6 +285,9 @@ export default function EmailsPage() {
               <span className="text-muted-foreground">Les réponses arrivent chez : </span>
               <span className="text-foreground">{replyTo}</span>
             </p>
+            <p className="text-muted-foreground text-xs">
+              Jusqu&apos;à 25 destinataires, les mails partent de la vraie boîte de Laurent si elle est branchée (Paramètres → Boîtes mail) ; au-delà, par le service d&apos;envoi du CRM, toujours à son nom.
+            </p>
           </div>
         </div>
 

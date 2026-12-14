@@ -1,4 +1,4 @@
-// Boîtes mail Outlook / Microsoft 365 branchées au CRM (lecture seule).
+// Boîtes mail Outlook / Microsoft 365 branchées au CRM (lecture ; la boîte d'envoi peut aussi envoyer).
 // Chaque boîte est connectée une fois par un admin (connexion Microsoft officielle, OAuth) ; le CRM garde un jeton
 // de renouvellement chiffré et lit les mails via Microsoft Graph. Claude y accède par le connecteur MCP du CRM.
 //
@@ -12,6 +12,9 @@ import { store } from "./store";
 export const MAIL_COLLECTION = "mailAccounts";
 /** Lecture des mails + identité + renouvellement de l'accès sans reconnexion. */
 export const SCOPES = ["offline_access", "User.Read", "Mail.Read"];
+/** Boîte d'envoi (Laurent) : en plus, envoi des mails du CRM en son nom, depuis sa vraie boîte. */
+export const SEND_SCOPES = [...SCOPES, "Mail.Send"];
+const scopesOf = (send?: boolean) => (send ? SEND_SCOPES : SCOPES);
 
 export interface MailAccountRecord {
   id: string;
@@ -24,6 +27,8 @@ export interface MailAccountRecord {
   /** Dernière erreur d'accès (jeton expiré, accès retiré…) : il faut reconnecter la boîte. */
   lastError?: string | null;
   lastUsedAt?: string | null;
+  /** Autorisation d'envoyer (Mail.Send) accordée à la connexion. */
+  canSend?: boolean;
 }
 
 export interface MailMessage {
@@ -73,52 +78,54 @@ export function unseal(box: string): string {
 
 // --- « state » OAuth signé : qui a lancé la connexion, valable 10 minutes ---
 
-export function signState(payload: { uid: string; email: string; back?: string }): string {
+export function signState(payload: { uid: string; email: string; back?: string; send?: boolean }): string {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 10 * 60_000, n: randomBytes(8).toString("hex") })).toString("base64url");
   const sig = createHmac("sha256", key()).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
-export function readState(state: string): { uid: string; email: string; back?: string } {
+export function readState(state: string): { uid: string; email: string; back?: string; send?: boolean } {
   const [body, sig] = state.split(".");
   if (!body || !sig || !safeEqual(sig, createHmac("sha256", key()).update(body).digest("base64url"))) throw new OutlookError("Lien de connexion invalide.");
-  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; exp: number };
+  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; send?: boolean; exp: number };
   if (!p.exp || p.exp < Date.now()) throw new OutlookError("Lien de connexion expiré : recommence.");
   return p;
 }
 
-export function authorizeUrl(redirectUri: string, state: string): string {
+export function authorizeUrl(redirectUri: string, state: string, send = false): string {
   const u = new URL(`${authBase()}/authorize`);
   u.searchParams.set("client_id", process.env.MS_CLIENT_ID!.trim());
   u.searchParams.set("response_type", "code");
   u.searchParams.set("redirect_uri", redirectUri);
   u.searchParams.set("response_mode", "query");
-  u.searchParams.set("scope", SCOPES.join(" "));
+  u.searchParams.set("scope", scopesOf(send).join(" "));
   u.searchParams.set("state", state);
   // Toujours proposer le choix du compte : on branche une boîte différente à chaque fois.
   u.searchParams.set("prompt", "select_account");
   return u.toString();
 }
 
-async function tokenRequest(params: Record<string, string>) {
+async function tokenRequest(params: Record<string, string>, send = false) {
   const r = await fetch(`${authBase()}/token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: process.env.MS_CLIENT_ID!.trim(), client_secret: process.env.MS_CLIENT_SECRET!.trim(), scope: SCOPES.join(" "), ...params }),
+    body: new URLSearchParams({ client_id: process.env.MS_CLIENT_ID!.trim(), client_secret: process.env.MS_CLIENT_SECRET!.trim(), scope: scopesOf(send).join(" "), ...params }),
   });
-  const j = (await r.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; error?: string; error_description?: string };
+  const j = (await r.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; scope?: string; error?: string; error_description?: string };
   if (!r.ok || !j.access_token) throw new OutlookError(`Microsoft a refusé l'accès${j.error ? ` (${j.error})` : ""} : reconnecte la boîte.`);
-  return j as { access_token: string; refresh_token?: string; expires_in?: number };
+  return j as { access_token: string; refresh_token?: string; expires_in?: number; scope?: string };
 }
 
 /** Retour de la connexion Microsoft : enregistre la boîte (ou la met à jour si elle était déjà branchée). */
-export async function connectFromCode(code: string, redirectUri: string, by: string): Promise<MailAccountRecord> {
-  const t = await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri });
+export async function connectFromCode(code: string, redirectUri: string, by: string, send = false): Promise<MailAccountRecord> {
+  const t = await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri }, send);
+  const canSend = send && /(^|\s|\/)Mail\.Send(\s|$)/i.test(t.scope ?? "");
+  if (send && !canSend) throw new OutlookError("Microsoft n'a pas accordé l'envoi de mails (Mail.Send) : ajoute cette autorisation à l'application Azure, puis recommence.");
   if (!t.refresh_token) throw new OutlookError("Microsoft n'a pas donné d'accès durable (offline_access) : vérifie les autorisations de l'application.");
   const me = await graph<{ mail?: string; userPrincipalName?: string; displayName?: string }>(t.access_token, "/me?$select=mail,userPrincipalName,displayName");
   const email = String(me.mail || me.userPrincipalName || "").toLowerCase();
   if (!email) throw new OutlookError("Adresse de la boîte introuvable.");
   const id = createHash("sha256").update(email).digest("hex").slice(0, 24);
-  const rec: MailAccountRecord = { id, email, name: me.displayName || email, refreshToken: seal(t.refresh_token), connectedBy: by, connectedAt: new Date().toISOString(), lastError: null, lastUsedAt: null };
+  const rec: MailAccountRecord = { id, email, name: me.displayName || email, refreshToken: seal(t.refresh_token), connectedBy: by, connectedAt: new Date().toISOString(), lastError: null, lastUsedAt: null, canSend };
   await (await store()).set(MAIL_COLLECTION, id, rec as unknown as Record<string, unknown>);
   tokens.set(id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
   return rec;
@@ -142,7 +149,7 @@ async function accessToken(acc: MailAccountRecord): Promise<string> {
   if (c && c.until > Date.now()) return c.token;
   const s = await store();
   try {
-    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) });
+    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) }, !!acc.canSend);
     tokens.set(acc.id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
     // Microsoft renouvelle le jeton de renouvellement : on garde le dernier.
     await s.update(MAIL_COLLECTION, acc.id, { ...(t.refresh_token ? { refreshToken: seal(t.refresh_token) } : {}), lastError: null, lastUsedAt: new Date().toISOString() });
@@ -232,4 +239,32 @@ export async function readMail(mailbox: string, id: string) {
     cc: (m.ccRecipients ?? []).map((x) => (x.emailAddress?.address ?? "").toLowerCase()).filter(Boolean),
     body: (m.body?.content ?? "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 20000),
   };
+}
+
+// --- Envoi depuis la boîte d'envoi ---
+
+/** La boîte qui envoie les mails du CRM : celle de Laurent, si elle est branchée avec l'autorisation d'envoi. */
+export async function senderAccount(email: string): Promise<MailAccountRecord | null> {
+  if (!outlookConfigured()) return null;
+  const acc = (await listAccounts()).find((a) => a.email === email.toLowerCase());
+  return acc?.canSend ? acc : null;
+}
+
+/** Envoie un mail depuis la boîte (il apparaît dans ses « Éléments envoyés »). */
+export async function sendFromMailbox(acc: MailAccountRecord, m: { to: string; subject: string; html: string }): Promise<void> {
+  const token = await accessToken(acc);
+  const r = await fetch(`${GRAPH}/me/sendMail`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: { subject: m.subject, body: { contentType: "HTML", content: m.html }, toRecipients: [{ emailAddress: { address: m.to } }] },
+      saveToSentItems: true,
+    }),
+  });
+  if (!r.ok) {
+    const j = (await r.json().catch(() => ({}))) as { error?: { message?: string } };
+    const msg = `Envoi Outlook refusé : ${j.error?.message ?? `erreur ${r.status}`}`;
+    if (r.status === 401 || r.status === 403) await (await store()).update(MAIL_COLLECTION, acc.id, { lastError: msg }).catch(() => null);
+    throw new OutlookError(msg);
+  }
 }

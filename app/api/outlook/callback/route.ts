@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   if (!code) return fail("Réponse de Microsoft incomplète.");
   try {
     const s = readState(p.get("state") ?? "");
-    const acc = await connectFromCode(code, `${req.nextUrl.origin}/api/outlook/callback`, s.email);
+    const acc = await connectFromCode(code, `${req.nextUrl.origin}/api/outlook/callback`, s.email, !!s.send);
     return back(`outlook_ok=${encodeURIComponent(acc.email)}`);
   } catch (e) {
     return fail(e instanceof Error ? e.message : "Connexion impossible.");
