@@ -135,7 +135,7 @@ export async function createGuestShare(opts: {
     const until = new Date(share.expiresAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
     const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#0f172a">
 <p style="font-size:16px">Bonjour,</p>
-<p style="font-size:15px;line-height:1.55">Netforce vous donne accès à <strong>${escapeHtml(what)}</strong>.</p>
+<p style="font-size:15px;line-height:1.55">Laurent Mollinari (Netforce) vous donne accès à <strong>${escapeHtml(what)}</strong>.</p>
 ${message ? `<p style="font-size:15px;line-height:1.55;background:#f1f5f9;border-radius:8px;padding:12px 14px">${escapeHtml(message).replace(/\n/g, "<br/>")}</p>` : ""}
 <p style="margin:28px 0"><a href="${url}" style="background:#0f172a;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:bold;display:inline-block">${partial ? "Voir les documents" : "Ouvrir la Data Room"}</a></p>
 <p style="font-size:13px;color:#475569;line-height:1.5">Votre accès invité est créé automatiquement à votre première visite, avec cette adresse email. Il est valable jusqu'au <strong>${until}</strong>. Les documents sont confidentiels : merci de ne pas transférer ce lien.</p>
@@ -144,7 +144,7 @@ ${message ? `<p style="font-size:15px;line-height:1.55;background:#f1f5f9;border
     const text = [
       "Bonjour,",
       "",
-      `Netforce vous donne accès à ${what}.`,
+      `Laurent Mollinari (Netforce) vous donne accès à ${what}.`,
       ...(message ? ["", message] : []),
       "",
       `${partial ? "Voir les documents" : "Ouvrir la Data Room"} : ${url}`,
