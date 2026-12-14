@@ -14,10 +14,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
     if ("error" in access) return Response.json({ error: access.error }, { status: access.status });
     const { share, folder } = access;
     // ?refresh=1 : la page de l'invité relit la liste (droits modifiés en direct) ; ce n'est pas une nouvelle ouverture.
+    let visitId: string | null = null;
     if (req.nextUrl.searchParams.get("refresh") !== "1") {
       await recordOpen(share);
-      // Journal : chaque ouverture de l'espace invité, avec l'appareil utilisé.
-      await recordEvent({ shareId: share.id, folderId: folder.id, email: share.email, type: "open", ...clientInfo(req) });
+      // Journal : chaque ouverture de l'espace invité, avec l'appareil utilisé ; la page envoie ensuite la durée de la visite.
+      visitId = (await recordEvent({ shareId: share.id, folderId: folder.id, email: share.email, type: "open", seconds: 0, ...clientInfo(req) }))?.id ?? null;
     }
     const files = (await sharedFiles(folder, share)).map((f) => ({
       id: f.id,
@@ -32,7 +33,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
       createdAt: f.createdAt,
     }));
     return Response.json(
-      { folder: folder.name, email: share.email, expiresAt: share.expiresAt, partial: isPartialShare(share), files },
+      { folder: folder.name, email: share.email, expiresAt: share.expiresAt, partial: isPartialShare(share), files, visitId },
       { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
     );
   } catch (e) {

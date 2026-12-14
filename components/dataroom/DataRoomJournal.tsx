@@ -19,6 +19,8 @@ interface Ev {
   fileName?: string;
   path?: string;
   count?: number;
+  /** « Tout télécharger » : documents compris. */
+  files?: string[];
   at: string;
   seconds?: number;
   ip?: string;
@@ -48,8 +50,26 @@ export function duration(sec: number): string {
   return `${s} s`;
 }
 const docLabel = (e: Ev) => (e.path ? `${e.path}/${e.fileName}` : (e.fileName ?? ""));
-function actionText(e: Ev): string {
-  if (e.type === "open") return e.legacy ? "A ouvert la Data Room (avant le journal : documents consultés non enregistrés)" : "A ouvert la Data Room";
+/**
+ * Ouverture probablement automatique : la messagerie du destinataire (antivirus, « liens sûrs » Microsoft…) ouvre le lien
+ * pour le vérifier. Signes : visite de moins de 5 s, ou deux ouvertures à moins d'une minute depuis des adresses IP
+ * différentes, sans rien consulté ni téléchargé dans la demi-heure.
+ */
+export function likelyAutomatic(e: Ev, all: Ev[]): boolean {
+  if (e.type !== "open" || e.legacy) return false;
+  const t = Date.parse(e.at);
+  const mine = all.filter((x) => x.shareId === e.shareId && x.id !== e.id);
+  const actedAfter = mine.some((x) => x.type !== "open" && Date.parse(x.at) >= t && Date.parse(x.at) - t < 30 * 60_000);
+  if (actedAfter) return false;
+  if (e.seconds !== undefined && e.seconds < 5) return true;
+  return mine.some((x) => x.type === "open" && !x.legacy && Math.abs(Date.parse(x.at) - t) < 60_000 && !!x.ip && !!e.ip && x.ip !== e.ip);
+}
+function actionText(e: Ev, all: Ev[] = []): string {
+  if (e.type === "open") {
+    if (e.legacy) return "A ouvert la Data Room (avant le journal : documents consultés non enregistrés)";
+    if (likelyAutomatic(e, all)) return "Lien ouvert automatiquement (sans doute la vérification de sécurité de sa messagerie, pas une vraie visite)";
+    return `A ouvert la Data Room${e.seconds ? ` · visite de ${duration(e.seconds)}` : ""}`;
+  }
   if (e.type === "download_all") return `A tout téléchargé (${e.count ?? 0} document${(e.count ?? 0) > 1 ? "s" : ""})`;
   if (e.type === "download") return `A téléchargé « ${docLabel(e)} »`;
   return `A consulté « ${docLabel(e)} »${e.seconds ? ` pendant ${duration(e.seconds)}` : ""}`;
@@ -102,7 +122,7 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
     for (const e of events ?? []) {
       const k = e.email.toLowerCase();
       const p = m.get(k) ?? { email: e.email, opens: 0, viewed: new Set<string>(), views: 0, downloads: 0, downloadAll: 0, seconds: 0, last: "", devices: new Set<string>(), ips: new Set<string>() };
-      if (e.type === "open") p.opens++;
+      if (e.type === "open" && !likelyAutomatic(e, events ?? [])) p.opens++;
       if (e.type === "view") {
         p.views++;
         if (e.fileId) p.viewed.add(e.fileId);
@@ -307,9 +327,10 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
                       <li key={e.id} className="flex items-start gap-3 px-4 py-2.5 text-sm">
                         <Icon className={"mt-0.5 h-4 w-4 shrink-0 " + (e.type === "view" ? "text-blue-600" : e.type === "open" ? "text-gray-400" : "text-emerald-600")} aria-hidden="true" />
                         <div className="min-w-0 flex-1">
-                          <p className="text-foreground">
-                            <span className="font-semibold">{nameOf(e.email)?.name || e.email}</span> · {actionText(e)}
+                          <p className={likelyAutomatic(e, events ?? []) ? "text-muted-foreground" : "text-foreground"}>
+                            <span className="font-semibold">{nameOf(e.email)?.name || e.email}</span> · {actionText(e, events ?? [])}
                           </p>
+                          <ZipList e={e} />
                           <p className="text-muted-foreground text-xs">
                             {dt(e.at)}
                             {e.device ? ` · ${e.device}` : ""}
@@ -337,6 +358,21 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
 }
 
 /** Fenêtre par-dessus la page (Échap ou clic à côté pour fermer). */
+/** « Tout télécharger » : la liste des documents compris, dépliable. */
+function ZipList({ e }: { e: Ev }) {
+  if (e.type !== "download_all" || !e.files?.length) return null;
+  return (
+    <details className="mt-0.5 text-xs">
+      <summary className="text-primary cursor-pointer font-semibold">Voir les {e.files.length} documents</summary>
+      <ul className="text-muted-foreground mt-1 max-h-48 list-disc space-y-0.5 overflow-y-auto pl-5">
+        {e.files.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -410,7 +446,7 @@ export function GuestActivityModal({
     const list = events ?? [];
     const views = list.filter((e) => e.type === "view");
     return {
-      opens: list.filter((e) => e.type === "open").length + undated,
+      opens: list.filter((e) => e.type === "open" && !likelyAutomatic(e, list)).length + undated,
       docs: new Set(views.map((e) => e.fileId)).size,
       downloads: list.filter((e) => e.type === "download").length,
       downloadAll: list.filter((e) => e.type === "download_all").length,
@@ -523,7 +559,8 @@ export function GuestActivityModal({
                             <span className="text-muted-foreground w-12 shrink-0 tabular-nums">{hourLabel(e.at)}</span>
                             <Icon className={"mt-0.5 h-4 w-4 shrink-0 " + (e.type === "view" ? "text-blue-600" : e.type === "open" ? "text-gray-400" : "text-emerald-600")} aria-hidden="true" />
                             <div className="min-w-0 flex-1">
-                              <p className="text-foreground">{actionText(e)}</p>
+                              <p className={likelyAutomatic(e, events ?? []) ? "text-muted-foreground" : "text-foreground"}>{actionText(e, events ?? [])}</p>
+                              <ZipList e={e} />
                               {(e.device || e.ip) && (
                                 <p className="text-muted-foreground text-xs">
                                   {e.device}

@@ -26,7 +26,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     const base = { shareId: share.id, folderId: folder.id, email: share.email, ...clientInfo(req) };
     if (body.type === "download_all") {
       const files = await sharedFiles(folder, share);
-      const ev = await recordEvent({ ...base, type: "download_all", count: files.length });
+      const names = files.map((f) => (f.folder === folder.name ? f.name : `${f.folder.slice(folder.name.length + 1)}/${f.name}`)).sort((a, b) => a.localeCompare(b, "fr"));
+      const ev = await recordEvent({ ...base, type: "download_all", count: files.length, files: names.slice(0, 500) });
       return Response.json({ ok: true, eventId: ev?.id ?? null });
     }
     if (body.type === "view" || body.type === "download") {

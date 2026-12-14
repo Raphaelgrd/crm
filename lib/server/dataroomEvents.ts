@@ -18,8 +18,10 @@ export interface DataRoomEvent {
   path?: string;
   /** « Tout télécharger » : nombre de documents. */
   count?: number;
+  /** « Tout télécharger » : documents compris (chemin dans la Data Room). */
+  files?: string[];
   at: string;
-  /** Temps passé sur le document, en secondes (mis à jour à la fermeture de l'aperçu). */
+  /** Temps passé sur le document (vue) ou dans la Data Room (ouverture), en secondes. */
   seconds?: number;
   /** Adresse IP et navigateur : utiles pour repérer un lien transféré à quelqu'un d'autre. */
   ip?: string;
@@ -56,12 +58,12 @@ export async function recordEvent(e: Omit<DataRoomEvent, "id" | "at">): Promise<
   return ev;
 }
 
-/** Temps passé sur un document : seulement pour une consultation de ce même invité, et seulement à la hausse. */
+/** Temps passé sur un document ou durée de la visite : seulement pour ce même invité, et seulement à la hausse. */
 export async function recordSeconds(shareId: string, eventId: string, seconds: number): Promise<boolean> {
   if (!/^ev_[a-z0-9_]{6,40}$/.test(eventId) || !Number.isFinite(seconds) || seconds < 0) return false;
   const s = await store();
   const ev = (await s.get(COL, eventId)) as unknown as DataRoomEvent | null;
-  if (!ev || ev.shareId !== shareId || ev.type !== "view") return false;
+  if (!ev || ev.shareId !== shareId || (ev.type !== "view" && ev.type !== "open")) return false;
   const sec = Math.min(Math.round(seconds), MAX_SECONDS);
   if (sec <= (ev.seconds ?? 0)) return true;
   await s.update(COL, eventId, { seconds: sec });

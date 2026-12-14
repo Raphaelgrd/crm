@@ -32,6 +32,8 @@ interface ShareData {
   /** Seulement certains dossiers ou fichiers de la Data Room. */
   partial?: boolean;
   files: SharedFile[];
+  /** Ouverture notée dans le journal : la page y ajoute la durée de la visite. */
+  visitId?: string | null;
 }
 
 const fmtDate = (iso: string) =>
@@ -43,6 +45,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [preview, setPreview] = useState<SharedFile | null>(null);
+  const [visitId, setVisitId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(`/api/partage/${encodeURIComponent(token)}`, { cache: "no-store" })
@@ -50,6 +53,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
         const d = (await r.json()) as ShareData & { error?: string };
         if (!r.ok) throw new Error(d.error || "Lien invalide.");
         setData(d);
+        if (d.visitId) setVisitId(d.visitId);
       })
       .catch((e) => setError(e instanceof Error ? e.message : "Lien invalide."));
   }, [token]);
@@ -131,6 +135,37 @@ export default function GuestDataRoom({ token }: { token: string }) {
       viewing.current = null;
     };
   }, [preview, track, flushTime]);
+
+  // Durée de la visite : temps passé page affichée (onglet visible), envoyé toutes les 15 s et en quittant la page.
+  useEffect(() => {
+    if (!visitId) return;
+    let total = 0;
+    let since = document.visibilityState === "visible" ? Date.now() : 0;
+    const url = `/api/partage/${encodeURIComponent(token)}/events`;
+    const send = (beacon = false) => {
+      const seconds = Math.round((total + (since ? Date.now() - since : 0)) / 1000);
+      const body = JSON.stringify({ type: "time", eventId: visitId, seconds });
+      if (beacon && navigator.sendBeacon) navigator.sendBeacon(url, body);
+      else void fetch(url, { method: "POST", body, keepalive: true }).catch(() => {});
+    };
+    const onVis = () => {
+      if (document.visibilityState === "visible") since = Date.now();
+      else {
+        if (since) total += Date.now() - since;
+        since = 0;
+        send(true);
+      }
+    };
+    const leave = () => send(true);
+    const tick = setInterval(() => since && send(), 15_000);
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pagehide", leave);
+    return () => {
+      clearInterval(tick);
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("pagehide", leave);
+    };
+  }, [visitId, token]);
 
   const memory = useRef(new BlobMemory());
   /** Lien signé (1 h) vers un gros fichier du partage. */
