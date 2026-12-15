@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import { createCollectionStore, db } from "@/lib/firebase";
 
-// Banque d'images : métadonnées dans "image_bank", contenu (base64) dans "image_blobs".
+// Banque d'images : métadonnées dans "image_bank", contenu (base64) dans "image_blobs", dossiers dans "image_folders".
 // Les images sont servies publiquement par /api/images/<id>, utilisable dans les emails.
 
 export interface ImageMeta {
@@ -21,9 +21,20 @@ export interface ImageMeta {
   uploadedByName: string;
   createdAt: string;
   updatedAt: string;
+  /** Dossier (« Salons/2026 ») ; vide ou absent : racine. */
+  folder?: string;
+}
+
+/** Dossier créé à la main (garde les dossiers vides). Le chemin complet sert d'identité. */
+export interface ImageFolder {
+  id: string;
+  path: string;
+  createdAt: string;
+  createdBy: string;
 }
 
 const store = createCollectionStore<ImageMeta>("image_bank");
+const folderStore = createCollectionStore<ImageFolder>("image_folders");
 
 /** Limite d'un document Firestore (1 Mo) moins la marge du base64. */
 const MAX_BYTES = 700_000;
@@ -119,7 +130,7 @@ export function useImageBank() {
   );
 
   const upload = useCallback(
-    async (file: File, by: { uid: string; name: string }, extra: Partial<Pick<ImageMeta, "description" | "tags">> = {}) => {
+    async (file: File, by: { uid: string; name: string }, extra: Partial<Pick<ImageMeta, "description" | "tags" | "folder">> = {}) => {
       if (!file.type.startsWith("image/")) throw new Error(`${file.name} n'est pas une image.`);
       const { blob, width, height } = await compressImage(file);
       const id = makeId();
@@ -138,6 +149,7 @@ export function useImageBank() {
         uploadedByName: by.name,
         createdAt: t,
         updatedAt: t,
+        ...(extra.folder ? { folder: extra.folder } : {}),
       };
       await store.set(meta);
       return meta;
@@ -145,7 +157,7 @@ export function useImageBank() {
     [],
   );
 
-  const update = useCallback(async (id: string, patch: Partial<Pick<ImageMeta, "name" | "description" | "tags">>) => {
+  const update = useCallback(async (id: string, patch: Partial<Pick<ImageMeta, "name" | "description" | "tags" | "folder">>) => {
     await store.update(id, { ...patch, updatedAt: new Date().toISOString() });
   }, []);
 
@@ -155,4 +167,122 @@ export function useImageBank() {
   }, []);
 
   return { images, loading, upload, update, remove };
+}
+
+// --- Dossiers ---
+
+export const folderOf = (img: Pick<ImageMeta, "folder">) => img.folder ?? "";
+export const parentOf = (path: string) => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "");
+export const baseName = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+const inside = (path: string, folder: string) => path === folder || path.startsWith(folder + "/");
+const folderId = (path: string) => `fold_${Array.from(new TextEncoder().encode(path)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 120)}`;
+
+/** Nom de dossier valide (pas de « / », pas vide, 60 caractères max). */
+export function cleanFolderName(name: string): string {
+  const n = name.replace(/[\\/]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  if (!n) throw new Error("Donne un nom au dossier.");
+  return n;
+}
+
+export function useImageFolders(images: ImageMeta[]) {
+  const [docs, setDocs] = useState<ImageFolder[]>(folderStore.get());
+  useEffect(() => folderStore.subscribe(() => setDocs([...folderStore.get()])), []);
+
+  /** Tous les dossiers : créés à la main, ou portés par une image (avec leurs parents). */
+  const all = (() => {
+    const set = new Set<string>();
+    const add = (p: string) => {
+      for (let cur = p; cur; cur = parentOf(cur)) set.add(cur);
+    };
+    docs.forEach((d) => add(d.path));
+    images.forEach((i) => add(folderOf(i)));
+    return [...set].sort((a, b) => a.localeCompare(b, "fr"));
+  })();
+
+  const childrenOf = (parent: string) => all.filter((p) => parentOf(p) === parent);
+  const countIn = (folder: string) => images.filter((i) => inside(folderOf(i), folder)).length;
+
+  const create = useCallback(async (parent: string, name: string, by: string) => {
+    const path = parent ? `${parent}/${cleanFolderName(name)}` : cleanFolderName(name);
+    await folderStore.set({ id: folderId(path), path, createdAt: new Date().toISOString(), createdBy: by });
+    return path;
+  }, []);
+
+  /** Renomme un dossier : ses images et ses sous-dossiers suivent. */
+  const rename = useCallback(
+    async (path: string, newName: string) => {
+      const target = parentOf(path) ? `${parentOf(path)}/${cleanFolderName(newName)}` : cleanFolderName(newName);
+      if (target === path) return path;
+      const t = new Date().toISOString();
+      for (const img of store.get().filter((i) => inside(folderOf(i), path))) {
+        await store.update(img.id, { folder: target + folderOf(img).slice(path.length), updatedAt: t });
+      }
+      for (const d of folderStore.get().filter((x) => inside(x.path, path))) {
+        const np = target + d.path.slice(path.length);
+        await folderStore.set({ ...d, id: folderId(np), path: np });
+        await folderStore.remove(d.id);
+      }
+      if (!folderStore.get().some((d) => d.path === target)) await folderStore.set({ id: folderId(target), path: target, createdAt: t, createdBy: "" });
+      return target;
+    },
+    [],
+  );
+
+  /** Supprime un dossier vide (images et sous-dossiers compris). */
+  const remove = useCallback(async (path: string) => {
+    if (store.get().some((i) => inside(folderOf(i), path))) throw new Error("Le dossier contient des images : déplace-les ou supprime-les d'abord.");
+    for (const d of folderStore.get().filter((x) => inside(x.path, path))) await folderStore.remove(d.id);
+  }, []);
+
+  return { all, childrenOf, countIn, create, rename, remove };
+}
+
+/** Déplace des images dans un dossier ("" : racine). */
+export async function moveImages(ids: string[], folder: string) {
+  const t = new Date().toISOString();
+  for (const id of ids) await store.update(id, { folder, updatedAt: t });
+}
+
+// --- Téléchargement ---
+
+const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "image/webp": "webp" };
+export const fileNameOf = (img: ImageMeta) => `${img.name.replace(/[\\/:*?"<>|]+/g, " ").trim() || "image"}.${EXT[img.mime] ?? "jpg"}`;
+
+function save(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+async function blobOfImage(img: ImageMeta): Promise<Blob> {
+  const r = await fetch(imageSrc(img.id));
+  if (!r.ok) throw new Error(`« ${img.name} » illisible.`);
+  return r.blob();
+}
+
+export async function downloadImage(img: ImageMeta) {
+  save(await blobOfImage(img), fileNameOf(img));
+}
+
+/** Plusieurs images dans un zip, rangées par dossier (chemin relatif à « base »). */
+export async function downloadZip(imgs: ImageMeta[], zipName: string, base = "", onProgress?: (done: number) => void) {
+  if (imgs.length === 1) return downloadImage(imgs[0]);
+  const { default: JSZip } = await import("jszip");
+  const zip = new JSZip();
+  const used = new Set<string>();
+  let done = 0;
+  for (const img of imgs) {
+    const rel = base && inside(folderOf(img), base) ? folderOf(img).slice(base.length).replace(/^\//, "") : folderOf(img);
+    let name = (rel ? `${rel}/` : "") + fileNameOf(img);
+    for (let k = 2; used.has(name); k++) name = name.replace(/(\.[a-z]+)$/, ` (${k})$1`);
+    used.add(name);
+    zip.file(name, await blobOfImage(img));
+    onProgress?.(++done);
+  }
+  save(await zip.generateAsync({ type: "blob" }), `${zipName.replace(/[\\/:*?"<>|]+/g, " ").trim() || "images"}.zip`);
 }

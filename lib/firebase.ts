@@ -122,7 +122,7 @@ export function subscribeSyncErrors(cb: () => void): () => void {
 // --- Corbeille ---
 
 /** Collections techniques supprimées sans passer par la corbeille (journaux, files d'attente, historiques). */
-const NO_TRASH = new Set(["automationLog", "emailQueue", "stockMovements", "socialSnapshots", "stock"]);
+const NO_TRASH = new Set(["automationLog", "emailQueue", "stockMovements", "socialSnapshots", "stock", "image_folders"]);
 
 /** Nom lisible d'un élément supprimé (affiché dans la corbeille). */
 export function trashLabel(x: Record<string, unknown>): string {

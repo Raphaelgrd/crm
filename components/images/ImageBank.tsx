@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
-import { imageSrc, imageUrl, useImageBank, type ImageMeta } from "@/lib/imageBank";
+import { Check, Copy, Download, Folder, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
+import { downloadImage, folderOf, imageSrc, imageUrl, moveImages, useImageBank, useImageFolders, type ImageMeta } from "@/lib/imageBank";
+import { notify } from "@/lib/ui/dialogs";
 import { useCrmUser } from "@/lib/rapport";
 
 const norm = (s: string) =>
@@ -25,7 +26,7 @@ export function allTags(images: ImageMeta[]) {
 }
 
 /** Zone de dépôt + bouton : importe et compresse les images dans la banque. */
-export function UploadZone({ onUploaded, compact = false }: { onUploaded?: (imgs: ImageMeta[]) => void; compact?: boolean }) {
+export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUploaded?: (imgs: ImageMeta[]) => void; compact?: boolean; folder?: string }) {
   const { upload } = useImageBank();
   const { user, name } = useCrmUser();
   const [busy, setBusy] = useState<{ done: number; total: number } | null>(null);
@@ -40,7 +41,7 @@ export function UploadZone({ onUploaded, compact = false }: { onUploaded?: (imgs
     const added: ImageMeta[] = [];
     for (const f of list) {
       try {
-        added.push(await upload(f, { uid: user?.uid ?? "", name }));
+        added.push(await upload(f, { uid: user?.uid ?? "", name }, { folder }));
       } catch (e) {
         setError(`${f.name} : ${e instanceof Error ? e.message : "échec"}`);
       }
@@ -71,7 +72,7 @@ export function UploadZone({ onUploaded, compact = false }: { onUploaded?: (imgs
           <ImagePlus className="text-muted-foreground h-6 w-6" aria-hidden="true" />
         )}
         <span className="text-foreground text-sm font-semibold">
-          {busy ? `Import ${busy.done}/${busy.total}…` : "Dépose tes images ici ou clique pour choisir"}
+          {busy ? `Import ${busy.done}/${busy.total}…` : folder ? `Dépose tes images ici (dossier « ${folder.split("/").pop()} ») ou clique pour choisir` : "Dépose tes images ici ou clique pour choisir"}
         </span>
         {!compact && (
           <span className="text-muted-foreground text-xs">
@@ -98,10 +99,21 @@ export function ImageGrid({
   images,
   onSelect,
   selectedId,
+  checked,
+  onCheck,
+  showFolder = false,
+  draggable = false,
 }: {
   images: ImageMeta[];
   onSelect: (img: ImageMeta) => void;
   selectedId?: string;
+  /** Sélection multiple : cases à cocher sur les vignettes. */
+  checked?: Set<string>;
+  onCheck?: (img: ImageMeta) => void;
+  /** Résultats de recherche : affiche le dossier de chaque image. */
+  showFolder?: boolean;
+  /** Glisser une image sur un dossier pour l'y ranger. */
+  draggable?: boolean;
 }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
@@ -109,10 +121,22 @@ export function ImageGrid({
         <button
           key={img.id}
           type="button"
-          onClick={() => onSelect(img)}
-          className={`group bg-card overflow-hidden rounded-xl border text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${selectedId === img.id ? "border-primary ring-primary/30 ring-4" : "border-border"}`}
+          draggable={draggable}
+          onDragStart={(e) => {
+            const ids = checked?.has(img.id) ? [...checked] : [img.id];
+            e.dataTransfer.setData("application/x-nf-images", JSON.stringify(ids));
+            e.dataTransfer.effectAllowed = "move";
+          }}
+          onClick={() => (checked && onCheck ? onCheck(img) : onSelect(img))}
+          aria-pressed={checked ? checked.has(img.id) : undefined}
+          className={`group bg-card overflow-hidden rounded-xl border text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${selectedId === img.id || checked?.has(img.id) ? "border-primary ring-primary/30 ring-4" : "border-border"}`}
         >
           <div className="bg-muted relative aspect-[4/3] overflow-hidden">
+            {checked && (
+              <span className={`absolute top-2 right-2 z-10 flex h-5 w-5 items-center justify-center rounded border-2 ${checked.has(img.id) ? "border-primary bg-primary text-white" : "border-white bg-black/20"}`}>
+                {checked.has(img.id) && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+              </span>
+            )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={imageSrc(img.id)} alt={img.description || img.name} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
             {!img.description && (
@@ -124,6 +148,7 @@ export function ImageGrid({
           <div className="px-3 py-2">
             <p className="text-foreground truncate text-xs font-semibold">{img.name}</p>
             <p className="text-muted-foreground truncate text-[11px]">
+              {showFolder && folderOf(img) ? `${folderOf(img).replace(/\//g, " › ")} · ` : ""}
               {img.tags.length ? img.tags.map((t) => `#${t}`).join(" ") : `${img.width}×${img.height}`}
             </p>
           </div>
@@ -202,8 +227,10 @@ export function ImageBankPicker({ onClose, onPick }: { onClose: () => void; onPi
 
 /** Panneau de détail : nom, description pour l'IA, tags, lien public, suppression. */
 export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => void }) {
-  const { update, remove } = useImageBank();
+  const { images, update, remove } = useImageBank();
+  const folders = useImageFolders(images);
   const { user, isAdmin } = useCrmUser();
+  const [downloading, setDownloading] = useState(false);
   const [name, setName] = useState(img.name);
   const [description, setDescription] = useState(img.description);
   const [tagInput, setTagInput] = useState(img.tags.join(", "));
@@ -229,6 +256,41 @@ export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => v
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={imageSrc(img.id)} alt={description || name} className="bg-muted w-full rounded-lg object-contain" />
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={downloading}
+              onClick={async () => {
+                setDownloading(true);
+                try {
+                  await downloadImage(img);
+                } catch (e) {
+                  notify(e instanceof Error ? e.message : "Téléchargement impossible.", "error");
+                } finally {
+                  setDownloading(false);
+                }
+              }}
+              className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" /> {downloading ? "Téléchargement…" : "Télécharger"}
+            </button>
+            <label className="text-muted-foreground ml-auto inline-flex items-center gap-1.5 text-xs">
+              <Folder className="h-3.5 w-3.5" aria-hidden="true" />
+              <select
+                aria-label="Dossier de l'image"
+                value={folderOf(img)}
+                onChange={(e) => void moveImages([img.id], e.target.value).then(() => notify(e.target.value ? `Rangée dans « ${e.target.value} ».` : "Rangée à la racine.", "success"))}
+                className="border-border bg-card text-foreground max-w-48 rounded-lg border px-2 py-1 text-xs"
+              >
+                <option value="">Racine (aucun dossier)</option>
+                {folders.all.map((p) => (
+                  <option key={p} value={p}>
+                    {p.replace(/\//g, " › ")}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <div>
             <label className="text-muted-foreground mb-1 block text-[11px] font-semibold uppercase">Nom</label>
             <input
