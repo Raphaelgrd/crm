@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckSquare, ChevronRight, Download, Folder, FolderPlus, Home, Images, Pencil, Trash2, X } from "lucide-react";
-import { baseName, downloadZip, folderOf, moveImages, useImageBank, useImageFolders, type ImageMeta } from "@/lib/imageBank";
+import { baseName, downloadZip, folderOf, moveImages, seedDefaultFolders, useImageBank, useImageFolders, type ImageMeta } from "@/lib/imageBank";
 import { ImageDetail, ImageGrid, UploadZone, useImageFilter } from "@/components/images/ImageBank";
 import { useCrmUser } from "@/lib/rapport";
 import { askConfirm, notify } from "@/lib/ui/dialogs";
@@ -22,6 +22,10 @@ export default function ImagesPage() {
   const [checked, setChecked] = useState<Set<string> | null>(null);
   const [dropOn, setDropOn] = useState<string | null>(null);
   const [zipping, setZipping] = useState<{ done: number; total: number } | null>(null);
+  // Première ouverture : dossiers conseillés créés et images existantes rangées d'après leur nom.
+  useEffect(() => {
+    if (!loading && user) void seedDefaultFolders(user.uid).then((done) => done && notify("Dossiers de la banque créés, et les images existantes rangées.", "success"));
+  }, [loading, user, images.length]);
   const open = images.find((i) => i.id === openId) ?? null;
   const missing = images.filter((i) => !i.description).length;
 
@@ -297,7 +301,7 @@ export default function ImagesPage() {
         <p className="text-muted-foreground py-16 text-center text-sm">Chargement…</p>
       ) : shown.length ? (
         <>
-          {!checked && !searching && folders.all.length > 0 && <p className="text-muted-foreground -mb-2 text-xs">Astuce : glisse une image sur un dossier pour l&apos;y ranger.</p>}
+          {!checked && !searching && folders.all.length > 0 && <p className="text-muted-foreground text-xs">Astuce : glisse une image sur un dossier pour l&apos;y ranger.</p>}
           <ImageGrid
             images={shown}
             onSelect={(img: ImageMeta) => setOpenId(img.id)}

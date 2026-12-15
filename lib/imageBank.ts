@@ -24,6 +24,8 @@ export interface ImageMeta {
   updatedAt: string;
   /** Dossier (« Salons/2026 ») ; vide ou absent : racine. */
   folder?: string;
+  /** Poids du fichier importé (repère les doublons à l'import). */
+  sourceSize?: number;
   /** Original pleine qualité, gardé sur o2switch (téléchargé à la place de la version compressée). */
   original?: { size: number; chunks: number; mime: string; name: string; width: number; height: number };
 }
@@ -154,6 +156,7 @@ export function useImageBank() {
         createdAt: t,
         updatedAt: t,
         ...(extra.folder ? { folder: extra.folder } : {}),
+        sourceSize: file.size,
       };
       await store.set(meta);
       // Original pleine qualité, s'il diffère de la version compressée (sinon la version compressée est l'original).
@@ -365,4 +368,153 @@ async function originalUrl(img: ImageMeta, d: "attachment" | "inline"): Promise<
   const j = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
   if (!r.ok || !j.url) throw new Error(j.error ?? `erreur ${r.status}`);
   return j.url;
+}
+
+// --- Dossiers conseillés (créés une fois, à la première ouverture) ---
+
+export const DEFAULT_FOLDERS = [
+  "Produit/Packshots",
+  "Produit/En situation",
+  "Usages/Forces de l'ordre",
+  "Usages/Militaire",
+  "Usages/Civil",
+  "Salons & événements/Milipol 2025",
+  "Équipe & dirigeants",
+  "Usine & fabrication",
+  "R&D & certifications",
+  "Logos & charte graphique",
+  "Presse & réseaux sociaux",
+  "Packaging",
+];
+const SEED_ID = "fold__defaults";
+
+/** Range les images déjà présentes d'après leur nom (une seule fois, à la création des dossiers conseillés). */
+function autoFolder(img: ImageMeta): string {
+  const n = img.name.toLowerCase();
+  if (/milipol/.test(n)) return "Salons & événements/Milipol 2025";
+  if (/certificat|certificate|compliance|attestation|homologation/.test(n)) return "R&D & certifications";
+  if (/logo|charte/.test(n)) return "Logos & charte graphique";
+  if (/packaging|emballage|boite|boîte/.test(n)) return "Packaging";
+  if (/usine|factory|fabrication/.test(n)) return "Usine & fabrication";
+  return "";
+}
+
+let seeding = false;
+/** Crée les dossiers conseillés et range les images existantes, si ce n'est pas déjà fait. */
+export async function seedDefaultFolders(by: string): Promise<boolean> {
+  if (seeding) return false;
+  seeding = true;
+  try {
+    // Les deux listes doivent être chargées (sinon on recréerait des dossiers déjà là).
+    for (let i = 0; i < 40 && !(folderStore.ready() && store.ready()); i++) await new Promise((r) => setTimeout(r, 250));
+    if (!folderStore.ready() || !store.ready()) return false;
+    if (folderStore.get().some((d) => d.id === SEED_ID)) return false;
+    const t = new Date().toISOString();
+    await folderStore.set({ id: SEED_ID, path: "", createdAt: t, createdBy: by });
+    const existing = new Set(folderStore.get().map((d) => d.path));
+    for (const path of DEFAULT_FOLDERS) if (!existing.has(path)) await folderStore.set({ id: folderId(path), path, createdAt: t, createdBy: by });
+    for (const img of store.get().filter((i) => !folderOf(i))) {
+      const to = autoFolder(img);
+      if (to) await store.update(img.id, { folder: to, updatedAt: t });
+    }
+    return true;
+  } finally {
+    seeding = false;
+  }
+}
+
+// --- Import de dossiers et de zips (l'organisation en sous-dossiers est gardée) ---
+
+export interface ImportItem {
+  file: File;
+  /** Sous-dossier relatif (« Salons/2026 ») ; vide : dossier de destination. */
+  dir: string;
+}
+
+const IMAGE_EXT = /\.(jpe?g|png|gif|webp|bmp|heic|heif|tiff?)$/i;
+const MIME_OF: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", webp: "image/webp", bmp: "image/bmp" };
+const cleanSeg = (seg: string) => seg.replace(/[\\]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+/** Chemin d'un dossier importé : segments nettoyés, dossiers techniques retirés (__MACOSX, .DS_Store…). */
+export function cleanDir(dir: string): string {
+  return dir
+    .split("/")
+    .map(cleanSeg)
+    .filter((x) => x && !x.startsWith(".") && x !== "__MACOSX")
+    .join("/");
+}
+const isJunk = (path: string) => /(^|\/)(__MACOSX|\.[^/]*)(\/|$)/.test(path);
+
+/** Ouvre un zip et en sort les images, avec leur dossier ; le nom du zip devient un dossier (sans le suffixe de date de SharePoint). */
+export async function imagesFromZip(zipFile: File): Promise<{ items: ImportItem[]; skipped: number }> {
+  const { default: JSZip } = await import("jszip");
+  const zip = await JSZip.loadAsync(zipFile);
+  const root = cleanSeg(zipFile.name.replace(/\.zip$/i, "").replace(/-\d{8}T\d{6}Z(-\d+)*$/i, ""));
+  const items: ImportItem[] = [];
+  let skipped = 0;
+  for (const entry of Object.values(zip.files)) {
+    if (entry.dir || isJunk(entry.name)) continue;
+    if (!IMAGE_EXT.test(entry.name)) {
+      skipped++;
+      continue;
+    }
+    const parts = entry.name.split("/");
+    const base = parts.pop()!;
+    const ext = base.split(".").pop()!.toLowerCase();
+    const blob = await entry.async("blob");
+    const file = new File([blob], base, { type: MIME_OF[ext] ?? "image/jpeg" });
+    // Zip qui contient déjà un dossier du même nom : on ne le répète pas.
+    const inner = cleanDir(parts.join("/"));
+    const dir = inner.split("/")[0]?.toLowerCase() === root.toLowerCase() ? inner : [root, inner].filter(Boolean).join("/");
+    items.push({ file, dir });
+  }
+  return { items, skipped };
+}
+
+/** Fichiers d'un dossier glissé depuis l'ordinateur (lecture récursive). */
+export async function filesFromDrop(dt: DataTransfer): Promise<ImportItem[]> {
+  const entries = [...dt.items].map((i) => (i.kind === "file" ? i.webkitGetAsEntry?.() : null)).filter((e): e is FileSystemEntry => !!e);
+  if (!entries.some((e) => e.isDirectory)) return [...dt.files].map((file) => ({ file, dir: "" }));
+  const out: ImportItem[] = [];
+  const walk = async (entry: FileSystemEntry, dir: string): Promise<void> => {
+    if (entry.isFile) {
+      const file = await new Promise<File>((res, rej) => (entry as FileSystemFileEntry).file(res, rej));
+      out.push({ file, dir });
+      return;
+    }
+    const reader = (entry as FileSystemDirectoryEntry).createReader();
+    const sub = dir ? `${dir}/${entry.name}` : entry.name;
+    for (;;) {
+      const batch = await new Promise<FileSystemEntry[]>((res, rej) => reader.readEntries(res, rej));
+      if (!batch.length) break;
+      for (const e of batch) await walk(e, sub);
+    }
+  };
+  for (const e of entries) await walk(e, "");
+  return out;
+}
+
+/** Fichiers choisis avec « Importer un dossier » (input webkitdirectory). */
+export function filesFromPicker(list: FileList): ImportItem[] {
+  return [...list].map((file) => {
+    const rel = (file as File & { webkitRelativePath?: string }).webkitRelativePath ?? "";
+    return { file, dir: rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/")) : "" };
+  });
+}
+
+/** Développe les zips et ne garde que les images (avec leur dossier relatif nettoyé). */
+export async function expandImports(items: ImportItem[]): Promise<{ images: ImportItem[]; skipped: number }> {
+  const images: ImportItem[] = [];
+  let skipped = 0;
+  for (const it of items) {
+    const path = it.dir ? `${it.dir}/${it.file.name}` : it.file.name;
+    if (isJunk(path)) continue;
+    if (/\.zip$/i.test(it.file.name)) {
+      const z = await imagesFromZip(it.file);
+      skipped += z.skipped;
+      images.push(...z.items.map((x) => ({ file: x.file, dir: cleanDir([it.dir, x.dir].filter(Boolean).join("/")) })));
+    } else if (it.file.type.startsWith("image/") || IMAGE_EXT.test(it.file.name)) {
+      images.push({ file: it.file, dir: cleanDir(it.dir) });
+    } else skipped++;
+  }
+  return { images, skipped };
 }

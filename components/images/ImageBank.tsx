@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, Folder, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
-import { downloadImage, folderOf, imageSrc, imageUrl, moveImages, useImageBank, useImageFolders, type ImageMeta } from "@/lib/imageBank";
+import { downloadImage, expandImports, filesFromDrop, filesFromPicker, folderOf, imageSrc, imageUrl, moveImages, prettyName, useImageBank, useImageFolders, type ImageMeta, type ImportItem } from "@/lib/imageBank";
 import { notify } from "@/lib/ui/dialogs";
 import { useCrmUser } from "@/lib/rapport";
 
@@ -25,30 +25,68 @@ export function allTags(images: ImageMeta[]) {
   return [...count.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
 }
 
-/** Zone de dépôt + bouton : importe et compresse les images dans la banque. */
+/** Zone de dépôt + boutons : importe des images, des dossiers entiers ou des zips (sous-dossiers gardés). */
 export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUploaded?: (imgs: ImageMeta[]) => void; compact?: boolean; folder?: string }) {
-  const { upload } = useImageBank();
+  const { images, upload } = useImageBank();
   const { user, name } = useCrmUser();
-  const [busy, setBusy] = useState<{ done: number; total: number } | null>(null);
+  const [busy, setBusy] = useState<{ done: number; total: number; label?: string } | null>(null);
   const [error, setError] = useState("");
   const [over, setOver] = useState(false);
 
-  const handle = async (files: FileList | File[]) => {
-    const list = [...files].filter((f) => f.type.startsWith("image/"));
-    if (!list.length) return;
+  const handle = async (raw: ImportItem[]) => {
+    if (!raw.length) return;
     setError("");
-    setBusy({ done: 0, total: list.length });
+    setBusy({ done: 0, total: raw.length, label: "Lecture" });
+    let expanded: { images: ImportItem[]; skipped: number };
+    try {
+      expanded = await expandImports(raw);
+    } catch (e) {
+      setBusy(null);
+      setError(`Lecture impossible : ${e instanceof Error ? e.message : "fichier abîmé"}`);
+      return;
+    }
+    // Déjà dans la banque (même nom, même dossier, même poids) : pas de doublon.
+    const known = new Set(images.map((i) => `${folderOf(i)}|${i.name}|${i.sourceSize ?? i.original?.size ?? i.size}`));
+    const todo = expanded.images.filter((it) => {
+      const dest = [folder, it.dir].filter(Boolean).join("/");
+      return !known.has(`${dest}|${prettyName(it.file.name)}|${it.file.size}`);
+    });
+    const dupes = expanded.images.length - todo.length;
+    setBusy({ done: 0, total: todo.length });
     const added: ImageMeta[] = [];
-    for (const f of list) {
+    const failed: string[] = [];
+    for (const it of todo) {
       try {
-        added.push(await upload(f, { uid: user?.uid ?? "", name }, { folder }));
+        added.push(await upload(it.file, { uid: user?.uid ?? "", name }, { folder: [folder, it.dir].filter(Boolean).join("/") }));
       } catch (e) {
-        setError(`${f.name} : ${e instanceof Error ? e.message : "échec"}`);
+        failed.push(`${it.file.name} (${e instanceof Error ? e.message : "échec"})`);
       }
       setBusy((b) => (b ? { ...b, done: b.done + 1 } : b));
     }
     setBusy(null);
+    if (failed.length) setError(`Non importées : ${failed.slice(0, 5).join(", ")}${failed.length > 5 ? ` et ${failed.length - 5} autres` : ""}`);
+    if (raw.length > 1 || expanded.skipped || dupes) {
+      const parts = [`${added.length} image${added.length > 1 ? "s" : ""} importée${added.length > 1 ? "s" : ""}`];
+      if (dupes) parts.push(`${dupes} déjà dans la banque`);
+      if (expanded.skipped) parts.push(`${expanded.skipped} fichier${expanded.skipped > 1 ? "s" : ""} ignoré${expanded.skipped > 1 ? "s" : ""} (pas des images)`);
+      notify(parts.join(" · "), added.length ? "success" : "info");
+    }
     if (added.length) onUploaded?.(added);
+  };
+
+  const pickFolder = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.multiple = true;
+    (input as HTMLInputElement & { webkitdirectory: boolean }).webkitdirectory = true;
+    input.style.display = "none";
+    input.onchange = () => {
+      if (input.files) void handle(filesFromPicker(input.files));
+      input.remove();
+    };
+    // Rattaché à la page : certains navigateurs n'ouvrent pas le choix de fichiers pour un champ détaché.
+    document.body.appendChild(input);
+    input.click();
   };
 
   return (
@@ -62,7 +100,8 @@ export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUpl
         onDrop={(e) => {
           e.preventDefault();
           setOver(false);
-          void handle(e.dataTransfer.files);
+          if (e.dataTransfer.types.includes("application/x-nf-images")) return;
+          void filesFromDrop(e.dataTransfer).then(handle, () => setError("Lecture du dossier impossible."));
         }}
         className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed text-center transition-colors ${compact ? "px-4 py-4" : "px-6 py-8"} ${over ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
       >
@@ -72,24 +111,36 @@ export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUpl
           <ImagePlus className="text-muted-foreground h-6 w-6" aria-hidden="true" />
         )}
         <span className="text-foreground text-sm font-semibold">
-          {busy ? `Import ${busy.done}/${busy.total}…` : folder ? `Dépose tes images ici (dossier « ${folder.split("/").pop()} ») ou clique pour choisir` : "Dépose tes images ici ou clique pour choisir"}
+          {busy
+            ? busy.label
+              ? "Lecture des fichiers…"
+              : `Import ${busy.done}/${busy.total}…`
+            : folder
+              ? `Dépose ici des images, un dossier ou un zip (dans « ${folder.split("/").pop()} »)`
+              : "Dépose ici des images, un dossier entier ou un zip"}
         </span>
-        {!compact && (
-          <span className="text-muted-foreground text-xs">
-            JPG, PNG, GIF, WebP · redimensionnées à 1600 px et compressées automatiquement
-          </span>
+        {!compact && !busy && (
+          <span className="text-muted-foreground text-xs">Les sous-dossiers sont gardés · JPG, PNG, GIF, WebP · original pleine qualité gardé</span>
         )}
         <input
           type="file"
-          accept="image/*"
+          accept="image/*,.zip,application/zip"
           multiple
           className="sr-only"
           onChange={(e) => {
-            if (e.target.files) void handle(e.target.files);
+            if (e.target.files) void handle([...e.target.files].map((file) => ({ file, dir: "" })));
             e.target.value = "";
           }}
         />
       </label>
+      {!compact && (
+        <p className="text-muted-foreground mt-1.5 text-center text-xs">
+          ou{" "}
+          <button type="button" onClick={pickFolder} disabled={!!busy} className="text-primary font-semibold hover:underline disabled:opacity-50">
+            importer un dossier entier depuis l&apos;ordinateur
+          </button>
+        </p>
+      )}
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>
   );
