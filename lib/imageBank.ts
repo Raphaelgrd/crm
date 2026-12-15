@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { doc, setDoc } from "firebase/firestore";
+import { deleteDoc, doc, setDoc } from "firebase/firestore";
 import { createCollectionStore, db } from "@/lib/firebase";
 import { authFetch } from "@/lib/rapport";
 
@@ -24,6 +24,10 @@ export interface ImageMeta {
   updatedAt: string;
   /** Dossier (« Salons/2026 ») ; vide ou absent : racine. */
   folder?: string;
+  /** Vidéo : l'aperçu (image) est dans la banque, la vidéo elle-même est l'original sur o2switch. */
+  kind?: "image" | "video";
+  /** Durée d'une vidéo, en secondes. */
+  duration?: number;
   /** Poids du fichier importé (repère les doublons à l'import). */
   sourceSize?: number;
   /** Original pleine qualité, gardé sur o2switch (téléchargé à la place de la version compressée). */
@@ -122,6 +126,40 @@ export function prettyName(fileName: string) {
   return fileName.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim();
 }
 
+const VIDEO_EXT = /\.(mp4|m4v|mov|webm|avi|mkv)$/i;
+export const isVideoFile = (f: File) => f.type.startsWith("video/") || VIDEO_EXT.test(f.name);
+export const isVideo = (img: Pick<ImageMeta, "kind">) => img.kind === "video";
+
+/** Image d'aperçu d'une vidéo (vers 1 s, ou au début pour une vidéo très courte) et ses dimensions. */
+async function videoPoster(file: File): Promise<{ poster: File; width: number; height: number; duration: number }> {
+  const url = URL.createObjectURL(file);
+  try {
+    const v = document.createElement("video");
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = "auto";
+    v.src = url;
+    await new Promise<void>((res, rej) => {
+      v.onloadedmetadata = () => res();
+      v.onerror = () => rej(new Error("Vidéo illisible par le navigateur (format non pris en charge ?)."));
+    });
+    const duration = Number.isFinite(v.duration) ? v.duration : 0;
+    await new Promise<void>((res) => {
+      v.onseeked = () => res();
+      v.currentTime = Math.min(1, duration / 3 || 0);
+      setTimeout(res, 4000);
+    });
+    const c = document.createElement("canvas");
+    c.width = v.videoWidth || 1280;
+    c.height = v.videoHeight || 720;
+    c.getContext("2d")!.drawImage(v, 0, 0, c.width, c.height);
+    const blob = await blobOf(c, "image/jpeg", 0.85);
+    return { poster: new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }), width: c.width, height: c.height, duration: Math.round(duration) };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 export function useImageBank() {
   const [images, setImages] = useState<ImageMeta[]>(store.get());
   const [loading, setLoading] = useState(!store.ready());
@@ -137,8 +175,10 @@ export function useImageBank() {
 
   const upload = useCallback(
     async (file: File, by: { uid: string; name: string }, extra: Partial<Pick<ImageMeta, "description" | "tags" | "folder">> = {}) => {
-      if (!file.type.startsWith("image/")) throw new Error(`${file.name} n'est pas une image.`);
-      const { blob, width, height, naturalWidth, naturalHeight } = await compressImage(file);
+      const video = isVideoFile(file);
+      if (!video && !file.type.startsWith("image/")) throw new Error(`${file.name} n'est ni une image ni une vidéo.`);
+      const vp = video ? await videoPoster(file) : null;
+      const { blob, width, height, naturalWidth, naturalHeight } = await compressImage(vp ? vp.poster : file);
       const id = makeId();
       const t = new Date().toISOString();
       await setDoc(doc(db, "image_blobs", id), { id, mime: blob.type, data: await toBase64(blob) });
@@ -157,8 +197,20 @@ export function useImageBank() {
         updatedAt: t,
         ...(extra.folder ? { folder: extra.folder } : {}),
         sourceSize: file.size,
+        ...(vp ? { kind: "video" as const, duration: vp.duration } : {}),
       };
       await store.set(meta);
+      if (vp) {
+        // Vidéo : sans la vidéo elle-même sur o2switch, l'aperçu seul n'a pas de sens.
+        try {
+          meta.original = await uploadOriginal(id, file, vp.width, vp.height);
+        } catch (e) {
+          await deleteDoc(doc(db, "image_bank", id)).catch(() => null);
+          await deleteDoc(doc(db, "image_blobs", id)).catch(() => null);
+          throw new Error(`vidéo non importée : ${e instanceof Error ? e.message : "stockage o2switch indisponible"}`);
+        }
+        return meta;
+      }
       // Original pleine qualité, s'il diffère de la version compressée (sinon la version compressée est l'original).
       if (file.size > blob.size || file.type !== blob.type || naturalWidth !== width) {
         try {
@@ -342,7 +394,12 @@ const ORIGINAL_CHUNK = 3 * 1024 * 1024; // même valeur que app/api/images/[id]/
 
 async function uploadOriginal(id: string, file: File, width: number, height: number): Promise<ImageMeta["original"]> {
   const chunks = Math.ceil(file.size / ORIGINAL_CHUNK);
-  for (let i = 0; i < chunks; i++) {
+  // 3 morceaux à la fois : une vidéo de 1 Go passe en quelques minutes.
+  let next = 0;
+  const worker = async () => {
+    while (next < chunks) await putPart(next++);
+  };
+  const putPart = async (i: number) => {
     const part = file.slice(i * ORIGINAL_CHUNK, (i + 1) * ORIGINAL_CHUNK);
     let ok = false;
     for (let attempt = 0; attempt < 3 && !ok; attempt++) {
@@ -352,7 +409,8 @@ async function uploadOriginal(id: string, file: File, width: number, height: num
       if (!ok && r.status < 500) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? `erreur ${r.status}`);
     }
     if (!ok) throw new Error(`morceau ${i + 1}/${chunks} refusé`);
-  }
+  };
+  await Promise.all([worker(), worker(), worker()]);
   const r = await authFetch(`/api/images/${id}/original`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -363,7 +421,7 @@ async function uploadOriginal(id: string, file: File, width: number, height: num
   return j.original;
 }
 
-async function originalUrl(img: ImageMeta, d: "attachment" | "inline"): Promise<string> {
+export async function originalUrl(img: ImageMeta, d: "attachment" | "inline"): Promise<string> {
   const r = await authFetch(`/api/images/${img.id}/original?d=${d}`, { cache: "no-store" });
   const j = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
   if (!r.ok || !j.url) throw new Error(j.error ?? `erreur ${r.status}`);
@@ -431,8 +489,8 @@ export interface ImportItem {
   dir: string;
 }
 
-const IMAGE_EXT = /\.(jpe?g|png|gif|webp|bmp|heic|heif|tiff?)$/i;
-const MIME_OF: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", webp: "image/webp", bmp: "image/bmp" };
+const IMAGE_EXT = /\.(jpe?g|png|gif|webp|bmp|heic|heif|tiff?|mp4|m4v|mov|webm)$/i;
+const MIME_OF: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", webp: "image/webp", bmp: "image/bmp", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm" };
 const cleanSeg = (seg: string) => seg.replace(/[\\]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 /** Chemin d'un dossier importé : segments nettoyés, dossiers techniques retirés (__MACOSX, .DS_Store…). */
 export function cleanDir(dir: string): string {
@@ -512,7 +570,7 @@ export async function expandImports(items: ImportItem[]): Promise<{ images: Impo
       const z = await imagesFromZip(it.file);
       skipped += z.skipped;
       images.push(...z.items.map((x) => ({ file: x.file, dir: cleanDir([it.dir, x.dir].filter(Boolean).join("/")) })));
-    } else if (it.file.type.startsWith("image/") || IMAGE_EXT.test(it.file.name)) {
+    } else if (it.file.type.startsWith("image/") || it.file.type.startsWith("video/") || IMAGE_EXT.test(it.file.name)) {
       images.push({ file: it.file, dir: cleanDir(it.dir) });
     } else skipped++;
   }

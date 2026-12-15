@@ -14,7 +14,15 @@ export const MAIL_COLLECTION = "mailAccounts";
 export const SCOPES = ["offline_access", "User.Read", "Mail.Read"];
 /** Boîte d'envoi (Laurent) : en plus, envoi des mails du CRM en son nom, depuis sa vraie boîte. */
 export const SEND_SCOPES = [...SCOPES, "Mail.Send"];
-const scopesOf = (send?: boolean) => (send ? SEND_SCOPES : SCOPES);
+/** Autorisations en plus de la lecture des mails : envoi (boîte de Laurent), lecture des fichiers SharePoint / OneDrive. */
+export interface Caps {
+  send?: boolean;
+  files?: boolean;
+}
+const scopesOf = (c: Caps | boolean = {}) => {
+  const caps = typeof c === "boolean" ? { send: c } : c;
+  return [...SCOPES, ...(caps.send ? ["Mail.Send"] : []), ...(caps.files ? ["Files.Read.All"] : [])];
+};
 
 export interface MailAccountRecord {
   id: string;
@@ -29,6 +37,8 @@ export interface MailAccountRecord {
   lastUsedAt?: string | null;
   /** Autorisation d'envoyer (Mail.Send) accordée à la connexion. */
   canSend?: boolean;
+  /** Autorisation de lire les fichiers SharePoint / OneDrive (Files.Read.All). */
+  canFiles?: boolean;
 }
 
 export interface MailMessage {
@@ -78,37 +88,37 @@ export function unseal(box: string): string {
 
 // --- « state » OAuth signé : qui a lancé la connexion, valable 10 minutes ---
 
-export function signState(payload: { uid: string; email: string; back?: string; send?: boolean }): string {
+export function signState(payload: { uid: string; email: string; back?: string; send?: boolean; files?: boolean }): string {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 10 * 60_000, n: randomBytes(8).toString("hex") })).toString("base64url");
   const sig = createHmac("sha256", key()).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
-export function readState(state: string): { uid: string; email: string; back?: string; send?: boolean } {
+export function readState(state: string): { uid: string; email: string; back?: string; send?: boolean; files?: boolean } {
   const [body, sig] = state.split(".");
   if (!body || !sig || !safeEqual(sig, createHmac("sha256", key()).update(body).digest("base64url"))) throw new OutlookError("Lien de connexion invalide.");
-  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; send?: boolean; exp: number };
+  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; send?: boolean; files?: boolean; exp: number };
   if (!p.exp || p.exp < Date.now()) throw new OutlookError("Lien de connexion expiré : recommence.");
   return p;
 }
 
-export function authorizeUrl(redirectUri: string, state: string, send = false): string {
+export function authorizeUrl(redirectUri: string, state: string, caps: Caps | boolean = {}): string {
   const u = new URL(`${authBase()}/authorize`);
   u.searchParams.set("client_id", process.env.MS_CLIENT_ID!.trim());
   u.searchParams.set("response_type", "code");
   u.searchParams.set("redirect_uri", redirectUri);
   u.searchParams.set("response_mode", "query");
-  u.searchParams.set("scope", scopesOf(send).join(" "));
+  u.searchParams.set("scope", scopesOf(caps).join(" "));
   u.searchParams.set("state", state);
   // Toujours proposer le choix du compte : on branche une boîte différente à chaque fois.
   u.searchParams.set("prompt", "select_account");
   return u.toString();
 }
 
-async function tokenRequest(params: Record<string, string>, send = false) {
+async function tokenRequest(params: Record<string, string>, caps: Caps | boolean = {}) {
   const r = await fetch(`${authBase()}/token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: process.env.MS_CLIENT_ID!.trim(), client_secret: process.env.MS_CLIENT_SECRET!.trim(), scope: scopesOf(send).join(" "), ...params }),
+    body: new URLSearchParams({ client_id: process.env.MS_CLIENT_ID!.trim(), client_secret: process.env.MS_CLIENT_SECRET!.trim(), scope: scopesOf(caps).join(" "), ...params }),
   });
   const j = (await r.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; scope?: string; error?: string; error_description?: string };
   if (!r.ok || !j.access_token) throw new OutlookError(`Microsoft a refusé l'accès${j.error ? ` (${j.error})` : ""} : reconnecte la boîte.`);
@@ -116,16 +126,34 @@ async function tokenRequest(params: Record<string, string>, send = false) {
 }
 
 /** Retour de la connexion Microsoft : enregistre la boîte (ou la met à jour si elle était déjà branchée). */
-export async function connectFromCode(code: string, redirectUri: string, by: string, send = false): Promise<MailAccountRecord> {
-  const t = await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri }, send);
-  const canSend = send && /(^|\s|\/)Mail\.Send(\s|$)/i.test(t.scope ?? "");
+export async function connectFromCode(code: string, redirectUri: string, by: string, capsIn: Caps | boolean = {}): Promise<MailAccountRecord> {
+  const caps: Caps = typeof capsIn === "boolean" ? { send: capsIn } : capsIn;
+  const send = !!caps.send;
+  const t = await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri }, caps);
+  const has = (sc: string) => new RegExp(`(^|\\s|/)${sc.replace(".", "\\.")}(\\s|$)`, "i").test(t.scope ?? "");
+  const canSend = send && has("Mail.Send");
   if (send && !canSend) throw new OutlookError("Microsoft n'a pas accordé l'envoi de mails (Mail.Send) : ajoute cette autorisation à l'application Azure, puis recommence.");
+  const grantedFiles = !!caps.files && has("Files.Read.All");
+  if (caps.files && !grantedFiles) throw new OutlookError("Microsoft n'a pas accordé la lecture des fichiers (Files.Read.All) : ajoute cette autorisation à l'application Azure, puis recommence.");
   if (!t.refresh_token) throw new OutlookError("Microsoft n'a pas donné d'accès durable (offline_access) : vérifie les autorisations de l'application.");
   const me = await graph<{ mail?: string; userPrincipalName?: string; displayName?: string }>(t.access_token, "/me?$select=mail,userPrincipalName,displayName");
   const email = String(me.mail || me.userPrincipalName || "").toLowerCase();
   if (!email) throw new OutlookError("Adresse de la boîte introuvable.");
   const id = createHash("sha256").update(email).digest("hex").slice(0, 24);
-  const rec: MailAccountRecord = { id, email, name: me.displayName || email, refreshToken: seal(t.refresh_token), connectedBy: by, connectedAt: new Date().toISOString(), lastError: null, lastUsedAt: null, canSend };
+  // Une reconnexion garde les autorisations déjà accordées (envoi, fichiers) : Microsoft s'en souvient.
+  const prev = (await (await store()).get(MAIL_COLLECTION, id)) as unknown as MailAccountRecord | null;
+  const rec: MailAccountRecord = {
+    id,
+    email,
+    name: me.displayName || email,
+    refreshToken: seal(t.refresh_token),
+    connectedBy: by,
+    connectedAt: new Date().toISOString(),
+    lastError: null,
+    lastUsedAt: null,
+    canSend: canSend || (!send && !!prev?.canSend),
+    canFiles: grantedFiles || (!caps.files && !!prev?.canFiles),
+  };
   await (await store()).set(MAIL_COLLECTION, id, rec as unknown as Record<string, unknown>);
   tokens.set(id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
   return rec;
@@ -149,7 +177,7 @@ async function accessToken(acc: MailAccountRecord): Promise<string> {
   if (c && c.until > Date.now()) return c.token;
   const s = await store();
   try {
-    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) }, !!acc.canSend);
+    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) }, { send: !!acc.canSend, files: !!acc.canFiles });
     tokens.set(acc.id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
     // Microsoft renouvelle le jeton de renouvellement : on garde le dernier.
     await s.update(MAIL_COLLECTION, acc.id, { ...(t.refresh_token ? { refreshToken: seal(t.refresh_token) } : {}), lastError: null, lastUsedAt: new Date().toISOString() });
@@ -267,4 +295,77 @@ export async function sendFromMailbox(acc: MailAccountRecord, m: { to: string; s
     if (r.status === 401 || r.status === 403) await (await store()).update(MAIL_COLLECTION, acc.id, { lastError: msg }).catch(() => null);
     throw new OutlookError(msg);
   }
+}
+
+// --- Fichiers SharePoint / OneDrive (import dans la banque d'images) ---
+
+/** Boîte connectée avec la lecture des fichiers. */
+export async function filesAccount(): Promise<MailAccountRecord | null> {
+  if (!outlookConfigured()) return null;
+  return (await listAccounts()).find((a) => a.canFiles && !a.lastError) ?? (await listAccounts()).find((a) => a.canFiles) ?? null;
+}
+
+export interface DriveEntry {
+  /** Nœud à ouvrir : « site:<id> », « drive:<driveId> », « item:<driveId>:<itemId> ». */
+  node: string;
+  name: string;
+  kind: "site" | "drive" | "folder" | "file";
+  size?: number;
+  mime?: string;
+  childCount?: number;
+}
+
+async function graphAs<T>(acc: MailAccountRecord, path: string): Promise<T> {
+  return graph<T>(await accessToken(acc), path);
+}
+
+type GItem = { id: string; name: string; size?: number; folder?: { childCount?: number }; file?: { mimeType?: string } };
+const toEntry = (driveId: string, i: GItem): DriveEntry =>
+  i.folder
+    ? { node: `item:${driveId}:${i.id}`, name: i.name, kind: "folder", childCount: i.folder.childCount ?? 0 }
+    : { node: `item:${driveId}:${i.id}`, name: i.name, kind: "file", size: i.size ?? 0, mime: i.file?.mimeType ?? "" };
+
+const safeId = (v: string) => /^[A-Za-z0-9!._,~-]{1,300}$/.test(v);
+
+/** Contenu d'un nœud : « root » (OneDrive + sites), un site (ses bibliothèques), une bibliothèque ou un dossier. */
+export async function browseDrive(acc: MailAccountRecord, node: string): Promise<{ entries: DriveEntry[] }> {
+  if (node === "root") {
+    const [drive, sites] = await Promise.all([
+      graphAs<{ id: string }>(acc, "/me/drive?$select=id").catch(() => null),
+      graphAs<{ value?: { id: string; displayName?: string; name?: string }[] }>(acc, "/sites?search=*&$top=50&$select=id,displayName,name").catch(() => ({ value: [] })),
+    ]);
+    const entries: DriveEntry[] = [];
+    if (drive?.id) entries.push({ node: `drive:${drive.id}`, name: "Mon OneDrive", kind: "drive" });
+    for (const s of sites.value ?? []) entries.push({ node: `site:${s.id}`, name: s.displayName || s.name || "Site", kind: "site" });
+    return { entries };
+  }
+  const [kind, a, b] = node.split(":");
+  if (kind === "site" && a && /^[A-Za-z0-9.,-]{1,300}$/.test(node.slice(5))) {
+    const id = node.slice(5);
+    const d = await graphAs<{ value?: { id: string; name: string }[] }>(acc, `/sites/${encodeURIComponent(id)}/drives?$select=id,name`);
+    return { entries: (d.value ?? []).map((x) => ({ node: `drive:${x.id}`, name: x.name, kind: "drive" as const })) };
+  }
+  const list = async (path: string, driveId: string) => {
+    const out: DriveEntry[] = [];
+    let next: string | undefined = `${path}?$top=200&$select=id,name,size,folder,file`;
+    for (let page = 0; next && page < 20; page++) {
+      const j: { value?: GItem[]; "@odata.nextLink"?: string } = await graphAs(acc, next);
+      out.push(...(j.value ?? []).map((i) => toEntry(driveId, i)));
+      next = j["@odata.nextLink"]?.replace("https://graph.microsoft.com/v1.0", "");
+    }
+    return out;
+  };
+  if (kind === "drive" && a && safeId(a)) return { entries: await list(`/drives/${encodeURIComponent(a)}/root/children`, a) };
+  if (kind === "item" && a && b && safeId(a) && safeId(b)) return { entries: await list(`/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/children`, a) };
+  throw new OutlookError("Dossier introuvable.");
+}
+
+/** Contenu d'un fichier (flux) : le serveur le relaie au navigateur, sans limite de taille. */
+export async function driveFile(acc: MailAccountRecord, node: string): Promise<Response> {
+  const [kind, a, b] = node.split(":");
+  if (kind !== "item" || !a || !b || !safeId(a) || !safeId(b)) throw new OutlookError("Fichier introuvable.");
+  const token = await accessToken(acc);
+  const r = await fetch(`${GRAPH}/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/content`, { headers: { Authorization: `Bearer ${token}` }, redirect: "follow" });
+  if (!r.ok || !r.body) throw new OutlookError(`SharePoint : erreur ${r.status}`);
+  return r;
 }

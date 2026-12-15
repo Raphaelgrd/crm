@@ -11,7 +11,7 @@ import { directFileUrl, remoteFilesConfigured, remotePut, remoteStat } from "@/l
 export const runtime = "nodejs";
 
 const ORIGINAL_CHUNK = 3 * 1024 * 1024; // même valeur que lib/imageBank.ts
-const MAX_ORIGINAL = 200 * 1024 * 1024;
+const MAX_ORIGINAL = 2 * 1024 ** 3; // vidéos comprises
 type Ctx = { params: Promise<{ id: string }> };
 
 async function context(req: NextRequest, ctx: Ctx) {

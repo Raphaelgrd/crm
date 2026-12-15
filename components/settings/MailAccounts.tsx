@@ -129,7 +129,7 @@ export function MailAccounts() {
               </span>
             </li>
             <li>
-              « Autorisations des API » → Microsoft Graph → <b>Autorisations déléguées</b> : <b>Mail.Read</b>, <b>Mail.Send</b>, <b>User.Read</b> et <b>offline_access</b>.
+              « Autorisations des API » → Microsoft Graph → <b>Autorisations déléguées</b> : <b>Mail.Read</b>, <b>Mail.Send</b>, <b>Files.Read.All</b> (import depuis SharePoint dans la banque d&apos;images), <b>User.Read</b> et <b>offline_access</b>.
             </li>
             <li>« Certificats et secrets » → « Nouveau secret client » (24 mois) → copie la <b>Valeur</b> tout de suite (elle ne s&apos;affiche qu&apos;une fois).</li>
             <li>

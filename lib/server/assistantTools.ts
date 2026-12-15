@@ -264,6 +264,8 @@ export function assistantTools(ctx: AssistantCtx): ToolDef[] {
         const words = norm(str(a.query)).split(/\s+/).filter((w) => w.length > 2);
         const tag = norm(str(a.tag));
         const scored = (await listCol("image_bank"))
+          // Les vidéos ne s'insèrent pas dans un email : seulement les images.
+          .filter((i) => i.kind !== "video")
           .filter((i) => !tag || (i.tags ?? []).map(norm).includes(tag))
           .map((i) => {
             const hay = norm(`${i.name} ${i.description} ${(i.tags ?? []).join(" ")}`);

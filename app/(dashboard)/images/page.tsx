@@ -28,6 +28,8 @@ export default function ImagesPage() {
   }, [loading, user, images.length]);
   const open = images.find((i) => i.id === openId) ?? null;
   const missing = images.filter((i) => !i.description).length;
+  const nVid = images.filter((i) => i.kind === "video").length;
+  const nImg = images.length - nVid;
 
   // Recherche ou tag : toute la banque ; sinon, le dossier ouvert.
   const searching = !!(f.query.trim() || f.tag);
@@ -111,7 +113,8 @@ export default function ImagesPage() {
           Banque d&apos;images
         </h1>
         <p className="text-muted-foreground text-sm">
-          {images.length} image{images.length > 1 ? "s" : ""} utilisables dans les modèles d&apos;email et par l&apos;Assistant IA
+          {nImg} image{nImg > 1 ? "s" : ""}
+          {nVid > 0 && ` · ${nVid} vidéo${nVid > 1 ? "s" : ""}`} · les images servent aussi dans les modèles d&apos;email et pour l&apos;Assistant IA
           {missing > 0 && <span className="text-amber-600"> · {missing} sans description (l&apos;IA ne saura pas quand les utiliser)</span>}
         </p>
       </header>

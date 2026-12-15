@@ -11,7 +11,11 @@ export async function POST(req: NextRequest) {
   if (!user.isAdmin) return Response.json({ error: "Réservé aux admins." }, { status: 403 });
   if (!outlookConfigured()) return Response.json({ error: "Ajoute d'abord MS_CLIENT_ID et MS_CLIENT_SECRET sur Vercel (voir les étapes ci-dessous)." }, { status: 503 });
   // { send: true } : boîte d'envoi (Laurent) — Microsoft demande aussi l'autorisation d'envoyer des mails.
-  const send = ((await req.json().catch(() => ({}))) as { send?: unknown }).send === true;
-  const state = signState({ uid: user.uid, email: user.email ?? "", send });
-  return Response.json({ url: authorizeUrl(`${req.nextUrl.origin}/api/outlook/callback`, state, send) });
+  // { files: true } : lecture des fichiers SharePoint / OneDrive (import dans la banque d'images) ; back : page de retour.
+  const b = (await req.json().catch(() => ({}))) as { send?: unknown; files?: unknown; back?: unknown };
+  const send = b.send === true;
+  const files = b.files === true;
+  const back = typeof b.back === "string" && /^\/[a-z0-9-]{1,40}$/.test(b.back) ? b.back : undefined;
+  const state = signState({ uid: user.uid, email: user.email ?? "", send, files, back });
+  return Response.json({ url: authorizeUrl(`${req.nextUrl.origin}/api/outlook/callback`, state, { send, files }) });
 }

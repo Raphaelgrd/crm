@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Check, Copy, Download, Folder, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
-import { downloadImage, expandImports, filesFromDrop, filesFromPicker, folderOf, imageSrc, imageUrl, moveImages, prettyName, useImageBank, useImageFolders, type ImageMeta, type ImportItem } from "@/lib/imageBank";
+import { useEffect, useMemo, useState } from "react";
+import { SharePointImport } from "./SharePointImport";
+import { Check, Cloud, Copy, Download, Folder, ImagePlus, Loader2, Play, Search, Trash2, X } from "lucide-react";
+import { downloadImage, isVideo, originalUrl, expandImports, filesFromDrop, filesFromPicker, folderOf, imageSrc, imageUrl, moveImages, prettyName, useImageBank, useImageFolders, type ImageMeta, type ImportItem } from "@/lib/imageBank";
 import { notify } from "@/lib/ui/dialogs";
 import { useCrmUser } from "@/lib/rapport";
 
@@ -28,7 +29,8 @@ export function allTags(images: ImageMeta[]) {
 /** Zone de dépôt + boutons : importe des images, des dossiers entiers ou des zips (sous-dossiers gardés). */
 export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUploaded?: (imgs: ImageMeta[]) => void; compact?: boolean; folder?: string }) {
   const { images, upload } = useImageBank();
-  const { user, name } = useCrmUser();
+  const { user, name, isAdmin } = useCrmUser();
+  const [spOpen, setSpOpen] = useState(false);
   const [busy, setBusy] = useState<{ done: number; total: number; label?: string } | null>(null);
   const [error, setError] = useState("");
   const [over, setOver] = useState(false);
@@ -116,15 +118,15 @@ export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUpl
               ? "Lecture des fichiers…"
               : `Import ${busy.done}/${busy.total}…`
             : folder
-              ? `Dépose ici des images, un dossier ou un zip (dans « ${folder.split("/").pop()} »)`
-              : "Dépose ici des images, un dossier entier ou un zip"}
+              ? `Dépose ici des images, des vidéos, un dossier ou un zip (dans « ${folder.split("/").pop()} »)`
+              : "Dépose ici des images, des vidéos, un dossier entier ou un zip"}
         </span>
         {!compact && !busy && (
-          <span className="text-muted-foreground text-xs">Les sous-dossiers sont gardés · JPG, PNG, GIF, WebP · original pleine qualité gardé</span>
+          <span className="text-muted-foreground text-xs">Les sous-dossiers sont gardés · JPG, PNG, WebP, MP4, MOV · original pleine qualité gardé</span>
         )}
         <input
           type="file"
-          accept="image/*,.zip,application/zip"
+          accept="image/*,video/*,.zip,application/zip"
           multiple
           className="sr-only"
           onChange={(e) => {
@@ -139,8 +141,17 @@ export function UploadZone({ onUploaded, compact = false, folder = "" }: { onUpl
           <button type="button" onClick={pickFolder} disabled={!!busy} className="text-primary font-semibold hover:underline disabled:opacity-50">
             importer un dossier entier depuis l&apos;ordinateur
           </button>
+          {isAdmin && (
+            <>
+              {" "}ou{" "}
+              <button type="button" onClick={() => setSpOpen(true)} disabled={!!busy} className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline disabled:opacity-50">
+                <Cloud className="h-3.5 w-3.5" aria-hidden="true" /> importer depuis SharePoint
+              </button>
+            </>
+          )}
         </p>
       )}
+      {spOpen && <SharePointImport onClose={() => setSpOpen(false)} onImport={handle} />}
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>
   );
@@ -190,6 +201,11 @@ export function ImageGrid({
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={imageSrc(img.id)} alt={img.description || img.name} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+            {isVideo(img) && (
+              <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <Play className="h-3 w-3 fill-white" aria-hidden="true" /> {img.duration ? `${Math.floor(img.duration / 60)}:${String(img.duration % 60).padStart(2, "0")}` : "Vidéo"}
+              </span>
+            )}
             {!img.description && (
               <span className="absolute top-2 left-2 rounded bg-amber-500/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
                 Sans description
@@ -249,7 +265,9 @@ export function useImageFilter(images: ImageMeta[]) {
 
 /** Fenêtre de choix d'une image (éditeur de modèles d'email). */
 export function ImageBankPicker({ onClose, onPick }: { onClose: () => void; onPick: (img: ImageMeta) => void }) {
-  const { images, loading } = useImageBank();
+  const { images: all, loading } = useImageBank();
+  // Un email n'affiche pas de vidéo : seulement les images.
+  const images = useMemo(() => all.filter((i) => !isVideo(i)), [all]);
   const f = useImageFilter(images);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
@@ -308,8 +326,12 @@ export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => v
           </button>
         </div>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imageSrc(img.id)} alt={description || name} className="bg-muted w-full rounded-lg object-contain" />
+          {isVideo(img) ? (
+            <VideoPlayer img={img} />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={imageSrc(img.id)} alt={description || name} className="bg-muted w-full rounded-lg object-contain" />
+          )}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -420,4 +442,23 @@ export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => v
       </aside>
     </div>
   );
+}
+
+/** Lecture d'une vidéo de la banque : lien signé vers l'original sur o2switch (lecture progressive). */
+function VideoPlayer({ img }: { img: ImageMeta }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let live = true;
+    originalUrl(img, "inline").then(
+      (u) => live && setSrc(u),
+      (e) => live && setError(e instanceof Error ? e.message : "Vidéo indisponible."),
+    );
+    return () => {
+      live = false;
+    };
+  }, [img]);
+  if (error) return <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>;
+  // eslint-disable-next-line jsx-a11y/media-has-caption
+  return <video controls playsInline preload="metadata" poster={imageSrc(img.id)} src={src ?? undefined} className="w-full rounded-lg bg-black" />;
 }
