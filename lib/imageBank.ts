@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import { createCollectionStore, db } from "@/lib/firebase";
+import { authFetch } from "@/lib/rapport";
 
 // Banque d'images : métadonnées dans "image_bank", contenu (base64) dans "image_blobs", dossiers dans "image_folders".
 // Les images sont servies publiquement par /api/images/<id>, utilisable dans les emails.
@@ -23,6 +24,8 @@ export interface ImageMeta {
   updatedAt: string;
   /** Dossier (« Salons/2026 ») ; vide ou absent : racine. */
   folder?: string;
+  /** Original pleine qualité, gardé sur o2switch (téléchargé à la place de la version compressée). */
+  original?: { size: number; chunks: number; mime: string; name: string; width: number; height: number };
 }
 
 /** Dossier créé à la main (garde les dossiers vides). Le chemin complet sert d'identité. */
@@ -75,8 +78,9 @@ const blobOf = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
   new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("Compression impossible."))), type, quality));
 
 /** Redimensionne (1600 px max) et compresse sous ~700 Ko : PNG si transparence, sinon JPEG (le mieux supporté par les clients mail). */
-export async function compressImage(file: File): Promise<{ blob: Blob; width: number; height: number }> {
+export async function compressImage(file: File): Promise<{ blob: Blob; width: number; height: number; naturalWidth: number; naturalHeight: number }> {
   const img = await loadImage(file);
+  const nat = { naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight };
   let scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
   for (let attempt = 0; attempt < 6; attempt++) {
     const width = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -88,14 +92,14 @@ export async function compressImage(file: File): Promise<{ blob: Blob; width: nu
     ctx.drawImage(img, 0, 0, width, height);
     if (hasAlpha(ctx, width, height)) {
       const png = await blobOf(canvas, "image/png");
-      if (png.size <= MAX_BYTES) return { blob: png, width, height };
+      if (png.size <= MAX_BYTES) return { blob: png, width, height, ...nat };
       ctx.globalCompositeOperation = "destination-over";
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, width, height);
     }
     for (const q of [0.86, 0.75, 0.62]) {
       const jpg = await blobOf(canvas, "image/jpeg", q);
-      if (jpg.size <= MAX_BYTES) return { blob: jpg, width, height };
+      if (jpg.size <= MAX_BYTES) return { blob: jpg, width, height, ...nat };
     }
     scale *= 0.75;
   }
@@ -132,7 +136,7 @@ export function useImageBank() {
   const upload = useCallback(
     async (file: File, by: { uid: string; name: string }, extra: Partial<Pick<ImageMeta, "description" | "tags" | "folder">> = {}) => {
       if (!file.type.startsWith("image/")) throw new Error(`${file.name} n'est pas une image.`);
-      const { blob, width, height } = await compressImage(file);
+      const { blob, width, height, naturalWidth, naturalHeight } = await compressImage(file);
       const id = makeId();
       const t = new Date().toISOString();
       await setDoc(doc(db, "image_blobs", id), { id, mime: blob.type, data: await toBase64(blob) });
@@ -152,6 +156,14 @@ export function useImageBank() {
         ...(extra.folder ? { folder: extra.folder } : {}),
       };
       await store.set(meta);
+      // Original pleine qualité, s'il diffère de la version compressée (sinon la version compressée est l'original).
+      if (file.size > blob.size || file.type !== blob.type || naturalWidth !== width) {
+        try {
+          meta.original = await uploadOriginal(id, file, naturalWidth, naturalHeight);
+        } catch (e) {
+          console.warn("[banque d'images] original non gardé :", e instanceof Error ? e.message : e);
+        }
+      }
       return meta;
     },
     [],
@@ -259,14 +271,47 @@ function save(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-async function blobOfImage(img: ImageMeta): Promise<Blob> {
+async function compressedBlob(img: ImageMeta): Promise<Blob> {
   const r = await fetch(imageSrc(img.id));
   if (!r.ok) throw new Error(`« ${img.name} » illisible.`);
   return r.blob();
 }
 
+/** Contenu à télécharger : l'original pleine qualité s'il existe, sinon la version de la banque. */
+async function blobOfImage(img: ImageMeta): Promise<{ blob: Blob; name: string }> {
+  if (img.original) {
+    try {
+      const r = await fetch(await originalUrl(img, "inline"));
+      if (r.ok) return { blob: await r.blob(), name: originalName(img) };
+    } catch {
+      /* original injoignable : version de la banque */
+    }
+  }
+  return { blob: await compressedBlob(img), name: fileNameOf(img) };
+}
+
+/** Nom de l'original : nom de l'image dans la banque + extension du fichier d'origine. */
+export function originalName(img: ImageMeta): string {
+  const ext = img.original?.name.match(/\.([a-z0-9]{2,5})$/i)?.[1]?.toLowerCase() ?? EXT[img.original?.mime ?? ""] ?? "jpg";
+  return `${img.name.replace(/[\\/:*?"<>|]+/g, " ").trim() || "image"}.${ext}`;
+}
+
 export async function downloadImage(img: ImageMeta) {
-  save(await blobOfImage(img), fileNameOf(img));
+  if (img.original) {
+    try {
+      // Lien signé o2switch : le navigateur télécharge directement l'original (il n'arrive pas en mémoire).
+      const a = document.createElement("a");
+      a.href = await originalUrl(img, "attachment");
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return;
+    } catch {
+      /* original injoignable : version de la banque */
+    }
+  }
+  save(await compressedBlob(img), fileNameOf(img));
 }
 
 /** Plusieurs images dans un zip, rangées par dossier (chemin relatif à « base »). */
@@ -278,11 +323,46 @@ export async function downloadZip(imgs: ImageMeta[], zipName: string, base = "",
   let done = 0;
   for (const img of imgs) {
     const rel = base && inside(folderOf(img), base) ? folderOf(img).slice(base.length).replace(/^\//, "") : folderOf(img);
-    let name = (rel ? `${rel}/` : "") + fileNameOf(img);
-    for (let k = 2; used.has(name); k++) name = name.replace(/(\.[a-z]+)$/, ` (${k})$1`);
+    const got = await blobOfImage(img);
+    let name = (rel ? `${rel}/` : "") + got.name;
+    for (let k = 2; used.has(name); k++) name = name.replace(/(\.[a-z0-9]+)$/i, ` (${k})$1`);
     used.add(name);
-    zip.file(name, await blobOfImage(img));
+    zip.file(name, got.blob);
     onProgress?.(++done);
   }
   save(await zip.generateAsync({ type: "blob" }), `${zipName.replace(/[\\/:*?"<>|]+/g, " ").trim() || "images"}.zip`);
+}
+
+// --- Originaux (o2switch) ---
+
+const ORIGINAL_CHUNK = 3 * 1024 * 1024; // même valeur que app/api/images/[id]/original
+
+async function uploadOriginal(id: string, file: File, width: number, height: number): Promise<ImageMeta["original"]> {
+  const chunks = Math.ceil(file.size / ORIGINAL_CHUNK);
+  for (let i = 0; i < chunks; i++) {
+    const part = file.slice(i * ORIGINAL_CHUNK, (i + 1) * ORIGINAL_CHUNK);
+    let ok = false;
+    for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+      const r = await authFetch(`/api/images/${id}/original?i=${i}`, { method: "PUT", body: part, headers: { "Content-Type": "application/octet-stream" } });
+      if (r.status === 503) throw new Error("stockage o2switch non configuré");
+      ok = r.ok;
+      if (!ok && r.status < 500) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? `erreur ${r.status}`);
+    }
+    if (!ok) throw new Error(`morceau ${i + 1}/${chunks} refusé`);
+  }
+  const r = await authFetch(`/api/images/${id}/original`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ size: file.size, chunks, mime: file.type || "application/octet-stream", name: file.name, width, height }),
+  });
+  const j = (await r.json().catch(() => ({}))) as { original?: ImageMeta["original"]; error?: string };
+  if (!r.ok || !j.original) throw new Error(j.error ?? `erreur ${r.status}`);
+  return j.original;
+}
+
+async function originalUrl(img: ImageMeta, d: "attachment" | "inline"): Promise<string> {
+  const r = await authFetch(`/api/images/${img.id}/original?d=${d}`, { cache: "no-store" });
+  const j = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+  if (!r.ok || !j.url) throw new Error(j.error ?? `erreur ${r.status}`);
+  return j.url;
 }

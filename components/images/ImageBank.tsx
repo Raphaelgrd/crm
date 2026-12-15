@@ -247,7 +247,10 @@ export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => v
       <aside className="bg-card border-border flex h-full w-full max-w-md flex-col border-l shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="border-border flex items-center justify-between border-b px-5 py-3">
           <span className="text-muted-foreground text-xs">
-            {img.width}×{img.height} · {Math.round(img.size / 1024)} Ko · ajoutée par {img.uploadedByName || "?"}
+            {img.original
+              ? `Original ${img.original.width}×${img.original.height} · ${img.original.size >= 1024 ** 2 ? `${(img.original.size / 1024 ** 2).toFixed(1).replace(".", ",")} Mo` : `${Math.round(img.original.size / 1024)} Ko`}`
+              : `${img.width}×${img.height} · ${Math.round(img.size / 1024)} Ko`}{" "}
+            · ajoutée par {img.uploadedByName || "?"}
           </span>
           <button type="button" onClick={onClose} className="hover:bg-muted rounded p-1" aria-label="Fermer" title="Fermer">
             <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
@@ -274,6 +277,7 @@ export function ImageDetail({ img, onClose }: { img: ImageMeta; onClose: () => v
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" /> {downloading ? "Téléchargement…" : "Télécharger"}
             </button>
+            <span className="text-muted-foreground text-[11px]">{img.original ? "pleine qualité" : "version de la banque (pas d'original)"}</span>
             <label className="text-muted-foreground ml-auto inline-flex items-center gap-1.5 text-xs">
               <Folder className="h-3.5 w-3.5" aria-hidden="true" />
               <select

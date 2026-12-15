@@ -104,7 +104,11 @@ export async function purgeTrash(id: string): Promise<void> {
   if (!e) return;
   if (e.kind === "dataroom_files") await deleteFileContent(e.data as unknown as FileMeta);
   if (e.kind === "dataroom_folder") for (const f of e.files ?? []) await deleteFileContent(f);
-  if (e.kind === "image_bank") await s.remove("image_blobs", e.docId);
+  if (e.kind === "image_bank") {
+    await s.remove("image_blobs", e.docId);
+    // Original pleine qualité gardé sur o2switch.
+    if ((e.data as { original?: unknown } | undefined)?.original) await remoteDelete(`f_${e.docId}`).catch(() => null);
+  }
   await s.remove("trash", id);
 }
 
