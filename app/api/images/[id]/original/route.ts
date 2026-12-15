@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { store } from "@/lib/server/store";
+import { sectionGuard } from "@/lib/server/permissions";
 import { storageError } from "@/lib/server/dataroom";
 import { directFileUrl, remoteFilesConfigured, remotePut, remoteStat } from "@/lib/server/remoteFiles";
 
@@ -17,6 +18,8 @@ type Ctx = { params: Promise<{ id: string }> };
 async function context(req: NextRequest, ctx: Ctx) {
   const user = await verifyCrmUser(req);
   if (!user) return { error: unauthorized() };
+  const blocked = await sectionGuard(user, ["/images", "/templates"]);
+  if (blocked) return { error: blocked };
   const { id } = await ctx.params;
   if (!/^img_[a-z0-9]{8,30}$/.test(id)) return { error: Response.json({ error: "Image introuvable." }, { status: 404 }) };
   if (!remoteFilesConfigured()) return { error: Response.json({ error: "Stockage o2switch non configuré : originaux non gardés." }, { status: 503 }) };

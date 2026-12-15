@@ -93,7 +93,7 @@ export function RolesPermissions() {
       </h2>
       <p className="text-muted-foreground mt-1 mb-4 max-w-3xl text-xs">
         Chaque personne a un rôle, qui ouvre des sections du CRM. Tu peux créer des rôles (Commercial, Stagiaire…) et, pour une personne, ouvrir ou fermer une section en
-        plus de son rôle. Les admins voient tout. Le tableau de bord et les paramètres restent toujours ouverts ; Équipe et Corbeille restent réservées aux admins.
+        plus de son rôle. Les admins voient tout. Le tableau de bord et les paramètres restent toujours ouverts ; Équipe et Corbeille restent réservées aux admins. Les données suivent : une section fermée ferme aussi ses données dans la base (stock, modèles, Siège IA…), sauf celles dont une autre section ouverte a besoin (les contacts restent lisibles pour l&apos;agenda ou les pipelines, par exemple).
       </p>
       {error && <p className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 

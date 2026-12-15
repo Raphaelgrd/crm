@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { store } from "@/lib/server/store";
 import { getRecord, logContactActivity, refreshRecord } from "@/lib/server/signatures";
@@ -13,7 +14,10 @@ const fail = (e: unknown) =>
 
 /** Rafraîchit le statut depuis Yousign. */
 export async function POST(req: NextRequest, { params }: Ctx) {
-  if (!(await verifyCrmUser(req))) return unauthorized();
+  const crmUser = await verifyCrmUser(req);
+  if (!crmUser) return unauthorized();
+  const blocked = await sectionGuard(crmUser, ["/documents", "/assistant"]);
+  if (blocked) return blocked;
   const rec = await getRecord((await params).id);
   if (!rec) return Response.json({ error: "Demande introuvable." }, { status: 404 });
   try {
@@ -25,7 +29,10 @@ export async function POST(req: NextRequest, { params }: Ctx) {
 
 /** Annule une demande en cours. */
 export async function DELETE(req: NextRequest, { params }: Ctx) {
-  if (!(await verifyCrmUser(req))) return unauthorized();
+  const crmUser = await verifyCrmUser(req);
+  if (!crmUser) return unauthorized();
+  const blocked = await sectionGuard(crmUser, ["/documents", "/assistant"]);
+  if (blocked) return blocked;
   const rec = await getRecord((await params).id);
   if (!rec) return Response.json({ error: "Demande introuvable." }, { status: 404 });
   try {

@@ -4,6 +4,8 @@ import { getSecurityRules } from "firebase-admin/security-rules";
 import { checkServiceAccount, crmAdminApp, rapportAdminApp } from "@/lib/server/admin";
 import { sameRules } from "@/lib/server/crmRules";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
+import { mySections } from "@/lib/server/permissions";
+import { claimOf } from "@/lib/sections";
 
 // Échange le jeton du compte (projet rapport) contre un jeton du projet CRM :
 // les règles Firestore du CRM n'acceptent que les sessions portant `crm: true`.
@@ -22,7 +24,10 @@ export async function POST(req: NextRequest) {
   }
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
-  const token = await getAuth(crm).createCustomToken(user.uid, { crm: true, admin: user.isAdmin });
+  // Cloisonnement : un membre (non admin) porte la liste de ses sections ; les règles Firestore n'ouvrent que les données de celles-ci.
+  const claims: Record<string, unknown> = { crm: true, admin: user.isAdmin };
+  if (!user.isAdmin) claims.sec = (await mySections(user.uid)).map(claimOf);
+  const token = await getAuth(crm).createCustomToken(user.uid, claims);
   return Response.json({ token });
 }
 

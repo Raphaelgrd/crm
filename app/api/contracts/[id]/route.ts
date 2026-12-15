@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { store } from "@/lib/server/store";
 import { checkContractFile, fillContract, findContract, loadContractFile, readContractBody } from "@/lib/server/contracts";
@@ -11,6 +12,8 @@ type Ctx = { params: Promise<{ id: string }> };
 export async function PUT(req: NextRequest, { params }: Ctx) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const userDenied = await sectionGuard(user, ["/documents", "/assistant"]);
+  if (userDenied) return userDenied;
   if (!user.isAdmin) return Response.json({ error: "Seul un admin peut changer le modèle." }, { status: 403 });
   const contract = findContract((await params).id);
   if (!contract) return Response.json({ error: "Contrat inconnu." }, { status: 404 });

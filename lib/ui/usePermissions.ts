@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
 import { isOwnerEmail } from "@/lib/owners";
-import { DEFAULT_MEMBER_SECTIONS, SECTION_KEYS, canOpen } from "@/lib/sections";
+import { DEFAULT_MEMBER_SECTIONS, SECTION_KEYS, canOpen, claimOf, closedCollections } from "@/lib/sections";
+import { refreshCrmSession, sessionSections, setClosedCollections } from "@/lib/firebase";
 
 // Sections ouvertes pour la personne connectée (rôle + exceptions réglés par un admin). Une seule lecture par session,
 // relue quand un admin change les permissions (refreshPermissions).
@@ -23,6 +24,9 @@ async function fetchPerms(): Promise<Perms> {
   if (!r.ok) throw new Error(`Erreur ${r.status}`);
   return (await r.json()) as Perms;
 }
+
+// Droits relus toutes les 5 minutes : un changement fait par un admin s'applique sans recharger la page.
+if (typeof window !== "undefined") setInterval(() => cache && refreshPermissions(), 5 * 60_000);
 
 export function refreshPermissions() {
   cache = null;
@@ -47,8 +51,15 @@ export function usePermissions() {
     let live = true;
     pending ??= fetchPerms();
     pending
-      .then((p) => {
+      .then(async (p) => {
         cache = { uid, p };
+        setClosedCollections(p.isAdmin ? new Set() : closedCollections(p.sections));
+        // La session de la base doit porter les mêmes sections (droits changés depuis l'ouverture de la session).
+        if (!p.isAdmin && user) {
+          const inToken = await sessionSections().catch(() => null);
+          const want = p.sections.map(claimOf).sort().join(",");
+          if (inToken === null || [...inToken].sort().join(",") !== want) await refreshCrmSession(await user.getIdToken()).catch(() => false);
+        }
         if (live) force((n) => n + 1);
       })
       .catch(() => live && setFailed(true))
@@ -56,7 +67,7 @@ export function usePermissions() {
     return () => {
       live = false;
     };
-  }, [uid, cache?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [uid, cache?.uid, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const owner = isOwnerEmail(user?.email);
   const fromCache = cache && cache.uid === uid ? cache.p : null;

@@ -51,3 +51,18 @@ export async function saveAssignment(uid: string, a: { roleId?: unknown; allow?:
   await (await store()).set(ASSIGN_COL, uid, rec as unknown as Record<string, unknown>);
   return rec;
 }
+
+/**
+ * Refuse une action serveur si la personne n'a aucune des sections qui y donnent droit (admins : toujours permis).
+ * Renvoie la réponse 403 à retourner, ou null si c'est permis.
+ */
+export async function sectionGuard(user: { uid: string; isAdmin: boolean }, keys: string[]): Promise<Response | null> {
+  if (user.isAdmin) return null;
+  try {
+    const mine = await mySections(user.uid);
+    if (keys.some((k) => mine.includes(k))) return null;
+  } catch {
+    return null; // permissions illisibles : on ne bloque pas le travail en cours
+  }
+  return Response.json({ error: "Cette fonction ne fait pas partie de tes sections (demande à un admin)." }, { status: 403 });
+}

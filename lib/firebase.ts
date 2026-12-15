@@ -62,6 +62,32 @@ export async function ensureCrmSession(idToken: string, uid: string): Promise<"o
   return "ok";
 }
 
+/** Rouvre la session CRM (nouveau jeton) : après un changement de permissions, pour que les règles en tiennent compte. */
+export async function refreshCrmSession(idToken: string): Promise<boolean> {
+  const res = await fetch("/api/auth/crm-token", { method: "POST", headers: { Authorization: `Bearer ${idToken}` } });
+  if (!res.ok) return false;
+  const { token } = (await res.json()) as { token: string };
+  await signInWithCustomToken(getCrmAuth(), token);
+  await getCrmAuth().currentUser?.getIdToken(true);
+  restartListeners.forEach((r) => r());
+  return true;
+}
+
+/** Sections (noms courts) portées par la session CRM actuelle ; null pour un admin ou un ancien jeton. */
+export async function sessionSections(): Promise<string[] | null> {
+  const u = getCrmAuth().currentUser;
+  if (!u) return null;
+  const sec = (await u.getIdTokenResult()).claims.sec;
+  return Array.isArray(sec) ? (sec as string[]) : null;
+}
+
+// Collections fermées à la personne connectée (cloisonnement) : leur refus est normal, pas une panne à signaler.
+let closed = new Set<string>();
+export function setClosedCollections(names: Set<string>) {
+  closed = names;
+}
+const restartListeners = new Set<() => void>();
+
 let firestore: Firestore;
 try {
   // Cache local persistant : l'appli reste utilisable hors-ligne et les
@@ -173,10 +199,20 @@ export function createCollectionStore<T extends { id: string }>(
         listeners.forEach((l) => l());
       },
       (err) => {
-        console.error(`Firestore [${name}]`, err);
         unsubscribe = null;
+        const code = (err as { code?: string }).code ?? "erreur";
+        if (code === "permission-denied" && closed.has(name)) {
+          // Section non ouverte pour cette personne : liste vide, sans alerte ; nouvel essai si ses droits changent.
+          cache = [];
+          isReady = true;
+          setSyncError(name, null);
+          listeners.forEach((l) => l());
+          retryTimer = setTimeout(listen, 5 * 60_000);
+          return;
+        }
+        console.error(`Firestore [${name}]`, err);
         failures += 1;
-        setSyncError(name, (err as { code?: string }).code ?? "erreur");
+        setSyncError(name, code);
         retryTimer = setTimeout(listen, Math.min(30_000, 1000 * 2 ** Math.min(failures - 1, 5)));
       },
     );
@@ -185,6 +221,11 @@ export function createCollectionStore<T extends { id: string }>(
   function start() {
     if (started) return;
     started = true;
+    // Nouvelle session (droits modifiés) : on relance l'écoute avec le nouveau jeton.
+    restartListeners.add(() => {
+      failures = 0;
+      listen();
+    });
     if (typeof window === "undefined") return;
     // Démarre quand la session CRM est connue, et repart à chaque ouverture de session.
     let lastUid: string | null | undefined;

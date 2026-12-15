@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { mailConfigured, sendContactMail } from "@/lib/server/sendMail";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { escapeHtml } from "@/lib/escapeHtml";
@@ -43,7 +44,10 @@ function htmlToText(html: string): string {
 const BULK_FROM = 25;
 
 export async function POST(req: NextRequest) {
-  if (!(await verifyCrmUser(req))) return unauthorized();
+  const crmUser = await verifyCrmUser(req);
+  if (!crmUser) return unauthorized();
+  const blocked = await sectionGuard(crmUser, ["/emails", "/assistant"]);
+  if (blocked) return blocked;
   if (!(await mailConfigured())) {
     return NextResponse.json({ error: "Envoi de mails non configuré (Resend ou boîte d'envoi Outlook)." }, { status: 500 });
   }

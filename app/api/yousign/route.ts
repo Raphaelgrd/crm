@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { store } from "@/lib/server/store";
 import { CONTRACTS, fillContract, loadContractFile, readContractBody } from "@/lib/server/contracts";
@@ -42,6 +43,8 @@ async function contractStatus() {
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const userDenied = await sectionGuard(user, ["/documents", "/assistant"]);
+  if (userDenied) return userDenied;
   const b = (await req.json()) as Record<string, unknown>;
   const parsed = readContractBody(b);
   if ("error" in parsed) return Response.json({ error: parsed.error }, { status: 400 });

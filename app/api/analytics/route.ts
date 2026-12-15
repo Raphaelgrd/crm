@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { ga4Configured, runReport, type Row } from "@/lib/ga4";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 
@@ -23,7 +24,10 @@ async function optional(body: Record<string, unknown>): Promise<Row[] | null> {
 }
 
 export async function GET(req: NextRequest) {
-  if (!(await verifyCrmUser(req))) return unauthorized();
+  const crmUser = await verifyCrmUser(req);
+  if (!crmUser) return unauthorized();
+  const blocked = await sectionGuard(crmUser, ["/analytics"]);
+  if (blocked) return blocked;
   if (!ga4Configured()) {
     return Response.json({ configured: false });
   }

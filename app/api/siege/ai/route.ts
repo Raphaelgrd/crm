@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { ChatMessage, LlmError, chatCompletion } from "@/lib/server/llm";
 
@@ -19,6 +20,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const userDenied = await sectionGuard(user, ["/siege"]);
+  if (userDenied) return userDenied;
   const body = (await req.json().catch(() => null)) as {
     messages?: ChatMessage[];
     tools?: unknown[];

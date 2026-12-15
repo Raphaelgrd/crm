@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 
 const STRUCTURAL_VARS: Record<string, (c: Record<string, string>) => string> = {
@@ -23,7 +24,10 @@ function fillStructural(template: string, contact: Record<string, string>): stri
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await verifyCrmUser(req))) return unauthorized();
+  const crmUser = await verifyCrmUser(req);
+  if (!crmUser) return unauthorized();
+  const blocked = await sectionGuard(crmUser, ["/documents", "/assistant"]);
+  if (blocked) return blocked;
   const { templateContent, contact } = (await req.json()) as {
     templateContent: string;
     contact: Record<string, string>;

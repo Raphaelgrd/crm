@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { LlmError, chatCompletion } from "@/lib/server/llm";
 
@@ -23,6 +24,8 @@ Règles :
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const userDenied = await sectionGuard(user, ["/scan", "/contacts"]);
+  if (userDenied) return userDenied;
   const { images } = (await req.json()) as { images?: string[] };
   const valid = (images ?? []).filter((u) => /^data:image\/(jpeg|png|webp);base64,/.test(u)).slice(0, 2);
   if (!valid.length) return Response.json({ error: "Image manquante." }, { status: 400 });

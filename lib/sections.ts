@@ -87,3 +87,43 @@ export function canOpen(pathname: string, me: { isAdmin: boolean; isOwner: boole
   if (ADMIN_LOCKED.includes(k)) return false;
   return me.sections.includes(k);
 }
+
+// --- Cloisonnement des données ---
+// Chaque collection de la base n'est lisible et modifiable que par les personnes qui ont au moins une des sections
+// qui s'en servent (ex. les contacts servent aussi aux pipelines et à l'agenda). Les admins ont tout.
+// Ces listes sont reprises telles quelles dans les règles Firestore (firebase/crm.firestore.rules) : à garder alignées.
+export const COLLECTION_SECTIONS: Record<string, string[]> = {
+  contacts: ["/contacts", "/investisseurs", "/scan", "/organisations", "/emails", "/agenda", "/comptes-rendus", "/prets", "/documents", "/automatisation"],
+  activities: ["/contacts", "/investisseurs", "/scan", "/organisations", "/emails", "/agenda", "/comptes-rendus", "/prets", "/documents", "/automatisation"],
+  organizations: ["/organisations", "/contacts", "/investisseurs", "/scan"],
+  segments: ["/emails", "/contacts"],
+  agenda: ["/agenda"],
+  meetings: ["/comptes-rendus"],
+  loans: ["/prets"],
+  stock: ["/stock", "/prets"],
+  stockMovements: ["/stock", "/prets"],
+  countryCompliance: ["/conformite"],
+  templates: ["/templates", "/emails", "/automatisation"],
+  emailQueue: ["/emails", "/automatisation"],
+  documentTemplates: ["/documents"],
+  signatures: ["/documents"],
+  automations: ["/automatisation"],
+  automationLog: ["/automatisation"],
+  image_bank: ["/images", "/templates"],
+  image_folders: ["/images", "/templates"],
+  image_blobs: ["/images", "/templates"],
+  socialSnapshots: ["/reseaux"],
+  todos: ["/taches"],
+  siege: ["/siege"],
+  siegeChats: ["/siege"],
+  siegeTasks: ["/siege"],
+};
+
+/** Nom court d'une section dans le jeton de session (« /contacts » → « contacts »). */
+export const claimOf = (key: string) => key.replace(/^\//, "");
+
+/** Collections fermées pour une personne (non admin) d'après ses sections. */
+export function closedCollections(sections: string[]): Set<string> {
+  const open = new Set(sections);
+  return new Set(Object.entries(COLLECTION_SECTIONS).filter(([, need]) => !need.some((k) => open.has(k))).map(([c]) => c));
+}

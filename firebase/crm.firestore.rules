@@ -8,11 +8,47 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.crm == true;
     }
 
+    // Cloisonnement : une collection n'est ouverte qu'aux sections qui s'en servent (jeton « sec »), sauf pour les admins.
+    // Mêmes listes que COLLECTION_SECTIONS (lib/sections.ts). Ancien jeton sans « sec » : accès comme avant.
+    function sectionOk(c) {
+      let need = {
+        'contacts': ['contacts', 'investisseurs', 'scan', 'organisations', 'emails', 'agenda', 'comptes-rendus', 'prets', 'documents', 'automatisation'],
+        'activities': ['contacts', 'investisseurs', 'scan', 'organisations', 'emails', 'agenda', 'comptes-rendus', 'prets', 'documents', 'automatisation'],
+        'organizations': ['organisations', 'contacts', 'investisseurs', 'scan'],
+        'segments': ['emails', 'contacts'],
+        'agenda': ['agenda'],
+        'meetings': ['comptes-rendus'],
+        'loans': ['prets'],
+        'stock': ['stock', 'prets'],
+        'stockMovements': ['stock', 'prets'],
+        'countryCompliance': ['conformite'],
+        'templates': ['templates', 'emails', 'automatisation'],
+        'emailQueue': ['emails', 'automatisation'],
+        'documentTemplates': ['documents'],
+        'signatures': ['documents'],
+        'automations': ['automatisation'],
+        'automationLog': ['automatisation'],
+        'image_bank': ['images', 'templates'],
+        'image_folders': ['images', 'templates'],
+        'image_blobs': ['images', 'templates'],
+        'socialSnapshots': ['reseaux'],
+        'todos': ['taches'],
+        'siege': ['siege'],
+        'siegeChats': ['siege'],
+        'siegeTasks': ['siege']
+      };
+      return request.auth.token.get('admin', false) == true
+        || !(c in need)
+        || !('sec' in request.auth.token)
+        || request.auth.token.sec.hasAny(need[c]);
+    }
+
     // Tout le CRM : membres de l'équipe connectés, SAUF les collections ci-dessous.
     // Data Room, historique IA, WhatsApp, pays & distributeurs : lus et écrits uniquement par le serveur,
     // qui vérifie les droits de chacun (dossiers partagés, admins, propriétaires). Aucun accès direct depuis un navigateur.
     match /{collection}/{document=**} {
       allow read, write: if member()
+        && sectionOk(collection)
         && !(collection in [
           'siegeTasksPrivate', 'trash',
           'dataroom_files', 'dataroom_folders', 'dataroom_chunks', 'dataroom_shares', 'dataroom_events', 'dataroom_uploads',

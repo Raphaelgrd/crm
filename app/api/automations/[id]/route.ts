@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { sectionGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { AutomationError, deleteAutomation, getAutomation, patchAutomation, validateAutomation } from "@/lib/server/automations";
 
@@ -27,6 +28,8 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
 export async function DELETE(req: NextRequest, { params }: Ctx) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const userDenied = await sectionGuard(user, ["/automatisation"]);
+  if (userDenied) return userDenied;
   try {
     const current = await getAutomation((await params).id);
     if (!current) return Response.json({ error: "Automatisation introuvable." }, { status: 404 });
