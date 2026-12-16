@@ -7,6 +7,7 @@ import { apiKeyOk, safeEqual } from "@/lib/server/apiKey";
 import { groqChat } from "@/lib/server/groq";
 import { SUMMARY_SYSTEM, activityText, type TrackerDoc } from "@/lib/server/activityText";
 import { escapeHtml } from "@/lib/escapeHtml";
+import { getMeetingSettings, runMeetingSync } from "@/lib/server/meetingSync";
 
 // Tâche planifiée (vercel.json) : résume la journée de chaque membre et envoie le rapport par email.
 // Vercel l'appelle avec `Authorization: Bearer $CRON_SECRET` ; on peut aussi la lancer avec la clé d'API.
@@ -87,5 +88,13 @@ export async function GET(req: NextRequest) {
     emailed = true;
   }
 
-  return Response.json({ date, summarized: results.length, emailed });
+  // Comptes rendus Teams : on récupère les transcriptions du jour dans la foulée (sans bloquer le rapport).
+  let meetings: unknown = { skipped: "désactivé" };
+  try {
+    if ((await getMeetingSettings()).enabled) meetings = await runMeetingSync({ days: 2 });
+  } catch (e) {
+    meetings = { error: e instanceof Error ? e.message : String(e) };
+  }
+
+  return Response.json({ date, summarized: results.length, emailed, meetings });
 }

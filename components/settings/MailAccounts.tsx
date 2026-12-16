@@ -2,7 +2,7 @@
 
 import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useState } from "react";
-import { Copy, Mail, Plus, Trash2 } from "lucide-react";
+import { Copy, Mail, Plus, Trash2, Video } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
 
 // Paramètres → Boîtes mail : les boîtes Outlook / Microsoft 365 de l'équipe branchées au CRM (lecture), et la boîte d'envoi de Laurent.
@@ -17,6 +17,7 @@ interface Account {
   lastError: string | null;
   lastUsedAt: string | null;
   canSend: boolean;
+  canMeetings: boolean;
 }
 interface Data {
   configured: boolean;
@@ -53,11 +54,11 @@ export function MailAccounts() {
 
   if (!isAdmin) return null;
 
-  const connect = async (send = false) => {
+  const connect = async (opts: { send?: boolean; files?: boolean; meetings?: boolean } = {}) => {
     setBusy(true);
     setMsg(null);
     try {
-      const r = await authFetch("/api/outlook/connect", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ send }) });
+      const r = await authFetch("/api/outlook/connect", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(opts) });
       const j = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!r.ok || !j.url) throw new Error(j.error ?? `Erreur ${r.status}`);
       window.location.href = j.url;
@@ -90,7 +91,7 @@ export function MailAccounts() {
         {data?.configured && (
           <button
             type="button"
-            onClick={() => void connect()}
+            onClick={() => void connect({})}
             disabled={busy}
             className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-60"
           >
@@ -129,7 +130,7 @@ export function MailAccounts() {
               </span>
             </li>
             <li>
-              « Autorisations des API » → Microsoft Graph → <b>Autorisations déléguées</b> : <b>Mail.Read</b>, <b>Mail.Send</b>, <b>Files.Read.All</b> (import depuis SharePoint dans la banque d&apos;images), <b>User.Read</b> et <b>offline_access</b>.
+              « Autorisations des API » → Microsoft Graph → <b>Autorisations déléguées</b> : <b>Mail.Read</b>, <b>Mail.Send</b>, <b>Files.Read.All</b> (import depuis SharePoint dans la banque d&apos;images), <b>OnlineMeetings.Read</b> et <b>OnlineMeetingTranscript.Read.All</b> (comptes rendus Teams automatiques), <b>User.Read</b> et <b>offline_access</b>. Clique ensuite sur <b>« Accorder un consentement d&apos;administrateur »</b> (nécessaire pour les transcriptions).
             </li>
             <li>« Certificats et secrets » → « Nouveau secret client » (24 mois) → copie la <b>Valeur</b> tout de suite (elle ne s&apos;affiche qu&apos;une fois).</li>
             <li>
@@ -142,7 +143,11 @@ export function MailAccounts() {
       )}
 
       {data?.configured && (
-        <SenderBox data={data} busy={busy} onConnect={() => void connect(true)} />
+        <SenderBox data={data} busy={busy} onConnect={() => void connect({ send: true })} />
+      )}
+
+      {data?.configured && (
+        <MeetingsBox data={data} busy={busy} onConnect={(email) => void connect({ meetings: true })} />
       )}
 
       {data?.configured && (
@@ -155,6 +160,7 @@ export function MailAccounts() {
                 <p className="text-foreground truncate text-sm font-semibold">
                   {a.name} <span className="text-muted-foreground font-normal">· {a.email}</span>
                   {a.canSend && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">envoie les mails du CRM</span>}
+                  {a.canMeetings && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-800 dark:bg-sky-950/40 dark:text-sky-300">comptes rendus Teams</span>}
                 </p>
                 <p className={`text-xs ${a.lastError ? "text-red-700" : "text-muted-foreground"}`}>
                   {a.lastError
@@ -174,6 +180,36 @@ export function MailAccounts() {
         </div>
       )}
     </section>
+  );
+}
+
+/** Lecture des réunions Teams : les transcriptions deviennent des comptes rendus (en attente de relecture). */
+function MeetingsBox({ data, busy, onConnect }: { data: Data; busy: boolean; onConnect: (email: string) => void }) {
+  const connected = data.accounts.filter((a) => a.canMeetings && !a.lastError);
+  const ready = connected.length > 0;
+  return (
+    <div className={`mt-4 rounded-xl border p-4 text-sm ${ready ? "border-sky-200 bg-sky-50/60 dark:border-sky-900 dark:bg-sky-950/20" : "border-border bg-muted/40"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-foreground flex items-center gap-2 font-semibold">
+            <Video className="h-4 w-4 text-sky-600" aria-hidden="true" /> Comptes rendus Teams automatiques
+          </p>
+          <p className="text-muted-foreground mt-0.5 text-xs">
+            {ready
+              ? `Branché pour ${connected.map((a) => a.email).join(", ")}. Chaque réunion Teams enregistrée et transcrite devient un compte rendu (résumé, décisions, tâches), rangé dans « Comptes rendus » en attente de relecture.`
+              : "Branche la lecture des réunions Teams de Gérard ou de Laurent : les réunions qu'ils organisent, une fois enregistrées et transcrites par Teams, deviennent des comptes rendus préparés par l'IA. Teams prévient toujours les participants que la réunion est enregistrée."}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onConnect("")}
+          disabled={busy}
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-sky-700 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-800 disabled:opacity-60"
+        >
+          <Video className="h-4 w-4" aria-hidden="true" /> {busy ? "Ouverture de Microsoft…" : ready ? "Brancher une autre boîte" : "Brancher la lecture des réunions"}
+        </button>
+      </div>
+    </div>
   );
 }
 

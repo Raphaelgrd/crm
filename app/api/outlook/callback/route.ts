@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   try {
     const s = readState(p.get("state") ?? "");
     if (s.back && /^\/[a-z0-9-]{1,40}$/.test(s.back)) page = s.back;
-    const acc = await connectFromCode(code, `${req.nextUrl.origin}/api/outlook/callback`, s.email, { send: !!s.send, files: !!s.files });
+    const acc = await connectFromCode(code, `${req.nextUrl.origin}/api/outlook/callback`, s.email, { send: !!s.send, files: !!s.files, meetings: !!s.meetings });
     return back(`outlook_ok=${encodeURIComponent(acc.email)}`);
   } catch (e) {
     return fail(e instanceof Error ? e.message : "Connexion impossible.");

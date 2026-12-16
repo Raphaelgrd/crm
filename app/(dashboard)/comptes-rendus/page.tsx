@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Plus, ClipboardList, Trash2, Mail, ChevronRight, Search } from "lucide-react";
+import { Plus, ClipboardList, Trash2, Mail, ChevronRight, Search, Video, Loader2 } from "lucide-react";
 import { useMeetings, formatMeetingDate, buildEmailBody } from "@/lib/meetings";
+import { authFetch } from "@/lib/rapport";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 import type { MeetingMinutes } from "@/lib/meetings";
 
 function DeleteDialog({ meeting, onConfirm, onCancel }: { meeting: MeetingMinutes; onConfirm: () => void; onCancel: () => void }) {
@@ -25,6 +27,25 @@ export default function ComptesRendusPage() {
   const { meetings, loading, deleteMeeting } = useMeetings();
   const [search, setSearch] = useState("");
   const [toDelete, setToDelete] = useState<MeetingMinutes | null>(null);
+  const ai = useAiAllowed();
+  const [syncing, setSyncing] = useState(false);
+  const [syncMsg, setSyncMsg] = useState<string | null>(null);
+
+  const syncTeams = async () => {
+    setSyncing(true);
+    setSyncMsg(null);
+    try {
+      const r = await authFetch("/api/meetings/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "run", days: 7 }) });
+      const j = (await r.json()) as { created?: number; mailboxes?: number; transcripts?: number; error?: string };
+      if (!r.ok) setSyncMsg(j.error ?? `Erreur ${r.status}`);
+      else if (!j.mailboxes) setSyncMsg("Aucune boîte Teams branchée. Va dans Paramètres → Boîtes mail pour brancher la lecture des réunions.");
+      else setSyncMsg(`${j.created ?? 0} compte${(j.created ?? 0) > 1 ? "s" : ""} rendu${(j.created ?? 0) > 1 ? "s" : ""} préparé${(j.created ?? 0) > 1 ? "s" : ""} (${j.transcripts ?? 0} réunion${(j.transcripts ?? 0) > 1 ? "s" : ""} regardée${(j.transcripts ?? 0) > 1 ? "s" : ""}).`);
+    } catch {
+      setSyncMsg("Erreur réseau — réessaie.");
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const filtered = meetings.filter(
     (m) =>
@@ -50,14 +71,34 @@ export default function ComptesRendusPage() {
           <h1 className="text-foreground text-xl font-bold sm:text-2xl">Comptes rendus</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Réunions enregistrées, transcriptions et tâches</p>
         </div>
-        <Link
-          href="/comptes-rendus/nouveau"
-          className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
-        >
-          <Plus className="h-4 w-4" />
-          Nouvelle réunion
-        </Link>
+        <div className="flex items-center gap-2 flex-wrap">
+          {ai && (
+            <button
+              type="button"
+              onClick={() => void syncTeams()}
+              disabled={syncing}
+              className="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-border hover:bg-accent disabled:opacity-60"
+              title="Récupérer les transcriptions Teams récentes et préparer les comptes rendus"
+            >
+              {syncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
+              {syncing ? "Récupération…" : "Réunions Teams"}
+            </button>
+          )}
+          <Link
+            href="/comptes-rendus/nouveau"
+            className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
+          >
+            <Plus className="h-4 w-4" />
+            Nouvelle réunion
+          </Link>
+        </div>
       </div>
+
+      {syncMsg && (
+        <div className="mb-4 rounded-lg border border-sky-200 bg-sky-50/70 px-4 py-2.5 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/20 dark:text-sky-200">
+          {syncMsg}
+        </div>
+      )}
 
       {/* Search */}
       <div className="relative mb-5">
@@ -99,7 +140,12 @@ export default function ComptesRendusPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-medium text-sm truncate">{m.title}</p>
+                    <p className="font-medium text-sm truncate">
+                      {m.title}
+                      {m.pendingReview && (
+                        <span className="ml-2 align-middle inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-semibold text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">Teams · à valider</span>
+                      )}
+                    </p>
                     <p className="text-xs text-muted-foreground mt-0.5">{formatMeetingDate(m.date)}</p>
                   </div>
                   <span className="shrink-0 text-xs text-muted-foreground mt-0.5">

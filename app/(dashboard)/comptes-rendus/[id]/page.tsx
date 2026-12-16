@@ -12,7 +12,7 @@ import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 export default function MeetingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
-  const { meetings, loading, deleteMeeting, patchTask, saveMeeting } = useMeetings();
+  const { meetings, loading, deleteMeeting, patchTask, saveMeeting, markReviewed } = useMeetings();
   const [deleting, setDeleting] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -138,6 +138,21 @@ export default function MeetingDetailPage({ params }: { params: Promise<{ id: st
       {aiError && (
         <div className="mb-4 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {aiError}
+        </div>
+      )}
+
+      {meeting.pendingReview && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50/70 px-4 py-3 text-sm dark:border-sky-900 dark:bg-sky-950/20">
+          <p className="text-sky-900 dark:text-sky-200">
+            Compte rendu préparé automatiquement à partir de la réunion Teams. Relis-le, corrige si besoin, puis valide-le.
+          </p>
+          <button
+            type="button"
+            onClick={() => void markReviewed(meeting.id)}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
+          >
+            Valider le compte rendu
+          </button>
         </div>
       )}
 

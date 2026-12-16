@@ -14,14 +14,23 @@ export const MAIL_COLLECTION = "mailAccounts";
 export const SCOPES = ["offline_access", "User.Read", "Mail.Read"];
 /** Boîte d'envoi (Laurent) : en plus, envoi des mails du CRM en son nom, depuis sa vraie boîte. */
 export const SEND_SCOPES = [...SCOPES, "Mail.Send"];
-/** Autorisations en plus de la lecture des mails : envoi (boîte de Laurent), lecture des fichiers SharePoint / OneDrive. */
+/** Autorisations en plus de la lecture des mails : envoi (boîte de Laurent), fichiers SharePoint / OneDrive, réunions Teams. */
 export interface Caps {
   send?: boolean;
   files?: boolean;
+  /** Lecture des réunions Teams et de leurs transcriptions (comptes rendus automatiques). */
+  meetings?: boolean;
 }
+/** Réunions en ligne + transcriptions des réunions organisées par la personne. */
+export const MEETING_SCOPES = ["OnlineMeetings.Read", "OnlineMeetingTranscript.Read.All"];
 const scopesOf = (c: Caps | boolean = {}) => {
   const caps = typeof c === "boolean" ? { send: c } : c;
-  return [...SCOPES, ...(caps.send ? ["Mail.Send"] : []), ...(caps.files ? ["Files.Read.All"] : [])];
+  return [
+    ...SCOPES,
+    ...(caps.send ? ["Mail.Send"] : []),
+    ...(caps.files ? ["Files.Read.All"] : []),
+    ...(caps.meetings ? MEETING_SCOPES : []),
+  ];
 };
 
 export interface MailAccountRecord {
@@ -39,6 +48,8 @@ export interface MailAccountRecord {
   canSend?: boolean;
   /** Autorisation de lire les fichiers SharePoint / OneDrive (Files.Read.All). */
   canFiles?: boolean;
+  /** Autorisation de lire les réunions Teams et leurs transcriptions. */
+  canMeetings?: boolean;
 }
 
 export interface MailMessage {
@@ -88,15 +99,15 @@ export function unseal(box: string): string {
 
 // --- « state » OAuth signé : qui a lancé la connexion, valable 10 minutes ---
 
-export function signState(payload: { uid: string; email: string; back?: string; send?: boolean; files?: boolean }): string {
+export function signState(payload: { uid: string; email: string; back?: string; send?: boolean; files?: boolean; meetings?: boolean }): string {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 10 * 60_000, n: randomBytes(8).toString("hex") })).toString("base64url");
   const sig = createHmac("sha256", key()).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
-export function readState(state: string): { uid: string; email: string; back?: string; send?: boolean; files?: boolean } {
+export function readState(state: string): { uid: string; email: string; back?: string; send?: boolean; files?: boolean; meetings?: boolean } {
   const [body, sig] = state.split(".");
   if (!body || !sig || !safeEqual(sig, createHmac("sha256", key()).update(body).digest("base64url"))) throw new OutlookError("Lien de connexion invalide.");
-  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; send?: boolean; files?: boolean; exp: number };
+  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; send?: boolean; files?: boolean; meetings?: boolean; exp: number };
   if (!p.exp || p.exp < Date.now()) throw new OutlookError("Lien de connexion expiré : recommence.");
   return p;
 }
@@ -135,6 +146,8 @@ export async function connectFromCode(code: string, redirectUri: string, by: str
   if (send && !canSend) throw new OutlookError("Microsoft n'a pas accordé l'envoi de mails (Mail.Send) : ajoute cette autorisation à l'application Azure, puis recommence.");
   const grantedFiles = !!caps.files && has("Files.Read.All");
   if (caps.files && !grantedFiles) throw new OutlookError("Microsoft n'a pas accordé la lecture des fichiers (Files.Read.All) : ajoute cette autorisation à l'application Azure, puis recommence.");
+  const grantedMeetings = !!caps.meetings && has("OnlineMeetingTranscript.Read.All");
+  if (caps.meetings && !grantedMeetings) throw new OutlookError("Microsoft n'a pas accordé la lecture des transcriptions (OnlineMeetingTranscript.Read.All) : ajoute cette autorisation à l'application Azure et accorde le consentement administrateur, puis recommence.");
   if (!t.refresh_token) throw new OutlookError("Microsoft n'a pas donné d'accès durable (offline_access) : vérifie les autorisations de l'application.");
   const me = await graph<{ mail?: string; userPrincipalName?: string; displayName?: string }>(t.access_token, "/me?$select=mail,userPrincipalName,displayName");
   const email = String(me.mail || me.userPrincipalName || "").toLowerCase();
@@ -153,6 +166,7 @@ export async function connectFromCode(code: string, redirectUri: string, by: str
     lastUsedAt: null,
     canSend: canSend || (!send && !!prev?.canSend),
     canFiles: grantedFiles || (!caps.files && !!prev?.canFiles),
+    canMeetings: grantedMeetings || (!caps.meetings && !!prev?.canMeetings),
   };
   await (await store()).set(MAIL_COLLECTION, id, rec as unknown as Record<string, unknown>);
   tokens.set(id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
@@ -177,7 +191,7 @@ async function accessToken(acc: MailAccountRecord): Promise<string> {
   if (c && c.until > Date.now()) return c.token;
   const s = await store();
   try {
-    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) }, { send: !!acc.canSend, files: !!acc.canFiles });
+    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) }, { send: !!acc.canSend, files: !!acc.canFiles, meetings: !!acc.canMeetings });
     tokens.set(acc.id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
     // Microsoft renouvelle le jeton de renouvellement : on garde le dernier.
     await s.update(MAIL_COLLECTION, acc.id, { ...(t.refresh_token ? { refreshToken: seal(t.refresh_token) } : {}), lastError: null, lastUsedAt: new Date().toISOString() });
@@ -368,4 +382,85 @@ export async function driveFile(acc: MailAccountRecord, node: string): Promise<R
   const r = await fetch(`${GRAPH}/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/content`, { headers: { Authorization: `Bearer ${token}` }, redirect: "follow" });
   if (!r.ok || !r.body) throw new OutlookError(`SharePoint : erreur ${r.status}`);
   return r;
+}
+
+// --- Réunions Teams et transcriptions (comptes rendus automatiques) ---
+
+/** Boîtes branchées avec la lecture des réunions Teams. */
+export async function meetingsAccounts(): Promise<MailAccountRecord[]> {
+  if (!outlookConfigured()) return [];
+  return (await listAccounts()).filter((a) => a.canMeetings);
+}
+
+export interface TeamsTranscript {
+  /** Identifiant de la réunion en ligne (onlineMeeting). */
+  meetingId: string;
+  /** Identifiant de la transcription. */
+  transcriptId: string;
+  createdDateTime: string;
+}
+
+/**
+ * Transcriptions des réunions organisées par la personne depuis `sinceISO`.
+ * Graph : GET /me/onlineMeetings/getAllTranscripts() (jeton délégué OnlineMeetingTranscript.Read.All).
+ */
+export async function listTranscripts(acc: MailAccountRecord, sinceISO: string): Promise<TeamsTranscript[]> {
+  const out: TeamsTranscript[] = [];
+  let next: string | undefined = `/me/onlineMeetings/getAllTranscripts()?$top=100`;
+  for (let page = 0; next && page < 10; page++) {
+    const j: {
+      value?: { id?: string; meetingId?: string; createdDateTime?: string }[];
+      "@odata.nextLink"?: string;
+    } = await graphAs(acc, next);
+    for (const t of j.value ?? []) {
+      if (!t.id || !t.meetingId || !t.createdDateTime) continue;
+      if (t.createdDateTime < sinceISO) continue;
+      out.push({ meetingId: t.meetingId, transcriptId: t.id, createdDateTime: t.createdDateTime });
+    }
+    next = j["@odata.nextLink"]?.replace("https://graph.microsoft.com/v1.0", "");
+  }
+  return out;
+}
+
+/** Contenu VTT d'une transcription (texte brut). */
+export async function transcriptText(acc: MailAccountRecord, meetingId: string, transcriptId: string): Promise<string> {
+  if (!safeId(meetingId) || !safeId(transcriptId)) throw new OutlookError("Transcription introuvable.");
+  const token = await accessToken(acc);
+  const r = await fetch(
+    `${GRAPH}/me/onlineMeetings/${encodeURIComponent(meetingId)}/transcripts/${encodeURIComponent(transcriptId)}/content?$format=text/vtt`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (!r.ok) throw new OutlookError(`Transcription Teams : erreur ${r.status}`);
+  return (await r.text()).slice(0, 200_000);
+}
+
+export interface TeamsMeetingInfo {
+  subject: string;
+  start: string;
+  participants: { name: string; email: string }[];
+}
+
+/** Sujet, début et participants d'une réunion en ligne. */
+export async function meetingInfo(acc: MailAccountRecord, meetingId: string): Promise<TeamsMeetingInfo> {
+  if (!safeId(meetingId)) throw new OutlookError("Réunion introuvable.");
+  const m = await graphAs<{
+    subject?: string;
+    startDateTime?: string;
+    participants?: { attendees?: { upn?: string; identity?: { user?: { displayName?: string } } }[]; organizer?: { upn?: string; identity?: { user?: { displayName?: string } } } };
+  }>(acc, `/me/onlineMeetings/${encodeURIComponent(meetingId)}?$select=subject,startDateTime,participants`);
+  const people = [m.participants?.organizer, ...(m.participants?.attendees ?? [])].filter(Boolean) as {
+    upn?: string;
+    identity?: { user?: { displayName?: string } };
+  }[];
+  const seen = new Set<string>();
+  const participants: { name: string; email: string }[] = [];
+  for (const p of people) {
+    const email = (p.upn ?? "").toLowerCase();
+    const name = p.identity?.user?.displayName ?? "";
+    const key = email || name;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    participants.push({ name, email });
+  }
+  return { subject: m.subject || "Réunion Teams", start: m.startDateTime || "", participants };
 }

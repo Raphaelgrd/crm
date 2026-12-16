@@ -52,6 +52,7 @@ service cloud.firestore {
         && !(collection in [
           'siegeTasksPrivate', 'trash',
           'dataroom_files', 'dataroom_folders', 'dataroom_chunks', 'dataroom_shares', 'dataroom_events', 'dataroom_uploads', 'dataroom_questions', 'dataroom_text', 'prospect_signals',
+          'meeting_imports',
           'aiUsage', 'aiUsageMonth', 'aiSettings',
           'whatsappUsers', 'whatsappChats', 'whatsappSeen',
           'marketCountries', 'distributorSettings', 'distributorProposals', 'marketUpdates', 'marketAnalyses', 'proposalTexts', 'mailAccounts',

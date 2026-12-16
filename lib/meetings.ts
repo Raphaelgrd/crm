@@ -24,6 +24,10 @@ export interface MeetingMinutes {
   tasks: MeetingTask[];
   createdAt: string;
   updatedAt: string;
+  /** Origine : "teams" pour un compte rendu créé automatiquement à partir d'une réunion Teams. */
+  source?: "teams";
+  /** Compte rendu en attente de relecture (créé automatiquement, pas encore validé). */
+  pendingReview?: boolean;
 }
 
 export type MeetingMinutesInput = Omit<MeetingMinutes, "id" | "createdAt" | "updatedAt">;
@@ -135,7 +139,11 @@ export function useMeetings() {
     [],
   );
 
+  const markReviewed = useCallback(async (id: string): Promise<void> => {
+    await store.update(id, { pendingReview: false, updatedAt: new Date().toISOString() });
+  }, []);
+
   const deleteMeeting = useCallback(async (id: string) => store.remove(id), []);
 
-  return { meetings, loading, saveMeeting, patchTask, deleteMeeting };
+  return { meetings, loading, saveMeeting, patchTask, deleteMeeting, markReviewed };
 }

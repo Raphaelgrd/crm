@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
       configured: outlookConfigured(),
       redirectUri: `${req.nextUrl.origin}/api/outlook/callback`,
       senderEmail: MAIL_REPLY_TO,
-      accounts: accounts.map(({ id, email, name, connectedBy, connectedAt, lastError, lastUsedAt, canSend }) => ({ id, email, name, connectedBy, connectedAt, lastError: lastError ?? null, lastUsedAt: lastUsedAt ?? null, canSend: !!canSend })),
+      accounts: accounts.map(({ id, email, name, connectedBy, connectedAt, lastError, lastUsedAt, canSend, canMeetings }) => ({ id, email, name, connectedBy, connectedAt, lastError: lastError ?? null, lastUsedAt: lastUsedAt ?? null, canSend: !!canSend, canMeetings: !!canMeetings })),
     },
     { headers: { "Cache-Control": "no-store" } },
   );
