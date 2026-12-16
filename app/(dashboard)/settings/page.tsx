@@ -53,8 +53,8 @@ const INTEGRATIONS: Integration[] = [
   { icon: Globe, name: "Hébergement IONOS", detail: "Déploiement de l'appli — à venir", status: "todo" },
 ];
 
-  const ai = useAiAllowed();
 export default function SettingsPage() {
+  const ai = useAiAllowed();
   const [counts, setCounts] = useState<Record<string, number | null>>({});
   const [exporting, setExporting] = useState(false);
   const [purging, setPurging] = useState<string | null>(null);
