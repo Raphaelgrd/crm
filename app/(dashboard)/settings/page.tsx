@@ -22,6 +22,7 @@ import { AiCheck } from "@/components/settings/AiCheck";
 import { WhatsAppAccess } from "@/components/settings/WhatsAppAccess";
 import { MailAccounts } from "@/components/settings/MailAccounts";
 import { useAiAllowed } from "@/lib/ui/useAiAllowed";
+import { useCrmUser } from "@/lib/rapport";
 
 // Page Paramètres / Admin du CRM : équipe et accès, état des données,
 // sauvegarde JSON, intégrations, zone de danger.
@@ -55,6 +56,8 @@ const INTEGRATIONS: Integration[] = [
 
 export default function SettingsPage() {
   const ai = useAiAllowed();
+  // Réglages du CRM (équipe, rôles, données, sauvegarde, zone de danger…) : admins seulement.
+  const { isAdmin, loading: userLoading } = useCrmUser();
   const [counts, setCounts] = useState<Record<string, number | null>>({});
   const [exporting, setExporting] = useState(false);
   const [purging, setPurging] = useState<string | null>(null);
@@ -62,12 +65,13 @@ export default function SettingsPage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
+    if (!isAdmin) return;
     for (const c of COLLECTIONS) {
       getCountFromServer(collection(db, c.id))
         .then((snap) => setCounts((prev) => ({ ...prev, [c.id]: snap.data().count })))
         .catch(() => setCounts((prev) => ({ ...prev, [c.id]: null })));
     }
-  }, []);
+  }, [isAdmin]);
 
   const exportBackup = async () => {
     setExporting(true);
@@ -107,6 +111,25 @@ export default function SettingsPage() {
       setTimeout(() => setMessage(""), 4000);
     }
   };
+
+  if (!isAdmin)
+    return (
+      <div className="h-full">
+        <div className="border-border bg-background/95 border-b px-4 py-4 backdrop-blur-sm sm:px-6 lg:px-8 lg:py-6">
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Paramètres</h1>
+        </div>
+        {!userLoading && (
+          <div className="mx-auto max-w-3xl p-4 sm:p-6 lg:p-8">
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-(--shadow-card)">
+              <p className="text-foreground text-sm font-semibold">Les réglages du CRM sont gérés par les admins.</p>
+              <p className="text-muted-foreground mt-1 text-sm">
+                Pour un accès à une section, une boîte mail à brancher ou un changement dans l&apos;équipe, demande à Gérard ou à Laurent.
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    );
 
   return (
     <div className="h-full">
