@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   Users,
   Building2,
+  Radar,
   Calendar,
   Zap,
   Clock,
@@ -69,6 +70,7 @@ export const NAV_GROUPS: {
       // Levée de fonds et commercial (closing) : une seule entrée, onglets en haut des deux pages.
       { href: "/investisseurs", label: "Pipelines", icon: TrendingUp, also: ["/closing"] },
       { href: "/organisations", label: "Organisations", icon: Building2 },
+      { href: "/prospects", label: "Prospects du matin", icon: Radar },
     ],
   },
   {

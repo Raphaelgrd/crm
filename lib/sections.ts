@@ -22,6 +22,7 @@ export const SECTIONS: Section[] = [
   { key: "/scan", label: "Scanner une carte", group: "Commercial", memberDefault: true },
   { key: "/investisseurs", label: "Pipelines (levée et closing)", group: "Commercial", also: ["/closing"], memberDefault: true },
   { key: "/organisations", label: "Organisations", group: "Commercial", memberDefault: true },
+  { key: "/prospects", label: "Prospects du matin", group: "Commercial", memberDefault: true },
   { key: "/comptes-rendus", label: "Comptes rendus", group: "Contenu", memberDefault: true },
   { key: "/templates", label: "Templates", group: "Contenu", memberDefault: true },
   { key: "/images", label: "Banque d'images", group: "Contenu", memberDefault: true },
