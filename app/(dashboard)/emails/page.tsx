@@ -114,7 +114,7 @@ export default function EmailsPage() {
   if (step === "done" && result) {
     const failedList = result.results.filter((r) => !r.success && !r.skipped);
     return (
-      <div className="mx-auto max-w-2xl px-6 py-10">
+      <div className="max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="bg-card border-border rounded-2xl border p-8 text-center shadow-sm">
           {result.sent > 0 ? (
             <CheckCircle className="mx-auto mb-4 h-12 w-12 text-green-500" />
@@ -180,9 +180,9 @@ export default function EmailsPage() {
 
   if (step === "preview") {
     return (
-      <div className="mx-auto max-w-2xl px-6 py-8">
+      <div className="max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-foreground text-xl font-bold">Aperçu avant envoi</h1>
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Aperçu avant envoi</h1>
           <button
             type="button"
             onClick={() => setStep("compose")}
@@ -244,10 +244,10 @@ export default function EmailsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-8">
+    <div className="max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-center gap-3">
         <Mail className="text-primary h-6 w-6" />
-        <h1 className="text-foreground text-xl font-bold">Nouvelle campagne email</h1>
+        <h1 className="text-foreground text-xl font-bold sm:text-2xl">Nouvelle campagne email</h1>
       </div>
 
       <div className="space-y-4">

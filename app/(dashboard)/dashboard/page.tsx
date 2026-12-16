@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useContacts } from "@/lib/contacts";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
 import { useAgenda } from "@/lib/agenda";
+import { useTodos } from "@/lib/todos";
+import { useCrmUser } from "@/lib/rapport";
 import { useStock } from "@/lib/stock";
 import {
   AreaChart,
@@ -48,7 +50,7 @@ function formatEurShort(n: number) {
 
 export default function DashboardPage() {
   const { contacts, loading: loadingContacts } = useContacts();
-  const { events, loading: loadingAgenda } = useAgenda();
+  const { loading: loadingAgenda } = useAgenda();
   const { levels, loading: loadingStock } = useStock();
 
   const [goal, setGoal] = useState(0);
@@ -82,8 +84,11 @@ export default function DashboardPage() {
     [contacts, currentMonth],
   );
 
-  const tasks = useMemo(() => events.filter((e) => e.type === "tache"), [events]);
-  const tasksDone = tasks.filter((t) => t.done).length;
+  // Même source que la page « Mes tâches » (et non les tâches de l'agenda), pour que les chiffres concordent.
+  const { todos } = useTodos();
+  const { user } = useCrmUser();
+  const tasks = useMemo(() => todos.filter((t) => t.ownerId === user?.uid), [todos, user?.uid]);
+  const tasksDone = tasks.filter((t) => t.status === "done").length;
   const totalGants = useMemo(() => levels.reduce((sum, l) => sum + l.qty, 0), [levels]);
 
   const { totalInvest, investorCount } = useMemo(() => {
@@ -132,7 +137,7 @@ export default function DashboardPage() {
   const kpis = [
     { label: "Total Contacts", value: totalContacts, icon: Users, accent: "bg-amber-500", note: "dans la base" },
     { label: "Nouveaux ce mois", value: newThisMonth, icon: UserPlus, accent: "bg-emerald-500", note: "contacts créés" },
-    { label: "Tâches complétées", value: tasksDone, icon: CheckSquare, accent: "bg-blue-500", note: `sur ${tasks.length} au total` },
+    { label: "Mes tâches terminées", value: tasksDone, icon: CheckSquare, accent: "bg-blue-500", note: `sur ${tasks.length} dans Mes tâches` },
     { label: "Total gants en stock", value: totalGants, icon: Package, accent: "bg-violet-500", note: "paires toutes tailles" },
   ];
 

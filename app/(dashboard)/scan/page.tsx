@@ -182,9 +182,9 @@ export default function ScanPage() {
   );
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       <header>
-        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
+        <h1 className="text-foreground flex items-center gap-2 text-xl font-bold sm:text-2xl">
           <ScanLine className="h-6 w-6 text-violet-600" aria-hidden="true" />
           Scanner des cartes de visite
         </h1>

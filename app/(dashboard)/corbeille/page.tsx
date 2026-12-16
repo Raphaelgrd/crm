@@ -4,6 +4,7 @@ import { askConfirm } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, RotateCcw, Search, Trash2 } from "lucide-react";
 import { authFetch, useCrmUser } from "@/lib/rapport";
+import { friendlyError } from "@/lib/friendlyError";
 
 // Corbeille : tout ce qui a été supprimé dans le CRM, restaurable pendant 30 jours.
 
@@ -70,7 +71,7 @@ export default function TrashPage() {
       setEntries(j.entries);
       if (j.days) setDays(j.days);
     } catch (e) {
-      setError(`Corbeille illisible : ${e instanceof Error ? e.message : String(e)}`);
+      setError(friendlyError(e, "Corbeille illisible"));
     }
   }, []);
 
@@ -98,7 +99,7 @@ export default function TrashPage() {
       }
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e));
     } finally {
       setBusy(null);
     }
@@ -115,10 +116,10 @@ export default function TrashPage() {
   const daysLeft = (iso: string) => Math.max(0, days - Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6 lg:p-8">
+    <div className="max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-foreground text-2xl font-bold">Corbeille</h1>
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Corbeille</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             Tout ce qui est supprimé dans le CRM reste ici {days} jours, puis disparaît définitivement.
           </p>

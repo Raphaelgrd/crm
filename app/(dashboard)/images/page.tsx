@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckSquare, ChevronRight, Download, Folder, FolderPlus, Home, Images, Pencil, Trash2, X } from "lucide-react";
-import { baseName, downloadZip, folderOf, moveImages, seedDefaultFolders, useImageBank, useImageFolders, type ImageMeta } from "@/lib/imageBank";
+import { CheckSquare, ChevronRight, Download, Folder, FolderPlus, Home, Images, Pencil, Sparkles, Trash2, X } from "lucide-react";
+import { baseName, describeImages, downloadZip, folderOf, moveImages, seedDefaultFolders, useImageBank, useImageFolders, type ImageMeta } from "@/lib/imageBank";
 import { ImageDetail, ImageGrid, UploadZone, useImageFilter } from "@/components/images/ImageBank";
 import { useCrmUser } from "@/lib/rapport";
 import { askConfirm, notify } from "@/lib/ui/dialogs";
@@ -22,6 +22,21 @@ export default function ImagesPage() {
   const [checked, setChecked] = useState<Set<string> | null>(null);
   const [dropOn, setDropOn] = useState<string | null>(null);
   const [zipping, setZipping] = useState<{ done: number; total: number } | null>(null);
+  const [naming, setNaming] = useState<{ done: number; total: number } | null>(null);
+  // L'IA regarde les images et leur donne un vrai titre, une description et des tags.
+  const nameWithAi = async (ids: string[], label: string) => {
+    if (!ids.length || naming) return;
+    const yes = await askConfirm(
+      `L'IA va regarder ${ids.length} image${ids.length > 1 ? "s" : ""} (${label}) et remplacer leur titre et leur description ; les tags existants sont gardés et complétés. Continuer ?`,
+    );
+    if (!yes) return;
+    setNaming({ done: 0, total: ids.length });
+    const { ok, failed } = await describeImages(ids, (done, total) => setNaming({ done, total }));
+    setNaming(null);
+    if (!failed.length) notify(`${ok} image${ok > 1 ? "s titrées et taguées" : " titrée et taguée"}.`, "success");
+    else if (!ok) notify(`Aucune image traitée : ${failed[0].error}`, "error");
+    else notify(`${ok} image${ok > 1 ? "s" : ""} traitée${ok > 1 ? "s" : ""}, ${failed.length} en échec (${failed[0].error}). Relance pour réessayer.`, "error");
+  };
   // Première ouverture : dossiers conseillés créés et images existantes rangées d'après leur nom.
   useEffect(() => {
     if (!loading && user) void seedDefaultFolders(user.uid).then((done) => done && notify("Dossiers de la banque créés, et les images existantes rangées.", "success"));
@@ -115,7 +130,19 @@ export default function ImagesPage() {
         <p className="text-muted-foreground text-sm">
           {nImg} image{nImg > 1 ? "s" : ""}
           {nVid > 0 && ` · ${nVid} vidéo${nVid > 1 ? "s" : ""}`} · les images servent aussi dans les modèles d&apos;email et pour l&apos;Assistant IA
-          {missing > 0 && <span className="text-amber-600"> · {missing} sans description (l&apos;IA ne saura pas quand les utiliser)</span>}
+          {missing > 0 && (
+            <>
+              <span className="text-amber-600"> · {missing} sans description (l&apos;IA ne saura pas quand les utiliser)</span>{" "}
+              <button
+                type="button"
+                disabled={!!naming}
+                onClick={() => void nameWithAi(images.filter((i) => !i.description).map((i) => i.id), "celles sans description")}
+                className="text-primary font-semibold hover:underline disabled:opacity-50"
+              >
+                Les décrire avec l&apos;IA
+              </button>
+            </>
+          )}
         </p>
       </header>
 
@@ -164,6 +191,20 @@ export default function ImagesPage() {
           >
             <CheckSquare className="h-4 w-4" aria-hidden="true" /> {checked ? "Fin de la sélection" : "Sélectionner"}
           </button>
+          <button
+            type="button"
+            disabled={!!naming || !(searching ? shown : inFolder).length}
+            onClick={() =>
+              void nameWithAi(
+                (searching ? shown : inFolder).map((i) => i.id),
+                searching ? "résultats de la recherche" : current ? `dossier « ${baseName(current)} » et ses sous-dossiers` : "toute la banque",
+              )
+            }
+            className="border-border hover:bg-muted inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+            title="L'IA regarde chaque image et lui donne un titre, une description et des tags"
+          >
+            <Sparkles className="h-4 w-4 text-violet-600" aria-hidden="true" /> Titrer et taguer avec l&apos;IA
+          </button>
           {!searching && (
             <button
               type="button"
@@ -176,6 +217,17 @@ export default function ImagesPage() {
           )}
         </div>
       </div>
+
+      {naming && (
+        <div className="border-border bg-card rounded-lg border px-3 py-2 text-sm" role="status">
+          <p>
+            L&apos;IA regarde les images : {naming.done} / {naming.total}… Tu peux continuer à travailler, les titres apparaissent au fur et à mesure.
+          </p>
+          <div className="bg-muted mt-1.5 h-1.5 overflow-hidden rounded-full">
+            <div className="h-full bg-violet-500 transition-all" style={{ width: `${Math.round((naming.done / Math.max(1, naming.total)) * 100)}%` }} />
+          </div>
+        </div>
+      )}
 
       {zipping && (
         <p className="border-border bg-card rounded-lg border px-3 py-2 text-sm">
@@ -201,6 +253,14 @@ export default function ImagesPage() {
                 className="bg-primary text-primary-foreground ml-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
               >
                 <Download className="h-4 w-4" aria-hidden="true" /> Télécharger ({checked.size})
+              </button>
+              <button
+                type="button"
+                disabled={!!naming}
+                onClick={() => void nameWithAi([...checked], "sélection")}
+                className="border-border bg-card inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+              >
+                <Sparkles className="h-4 w-4 text-violet-600" aria-hidden="true" /> Titrer avec l&apos;IA ({checked.size})
               </button>
               <select
                 aria-label="Déplacer la sélection vers"

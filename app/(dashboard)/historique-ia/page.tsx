@@ -135,10 +135,10 @@ export default function AiHistoryPage() {
   const claudeCalls = data ? data.entries.filter((e) => e.provider === "Claude").length : 0;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6 lg:p-8">
+    <div className="max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-foreground text-2xl font-bold">Historique IA</h1>
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Historique IA</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             Chaque réponse de l&apos;IA du CRM : qui l&apos;a demandée, pour quoi, avec quel modèle et pour quel coût.
           </p>

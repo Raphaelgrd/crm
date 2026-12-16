@@ -6,6 +6,7 @@ import { authFetch, useCrmUser, useTeamMembers } from "@/lib/rapport";
 import { askConfirm, notify } from "@/lib/ui/dialogs";
 import { refreshPermissions } from "@/lib/ui/usePermissions";
 import { DEFAULT_ROLE_ID, SECTIONS, sectionsFor, type Assignment, type Role } from "@/lib/sections";
+import { friendlyError } from "@/lib/friendlyError";
 
 // Paramètres → Rôles et permissions : les admins choisissent quelles sections chaque rôle ouvre,
 // créent des rôles, attribuent un rôle à chaque personne et ajoutent des exceptions (ouvrir ou fermer une section pour elle seule).
@@ -26,7 +27,7 @@ export function RolesPermissions() {
   const load = useCallback(async () => {
     const r = await authFetch("/api/permissions?gestion=1", { cache: "no-store" });
     const j = (await r.json().catch(() => ({}))) as { roles?: Role[]; assignments?: Record<string, Assignment>; error?: string };
-    if (!r.ok) return setError(j.error ?? `Erreur ${r.status}`);
+    if (!r.ok) return setError(friendlyError(j.error ?? `Erreur ${r.status}`, "Rôles indisponibles"));
     setRoles(j.roles ?? []);
     setAssign(j.assignments ?? {});
     setError("");

@@ -43,11 +43,11 @@ export default function ComptesRendusPage() {
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
+    <div className="max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Comptes rendus</h1>
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Comptes rendus</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Réunions enregistrées, transcriptions et tâches</p>
         </div>
         <Link

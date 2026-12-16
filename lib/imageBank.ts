@@ -576,3 +576,40 @@ export async function expandImports(items: ImportItem[]): Promise<{ images: Impo
   }
   return { images, skipped };
 }
+
+// --- Titres et tags par l'IA ---
+
+/** L'IA regarde chaque image et lui donne un titre, une description et des tags (6 à la fois, côté serveur). */
+export async function describeImages(
+  ids: string[],
+  onProgress?: (done: number, total: number) => void,
+): Promise<{ ok: number; failed: { id: string; error: string }[] }> {
+  let ok = 0;
+  const failed: { id: string; error: string }[] = [];
+  for (let i = 0; i < ids.length; i += 6) {
+    const part = ids.slice(i, i + 6);
+    try {
+      const r = await authFetch("/api/images/describe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: part }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { results?: { id: string; error?: string }[]; error?: string };
+      if (!r.ok || !j.results) {
+        part.forEach((id) => failed.push({ id, error: j.error ?? `erreur ${r.status}` }));
+        // Pas d'IA configurée ou section fermée : inutile d'insister sur les suivantes.
+        if (r.status === 403 || r.status === 401 || /configur/i.test(j.error ?? "")) {
+          ids.slice(i + 6).forEach((id) => failed.push({ id, error: j.error ?? `erreur ${r.status}` }));
+          onProgress?.(ids.length, ids.length);
+          break;
+        }
+      } else {
+        for (const x of j.results) x.error ? failed.push({ id: x.id, error: x.error }) : ok++;
+      }
+    } catch {
+      part.forEach((id) => failed.push({ id, error: "réseau" }));
+    }
+    onProgress?.(Math.min(i + 6, ids.length), ids.length);
+  }
+  return { ok, failed };
+}

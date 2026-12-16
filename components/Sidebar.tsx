@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { setMobileNav, useMobileNav } from "@/lib/ui/mobileNav";
 import type React from "react";
 import Link from "next/link";
@@ -38,6 +38,7 @@ import {
   Trash2,
   History,
   Globe2,
+  ChevronDown,
 } from "lucide-react";
 import { TodoBadge } from "@/components/todos/TodoBadge";
 import { usePermissions } from "@/lib/ui/usePermissions";
@@ -51,6 +52,13 @@ export const NAV_GROUPS: {
     items: [
       { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
       { href: "/taches", label: "Mes tâches", icon: ListTodo },
+    ],
+  },
+  {
+    label: "IA",
+    items: [
+      { href: "/assistant", label: "Assistant IA", icon: Bot },
+      { href: "/siege", label: "Siège IA", icon: Network },
     ],
   },
   {
@@ -92,8 +100,6 @@ export const NAV_GROUPS: {
       { href: "/reseaux", label: "Réseaux sociaux", icon: Share2 },
       { href: "/automatisation", label: "Automatisations", icon: Zap },
       { href: "/rapport", label: "Rapport d'activité", icon: Clock },
-      { href: "/assistant", label: "Assistant IA", icon: Bot },
-      { href: "/siege", label: "Siège IA", icon: Network },
       { href: "/historique-ia", label: "Historique IA", icon: History },
     ],
   },
@@ -124,6 +130,22 @@ export function Sidebar() {
   const mobileOpen = useMobileNav();
   const expanded = wide || mobileOpen;
   useEffect(() => setMobileNav(false), [pathname]);
+  // Menu plus long que l'écran : on signale qu'il reste des entrées plus bas.
+  const navRef = useRef<HTMLElement>(null);
+  const [moreBelow, setMoreBelow] = useState(false);
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const check = () => setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8);
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", check);
+      ro.disconnect();
+    };
+  }, [expanded, permsLoading]);
   useEffect(() => {
     if (!mobileOpen) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && setMobileNav(false);
@@ -157,12 +179,13 @@ export function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-3">
-        <div className="px-2 space-y-1">
+      <div className="relative flex min-h-0 flex-1 flex-col">
+      <nav ref={navRef} aria-label="Menu principal" className="min-h-0 flex-1 overflow-y-auto py-3">
+        <div className="px-2 space-y-0.5">
           {NAV_GROUPS.map((group, gi) => (
             <div key={gi}>
               {group.label && expanded && (
-                <p className="px-3 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-sidebar-foreground/40 select-none">
+                <p className="px-3 pt-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-sidebar-foreground/40 select-none">
                   {group.label}
                 </p>
               )}
@@ -177,7 +200,7 @@ export function Sidebar() {
                     href={href}
                     title={label}
                     className={
-                      `relative flex items-center gap-3 rounded-lg py-2 text-sm font-medium transition-colors duration-150 active:scale-[0.97] ` +
+                      `relative flex items-center gap-3 rounded-lg py-1.5 text-sm font-medium transition-colors duration-150 active:scale-[0.97] ` +
                       (expanded ? "px-3" : "justify-center px-2") +
                       " " +
                       (active
@@ -209,7 +232,7 @@ export function Sidebar() {
                 href={href}
                 title={label}
                 className={
-                  `flex items-center gap-3 rounded-lg py-2 text-sm font-medium transition-colors duration-150 active:scale-[0.97] ` +
+                  `flex items-center gap-3 rounded-lg py-1.5 text-sm font-medium transition-colors duration-150 active:scale-[0.97] ` +
                   (expanded ? "px-3" : "justify-center px-2") +
                   " " +
                   (active
@@ -224,6 +247,18 @@ export function Sidebar() {
           })}
         </div>
       </nav>
+      {moreBelow && (
+        <button
+          type="button"
+          onClick={() => navRef.current?.scrollBy({ top: navRef.current.clientHeight * 0.7, behavior: "smooth" })}
+          className="border-sidebar-border text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/40 flex h-8 shrink-0 cursor-pointer items-center justify-center border-t text-[11px] font-medium"
+          aria-label="Voir la suite du menu"
+        >
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+          {expanded && <span className="ml-1">Plus d&apos;outils</span>}
+        </button>
+      )}
+      </div>
 
       {/* Toggle */}
       <div className="border-sidebar-border hidden border-t p-2 lg:block">

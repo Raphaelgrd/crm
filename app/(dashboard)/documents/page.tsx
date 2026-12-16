@@ -93,16 +93,16 @@ export default function DocumentsPage() {
   }
 
   return (
-    <div className="p-6 max-w-2xl mx-auto">
+    <div className="max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Documents légaux</h1>
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Documents légaux</h1>
           <p className="text-sm text-muted-foreground mt-0.5">NDA rempli automatiquement depuis la fiche contact, puis signé via Yousign</p>
         </div>
         <Link
           href="/documents/modeles"
-          className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="flex shrink-0 items-center whitespace-nowrap gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
         >
           <Settings2 className="h-3.5 w-3.5" />
           Gérer les modèles

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Download, Loader2, RefreshCw, XCircle } from "lucide-react";
 import { authFetch } from "@/lib/rapport";
 import { SIGNATURE_STATUS, SIGNER_STATUS, useSignatures, type SignatureRequest } from "@/lib/signatures";
+import { friendlyError } from "@/lib/friendlyError";
 
 const TONE: Record<string, string> = {
   wait: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
@@ -39,7 +40,7 @@ function Row({ s }: { s: SignatureRequest }) {
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Erreur Yousign.");
+      setError(friendlyError(e, "Signatures Yousign indisponibles"));
     } finally {
       setBusy("");
     }

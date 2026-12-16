@@ -79,8 +79,8 @@ export default function ClosingPage() {
   return (
     <div className="h-full">
       <div className="border-border bg-background/95 border-b px-4 py-4 backdrop-blur-sm sm:px-6 lg:px-8 lg:py-6">
-        <div className="flex items-start gap-3">
-          <div className="flex min-w-0 flex-1 items-start justify-between gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+          <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="min-w-0 flex-1">
               <PipelineTabs active="commercial" />
               <h1 className="text-foreground text-xl font-bold sm:text-2xl">

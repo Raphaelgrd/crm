@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, Users, MousePointerClick, Eye, Timer, Send, AlertCircle, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { useCrmUser } from "@/lib/rapport";
+import { friendlyError } from "@/lib/friendlyError";
 
 // Statistiques du site netforce-defense.com (Google Analytics 4), lues via
 // /api/analytics. Les données ne concernent que les visiteurs ayant accepté
@@ -147,10 +148,10 @@ export default function AnalyticsPage() {
       const token = await user.getIdToken();
       const res = await fetch(`/api/analytics?days=${days}`, { headers: { Authorization: `Bearer ${token}` } });
       const json = (await res.json()) as Report;
-      if (json.error) setError(json.error);
+      if (json.error) setError(friendlyError(json.error, "Statistiques indisponibles"));
       setData(json);
     } catch (e) {
-      setError((e as Error).message);
+      setError(friendlyError(e, "Statistiques indisponibles"));
     } finally {
       setLoading(false);
     }

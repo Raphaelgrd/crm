@@ -73,8 +73,8 @@ export default function InvestisseursPage() {
   return (
     <div className="flex h-full flex-col">
       <div className="border-b border-border bg-background px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
-        <div className="flex items-start justify-between gap-4">
-          <div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <div className="min-w-0">
             <PipelineTabs active="levee" />
             <h1 className="text-foreground text-xl font-bold sm:text-2xl">Pipeline levée de fonds</h1>
             <p className="text-muted-foreground mt-1 text-sm">

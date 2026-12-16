@@ -64,6 +64,17 @@ export function likelyAutomatic(e: Ev, all: Ev[]): boolean {
   if (e.seconds !== undefined && e.seconds < 5) return true;
   return mine.some((x) => x.type === "open" && !x.legacy && Math.abs(Date.parse(x.at) - t) < 60_000 && !!x.ip && !!e.ip && x.ip !== e.ip);
 }
+/**
+ * Temps passé par une personne : durée de ses vraies visites (mesurée depuis le 14 déc. 2026, que la personne ouvre
+ * un document ou pas) ; pour les visites plus anciennes, seul le temps passé sur les documents ouverts était mesuré.
+ * La durée d'une visite inclut déjà la lecture de ses documents : on garde la plus grande des deux mesures.
+ */
+export function timeSpent(mine: Ev[], all: Ev[]): number {
+  const visit = mine.filter((e) => e.type === "open" && !likelyAutomatic(e, all)).reduce((t, e) => t + (e.seconds ?? 0), 0);
+  const reading = mine.filter((e) => e.type === "view").reduce((t, e) => t + (e.seconds ?? 0), 0);
+  return Math.max(visit, reading);
+}
+
 function actionText(e: Ev, all: Ev[] = []): string {
   if (e.type === "open") {
     if (e.legacy) return "A ouvert la Data Room (avant le journal : documents consultés non enregistrés)";
@@ -134,6 +145,10 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
       if (e.device) p.devices.add(e.device);
       if (e.ip) p.ips.add(e.ip);
       m.set(k, p);
+    }
+    for (const p of m.values()) {
+      const k = p.email.toLowerCase();
+      p.seconds = timeSpent((events ?? []).filter((e) => e.email.toLowerCase() === k), events ?? []);
     }
     return [...m.values()].sort((a, b) => (b.last || "").localeCompare(a.last || ""));
   }, [events, shares]);
@@ -216,7 +231,7 @@ export function DataRoomJournal({ folder, totalFiles, refreshKey }: { folder: { 
                       <th className={th + " text-right"}>Ouvertures</th>
                       <th className={th + " text-right"}>Documents consultés</th>
                       <th className={th + " text-right"}>Téléchargements</th>
-                      <th className={th + " text-right"}>Temps passé</th>
+                      <th className={th + " text-right"} title="Durée des visites (mesurée depuis le 14 déc. 2026). Avant cette date, seul le temps passé sur les documents ouverts était mesuré.">Temps passé</th>
                       <th className={th}>Dernière activité</th>
                     </tr>
                   </thead>
@@ -450,7 +465,7 @@ export function GuestActivityModal({
       docs: new Set(views.map((e) => e.fileId)).size,
       downloads: list.filter((e) => e.type === "download").length,
       downloadAll: list.filter((e) => e.type === "download_all").length,
-      seconds: views.reduce((t, e) => t + (e.seconds ?? 0), 0),
+      seconds: timeSpent(list, list),
       first: list.length ? list[list.length - 1].at : "",
       last: list.length ? list[0].at : "",
       devices: [...new Set(list.map((e) => e.device).filter(Boolean))] as string[],

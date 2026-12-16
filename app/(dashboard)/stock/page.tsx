@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownToLine, ArrowUpFromLine, History, Package, X } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  History,
+  Package,
+  X,
+} from "lucide-react";
 import {
   GLOVE_COLORS,
   GLOVE_SIZES,
@@ -52,7 +58,10 @@ export default function StockPage() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const total = useMemo(() => levels.reduce((sum, l) => sum + l.qty, 0), [levels]);
+  const total = useMemo(
+    () => levels.reduce((sum, l) => sum + l.qty, 0),
+    [levels],
+  );
 
   const openMovement = (d: MovementDraft) => {
     setDraft(d);
@@ -89,18 +98,24 @@ export default function StockPage() {
       <div className="border-border bg-background/95 border-b px-4 py-4 backdrop-blur-sm sm:px-6 lg:px-8 lg:py-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-foreground text-xl font-bold sm:text-2xl">Stock</h1>
+            <h1 className="text-foreground text-xl font-bold sm:text-2xl">
+              Stock
+            </h1>
             <p className="text-muted-foreground mt-1 text-sm">
-              {loading ? "Chargement…" : `${total} paire${total > 1 ? "s" : ""} de gants en stock`}
+              {loading
+                ? "Chargement…"
+                : `${total} paire${total > 1 ? "s" : ""} de gants en stock`}
               {" — entrées, sorties et historique"}
             </p>
           </div>
           <div className="text-muted-foreground flex items-center gap-4 text-xs">
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> ≤ {LOW_STOCK} paires
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> ≤{" "}
+              {LOW_STOCK} paires
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> épuisé
+              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> taille
+              épuisée
             </span>
           </div>
         </div>
@@ -130,7 +145,10 @@ export default function StockPage() {
                       >
                         <Package
                           className={
-                            "h-5 w-5 " + (color.id === "noir" ? "text-white" : "text-amber-700")
+                            "h-5 w-5 " +
+                            (color.id === "noir"
+                              ? "text-white"
+                              : "text-amber-700")
                           }
                           aria-hidden="true"
                         />
@@ -154,15 +172,23 @@ export default function StockPage() {
                           key={size}
                           className={
                             "rounded-xl border p-3 text-center " +
-                            (q === 0
-                              ? "border-red-200 bg-red-50"
-                              : q <= LOW_STOCK
-                                ? "border-amber-200 bg-amber-50"
-                                : "border-border bg-muted/40")
+                            (q === 0 && cardTotal === 0
+                              ? "border-border bg-muted/40"
+                              : q === 0
+                                ? "border-red-200 bg-red-50"
+                                : q <= LOW_STOCK
+                                  ? "border-amber-200 bg-amber-50"
+                                  : "border-border bg-muted/40")
                           }
                         >
-                          <p className="text-muted-foreground text-xs font-semibold">{size}</p>
-                          <p className={`mt-1 text-2xl font-bold ${qtyColor(q)}`}>{q}</p>
+                          <p className="text-muted-foreground text-xs font-semibold">
+                            {size}
+                          </p>
+                          <p
+                            className={`mt-1 text-2xl font-bold ${cardTotal === 0 ? "text-muted-foreground" : qtyColor(q)}`}
+                          >
+                            {q}
+                          </p>
                           <div className="mt-2 flex justify-center gap-1">
                             <button
                               type="button"
@@ -179,7 +205,10 @@ export default function StockPage() {
                               aria-label={`Retirer du stock ${gloveLabel(type.id, color.id, size)}`}
                               title="Sortie de stock"
                             >
-                              <ArrowUpFromLine className="h-3.5 w-3.5 text-red-500" aria-hidden="true" />
+                              <ArrowUpFromLine
+                                className="h-3.5 w-3.5 text-red-500"
+                                aria-hidden="true"
+                              />
                             </button>
                             <button
                               type="button"
@@ -221,8 +250,16 @@ export default function StockPage() {
             <div className="border-border rounded-xl border border-dashed py-10 text-center">
               <p className="text-muted-foreground text-sm">
                 Aucun mouvement pour l&apos;instant — utilise les boutons{" "}
-                <ArrowDownToLine className="inline h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> (entrée) et{" "}
-                <ArrowUpFromLine className="inline h-3.5 w-3.5 text-red-500" aria-hidden="true" /> (sortie) sur les tailles.
+                <ArrowDownToLine
+                  className="inline h-3.5 w-3.5 text-emerald-600"
+                  aria-hidden="true"
+                />{" "}
+                (entrée) et{" "}
+                <ArrowUpFromLine
+                  className="inline h-3.5 w-3.5 text-red-500"
+                  aria-hidden="true"
+                />{" "}
+                (sortie) sur les tailles.
               </p>
             </div>
           ) : (
@@ -230,10 +267,18 @@ export default function StockPage() {
               <table className="w-full text-left text-sm">
                 <thead className="bg-muted">
                   <tr>
-                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">Date</th>
-                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">Référence</th>
-                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">Mouvement</th>
-                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">Note</th>
+                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
+                      Date
+                    </th>
+                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
+                      Référence
+                    </th>
+                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
+                      Mouvement
+                    </th>
+                    <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
+                      Note
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -255,15 +300,23 @@ export default function StockPage() {
                           }
                         >
                           {m.direction === "in" ? (
-                            <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowDownToLine
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                           ) : (
-                            <ArrowUpFromLine className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowUpFromLine
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                           )}
                           {m.direction === "in" ? "+" : "−"}
                           {m.qty}
                         </span>
                       </td>
-                      <td className="text-muted-foreground px-4 py-3 text-sm">{m.note || "—"}</td>
+                      <td className="text-muted-foreground px-4 py-3 text-sm">
+                        {m.note || "—"}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -285,13 +338,16 @@ export default function StockPage() {
           >
             <div className="border-border flex items-center justify-between border-b px-6 py-4">
               <h2 className="text-foreground text-lg font-bold">
-                {draft.direction === "in" ? "Entrée de stock" : "Sortie de stock"}
+                {draft.direction === "in"
+                  ? "Entrée de stock"
+                  : "Sortie de stock"}
               </h2>
               <button
                 type="button"
                 onClick={() => setDraft(null)}
                 className="hover:bg-muted rounded p-1 transition-colors"
-                aria-label="Fermer" title="Fermer"
+                aria-label="Fermer"
+                title="Fermer"
               >
                 <X className="h-5 w-5 text-gray-400" aria-hidden="true" />
               </button>
@@ -302,7 +358,8 @@ export default function StockPage() {
                   {gloveLabel(draft.type, draft.color, draft.size)}
                 </span>{" "}
                 <span className="text-muted-foreground">
-                  — {levelFor(levels, draft.type, draft.color, draft.size)} en stock
+                  — {levelFor(levels, draft.type, draft.color, draft.size)} en
+                  stock
                 </span>
               </p>
               <div>
@@ -325,7 +382,9 @@ export default function StockPage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder={
-                    draft.direction === "in" ? "Réception fournisseur…" : "Commande client, salon…"
+                    draft.direction === "in"
+                      ? "Réception fournisseur…"
+                      : "Commande client, salon…"
                   }
                 />
               </div>
