@@ -112,7 +112,7 @@ export default function DocumentsPage() {
       <YousignSend />
       <SignatureList />
 
-      <h2 className="mt-12 mb-4 border-t border-border pt-6 text-sm font-semibold">Autres documents générés par l'IA</h2>
+      <h2 className="mt-12 mb-4 border-t border-border pt-6 text-sm font-semibold">Autres documents à partir d'un modèle</h2>
 
       {/* Step 1 — Type */}
       <div className="mb-6">

@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
+import { aiGuard } from "@/lib/server/permissions";
 import { getShare, listFolders, storageError } from "@/lib/server/dataroom";
 import { LlmError } from "@/lib/server/llm";
 import { draftAndSave, getQuestion } from "@/lib/server/dataroomQa";
@@ -15,6 +16,8 @@ export async function POST(
   try {
     const user = await verifyCrmUser(req);
     if (!user) return unauthorized();
+    const noAi = aiGuard(user);
+    if (noAi) return noAi;
     if (!user.isAdmin)
       return Response.json({ error: "Réservé aux admins." }, { status: 403 });
     const { id, qid } = await params;

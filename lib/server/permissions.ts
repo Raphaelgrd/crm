@@ -1,5 +1,6 @@
 // Rôles et permissions par section (lus et écrits uniquement par le serveur ; collections réservées au serveur).
 import { DEFAULT_ROLE_ID, SECTION_KEYS, defaultRole, sectionsFor, type Assignment, type Role } from "@/lib/sections";
+import { isOwnerEmail } from "@/lib/owners";
 import { store } from "./store";
 
 export const ROLES_COL = "crmRoles";
@@ -65,4 +66,10 @@ export async function sectionGuard(user: { uid: string; isAdmin: boolean }, keys
     return null; // permissions illisibles : on ne bloque pas le travail en cours
   }
   return Response.json({ error: "Cette fonction ne fait pas partie de tes sections (demande à un admin)." }, { status: 403 });
+}
+
+/** Fonctions d'IA : réservées aux propriétaires du CRM (Gérard et Laurent). Renvoie la réponse 403, ou null si c'est permis. */
+export function aiGuard(user: { email?: string | null }): Response | null {
+  if (isOwnerEmail(user.email)) return null;
+  return Response.json({ error: "Les fonctions d'IA sont réservées à Gérard et Laurent." }, { status: 403 });
 }

@@ -16,6 +16,7 @@ import {
 import { authFetch } from "@/lib/rapport";
 import { askConfirm, notify } from "@/lib/ui/dialogs";
 import { friendlyError } from "@/lib/friendlyError";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 // Data Room (admins) : les questions posées par les invités, le brouillon de réponse préparé par l'IA à partir des
 // documents qu'ils peuvent voir, puis la réponse relue et envoyée par l'équipe.
@@ -274,6 +275,7 @@ function PendingQuestion({
   const [shared, setShared] = useState(false);
   const [mail, setMail] = useState(true);
   const [busy, setBusy] = useState<"" | "draft" | "send" | "archive">("");
+  const ai = useAiAllowed();
 
   // Brouillon arrivé (ou refait) pendant que la page était ouverte : on le place, sauf si l'admin a déjà écrit.
   useEffect(() => {
@@ -282,6 +284,7 @@ function PendingQuestion({
   }, [q.draft, q.draftSources, touched]);
 
   const waiting =
+    ai &&
     !q.draft &&
     !q.draftError &&
     Date.now() - Date.parse(q.askedAt) < 5 * 60_000;
@@ -384,12 +387,15 @@ function PendingQuestion({
       <div className="mt-3">
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
-            <Sparkles
-              className="h-3.5 w-3.5 text-violet-600"
-              aria-hidden="true"
-            />
+            {ai && (
+              <Sparkles
+                className="h-3.5 w-3.5 text-violet-600"
+                aria-hidden="true"
+              />
+            )}
             {q.draft ? "Brouillon de l'IA — à relire" : "Votre réponse"}
           </p>
+          {ai && (
           <button
             type="button"
             onClick={() => void redraft()}
@@ -410,6 +416,7 @@ function PendingQuestion({
                 ? "Refaire le brouillon"
                 : "Préparer avec l'IA"}
           </button>
+          )}
         </div>
         {waiting && !answer && (
           <p className="text-muted-foreground mb-2 flex items-center gap-2 text-xs">

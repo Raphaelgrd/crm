@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { store } from "@/lib/server/store";
 import {
   SIGNALS_COL,
@@ -25,6 +25,8 @@ export async function PATCH(
 ) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const denied = await sectionGuard(user, ["/prospects"]);
   if (denied) return denied;
   const id = (await params).id;

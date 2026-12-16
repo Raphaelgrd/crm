@@ -9,6 +9,7 @@ import type { MeetingTask, MeetingMinutesInput } from "@/lib/meetings";
 import { useContacts } from "@/lib/contacts";
 import type { ContactInput, Contact } from "@/lib/contacts";
 import { authFetch } from "@/lib/rapport";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 // ── Web Speech API types ─────────────────────────────────────────────────────
 
@@ -309,6 +310,8 @@ export default function NewMeetingPage() {
 
   // Step 2 — recording
   const [audioMode, setAudioMode] = useState<"mic" | "display">("mic");
+  // Transcription Teams / Meet et analyse par l'IA : Gérard et Laurent seulement (les autres remplissent à la main).
+  const ai = useAiAllowed();
   const [isRecording, setIsRecording] = useState(false);
   const [recordError, setRecordError] = useState<string | null>(null);
   const [transcript, setTranscript] = useState("");
@@ -499,6 +502,7 @@ export default function NewMeetingPage() {
       else stopRecognition();
     }
     setStep(2);
+    if (!ai) return;
 
     const participantContacts = contacts.filter((c) => participantIds.includes(c.id));
     const allNames = [
@@ -660,6 +664,7 @@ export default function NewMeetingPage() {
         return (
           <div className="space-y-5">
             {/* Source mode toggle */}
+            {ai && (
             <div className="flex items-center justify-center">
               <div className="inline-flex items-center gap-1 rounded-xl border border-border bg-muted/40 p-1">
                 <button
@@ -682,6 +687,7 @@ export default function NewMeetingPage() {
                 </button>
               </div>
             </div>
+            )}
 
             {recordError && (
               <div className="rounded-lg border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">

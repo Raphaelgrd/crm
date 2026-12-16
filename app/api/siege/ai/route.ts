@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { ChatMessage, LlmError, chatCompletion } from "@/lib/server/llm";
 
@@ -13,13 +13,18 @@ const FEATURES = ["discussion", "livrable", "plan", "reunion", "echange"];
 const hasKey = () => !!(process.env.ANTHROPIC_API_KEY || process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY || process.env.MISTRAL_API_KEY);
 
 export async function GET(req: NextRequest) {
-  if (!(await verifyCrmUser(req))) return unauthorized();
+  const aiUser = await verifyCrmUser(req);
+  if (!aiUser) return unauthorized();
+  const noAi = aiGuard(aiUser);
+  if (noAi) return noAi;
   return Response.json({ ok: hasKey(), claude: !!process.env.ANTHROPIC_API_KEY });
 }
 
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const userDenied = await sectionGuard(user, ["/siege"]);
   if (userDenied) return userDenied;
   const body = (await req.json().catch(() => null)) as {

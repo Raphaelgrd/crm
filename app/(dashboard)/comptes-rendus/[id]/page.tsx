@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft, Mail, Trash2, Check, Square, Sparkles, Loader2 } from "lucide-react";
 import { useMeetings, formatMeetingDate, buildEmailBody, makeMeetingTask } from "@/lib/meetings";
 import { authFetch } from "@/lib/rapport";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 export default function MeetingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -16,6 +17,7 @@ export default function MeetingDetailPage({ params }: { params: Promise<{ id: st
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiApplied, setAiApplied] = useState(false);
+  const ai = useAiAllowed();
 
   const meeting = meetings.find((m) => m.id === id);
 
@@ -100,6 +102,7 @@ export default function MeetingDetailPage({ params }: { params: Promise<{ id: st
           )}
         </div>
         <div className="flex gap-2 shrink-0">
+          {ai && (
           <button
             onClick={() => void handleAiSummarize()}
             disabled={aiLoading}
@@ -109,6 +112,7 @@ export default function MeetingDetailPage({ params }: { params: Promise<{ id: st
             {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             {aiLoading ? "Analyse…" : aiApplied ? "Réanalysé ✓" : "Analyser par IA"}
           </button>
+          )}
           <button
             onClick={openMailto}
             className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg border border-border hover:bg-accent transition-colors"

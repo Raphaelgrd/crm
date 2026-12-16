@@ -22,6 +22,7 @@ import {
 import { getApps, initializeApp } from "firebase/app";
 import { collection, doc as fsDoc, getDocs, getFirestore, onSnapshot, query, setDoc, where } from "firebase/firestore";
 import { authFetch, localDateKey } from "@/lib/rapport";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 const rapportConfig = {
   apiKey: "AIzaSyABOcipg9S2LNSx-MBYa66xYBJA2E2MYdM",
@@ -322,6 +323,7 @@ function UserCard({
   onSummarize: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const ai = useAiAllowed();
   const online = isOnline(doc.updatedAt);
   const totalSecs = Object.values(doc.sessions).reduce((a, b) => a + b, 0);
   const topApp = Object.entries(doc.sessions).sort((a, b) => b[1] - a[1])[0];
@@ -389,7 +391,8 @@ function UserCard({
         </div>
       </div>
 
-      {/* Résumé IA */}
+      {/* Résumé IA (Gérard et Laurent) */}
+      {ai && (
       <div className="border-border border-t bg-violet-50/40 px-4 py-3 dark:bg-violet-950/10">
         <div className="mb-1 flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-violet-700 uppercase dark:text-violet-300">
@@ -419,6 +422,7 @@ function UserCard({
           </p>
         )}
       </div>
+      )}
 
       {/* Apps (always visible) */}
       <div className="border-border border-t px-4 py-3">
@@ -623,6 +627,7 @@ export default function EquipePage() {
   const [names, setNames] = useState<Record<string, string>>({});
   const [summaries, setSummaries] = useState<Record<string, SummaryDoc>>({});
   const [summarizing, setSummarizing] = useState<Set<string>>(new Set());
+  const ai = useAiAllowed();
   const [summaryError, setSummaryError] = useState("");
 
   const today = localDateKey();
@@ -750,7 +755,7 @@ export default function EquipePage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
-          {todayDocs.length > 0 && (
+          {ai && todayDocs.length > 0 && (
             <button
               type="button"
               disabled={summarizing.size > 0}

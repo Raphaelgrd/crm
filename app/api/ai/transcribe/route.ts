@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
+import { aiGuard } from "@/lib/server/permissions";
 import { apiKeyOk } from "@/lib/server/apiKey";
 
 export const runtime = "nodejs";
@@ -8,7 +9,12 @@ const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
 
 export async function POST(req: NextRequest) {
   // Le CRM envoie le jeton de l'utilisateur ; l'extension Chrome envoie la clé d'API (x-api-key).
-  if (!apiKeyOk(req, { allowBearer: false }) && !(await verifyCrmUser(req))) return unauthorized();
+  if (!apiKeyOk(req, { allowBearer: false })) {
+    const aiUser = await verifyCrmUser(req);
+    if (!aiUser) return unauthorized();
+    const noAi = aiGuard(aiUser);
+    if (noAi) return noAi;
+  }
 
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return Response.json({ error: "Clé GROQ_API_KEY manquante." }, { status: 500 });

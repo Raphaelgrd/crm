@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { LlmError, chatCompletion } from "@/lib/server/llm";
 import { store } from "@/lib/server/store";
@@ -41,6 +41,8 @@ function parse(content: string): { name: string; description: string; tags: stri
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const denied = await sectionGuard(user, ["/images"]);
   if (denied) return denied;
 

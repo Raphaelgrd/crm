@@ -45,6 +45,7 @@ import { authFetch } from "@/lib/rapport";
 import { PhoneFlag } from "@/components/PhoneFlag";
 import { ContactMails } from "@/components/contacts/ContactMails";
 import { ContactDataRoom } from "@/components/contacts/ContactDataRoom";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 const ACT_ICON: Record<ActivityType, typeof Mail> = {
   note: StickyNote,
@@ -119,6 +120,7 @@ export default function ContactDetailModal({
   const [actText, setActText] = useState("");
   const [catPopover, setCatPopover] = useState(false);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
+  const ai = useAiAllowed();
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [docModalTemplateId, setDocModalTemplateId] = useState<string | null>(null);
@@ -329,7 +331,8 @@ export default function ContactDetailModal({
             </div>
           </div>
 
-          {/* Résumé IA */}
+          {/* Résumé IA (Gérard et Laurent) */}
+          {ai && (
           <div className="border-border rounded-lg border p-3">
             <div className="flex items-center justify-between gap-2">
               <p className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold uppercase">
@@ -362,6 +365,7 @@ export default function ContactDetailModal({
               </p>
             )}
           </div>
+          )}
 
           {contact.notes && (
             <div>

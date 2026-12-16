@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { LlmError } from "@/lib/server/llm";
 import { runAssistant } from "@/lib/server/assistantCore";
@@ -11,6 +11,8 @@ export const maxDuration = 300;
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const userDenied = await sectionGuard(user, ["/assistant"]);
   if (userDenied) return userDenied;
 

@@ -58,19 +58,19 @@ export const NAV_GROUPS: {
   {
     label: "IA",
     items: [
-      { href: "/assistant", label: "Assistant IA", icon: Bot },
-      { href: "/siege", label: "Siège IA", icon: Network },
+      { href: "/assistant", label: "Assistant IA", icon: Bot, ownerOnly: true },
+      { href: "/siege", label: "Siège IA", icon: Network, ownerOnly: true },
     ],
   },
   {
     label: "Commercial",
     items: [
       { href: "/contacts", label: "Contacts", icon: Users },
-      { href: "/scan", label: "Scanner une carte", icon: ScanLine },
+      { href: "/scan", label: "Scanner une carte", icon: ScanLine, ownerOnly: true },
       // Levée de fonds et commercial (closing) : une seule entrée, onglets en haut des deux pages.
       { href: "/investisseurs", label: "Pipelines", icon: TrendingUp, also: ["/closing"] },
       { href: "/organisations", label: "Organisations", icon: Building2 },
-      { href: "/prospects", label: "Prospects du matin", icon: Radar },
+      { href: "/prospects", label: "Prospects du matin", icon: Radar, ownerOnly: true },
     ],
   },
   {
@@ -102,7 +102,7 @@ export const NAV_GROUPS: {
       { href: "/reseaux", label: "Réseaux sociaux", icon: Share2 },
       { href: "/automatisation", label: "Automatisations", icon: Zap },
       { href: "/rapport", label: "Rapport d'activité", icon: Clock },
-      { href: "/historique-ia", label: "Historique IA", icon: History },
+      { href: "/historique-ia", label: "Historique IA", icon: History, ownerOnly: true },
     ],
   },
 ];

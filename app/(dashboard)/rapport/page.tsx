@@ -35,6 +35,7 @@ import {
   useRapport,
 } from "@/lib/rapport";
 import { TrackerPrefillButton } from "@/components/rapport/TrackerPrefill";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 const inputClass =
   "border-border bg-card text-foreground focus:border-primary/50 focus:ring-primary/20 w-full rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none";
@@ -654,6 +655,7 @@ function TodayView({
   onEdit: (id: string) => void;
 }) {
   const { data, user, isAdmin } = rapport;
+  const ai = useAiAllowed();
   const active = data.tasks.filter(
     (t) => !t.archived && canSeeTask(t, user?.uid, isAdmin) && t.ownerId === user?.uid,
   );
@@ -698,7 +700,7 @@ function TodayView({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-        <TrackerPrefillButton rapport={rapport} />
+        {ai && <TrackerPrefillButton rapport={rapport} />}
         <button
           type="button"
           onClick={onNewTask}

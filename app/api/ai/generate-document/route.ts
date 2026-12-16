@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 
 const STRUCTURAL_VARS: Record<string, (c: Record<string, string>) => string> = {
@@ -26,20 +26,22 @@ function fillStructural(template: string, contact: Record<string, string>): stri
 export async function POST(req: NextRequest) {
   const crmUser = await verifyCrmUser(req);
   if (!crmUser) return unauthorized();
-  const blocked = await sectionGuard(crmUser, ["/documents", "/assistant"]);
+  const blocked = await sectionGuard(crmUser, ["/documents"]);
   if (blocked) return blocked;
   const { templateContent, contact } = (await req.json()) as {
     templateContent: string;
     contact: Record<string, string>;
   };
 
+  // Pre-fill known {{variables}} directly
+  const partial = fillStructural(templateContent, contact);
+  // Sans IA (réservée à Gérard et Laurent) : le modèle rempli avec la fiche, le reste se complète à la main.
+  if (aiGuard(crmUser)) return Response.json({ document: partial, manual: true });
+
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return Response.json({ error: "Clé GROQ_API_KEY manquante." }, { status: 500 });
   }
-
-  // Pre-fill known {{variables}} directly
-  const partial = fillStructural(templateContent, contact);
 
   const contactContext = `Nom complet : ${[contact.firstName, contact.lastName].filter(Boolean).join(" ") || "—"}
 Société : ${contact.company || "—"}

@@ -21,6 +21,7 @@ import { RulesRepair } from "@/components/settings/RulesRepair";
 import { AiCheck } from "@/components/settings/AiCheck";
 import { WhatsAppAccess } from "@/components/settings/WhatsAppAccess";
 import { MailAccounts } from "@/components/settings/MailAccounts";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 // Page Paramètres / Admin du CRM : équipe et accès, état des données,
 // sauvegarde JSON, intégrations, zone de danger.
@@ -52,6 +53,7 @@ const INTEGRATIONS: Integration[] = [
   { icon: Globe, name: "Hébergement IONOS", detail: "Déploiement de l'appli — à venir", status: "todo" },
 ];
 
+  const ai = useAiAllowed();
 export default function SettingsPage() {
   const [counts, setCounts] = useState<Record<string, number | null>>({});
   const [exporting, setExporting] = useState(false);
@@ -130,9 +132,9 @@ export default function SettingsPage() {
 
         <RulesRepair />
 
-        <AiCheck />
+        {ai && <AiCheck />}
 
-        <WhatsAppAccess />
+        {ai && <WhatsAppAccess />}
 
         <MailAccounts />
 

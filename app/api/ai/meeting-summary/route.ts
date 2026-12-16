@@ -1,10 +1,12 @@
 import { NextRequest } from "next/server";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 
 export async function POST(req: NextRequest) {
   const crmUser = await verifyCrmUser(req);
   if (!crmUser) return unauthorized();
+  const noAi = aiGuard(crmUser);
+  if (noAi) return noAi;
   const blocked = await sectionGuard(crmUser, ["/comptes-rendus"]);
   if (blocked) return blocked;
   const { title, date, participants, transcript, summary, decisions } = await req.json() as {

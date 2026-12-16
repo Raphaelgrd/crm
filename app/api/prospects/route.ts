@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
-import { sectionGuard } from "@/lib/server/permissions";
+import { sectionGuard, aiGuard } from "@/lib/server/permissions";
 import { store } from "@/lib/server/store";
 import {
   SIGNALS_COL,
@@ -17,6 +17,8 @@ export const maxDuration = 300;
 export async function GET(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const denied = await sectionGuard(user, ["/prospects"]);
   if (denied) return denied;
   const rows = (await (
@@ -42,6 +44,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   if (!user.isAdmin)
     return Response.json({ error: "Réservé aux admins." }, { status: 403 });
   const body = (await req.json().catch(() => ({}))) as {

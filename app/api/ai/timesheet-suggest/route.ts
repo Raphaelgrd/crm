@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
+import { aiGuard } from "@/lib/server/permissions";
 import { GroqError, groqChat } from "@/lib/server/groq";
 import { activityText, type TrackerDoc } from "@/lib/server/activityText";
 
@@ -27,6 +28,8 @@ const round = (h: number) => Math.max(0.5, Math.round(h * 2) / 2);
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const { activity, tasks, categories } = (await req.json()) as {
     activity: TrackerDoc;
     tasks: TaskIn[];

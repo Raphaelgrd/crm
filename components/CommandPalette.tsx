@@ -111,10 +111,10 @@ export function CommandPalette() {
       { kind: "action", id: "a-contact", label: "Nouveau contact", icon: UserPlus, run: () => go("/contacts", "contact") },
       { kind: "action", id: "a-tache", label: "Nouvelle tâche", icon: ListPlus, run: () => go("/taches", "tache") },
       { kind: "action", id: "a-rdv", label: "Nouveau rendez-vous", icon: CalendarPlus, run: () => go("/agenda", "rdv") },
-      { kind: "action", id: "a-scan", label: "Scanner une carte de visite", icon: ScanLine, run: () => router.push("/scan") },
+      ...(owner ? [{ kind: "action" as const, id: "a-scan", label: "Scanner une carte de visite", icon: ScanLine, run: () => router.push("/scan") }] : []),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [pathname],
+    [pathname, owner],
   );
 
   const items: Item[] = useMemo(() => {

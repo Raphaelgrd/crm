@@ -17,6 +17,7 @@ export default function GenerateDocumentModal({ contact, template, onClose }: Pr
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -36,9 +37,10 @@ export default function GenerateDocumentModal({ contact, template, onClose }: Pr
           contact: contact as unknown as Record<string, string>,
         }),
       });
-      const data = (await res.json()) as { document?: string; error?: string };
+      const data = (await res.json()) as { document?: string; error?: string; manual?: boolean };
       if (data.error) { setError(data.error); return; }
       setDocument(data.document ?? "");
+      setManual(data.manual === true);
     } catch {
       setError("Erreur réseau — réessaie.");
     } finally {
@@ -127,7 +129,7 @@ export default function GenerateDocumentModal({ contact, template, onClose }: Pr
           {loading && (
             <div className="flex flex-col items-center justify-center py-16 gap-3 text-muted-foreground">
               <Loader2 className="h-6 w-6 animate-spin text-primary" />
-              <p className="text-sm">Génération du document par l'IA…</p>
+              <p className="text-sm">Préparation du document…</p>
             </div>
           )}
           {error && (
@@ -138,6 +140,11 @@ export default function GenerateDocumentModal({ contact, template, onClose }: Pr
           )}
           {!loading && !error && (
             <>
+              {manual && (
+                <div className="border-border bg-muted/50 text-muted-foreground mb-3 rounded-lg border px-3 py-2 text-xs">
+                  Le nom, la société, l&apos;email, le téléphone, le pays et la date sont remplis d&apos;après la fiche. Complète les autres blancs directement ici.
+                </div>
+              )}
               {remaining > 0 && (
                 <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
                   {remaining} champ{remaining > 1 ? "s" : ""} <strong>[À COMPLÉTER]</strong> à remplir manuellement.

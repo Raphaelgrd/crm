@@ -12,17 +12,17 @@ export interface Section {
 
 /** Toujours ouvertes : accueil et réglages personnels. */
 export const ALWAYS_OPEN = ["/dashboard", "/settings"];
-/** Toujours réservées : admins (Équipe, Corbeille) ou propriétaires (Pays & distributeurs) — jamais ouvertes par un rôle. */
+/** Toujours réservées : admins (Équipe, Corbeille) ou propriétaires (Pays & distributeurs, IA) — jamais ouvertes par un rôle. */
 export const ADMIN_LOCKED = ["/equipe", "/corbeille"];
-export const OWNER_LOCKED = ["/pays"];
+/** Fonctions d'IA : réservées aux propriétaires (Gérard et Laurent), jamais ouvertes par un rôle ni aux autres admins. */
+export const AI_SECTIONS = ["/scan", "/assistant", "/siege", "/historique-ia", "/prospects"];
+export const OWNER_LOCKED = ["/pays", ...AI_SECTIONS];
 
 export const SECTIONS: Section[] = [
   { key: "/taches", label: "Mes tâches", group: "Général", memberDefault: true },
   { key: "/contacts", label: "Contacts", group: "Commercial", memberDefault: true },
-  { key: "/scan", label: "Scanner une carte", group: "Commercial", memberDefault: true },
   { key: "/investisseurs", label: "Pipelines (levée et closing)", group: "Commercial", also: ["/closing"], memberDefault: true },
   { key: "/organisations", label: "Organisations", group: "Commercial", memberDefault: true },
-  { key: "/prospects", label: "Prospects du matin", group: "Commercial", memberDefault: true },
   { key: "/comptes-rendus", label: "Comptes rendus", group: "Contenu", memberDefault: true },
   { key: "/templates", label: "Templates", group: "Contenu", memberDefault: true },
   { key: "/images", label: "Banque d'images", group: "Contenu", memberDefault: true },
@@ -37,9 +37,6 @@ export const SECTIONS: Section[] = [
   { key: "/reseaux", label: "Réseaux sociaux", group: "Outils", memberDefault: true },
   { key: "/automatisation", label: "Automatisations", group: "Outils", memberDefault: true },
   { key: "/rapport", label: "Rapport d'activité", group: "Outils", memberDefault: true },
-  { key: "/assistant", label: "Assistant IA", group: "Outils", memberDefault: true },
-  { key: "/siege", label: "Siège IA", group: "Outils", memberDefault: true },
-  { key: "/historique-ia", label: "Historique IA", group: "Outils", memberDefault: true },
 ];
 
 export const SECTION_KEYS = SECTIONS.map((s) => s.key);

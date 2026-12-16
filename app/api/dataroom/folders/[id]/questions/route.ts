@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
+import { isOwnerEmail } from "@/lib/owners";
 import { listFolders, storageError } from "@/lib/server/dataroom";
 import { listQuestions } from "@/lib/server/dataroomQa";
 
@@ -22,7 +23,15 @@ export async function GET(
         { status: 404 },
       );
     return Response.json(
-      { questions: await listQuestions(id) },
+      {
+        // Brouillons de l'IA : visibles seulement par Gérard et Laurent.
+        questions: (await listQuestions(id)).map((q) =>
+          isOwnerEmail(user.email)
+            ? q
+            : { ...q, draft: undefined, draftSources: undefined, draftError: undefined, draftAt: undefined },
+        ),
+        aiAllowed: isOwnerEmail(user.email),
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (e) {

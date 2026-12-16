@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
+import { aiGuard } from "@/lib/server/permissions";
 import { budgetStatus, monthKey, setBudget, usageForMonth } from "@/lib/server/aiUsage";
 import { store } from "@/lib/server/store";
 import data from "@/lib/siege/data.json";
@@ -15,6 +16,8 @@ AGENTS.chef ??= "Victor (chef d'orchestre)";
 export async function GET(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   const q = req.nextUrl.searchParams.get("month") ?? "";
   const month = /^\d{4}-\d{2}$/.test(q) ? q : monthKey();
   try {
@@ -35,6 +38,8 @@ export async function GET(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   const user = await verifyCrmUser(req);
   if (!user) return unauthorized();
+  const noAi = aiGuard(user);
+  if (noAi) return noAi;
   if (!user.isAdmin) return Response.json({ error: "Réservé aux admins." }, { status: 403 });
   const body = (await req.json().catch(() => ({}))) as { budgetUsd?: unknown };
   const b = Number(body.budgetUsd);

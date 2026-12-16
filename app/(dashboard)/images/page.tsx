@@ -6,6 +6,7 @@ import { baseName, describeImages, downloadZip, folderOf, moveImages, seedDefaul
 import { ImageDetail, ImageGrid, UploadZone, useImageFilter } from "@/components/images/ImageBank";
 import { useCrmUser } from "@/lib/rapport";
 import { askConfirm, notify } from "@/lib/ui/dialogs";
+import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 
 const DRAG = "application/x-nf-images";
 const pretty = (p: string) => p.replace(/\//g, " › ");
@@ -23,6 +24,7 @@ export default function ImagesPage() {
   const [dropOn, setDropOn] = useState<string | null>(null);
   const [zipping, setZipping] = useState<{ done: number; total: number } | null>(null);
   const [naming, setNaming] = useState<{ done: number; total: number } | null>(null);
+  const ai = useAiAllowed();
   // L'IA regarde les images et leur donne un vrai titre, une description et des tags.
   const nameWithAi = async (ids: string[], label: string) => {
     if (!ids.length || naming) return;
@@ -129,8 +131,8 @@ export default function ImagesPage() {
         </h1>
         <p className="text-muted-foreground text-sm">
           {nImg} image{nImg > 1 ? "s" : ""}
-          {nVid > 0 && ` · ${nVid} vidéo${nVid > 1 ? "s" : ""}`} · les images servent aussi dans les modèles d&apos;email et pour l&apos;Assistant IA
-          {missing > 0 && (
+          {nVid > 0 && ` · ${nVid} vidéo${nVid > 1 ? "s" : ""}`} · les images servent aussi dans les modèles d&apos;email{ai && " et pour l'Assistant IA"}
+          {ai && missing > 0 && (
             <>
               <span className="text-amber-600"> · {missing} sans description (l&apos;IA ne saura pas quand les utiliser)</span>{" "}
               <button
@@ -191,6 +193,7 @@ export default function ImagesPage() {
           >
             <CheckSquare className="h-4 w-4" aria-hidden="true" /> {checked ? "Fin de la sélection" : "Sélectionner"}
           </button>
+          {ai && (
           <button
             type="button"
             disabled={!!naming || !(searching ? shown : inFolder).length}
@@ -205,6 +208,7 @@ export default function ImagesPage() {
           >
             <Sparkles className="h-4 w-4 text-violet-600" aria-hidden="true" /> Titrer et taguer avec l&apos;IA
           </button>
+          )}
           {!searching && (
             <button
               type="button"
@@ -254,6 +258,7 @@ export default function ImagesPage() {
               >
                 <Download className="h-4 w-4" aria-hidden="true" /> Télécharger ({checked.size})
               </button>
+              {ai && (
               <button
                 type="button"
                 disabled={!!naming}
@@ -262,6 +267,7 @@ export default function ImagesPage() {
               >
                 <Sparkles className="h-4 w-4 text-violet-600" aria-hidden="true" /> Titrer avec l&apos;IA ({checked.size})
               </button>
+              )}
               <select
                 aria-label="Déplacer la sélection vers"
                 value="__"

@@ -1,5 +1,6 @@
 import { NextRequest, after } from "next/server";
 import { LlmError } from "@/lib/server/llm";
+import { isOwnerEmail } from "@/lib/owners";
 import { runAssistant } from "@/lib/server/assistantCore";
 import {
   firstTime,
@@ -52,6 +53,10 @@ async function handle(m: IncomingMessage) {
       "Bonjour, ce numéro est réservé à l'équipe Netforce. Pour nous contacter : netforce-defense.com.",
     ).catch(() => {});
     console.warn(`[whatsapp] numéro non autorisé : ${m.from.slice(0, 4)}…`);
+    return;
+  }
+  if (!isOwnerEmail(user.email)) {
+    await sendText(m.from, "L'assistant IA de Netforce est réservé à Gérard et Laurent.").catch(() => {});
     return;
   }
   await markRead(m.id);
