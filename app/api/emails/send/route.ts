@@ -46,6 +46,8 @@ const BULK_FROM = 25;
 export async function POST(req: NextRequest) {
   const crmUser = await verifyCrmUser(req);
   if (!crmUser) return unauthorized();
+  // Les mails du CRM partent de la boîte de Laurent : seuls les admins peuvent en envoyer (pas les membres).
+  if (!crmUser.isAdmin) return Response.json({ error: "L'envoi de mails est réservé aux admins." }, { status: 403 });
   const blocked = await sectionGuard(crmUser, ["/emails", "/assistant"]);
   if (blocked) return blocked;
   if (!(await mailConfigured())) {

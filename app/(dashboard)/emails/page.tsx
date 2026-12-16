@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { Send, Users, ChevronDown, ChevronUp, CheckCircle, XCircle, Loader2, Mail } from "lucide-react";
 import { useContacts, DEFAULT_CATEGORIES, type Contact } from "@/lib/contacts";
 import type { SendEmailPayload } from "@/app/api/emails/send/route";
-import { authFetch } from "@/lib/rapport";
+import { authFetch, useCrmUser } from "@/lib/rapport";
 import { MAIL_FROM_ADDRESS, MAIL_FROM_NAME, MAIL_REPLY_TO } from "@/lib/mailSender";
 
 type Segment = "tous" | "investisseurs" | `cat:${string}` | `tag:${string}`;
@@ -40,6 +40,7 @@ const reachable = (c: Contact) => !!c.email && c.email.includes("@") && c.stage 
 
 export default function EmailsPage() {
   const { contacts } = useContacts();
+  const { isAdmin } = useCrmUser();
 
   const [segment, setSegment] = useState<Segment>("tous");
   const fromName = MAIL_FROM_NAME;
@@ -231,14 +232,20 @@ export default function EmailsPage() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSend}
-          className="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold hover:opacity-90"
-        >
-          <Send className="h-4 w-4" />
-          Envoyer à {recipients.length} contacts
-        </button>
+        {isAdmin ? (
+          <button
+            type="button"
+            onClick={handleSend}
+            className="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold hover:opacity-90"
+          >
+            <Send className="h-4 w-4" />
+            Envoyer à {recipients.length} contacts
+          </button>
+        ) : (
+          <p className="border-border bg-muted/50 text-muted-foreground rounded-xl border px-4 py-3 text-center text-sm">
+            L&apos;envoi de mails est réservé aux admins. Prépare ton message et demande à un admin de l&apos;envoyer.
+          </p>
+        )}
       </div>
     );
   }
@@ -325,11 +332,11 @@ export default function EmailsPage() {
 
         <button
           type="button"
-          disabled={!subject.trim() || !body.trim() || recipients.length === 0}
+          disabled={!isAdmin || !subject.trim() || !body.trim() || recipients.length === 0}
           onClick={() => setStep("preview")}
           className="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Aperçu & Envoi →
+          {isAdmin ? "Aperçu & Envoi →" : "Envoi réservé aux admins"}
         </button>
       </div>
     </div>
