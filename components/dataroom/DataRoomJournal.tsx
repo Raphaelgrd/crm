@@ -52,8 +52,8 @@ export function duration(sec: number): string {
 const docLabel = (e: Ev) => (e.path ? `${e.path}/${e.fileName}` : (e.fileName ?? ""));
 /**
  * Ouverture probablement automatique : la messagerie du destinataire (antivirus, « liens sûrs » Microsoft…) ouvre le lien
- * pour le vérifier. Signes : visite de moins de 5 s, ou deux ouvertures à moins d'une minute depuis des adresses IP
- * différentes, sans rien consulté ni téléchargé dans la demi-heure.
+ * pour le vérifier. Signes : visite mesurée de moins de 5 s ; ou, quand la durée n'a pas été mesurée, deux ouvertures à
+ * moins d'une minute depuis des adresses IP différentes, sans rien consulté ni téléchargé dans la demi-heure.
  */
 export function likelyAutomatic(e: Ev, all: Ev[]): boolean {
   if (e.type !== "open" || e.legacy) return false;
@@ -61,7 +61,7 @@ export function likelyAutomatic(e: Ev, all: Ev[]): boolean {
   const mine = all.filter((x) => x.shareId === e.shareId && x.id !== e.id);
   const actedAfter = mine.some((x) => x.type !== "open" && Date.parse(x.at) >= t && Date.parse(x.at) - t < 30 * 60_000);
   if (actedAfter) return false;
-  if (e.seconds !== undefined && e.seconds < 5) return true;
+  if (e.seconds !== undefined) return e.seconds < 5; // durée mesurée : au-delà de 5 s, c'est une vraie personne
   return mine.some((x) => x.type === "open" && !x.legacy && Math.abs(Date.parse(x.at) - t) < 60_000 && !!x.ip && !!e.ip && x.ip !== e.ip);
 }
 /**
