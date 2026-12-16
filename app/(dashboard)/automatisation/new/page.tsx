@@ -18,6 +18,7 @@ import {
 import { Action, TriggerType, useAutomations } from "@/lib/automations";
 import { DEFAULT_CATEGORIES, STAGES, StageName } from "@/lib/contacts";
 import { useTemplates } from "@/lib/templates";
+import { useCrmUser } from "@/lib/rapport";
 
 const inputClass =
   "border-border bg-background mt-1 w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-primary/40";
@@ -29,7 +30,10 @@ interface ActionItem {
   action: Action;
 }
 
-const ACTION_META: Record<Action["type"], { label: string; icon: typeof Mail }> = {
+const ACTION_META: Record<
+  Action["type"],
+  { label: string; icon: typeof Mail }
+> = {
   send_email: { label: "Envoyer un email", icon: Mail },
   create_task: { label: "Créer une tâche", icon: Bookmark },
   set_stage: { label: "Changer l'étape", icon: ArrowRightLeft },
@@ -58,12 +62,14 @@ export default function NewAutomationPage() {
   const { getAutomation, addAutomation, updateAutomation } = useAutomations();
   const { templates } = useTemplates();
   const emailTemplates = templates.filter((t) => t.type === "Email");
+  const { isAdmin } = useCrmUser();
 
   const [editId, setEditId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [active, setActive] = useState(true);
-  const [triggerType, setTriggerType] = useState<TriggerType>("contact_created");
+  const [triggerType, setTriggerType] =
+    useState<TriggerType>("contact_created");
   const [triggerStage, setTriggerStage] = useState<StageName | "">("");
   const [triggerCategory, setTriggerCategory] = useState("");
   const [saving, setSaving] = useState(false);
@@ -91,7 +97,9 @@ export default function NewAutomationPage() {
   const patchAction = (key: string, patch: Partial<Action>) => {
     setActions((list) =>
       list.map((item) =>
-        item.key === key ? { ...item, action: { ...item.action, ...patch } as Action } : item,
+        item.key === key
+          ? { ...item, action: { ...item.action, ...patch } as Action }
+          : item,
       ),
     );
   };
@@ -124,13 +132,16 @@ export default function NewAutomationPage() {
       else await addAutomation(input);
       router.push("/automatisation");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Enregistrement impossible.");
+      setError(
+        err instanceof Error ? err.message : "Enregistrement impossible.",
+      );
     } finally {
       setSaving(false);
     }
   };
 
-  const TriggerIcon = triggerType === "contact_created" ? UserPlus : ArrowRightLeft;
+  const TriggerIcon =
+    triggerType === "contact_created" ? UserPlus : ArrowRightLeft;
 
   return (
     <div className="h-full">
@@ -194,20 +205,34 @@ export default function NewAutomationPage() {
                         <select
                           className={smallSelect}
                           value={triggerType}
-                          onChange={(e) => setTriggerType(e.target.value as TriggerType)}
+                          onChange={(e) =>
+                            setTriggerType(e.target.value as TriggerType)
+                          }
                         >
-                          <option value="contact_created">Nouveau contact créé</option>
-                          <option value="stage_changed">Contact change d&apos;étape</option>
+                          <option value="contact_created">
+                            Nouveau contact créé
+                          </option>
+                          <option value="stage_changed">
+                            Contact change d&apos;étape
+                          </option>
                         </select>
                         {triggerType === "stage_changed" && (
                           <>
-                            <span className="text-muted-foreground text-xs">vers</span>
+                            <span className="text-muted-foreground text-xs">
+                              vers
+                            </span>
                             <select
                               className={smallSelect}
                               value={triggerStage}
-                              onChange={(e) => setTriggerStage(e.target.value as StageName | "")}
+                              onChange={(e) =>
+                                setTriggerStage(
+                                  e.target.value as StageName | "",
+                                )
+                              }
                             >
-                              <option value="">N&apos;importe quelle étape</option>
+                              <option value="">
+                                N&apos;importe quelle étape
+                              </option>
                               {STAGES.map((s) => (
                                 <option key={s.name} value={s.name}>
                                   {s.name}
@@ -216,7 +241,9 @@ export default function NewAutomationPage() {
                             </select>
                           </>
                         )}
-                        <span className="text-muted-foreground text-xs">pour</span>
+                        <span className="text-muted-foreground text-xs">
+                          pour
+                        </span>
                         <select
                           className={smallSelect}
                           value={triggerCategory}
@@ -280,7 +307,9 @@ export default function NewAutomationPage() {
                             <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-emerald-600">
                               Action {index + 1}
                             </p>
-                            <p className="text-sm font-semibold text-foreground">{meta.label}</p>
+                            <p className="text-sm font-semibold text-foreground">
+                              {meta.label}
+                            </p>
 
                             <div className="mt-2 flex flex-wrap items-center gap-2">
                               {action.type === "send_email" && (
@@ -288,17 +317,24 @@ export default function NewAutomationPage() {
                                   <select
                                     className={smallSelect}
                                     value={action.templateId}
-                                    onChange={(e) => patchAction(key, { templateId: e.target.value })}
+                                    onChange={(e) =>
+                                      patchAction(key, {
+                                        templateId: e.target.value,
+                                      })
+                                    }
                                   >
                                     {emailTemplates.map((t) => (
                                       <option key={t.id} value={t.id}>
                                         {t.name}
-                                        {t.special === "welcome" ? " (mail fiches client)" : ""}
+                                        {t.special === "welcome"
+                                          ? " (mail fiches client)"
+                                          : ""}
                                       </option>
                                     ))}
                                   </select>
                                   <span className="text-muted-foreground text-xs">
-                                    → envoyé automatiquement au contact (sauf s&apos;il s&apos;est désabonné)
+                                    → envoyé automatiquement au contact (sauf
+                                    s&apos;il s&apos;est désabonné)
                                   </span>
                                 </>
                               )}
@@ -307,10 +343,16 @@ export default function NewAutomationPage() {
                                   <input
                                     className={`${smallSelect} w-56`}
                                     value={action.title}
-                                    onChange={(e) => patchAction(key, { title: e.target.value })}
+                                    onChange={(e) =>
+                                      patchAction(key, {
+                                        title: e.target.value,
+                                      })
+                                    }
                                     placeholder="Titre de la tâche"
                                   />
-                                  <span className="text-muted-foreground text-xs">dans</span>
+                                  <span className="text-muted-foreground text-xs">
+                                    dans
+                                  </span>
                                   <input
                                     type="number"
                                     min={0}
@@ -318,10 +360,14 @@ export default function NewAutomationPage() {
                                     className={`${smallSelect} w-20`}
                                     value={action.dueInDays}
                                     onChange={(e) =>
-                                      patchAction(key, { dueInDays: Number(e.target.value) || 0 })
+                                      patchAction(key, {
+                                        dueInDays: Number(e.target.value) || 0,
+                                      })
                                     }
                                   />
-                                  <span className="text-muted-foreground text-xs">jour(s)</span>
+                                  <span className="text-muted-foreground text-xs">
+                                    jour(s)
+                                  </span>
                                 </>
                               )}
                               {action.type === "set_stage" && (
@@ -329,7 +375,9 @@ export default function NewAutomationPage() {
                                   className={smallSelect}
                                   value={action.stage}
                                   onChange={(e) =>
-                                    patchAction(key, { stage: e.target.value as StageName })
+                                    patchAction(key, {
+                                      stage: e.target.value as StageName,
+                                    })
                                   }
                                 >
                                   {STAGES.map((s) => (
@@ -344,18 +392,28 @@ export default function NewAutomationPage() {
                                   className={`${smallSelect} w-48`}
                                   list="automation-categories"
                                   value={action.category}
-                                  onChange={(e) => patchAction(key, { category: e.target.value })}
+                                  onChange={(e) =>
+                                    patchAction(key, {
+                                      category: e.target.value,
+                                    })
+                                  }
                                 />
                               )}
                             </div>
                           </div>
                           <button
                             type="button"
-                            onClick={() => setActions((l) => l.filter((a) => a.key !== key))}
+                            onClick={() =>
+                              setActions((l) => l.filter((a) => a.key !== key))
+                            }
                             className="rounded p-1.5 transition-colors hover:bg-red-50"
-                            aria-label="Supprimer l'action" title="Supprimer l'action"
+                            aria-label="Supprimer l'action"
+                            title="Supprimer l'action"
                           >
-                            <Trash2 className="h-4 w-4 text-gray-400 hover:text-red-500" aria-hidden="true" />
+                            <Trash2
+                              className="h-4 w-4 text-gray-400 hover:text-red-500"
+                              aria-hidden="true"
+                            />
                           </button>
                         </div>
                       </div>
@@ -385,27 +443,38 @@ export default function NewAutomationPage() {
                 </button>
                 {menuOpen && (
                   <div className="border-border bg-card absolute top-full z-20 mt-2 w-64 rounded-xl border p-2 shadow-lg">
-                    {(Object.keys(ACTION_META) as Action["type"][]).map((type) => {
-                      const meta = ACTION_META[type];
-                      const Icon = meta.icon;
-                      return (
-                        <button
-                          key={type}
-                          type="button"
-                          onClick={() => {
-                            setActions((l) => [
-                              ...l,
-                              { key: makeKey(), action: defaultAction(type, emailTemplates[0]?.id ?? "") },
-                            ]);
-                            setMenuOpen(false);
-                          }}
-                          className="hover:bg-muted flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors"
-                        >
-                          <Icon className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                          {meta.label}
-                        </button>
-                      );
-                    })}
+                    {(Object.keys(ACTION_META) as Action["type"][])
+                      .filter((type) => isAdmin || type !== "send_email")
+                      .map((type) => {
+                        const meta = ACTION_META[type];
+                        const Icon = meta.icon;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => {
+                              setActions((l) => [
+                                ...l,
+                                {
+                                  key: makeKey(),
+                                  action: defaultAction(
+                                    type,
+                                    emailTemplates[0]?.id ?? "",
+                                  ),
+                                },
+                              ]);
+                              setMenuOpen(false);
+                            }}
+                            className="hover:bg-muted flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors"
+                          >
+                            <Icon
+                              className="h-4 w-4 text-emerald-600"
+                              aria-hidden="true"
+                            />
+                            {meta.label}
+                          </button>
+                        );
+                      })}
                   </div>
                 )}
               </div>
@@ -449,7 +518,9 @@ export default function NewAutomationPage() {
                       onChange={(e) => setActive(e.target.checked)}
                       className="h-4 w-4"
                     />
-                    <span className="text-foreground font-medium">Automatisation active</span>
+                    <span className="text-foreground font-medium">
+                      Automatisation active
+                    </span>
                   </label>
                 </div>
               </div>
@@ -459,7 +530,11 @@ export default function NewAutomationPage() {
                 disabled={saving}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 w-full cursor-pointer rounded-xl px-5 py-2.5 text-sm font-semibold shadow-(--shadow-card) transition-all duration-200 disabled:opacity-50"
               >
-                {saving ? "Enregistrement…" : editId ? "Enregistrer les modifications" : "Enregistrer le workflow"}
+                {saving
+                  ? "Enregistrement…"
+                  : editId
+                    ? "Enregistrer les modifications"
+                    : "Enregistrer le workflow"}
               </button>
             </aside>
           </div>
