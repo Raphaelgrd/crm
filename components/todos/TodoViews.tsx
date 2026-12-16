@@ -93,7 +93,7 @@ export function DayView({
   const todayList = open.filter((t) => !t.focus && t.due === today);
   const doing = open.filter((t) => !t.focus && t.status === "doing" && t.due !== today && dueBucket(t.due) !== "overdue");
   const soon = open.filter((t) => !t.focus && t.status !== "doing" && ["tomorrow", "week"].includes(dueBucket(t.due)));
-  const doneToday = allMine.filter((t) => t.status === "done" && t.doneAt.slice(0, 10) === today);
+  const doneToday = allMine.filter((t) => t.status === "done" && (t.doneAt || "").slice(0, 10) === today);
   const suggestions = open
     .filter((t) => !t.focus && (t.priority <= 2 || ["overdue", "today"].includes(dueBucket(t.due))))
     .slice(0, 3 - focus.length);
@@ -212,7 +212,7 @@ export function PersonDay({ person, todos, row }: { person: Person; todos: Todo[
   const open = todos.filter((t) => t.status !== "done").sort(compareTodos);
   const focus = open.filter((t) => t.focus);
   const urgent = open.filter((t) => !t.focus && (dueBucket(t.due) === "overdue" || t.due === today || t.status === "doing"));
-  const done = todos.filter((t) => t.status === "done" && t.doneAt.slice(0, 10) === today).length;
+  const done = todos.filter((t) => t.status === "done" && (t.doneAt || "").slice(0, 10) === today).length;
   const overdue = open.filter((t) => dueBucket(t.due) === "overdue").length;
   return (
     <div className="border-border bg-card flex flex-col rounded-xl border">
@@ -308,7 +308,7 @@ export function BoardView({ todos, row, onDrop }: { todos: Todo[]; row: (t: Todo
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {COLUMNS.map((c) => {
-        const list = todos.filter((t) => t.status === c.id && (c.id !== "done" || t.doneAt.slice(0, 10) >= weekAgo));
+        const list = todos.filter((t) => t.status === c.id && (c.id !== "done" || (t.doneAt || "").slice(0, 10) >= weekAgo));
         return (
           <DropZone key={c.id} onDrop={(id) => onDrop(id, c.id)} className="bg-muted/50 flex min-h-72 flex-col rounded-2xl p-3 transition-shadow">
             <div className="mb-3 flex items-center gap-2 px-1">

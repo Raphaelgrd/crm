@@ -113,7 +113,7 @@ export default function OrganisationsPage() {
           </div>
         ) : (
           <div className="border-border bg-card overflow-x-auto rounded-xl border shadow-(--shadow-card)">
-            <table className="w-full text-left text-sm">
+            <table className="table-stack w-full text-left text-sm">
               <thead className="bg-muted">
                 <tr>
                   <th className="text-muted-foreground px-4 py-3 text-xs font-medium">Organisation</th>
@@ -147,8 +147,8 @@ export default function OrganisationsPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="text-foreground px-4 py-3 whitespace-nowrap">{a.type || "—"}</td>
-                    <td className="text-foreground px-4 py-3 whitespace-nowrap">{a.country || "—"}</td>
+                    <td className="text-foreground px-4 py-3 whitespace-nowrap max-sm:text-xs">{a.type || "—"}</td>
+                    <td className="text-foreground px-4 py-3 whitespace-nowrap max-sm:text-xs">{a.country || "—"}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {a.stage ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium">
@@ -162,6 +162,7 @@ export default function OrganisationsPage() {
                     <td className="text-foreground px-4 py-3 whitespace-nowrap">
                       <span className="bg-muted rounded-full px-2.5 py-0.5 text-xs font-medium">
                         {a.contacts.length}
+                        <span className="sm:hidden"> contact{a.contacts.length > 1 ? "s" : ""}</span>
                       </span>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>

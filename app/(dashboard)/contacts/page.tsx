@@ -8,6 +8,7 @@ import {
   Filter,
   FileUp,
   Pencil,
+  Phone,
   Plus,
   Search,
   Send,
@@ -111,6 +112,8 @@ export default function ContactsPage() {
   const [detailContact, setDetailContact] = useState<Contact | null>(null);
   const [tagFilters, setTagFilters] = useState<string[]>([]);
   const [tagMenuOpen, setTagMenuOpen] = useState(false);
+  // Téléphone : filtres repliés derrière un bouton pour que la liste arrive tout de suite.
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const { segments, saveSegment, deleteSegment } = useSegments();
   const [segMenuOpen, setSegMenuOpen] = useState(false);
   const [activeSegmentId, setActiveSegmentId] = useState<string | null>(null);
@@ -151,6 +154,9 @@ export default function ContactsPage() {
     () => segments.find((s) => s.id === activeSegmentId) ?? null,
     [segments, activeSegmentId],
   );
+
+  const activeFilterCount =
+    (categoryFilter !== "all" ? 1 : 0) + (stageFilter !== "all" ? 1 : 0) + tagFilters.length + (activeSegment ? 1 : 0);
 
   // Recherche pré-remplie via /contacts?q=… (utilisé par la page Closing)
   useEffect(() => {
@@ -304,7 +310,7 @@ export default function ContactsPage() {
               importez et filtrez
             </p>
           </div>
-          <div className="flex shrink-0 gap-3">
+          <div className="flex flex-wrap gap-2 sm:shrink-0 sm:gap-3">
             <button
               type="button"
               onClick={() => setDuplicatesOpen(true)}
@@ -336,7 +342,7 @@ export default function ContactsPage() {
                 setEditing(null);
                 setFormOpen(true);
               }}
-              className="bg-primary text-primary-foreground focus-visible:ring-primary inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold shadow-sm transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="bg-primary text-primary-foreground focus-visible:ring-primary order-first inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold shadow-sm transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:order-none sm:w-auto"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Nouveau contact
@@ -357,7 +363,20 @@ export default function ContactsPage() {
               className="border-border bg-card text-foreground focus:border-primary/50 focus:ring-primary/20 w-full rounded-lg border py-1.5 pr-3 pl-8 text-sm focus:ring-2 focus:outline-none"
             />
           </div>
-          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            className="border-border bg-card text-foreground hover:bg-muted inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium sm:hidden"
+          >
+            <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
+            {filtersOpen ? "Masquer les filtres" : "Filtres"}
+            {activeFilterCount > 0 && (
+              <span className="rounded-full bg-blue-600 px-1.5 text-[10px] font-bold text-white">{activeFilterCount}</span>
+            )}
+          </button>
+          <div className={`${filtersOpen ? "grid" : "hidden"} grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3`}>
+          <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
             <span className="text-muted-foreground text-xs font-medium">Catégorie:</span>
             <select
               className={selectClass}
@@ -372,7 +391,7 @@ export default function ContactsPage() {
               ))}
             </select>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
             <span className="text-muted-foreground text-xs font-medium">Étape:</span>
             <select
               className={selectClass}
@@ -612,6 +631,7 @@ export default function ContactsPage() {
             <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
             Colonnes
           </button>
+          </div>
         </div>
       </div>
 
@@ -712,7 +732,65 @@ export default function ContactsPage() {
             </p>
           </div>
         ) : (
-          <div className="border-border bg-card overflow-x-auto rounded-xl border shadow-(--shadow-card)">
+          <>
+          {/* Téléphone : une carte par contact, lisible sans défiler sur le côté. */}
+          <ul className="space-y-2 sm:hidden">
+            {displayed.map((c) => {
+              const fu = c.nextFollowUpAt ? followUpStatus(c) : null;
+              return (
+                <li key={c.id}>
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setDetailContact(c)}
+                    onKeyDown={(e) => e.key === "Enter" && setDetailContact(c)}
+                    className={`border-border bg-card flex items-start gap-3 rounded-xl border p-3 shadow-(--shadow-card) ${selectedIds.has(c.id) ? "ring-primary/40 ring-2" : ""}`}
+                  >
+                    <input
+                      type="checkbox"
+                      className="mt-2 h-4 w-4 shrink-0 cursor-pointer rounded"
+                      checked={selectedIds.has(c.id)}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={() => toggleSelect(c.id)}
+                      aria-label={`Sélectionner ${c.firstName} ${c.lastName}`}
+                    />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
+                      {contactInitial(c)}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-foreground truncate font-semibold">{contactFullName(c) || "—"}</p>
+                      {c.company && <p className="text-muted-foreground truncate text-xs">{c.company}</p>}
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                        <span className="inline-flex items-center gap-1.5 font-medium">
+                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: stageColor(c.stage) }} />
+                          {c.stage}
+                        </span>
+                        {fu && (
+                          <span
+                            className={`inline-flex items-center gap-1 font-medium ${fu === "overdue" ? "text-red-700" : fu === "today" ? "text-amber-700" : "text-emerald-700"}`}
+                          >
+                            <Clock className="h-3 w-3" aria-hidden="true" />
+                            Relance {formatDate(c.nextFollowUpAt!)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    {c.phone && (
+                      <a
+                        href={`tel:${c.phone.replace(/\s/g, "")}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="border-border text-foreground hover:bg-muted shrink-0 rounded-lg border p-2"
+                        aria-label={`Appeler ${contactFullName(c)}`}
+                      >
+                        <Phone className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="border-border bg-card hidden overflow-x-auto rounded-xl border shadow-(--shadow-card) sm:block">
             <table className="w-full text-left text-sm">
               <thead className="bg-muted">
                 <tr>
@@ -918,6 +996,7 @@ export default function ContactsPage() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 

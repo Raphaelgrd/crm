@@ -225,7 +225,7 @@ export default function PretsPage() {
           </div>
         ) : (
           <div className="border-border bg-card overflow-x-auto rounded-xl border shadow-(--shadow-card)">
-            <table className="w-full text-left text-sm">
+            <table className="table-stack w-full text-left text-sm">
               <thead className="bg-muted">
                 <tr>
                   <th className="text-muted-foreground px-4 py-3 text-xs font-medium">Contact</th>
@@ -266,14 +266,14 @@ export default function PretsPage() {
                           {l.kind === "shipment" ? "Envoi" : "Prêt"}
                         </span>
                       </td>
-                      <td className="text-foreground px-4 py-3 whitespace-nowrap">
+                      <td className="text-foreground px-4 py-3 whitespace-nowrap max-sm:text-xs">
                         {gloveLabel(l.type, l.color, l.size)}
                       </td>
-                      <td className="text-foreground px-4 py-3 whitespace-nowrap">{l.qty}</td>
-                      <td className="text-muted-foreground px-4 py-3 text-xs whitespace-nowrap">
+                      <td data-label="×" className="text-foreground px-4 py-3 whitespace-nowrap max-sm:text-xs">{l.qty}</td>
+                      <td data-label="Sorti le" className="text-muted-foreground px-4 py-3 text-xs whitespace-nowrap">
                         {formatDate(l.loanedAt)}
                       </td>
-                      <td className="px-4 py-3 text-xs whitespace-nowrap">
+                      <td data-label={l.kind === "shipment" ? undefined : "Retour"} className={`px-4 py-3 text-xs whitespace-nowrap ${l.kind === "shipment" ? "max-sm:hidden" : ""}`}>
                         {l.kind === "shipment" ? (
                           <span className="text-muted-foreground">—</span>
                         ) : (

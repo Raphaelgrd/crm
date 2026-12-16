@@ -334,8 +334,8 @@ export default function DataRoomPage() {
       onDrop={(e) => void handleDrop(e)}
     >
       {/* Header */}
-      <div className="border-border bg-background/95 border-b px-6 py-5 backdrop-blur-sm lg:px-8">
-        <div className="flex items-start justify-between gap-4">
+      <div className="border-border bg-background/95 border-b px-4 py-5 backdrop-blur-sm sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div className="min-w-0">
             {/* Breadcrumb */}
             <div className="flex items-center gap-1 text-sm flex-wrap">
@@ -387,7 +387,7 @@ export default function DataRoomPage() {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
             {isAtRoot ? (
               isAdmin && (
                 <>

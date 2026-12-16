@@ -24,6 +24,7 @@ export default function AgendaPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<AgendaEvent | null>(null);
   const [defaults, setDefaults] = useState<Partial<AgendaEventInput>>({});
+  const [selectedDay, setSelectedDay] = useState(todayKey);
 
   const weeks = useMemo(() => monthGrid(year, month), [year, month]);
 
@@ -173,8 +174,8 @@ export default function AgendaPage() {
       </div>
 
       {/* Grille du calendrier */}
-      <div className="flex min-h-0 flex-1 flex-col p-4 sm:p-6">
-        <div className="border-border bg-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border shadow-(--shadow-card)">
+      <div className="flex min-h-0 flex-1 flex-col p-4 max-sm:overflow-y-auto sm:p-6">
+        <div className="border-border bg-card flex min-h-0 flex-col overflow-hidden rounded-xl border shadow-(--shadow-card) max-sm:flex-none sm:flex-1">
           <div className="border-border grid shrink-0 grid-cols-7 border-b">
             {WEEKDAYS.map((d) => (
               <div
@@ -198,13 +199,19 @@ export default function AgendaPage() {
                 <div
                   key={key}
                   onClick={() => {
+                    // Téléphone : un appui choisit le jour (liste en dessous) ; ordinateur : création directe.
+                    if (window.matchMedia("(max-width: 639px)").matches) {
+                      setSelectedDay(key);
+                      return;
+                    }
                     setEditing(null);
                     setDefaults({ date: key, type: "rdv" });
                     setModalOpen(true);
                   }}
                   className={
-                    "border-border hover:bg-muted/50 min-h-20 cursor-pointer overflow-hidden border-r border-b p-1.5 transition-colors " +
-                    (inMonth ? "" : "bg-muted/40")
+                    "border-border hover:bg-muted/50 min-h-14 cursor-pointer overflow-hidden border-r border-b p-1 transition-colors sm:min-h-20 sm:p-1.5 " +
+                    (inMonth ? "" : "bg-muted/40") +
+                    (key === selectedDay ? " max-sm:bg-primary/10" : "")
                   }
                 >
                   <div className="mb-1 flex justify-end">
@@ -221,7 +228,20 @@ export default function AgendaPage() {
                       {day.getDate()}
                     </span>
                   </div>
-                  <div className="space-y-1">
+                  {dayEvents.length > 0 && (
+                    <div className="flex flex-wrap justify-center gap-0.5 sm:hidden" aria-hidden="true">
+                      {dayEvents.slice(0, 4).map((e) => (
+                        <span
+                          key={e.id}
+                          className={
+                            "h-1.5 w-1.5 rounded-full " +
+                            (e.type === "rdv" ? (e.visio ? "bg-green-500" : "bg-blue-500") : e.done ? "bg-gray-300" : "bg-amber-500")
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <div className="hidden space-y-1 sm:block">
                     {dayEvents.slice(0, 3).map((e) => (
                       <button
                         key={e.id}
@@ -260,6 +280,58 @@ export default function AgendaPage() {
             })}
           </div>
         </div>
+
+        {/* Téléphone : le détail du jour choisi sous le calendrier. */}
+        <section className="mt-4 sm:hidden" aria-label="Jour sélectionné">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h2 className="text-foreground text-sm font-semibold capitalize">
+              {new Date(selectedDay + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
+            </h2>
+            <button
+              type="button"
+              onClick={() => {
+                setEditing(null);
+                setDefaults({ date: selectedDay, type: "rdv" });
+                setModalOpen(true);
+              }}
+              className="text-primary text-sm font-semibold"
+            >
+              + Ajouter
+            </button>
+          </div>
+          {(byDay.get(selectedDay) ?? []).length === 0 ? (
+            <p className="text-muted-foreground border-border rounded-xl border border-dashed p-4 text-center text-sm">
+              Rien de prévu ce jour-là.
+            </p>
+          ) : (
+            <ul className="space-y-2">
+              {(byDay.get(selectedDay) ?? []).map((e) => (
+                <li key={e.id}>
+                  <button
+                    type="button"
+                    onClick={() => openEdit(e)}
+                    className="border-border bg-card flex w-full items-center gap-3 rounded-xl border p-3 text-left"
+                  >
+                    <span
+                      className={
+                        "h-2.5 w-2.5 shrink-0 rounded-full " +
+                        (e.type === "rdv" ? (e.visio ? "bg-green-500" : "bg-blue-500") : e.done ? "bg-gray-300" : "bg-amber-500")
+                      }
+                      aria-hidden="true"
+                    />
+                    <span className="text-muted-foreground w-11 shrink-0 text-xs font-semibold tabular-nums">
+                      {e.startTime || (e.type === "tache" ? "Tâche" : "")}
+                    </span>
+                    <span className={`text-foreground min-w-0 flex-1 text-sm font-medium ${e.done ? "text-muted-foreground line-through" : ""}`}>
+                      {e.title}
+                      {e.contactName && <span className="text-muted-foreground block truncate text-xs font-normal">{e.contactName}</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
 
       <EventModal

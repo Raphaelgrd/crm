@@ -35,14 +35,37 @@ const store = createCollectionStore<Todo>("todos");
 
 const makeId = () => `td_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
+/** Complète une tâche mal formée (créée ailleurs ou incomplète) : un champ manquant ne doit jamais faire planter la page. */
+function normalize(t: Partial<Todo> & { id: string }): Todo {
+  return {
+    title: "",
+    notes: "",
+    ownerId: "",
+    ownerName: "",
+    priority: 3,
+    due: "",
+    status: "todo",
+    focus: false,
+    contactId: "",
+    contactName: "",
+    createdBy: "",
+    doneAt: "",
+    createdAt: "",
+    updatedAt: "",
+    ...t,
+    tags: Array.isArray(t.tags) ? t.tags : [],
+  } as Todo;
+}
+const readAll = () => store.get().map((t) => normalize(t));
+
 export function useTodos() {
-  const [todos, setTodos] = useState<Todo[]>(store.get());
+  const [todos, setTodos] = useState<Todo[]>(readAll);
   const [loading, setLoading] = useState(!store.ready());
 
   useEffect(
     () =>
       store.subscribe(() => {
-        setTodos(store.get());
+        setTodos(readAll());
         setLoading(false);
       }),
     [],
