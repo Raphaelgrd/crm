@@ -11,7 +11,7 @@ import { useLoans } from "@/lib/loans";
 // relances dues ou en retard, mes tâches du jour / en retard, rendez-vous du jour, gants prêtés non rendus,
 // et pour les admins l'activité des invités dans les Data Rooms (7 jours) et les accès qui expirent.
 
-export type TodayKind = "relance" | "tache" | "rdv" | "pret" | "dataroom" | "expiring";
+export type TodayKind = "relance" | "tache" | "rdv" | "pret" | "dataroom" | "expiring" | "question";
 export interface TodayItem {
   id: string;
   kind: TodayKind;
@@ -48,7 +48,7 @@ export function useTodayItems() {
     if (!isAdmin) return;
     try {
       const r = await authFetch("/api/notifications", { cache: "no-store" });
-      const j = (await r.json()) as { items?: { id: string; kind: "dataroom" | "expiring"; at: string; title: string; detail: string; room: string }[] };
+      const j = (await r.json()) as { items?: { id: string; kind: "dataroom" | "expiring" | "question"; at: string; title: string; detail: string; room: string }[] };
       if (!r.ok || !j.items) return;
       setServer(
         j.items.map((x) => ({
@@ -56,7 +56,7 @@ export function useTodayItems() {
           kind: x.kind,
           title: x.title,
           detail: x.kind === "dataroom" ? `${x.detail} · ${ago(x.at)}` : x.detail,
-          href: `/data-room?dossier=${encodeURIComponent(x.room)}`,
+          href: `/data-room?dossier=${encodeURIComponent(x.room)}${x.kind === "question" ? "#questions-invites" : ""}`,
           at: x.at,
         })),
       );
@@ -119,6 +119,6 @@ export function useTodayItems() {
     return out.sort((a, b) => Number(!!b.late) - Number(!!a.late));
   }, [contacts, todos, events, loans, user?.uid]);
 
-  const items = useMemo(() => [...server.filter((x) => x.kind === "dataroom"), ...local, ...server.filter((x) => x.kind === "expiring")], [server, local]);
+  const items = useMemo(() => [...server.filter((x) => x.kind === "question"), ...server.filter((x) => x.kind === "dataroom"), ...local, ...server.filter((x) => x.kind === "expiring")], [server, local]);
   return { items, reload, isAdmin, uid: user?.uid ?? "" };
 }

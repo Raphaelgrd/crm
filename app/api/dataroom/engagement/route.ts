@@ -3,6 +3,7 @@ import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { listFolders, listShares, storageError } from "@/lib/server/dataroom";
 import { listEvents } from "@/lib/server/dataroomEvents";
 import type { Engagement } from "@/lib/dataroomHeat";
+import { likelyAutomatic, timeSpent } from "@/lib/dataroomActivity";
 
 export const runtime = "nodejs";
 
@@ -38,11 +39,12 @@ export async function GET(req: NextRequest) {
           folderName: f.name,
           active: myShares.some((s) => !s.revoked && Date.parse(s.expiresAt) > now),
           expiresAt: myShares.map((s) => s.expiresAt).sort().at(-1) ?? "",
-          opens: mine.filter((e) => e.type === "open").length + legacyOpens,
+          // Les vérifications automatiques des messageries (antivirus) ne comptent pas comme des visites.
+          opens: mine.filter((e) => e.type === "open" && !likelyAutomatic(e, mine)).length + legacyOpens,
           docs: new Set(views.map((e) => e.fileId)).size,
           views: views.length,
           downloads: mine.filter((e) => e.type === "download" || e.type === "download_all").length,
-          seconds: views.reduce((t, e) => t + (e.seconds ?? 0), 0),
+          seconds: timeSpent(mine, mine),
           first: mine.length ? mine[mine.length - 1].at : "",
           last: [mine[0]?.at ?? "", legacyLast].sort().at(-1) ?? "",
         };

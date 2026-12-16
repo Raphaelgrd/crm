@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, CalendarClock, FolderLock, Hand, ListTodo, PhoneCall, TimerReset } from "lucide-react";
+import { Bell, CalendarClock, FolderLock, Hand, ListTodo, MessageCircleQuestion, PhoneCall, TimerReset } from "lucide-react";
 import { useTodayItems, type TodayKind } from "@/lib/ui/useTodayItems";
 
 // La cloche de l'en-tête : ce qui demande une action aujourd'hui (calcul partagé avec le bloc « Aujourd'hui »
@@ -15,6 +15,7 @@ export const TODAY_ICON: Record<TodayKind, React.ComponentType<React.SVGProps<SV
   pret: Hand,
   dataroom: FolderLock,
   expiring: TimerReset,
+  question: MessageCircleQuestion,
 };
 
 export function NotificationBell() {

@@ -2,7 +2,8 @@
 
 import { notify } from "@/lib/ui/dialogs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Download, Eye, FileText, Folder, FolderLock, Loader2 } from "lucide-react";
+import { Download, Eye, FileText, Folder, FolderLock, Loader2, MessageCircleQuestion } from "lucide-react";
+import { GuestQuestions, type GuestQuestionsHandle } from "@/components/dataroom/GuestQuestions";
 import JSZip from "jszip";
 import { FilePreview, needsWholeFile, usePreviewPrefetch } from "@/components/dataroom/FilePreview";
 import { BlobMemory, PREFETCH_MAX_BYTES, fetchChunks } from "@/lib/chunkFetch";
@@ -46,6 +47,9 @@ export default function GuestDataRoom({ token }: { token: string }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [preview, setPreview] = useState<SharedFile | null>(null);
   const [visitId, setVisitId] = useState<string | null>(null);
+  const questions = useRef<GuestQuestionsHandle>(null);
+  /** Dernier document ouvert : la question porte dessus par défaut. */
+  const [lastViewed, setLastViewed] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     fetch(`/api/partage/${encodeURIComponent(token)}`, { cache: "no-store" })
@@ -121,6 +125,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
   );
   useEffect(() => {
     if (!preview) return;
+    setLastViewed(preview.id);
     viewing.current = { fileId: preview.id, start: Date.now(), eventId: track({ type: "view", fileId: preview.id }) };
     const tick = setInterval(() => flushTime(), 30_000);
     const hide = () => document.visibilityState === "hidden" && flushTime(true);
@@ -293,6 +298,15 @@ export default function GuestDataRoom({ token }: { token: string }) {
                   Accès invité de <strong className="text-foreground">{data.email}</strong>, valable jusqu&apos;au {fmtDate(data.expiresAt)}
                 </p>
               </div>
+              <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => questions.current?.askAbout(lastViewed)}
+                className="border-border bg-card text-foreground hover:bg-muted inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold"
+              >
+                <MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />
+                Poser une question
+              </button>
               {data.files.length > 0 && (
                 <button
                   type="button"
@@ -304,6 +318,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
                   Tout télécharger
                 </button>
               )}
+              </div>
             </div>
 
             {data.files.length === 0 ? (
@@ -363,6 +378,7 @@ export default function GuestDataRoom({ token }: { token: string }) {
                 ))}
               </div>
             )}
+            <GuestQuestions ref={questions} token={token} files={data.files} />
             <p className="text-muted-foreground mt-8 text-center text-xs">
               Documents confidentiels — merci de ne pas transférer ce lien. Les consultations et téléchargements sont enregistrés.
             </p>

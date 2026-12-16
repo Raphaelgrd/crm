@@ -43,7 +43,7 @@ export function TodayPanel() {
     },
     { key: "taches", title: "Mes tâches", icon: ListTodo, items: items.filter((i) => i.kind === "tache"), empty: "Aucune tâche pour aujourd'hui.", more: "/taches" },
     ...(isAdmin
-      ? [{ key: "dr", title: "Data Room", icon: FolderLock, items: items.filter((i) => i.kind === "dataroom" || i.kind === "expiring"), empty: "Aucune activité des invités cette semaine.", more: "/data-room" }]
+      ? [{ key: "dr", title: "Data Room", icon: FolderLock, items: items.filter((i) => i.kind === "question" || i.kind === "dataroom" || i.kind === "expiring"), empty: "Aucune activité des invités cette semaine.", more: "/data-room" }]
       : []),
   ];
   const day = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });

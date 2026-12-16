@@ -10,6 +10,7 @@ import { GuestShareModal, type RoomFile, type ShareScope } from "@/components/da
 import { FilePreview, usePreviewPrefetch } from "@/components/dataroom/FilePreview";
 import { AccessPanel } from "@/components/dataroom/AccessPanel";
 import { DataRoomJournal, DataRoomJournalModal } from "@/components/dataroom/DataRoomJournal";
+import { DataRoomQuestions } from "@/components/dataroom/DataRoomQuestions";
 import { fileState, folderState, toggleFile, toggleFolder, useScopeEdit } from "@/components/dataroom/scopeSelection";
 
 const ACCENT_GRADIENTS = [
@@ -883,6 +884,11 @@ export default function DataRoomPage() {
           )}
           </div>
           {/* Journal sous la grille : le panneau des accès (collant) ne peut pas descendre dessus. */}
+          {isAdmin && currentRoomMeta && (
+            <div className="mt-6">
+              <DataRoomQuestions folder={currentRoomMeta} refreshKey={accessRefresh} />
+            </div>
+          )}
           {isAdmin && currentRoomMeta && (
             <div id="journal-invites" className="mt-6 scroll-mt-4">
               <DataRoomJournal folder={currentRoomMeta} totalFiles={roomFiles.length} refreshKey={accessRefresh} />

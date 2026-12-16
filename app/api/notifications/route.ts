@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { unauthorized, verifyCrmUser } from "@/lib/server/auth";
 import { listFolders, listShares, storageError } from "@/lib/server/dataroom";
 import { listEvents } from "@/lib/server/dataroomEvents";
+import { listQuestions } from "@/lib/server/dataroomQa";
 
 export const runtime = "nodejs";
 
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
     const now = Date.now();
     const since = new Date(now - 7 * DAY).toISOString();
     const [folders, shares] = await Promise.all([listFolders(), listShares()]);
-    const items: { id: string; kind: "dataroom" | "expiring"; at: string; title: string; detail: string; room: string }[] = [];
+    const items: { id: string; kind: "dataroom" | "expiring" | "question"; at: string; title: string; detail: string; room: string }[] = [];
     for (const f of folders) {
       const events = (await listEvents(f.id)).filter((e) => e.at >= since && (e.type === "open" || e.type === "download" || e.type === "download_all"));
       // Une notification par invité et par jour : « a ouvert la Data Room · a téléchargé 2 documents ».
@@ -37,6 +38,10 @@ export async function GET(req: NextRequest) {
           all ? "a tout téléchargé" : "",
         ].filter(Boolean);
         items.push({ id: `dr|${f.id}|${k}|${list.length}`, kind: "dataroom", at: list[0].at, title: list[0].email, detail: `${parts.join(", ")} · ${f.name}`, room: f.name });
+      }
+      // Questions d'investisseurs en attente de réponse (quel que soit leur âge : il faut y répondre).
+      for (const q of (await listQuestions(f.id)).filter((x) => x.status === "pending")) {
+        items.push({ id: `q|${q.id}`, kind: "question", at: q.askedAt, title: q.email, detail: `a posé une question : « ${q.text.slice(0, 90)}${q.text.length > 90 ? "…" : ""} » · ${f.name}`, room: f.name });
       }
       // Accès invités qui expirent dans les 7 jours.
       for (const s of shares.filter((x) => x.folderId === f.id && !x.revoked)) {
