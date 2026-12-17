@@ -53,7 +53,8 @@ export function DossierView({
   /** Textes déjà modifiés pour ce pays et cette langue (les autres sont ceux du modèle). */
   labels?: Record<string, string>;
 }) {
-  const t = TEXTS[lang];
+  // La 3ᵉ langue (contenu traduit du dossier) n'est pas encore branchée ici : repli sur le français.
+  const t = lang === "en" ? TEXTS.en : TEXTS.fr;
   const p = useMemo(() => computeProposal(c, s), [c, s]);
   const name = countryName(c, lang);
   const [copied, setCopied] = useState<"" | "ok" | "ko">("");

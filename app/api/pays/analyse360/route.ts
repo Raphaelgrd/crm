@@ -6,7 +6,7 @@ import { isOwnerEmail } from "@/lib/owners";
 import { claudeClient, claudeErrorText } from "@/lib/server/claude";
 import { budgetStatus, recordUsage } from "@/lib/server/aiUsage";
 import { cleanSettings, countryName, type MarketCountry } from "@/lib/distributorProposal";
-import { PRIORITY_ISO, baseTotal, cleanAnalysis, globalScore, type Analysis360 } from "@/lib/analysis360";
+import { L360_TPL_EN, PRIORITY_ISO, baseTotal, cleanAnalysis, cleanLocalChrome, globalScore, type Analysis360 } from "@/lib/analysis360";
 import { SEEDS } from "@/lib/analysis360Seeds";
 import { COLLECTION, cleanSources, lastJson, loadAnalysis, resolveIso, saveAnalysis, type StoredAnalysis } from "@/lib/server/analysis360Store";
 
@@ -228,6 +228,41 @@ ${JSON.stringify(a)}
 Answer with a single JSON block containing only the translated analysis, nothing after it.`;
 }
 
+/** Traduction dans la langue du pays (3ᵉ langue) : contenu + étiquettes fixes du modèle. */
+function translateLocalPrompt(a: Analysis360, name: string) {
+  return `You translate Netforce's 360° market analysis of ${name} into the country's own main language, for a local reader.
+
+STEP 1 — Choose the target language:
+- Determine the main official (or most widely used) language of ${name}.
+- If that language is French or English, use the next most widely used official or national language of the country instead (examples: United States → Spanish; France → Spanish; United Kingdom → Welsh; Singapore → Mandarin Chinese; South Africa → Zulu; Senegal → Wolof; Gabon → French is official, so use a widely spoken national language such as Fang).
+- Report it as "localLang" (ISO 639-1 code, e.g. "es", "vi", "ar", "zh") and "localName" (the language's name written in its own script, e.g. "Español", "Tiếng Việt", "العربية", "中文").
+
+STEP 2 — Translate the analysis CONTENT (below) into that language:
+- Keep exactly the same JSON structure, keys, numbers, booleans, "status" values (open|conditional|closed|evaluate), [n] references, "⚠" markers and URLs.
+- Translate every text value, including the country name ("country"). Keep organisation names and law titles in their original language when they have no established name in the target language.
+- The product is the "IEG (Impulse Electric Glove)"; use the local-language name for it if one is customary, otherwise keep "IEG".
+
+STEP 3 — Translate the fixed template LABELS (the "chrome" dictionary below) into the same language:
+- Return the same keys. Translate each value.
+- Keep every placeholder token EXACTLY as written and in a natural place in the sentence: {p} {c} {r} {split} {sell} {buy} {n}. Do not translate, remove or duplicate them.
+- These are document headings, table headers and computed sentences; keep them concise and formal.
+
+Analysis content (French, source of truth):
+\`\`\`json
+${JSON.stringify(a)}
+\`\`\`
+
+Fixed template labels (English, to translate):
+\`\`\`json
+${JSON.stringify(L360_TPL_EN)}
+\`\`\`
+
+Answer with a single JSON block, nothing after it:
+\`\`\`json
+{"localLang": "xx", "localName": "…", "analysis": { … translated content … }, "chrome": { … translated labels, same keys … }}
+\`\`\``;
+}
+
 // --- Appel à Claude (en flux, pour les réponses longues) ---
 
 async function runClaude(prompt: string, opts: { search: boolean; maxTokens: number; maxSearches?: number }) {
@@ -265,7 +300,7 @@ async function runClaude(prompt: string, opts: { search: boolean; maxTokens: num
   return { model, usage, searches, text };
 }
 
-type Step = "research" | "write" | "translate";
+type Step = "research" | "write" | "translate" | "local";
 
 export async function POST(req: NextRequest) {
   const user = await verifyCrmUser(req);
@@ -279,14 +314,14 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as { pays?: string; step?: Step } | null;
   const step = body?.step;
-  if (step !== "research" && step !== "write" && step !== "translate") return Response.json({ error: "Étape inconnue." }, { status: 400 });
+  if (step !== "research" && step !== "write" && step !== "translate" && step !== "local") return Response.json({ error: "Étape inconnue." }, { status: 400 });
   const { iso, country } = await resolveIso(String(body?.pays ?? ""));
   if (!iso) return Response.json({ error: "Pays non reconnu." }, { status: 404 });
   const name = country ? countryName(country, "fr") : frName(iso);
   // Sans version de départ, l'analyse est créée de zéro (recherche plus large, puis rédaction complète).
   const doc: StoredAnalysis = (await loadAnalysis(iso)) ?? { countryId: country?.id ?? iso, iso, fr: null, en: null, updatedAt: new Date().toISOString(), updatedBy: user.email, history: [] };
   const creating = !doc.fr;
-  if (creating && step === "translate") return Response.json({ error: "Pas encore de version française à traduire." }, { status: 409 });
+  if (creating && (step === "translate" || step === "local")) return Response.json({ error: "Pas encore de version française à traduire." }, { status: 409 });
 
   let run: Awaited<ReturnType<typeof runClaude>> | null = null;
   try {
@@ -326,14 +361,29 @@ export async function POST(req: NextRequest) {
         pending: null,
         history: [{ at, by: user.email, summary }, ...(doc.history ?? [])].slice(0, 20),
         en: creating ? null : doc.en,
+        local: creating ? null : doc.local,
+        localStale: true,
       };
       await saveAnalysis(next);
       return Response.json({ step, doc: next });
     }
 
-    run = await runClaude(translatePrompt(doc.fr!), { search: false, maxTokens: 32000 });
-    const en = cleanAnalysis(lastJson(run.text));
-    const next: StoredAnalysis = { ...doc, en, enStale: false };
+    if (step === "translate") {
+      run = await runClaude(translatePrompt(doc.fr!), { search: false, maxTokens: 32000 });
+      const en = cleanAnalysis(lastJson(run.text));
+      const next: StoredAnalysis = { ...doc, en, enStale: false };
+      await saveAnalysis(next);
+      return Response.json({ step, doc: next });
+    }
+
+    // step === "local" : traduction dans la langue du pays (contenu + étiquettes fixes).
+    run = await runClaude(translateLocalPrompt(doc.fr!, name), { search: false, maxTokens: 32000 });
+    const j = lastJson(run.text) as { localLang?: unknown; localName?: unknown; analysis?: unknown; chrome?: unknown };
+    const local = cleanAnalysis(j.analysis);
+    const localChrome = cleanLocalChrome(j.chrome);
+    const localLang = String(j.localLang ?? "").trim().slice(0, 12);
+    const localName = String(j.localName ?? "").trim().slice(0, 60) || localLang.toUpperCase();
+    const next: StoredAnalysis = { ...doc, local, localChrome, localLang, localName, localStale: false };
     await saveAnalysis(next);
     return Response.json({ step, doc: next });
   } catch (e) {
@@ -355,7 +405,7 @@ export async function PUT(req: NextRequest) {
   if (!user) return unauthorized();
   if (!isOwnerEmail(user.email)) return hidden();
   const body = (await req.json().catch(() => null)) as { pays?: string; lang?: string; analysis?: unknown; summary?: string } | null;
-  const lang = body?.lang === "en" ? "en" : body?.lang === "fr" ? "fr" : null;
+  const lang = body?.lang === "en" ? "en" : body?.lang === "fr" ? "fr" : body?.lang === "local" ? "local" : null;
   if (!lang || !body?.analysis) return Response.json({ error: "Requête incomplète." }, { status: 400 });
   const { iso } = await resolveIso(String(body.pays ?? ""));
   if (!iso) return Response.json({ error: "Pays non reconnu." }, { status: 404 });
@@ -368,11 +418,14 @@ export async function PUT(req: NextRequest) {
     return Response.json({ error: e instanceof Error ? e.message : "Analyse illisible." }, { status: 400 });
   }
   const at = new Date().toISOString();
-  const summary = (String(body.summary ?? "").trim() || `Modification manuelle (${lang === "fr" ? "version française" : "version anglaise"}).`).slice(0, 600);
+  const langLabel = lang === "fr" ? "version française" : lang === "en" ? "version anglaise" : `version ${doc.localName || "langue du pays"}`;
+  const summary = (String(body.summary ?? "").trim() || `Modification manuelle (${langLabel}).`).slice(0, 600);
   const next: StoredAnalysis = {
     ...doc,
     [lang]: analysis,
+    // Une modification du français désynchronise l'anglais ET la 3ᵉ langue.
     enStale: lang === "fr" ? true : doc.enStale,
+    localStale: lang === "fr" ? true : doc.localStale,
     updatedAt: at,
     updatedBy: user.email,
     changeSummary: summary,

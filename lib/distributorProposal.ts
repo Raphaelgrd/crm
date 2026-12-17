@@ -309,7 +309,10 @@ export function computeProposal(c: MarketCountry, s: ProposalSettings): Proposal
   };
 }
 
-export type Lang = "fr" | "en";
+// « local » = la langue du pays (3ᵉ langue). Pour tout ce qui est purement technique (format des
+// nombres, repli d'un libellé manquant), « local » se comporte comme l'anglais ; le contenu et les
+// étiquettes traduits sont, eux, fournis à part (version « local » de l'analyse / du dossier).
+export type Lang = "fr" | "en" | "local";
 
 export const fmtNumber = (n: number, lang: Lang) => Math.round(n).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB");
 export const fmtEuro = (n: number, lang: Lang) =>
@@ -492,7 +495,7 @@ const ISO_BY_ID: Record<string, string> = {
 };
 
 /** Noms retenus quand celui d'Intl ne convient pas à un document commercial. */
-const NAME_OVERRIDE: Record<Lang, Record<string, string>> = {
+const NAME_OVERRIDE: Record<"fr" | "en", Record<string, string>> = {
   en: { CD: "DR Congo", CG: "Republic of the Congo", MM: "Myanmar", US: "United States", CZ: "Czech Republic" },
   fr: { CD: "République démocratique du Congo", CG: "République du Congo", US: "États-Unis", CZ: "République tchèque", VA: "Vatican" },
 };
@@ -538,14 +541,16 @@ export function countryIso(c: Pick<MarketCountry, "id" | "name">): string | null
 
 /** Nom du pays dans la langue du dossier (celui de la fiche si le pays n'est pas reconnu). */
 export function countryName(c: Pick<MarketCountry, "id" | "name">, lang: Lang): string {
+  // La 3ᵉ langue n'a pas de table de noms dédiée : on retombe sur l'anglais (nom neutre).
+  const L = lang === "local" ? "en" : lang;
   const iso = countryIso(c);
   if (!iso) return c.name;
-  const o = NAME_OVERRIDE[lang][iso];
+  const o = NAME_OVERRIDE[L][iso];
   if (o) return o;
   // En français, la fiche fait foi sauf pour les noms écrits en anglais (India, Iraq, South Korea…).
-  if (lang === "fr" && !ISO_BY_ID[c.id]) return c.name;
+  if (L === "fr" && !ISO_BY_ID[c.id]) return c.name;
   try {
-    const n = new Intl.DisplayNames(lang, { type: "region" }).of(iso);
+    const n = new Intl.DisplayNames(L, { type: "region" }).of(iso);
     return n && n !== iso ? n.replace(/ & /g, " and ") : c.name;
   } catch {
     return c.name;

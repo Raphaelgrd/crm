@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { L360, baseTotal, project, type AccessStatus, type Analysis360 } from "@/lib/analysis360";
+import { L360, baseTotal, buildLocalChrome, project, type AccessStatus, type Analysis360 } from "@/lib/analysis360";
 import { fmtEuro, fmtNumber, settingsReady, type Lang, type ProposalSettings } from "@/lib/distributorProposal";
 
 // Analyse de marché 360° d'un pays, mise en page du modèle Netforce v5 (A4, prête à imprimer ou à enregistrer en PDF).
@@ -151,6 +151,7 @@ export function Analysis360View({
   updatedAt,
   recipient = "",
   edit,
+  localChrome,
 }: {
   a: Analysis360;
   settings: ProposalSettings;
@@ -160,8 +161,11 @@ export function Analysis360View({
   recipient?: string;
   /** Mode modification (absent : lecture seule). */
   edit?: EditMode;
+  /** Étiquettes traduites de la 3ᵉ langue (utilisées seulement quand lang === "local"). */
+  localChrome?: Record<string, string> | null;
 }) {
-  const t = L360[lang];
+  // 3ᵉ langue : étiquettes traduites + phrases calculées avec chiffres vivants ; sinon FR / EN (repli EN).
+  const t = lang === "local" ? buildLocalChrome(localChrome) : lang === "en" ? L360.en : L360.fr;
   /** Texte d'un tableau : modifiable en mode modification, sinon tel quel (renvois [n] cliquables). */
   const f = (path: string, value: string): ReactNode => (edit ? <Ed path={path} value={value} mode={edit} /> : value);
   /** Texte fixe du modèle (titre, en-tête, mention) : modifiable, remplacé par labels[id] s'il a été changé. */

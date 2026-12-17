@@ -17,11 +17,12 @@ import type { Analysis360 } from "@/lib/analysis360";
 // Ouverte depuis « Pays & distributeurs » : /analyse-360?pays=<code ISO ou id de la fiche>&lang=fr|en
 // « Mettre à jour » : recherche web, réécriture en français, puis traduction anglaise (trois appels successifs).
 
-type Step = "research" | "write" | "translate";
+type Step = "research" | "write" | "translate" | "local";
 const STEPS: { step: Step; label: string }[] = [
   { step: "research", label: "Recherche des dernières informations sur le web" },
   { step: "write", label: "Réécriture de l'analyse en français" },
   { step: "translate", label: "Traduction en anglais" },
+  { step: "local", label: "Traduction dans la langue du pays" },
 ];
 
 const btn = (on: boolean) => ({
@@ -108,7 +109,7 @@ function Page() {
   const q = useSearchParams();
   const { user, loading } = useCrmUser();
   const key = q.get("pays") ?? "";
-  const [lang, setLang] = useState<Lang>(q.get("lang") === "en" ? "en" : "fr");
+  const [lang, setLang] = useState<Lang>(q.get("lang") === "en" ? "en" : q.get("lang") === "local" ? "local" : "fr");
   const [doc, setDoc] = useState<Analysis360Doc | null>(null);
   const [settings, setSettings] = useState<ProposalSettings | null>(null);
   const [error, setError] = useState("");
@@ -163,7 +164,7 @@ function Page() {
     load().catch((e) => setError(e instanceof Error ? e.message : String(e)));
   }, [user, loading, key, load]);
 
-  const shown = doc ? (lang === "en" ? (doc.en ?? doc.fr) : (doc.fr ?? doc.en)) : null;
+  const shown = doc ? (lang === "en" ? (doc.en ?? doc.fr) : lang === "local" ? (doc.local ?? doc.fr ?? doc.en) : (doc.fr ?? doc.en)) : null;
   const a = draft ?? shown;
   useEffect(() => {
     if (a) document.title = `${lang === "fr" ? "Analyse 360°" : "360° Analysis"} — ${a.country} — NETFORCE`;
@@ -184,7 +185,7 @@ function Page() {
         });
         const j = (await r.json().catch(() => ({}))) as { doc?: Analysis360Doc; error?: string };
         if (!r.ok) throw new Error(j.error ?? `Erreur ${r.status}`);
-        if (j.doc) setDoc({ ...j.doc, fr: j.doc.fr ? cleanAnalysis(j.doc.fr) : null, en: j.doc.en ? cleanAnalysis(j.doc.en) : null });
+        if (j.doc) setDoc({ ...j.doc, fr: j.doc.fr ? cleanAnalysis(j.doc.fr) : null, en: j.doc.en ? cleanAnalysis(j.doc.en) : null, local: j.doc.local ? cleanAnalysis(j.doc.local) : null });
         setDone((d) => [...d, step]);
       } catch (e) {
         setRunError(`${STEPS.find((s) => s.step === step)!.label} : ${e instanceof Error ? e.message : String(e)}`);
@@ -296,7 +297,7 @@ function Page() {
       });
       const j = (await r.json().catch(() => ({}))) as { doc?: Analysis360Doc; error?: string };
       if (!r.ok || !j.doc) throw new Error(j.error ?? `Erreur ${r.status}`);
-      setDoc({ ...j.doc, fr: j.doc.fr ? cleanAnalysis(j.doc.fr) : null, en: j.doc.en ? cleanAnalysis(j.doc.en) : null });
+      setDoc({ ...j.doc, fr: j.doc.fr ? cleanAnalysis(j.doc.fr) : null, en: j.doc.en ? cleanAnalysis(j.doc.en) : null, local: j.doc.local ? cleanAnalysis(j.doc.local) : null });
       setDraft(null);
       setUndo([]);
       setChanged([]);
@@ -316,7 +317,7 @@ function Page() {
   const pdfDownload = async () => {
     setPdf("busy");
     try {
-      await downloadPdf("article.a360", `Analyse-360-${a.country}-${lang.toUpperCase()}`);
+      await downloadPdf("article.a360", `Analyse-360-${a.country}-${lang === "local" ? (doc.localLang || "LOC").toUpperCase() : lang.toUpperCase()}`);
       setPdf("");
     } catch (e) {
       setPdf(e instanceof Error ? e.message : String(e));
@@ -373,19 +374,31 @@ function Page() {
               </div>
             </div>
             <div role="group" aria-label="Langue" style={{ display: "flex", border: "1px solid #D9DEEA", borderRadius: 8, overflow: "hidden" }}>
-              {(["fr", "en"] as const).map((l) => (
+              {([{ l: "fr" as Lang, label: "FR", title: "Version française" }, { l: "en" as Lang, label: "EN", title: "Version anglaise" }, ...(doc.local ? [{ l: "local" as Lang, label: doc.localName || "Pays", title: `Version dans la langue du pays${doc.localName ? ` (${doc.localName})` : ""}` }] : [])]).map(({ l, label, title }) => (
                 <button
                   key={l}
                   type="button"
                   aria-pressed={lang === l}
                   onClick={() => setLang(l)}
-                  style={{ padding: "7px 12px", border: "none", background: lang === l ? "#0B1733" : "#fff", color: lang === l ? "#fff" : "#16223D", fontWeight: 600, fontSize: 14, cursor: "pointer" }}
-                  title={l === "fr" ? "Version française" : "Version anglaise"}
+                  style={{ padding: "7px 12px", border: "none", borderLeft: l === "en" || l === "local" ? "1px solid #D9DEEA" : "none", background: lang === l ? "#0B1733" : "#fff", color: lang === l ? "#fff" : "#16223D", fontWeight: 600, fontSize: 14, cursor: "pointer" }}
+                  title={title}
                 >
-                  {l.toUpperCase()}
+                  {label}
                 </button>
               ))}
             </div>
+            {!doc.local && (
+              <button
+                type="button"
+                className="tb-btn"
+                disabled={!!running}
+                onClick={() => void run("local")}
+                style={{ ...btn(false), opacity: running ? 0.6 : 1 }}
+                title="Claude traduit l'analyse dans la langue principale du pays (anglais et français restent disponibles)"
+              >
+                + Langue du pays
+              </button>
+            )}
             <button
               type="button"
               className="tb-btn"
@@ -429,13 +442,21 @@ function Page() {
             </button>
           </div>
         )}
+        {!draft && lang === "local" && doc.local && doc.localStale && (
+          <div style={{ ...inner, paddingBottom: 10, fontSize: 13, color: "#B36B00", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            La version {doc.localName || "dans la langue du pays"} date d&apos;avant la dernière modification en français.
+            <button type="button" className="tb-btn" disabled={!!running} onClick={() => void run("local")} style={{ ...btn(false), padding: "3px 10px", fontSize: 13 }}>
+              Retraduire
+            </button>
+          </div>
+        )}
       </div>
       {!draft && doc.changeSummary && (
         <div className="a360-bar" style={{ ...inner, maxWidth: "190mm", marginTop: 12, fontFamily: "system-ui, sans-serif", fontSize: 13, color: "#5B6680" }}>
           <b style={{ color: "#16223D" }}>Dernière modification :</b> {doc.changeSummary}
         </div>
       )}
-      {draft && (
+      {draft && lang !== "local" && (
         <div className="a360-bar" style={{ maxWidth: "190mm", margin: "12px auto 0", padding: "0 16px", fontFamily: "system-ui, sans-serif", color: "#16223D" }}>
           <Analysis360Assistant
             lang={lang}
@@ -449,7 +470,7 @@ function Page() {
           />
         </div>
       )}
-      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} edit={draft ? { onEdit, onSet, changed } : undefined} />
+      <Analysis360View a={a} settings={settings} lang={lang} updatedAt={doc.updatedAt} recipient={recipient} edit={draft ? { onEdit, onSet, changed } : undefined} localChrome={lang === "local" ? doc.localChrome : undefined} />
     </>
   );
 }
