@@ -5,7 +5,13 @@
 // Variables Vercel : MS_CLIENT_ID, MS_CLIENT_SECRET (application Azure « Netforce CRM »),
 // MS_TENANT_ID facultatif (défaut « common » : comptes professionnels et personnels),
 // MAIL_ENCRYPTION_KEY facultatif (sinon la clé de chiffrement est dérivée de MS_CLIENT_SECRET).
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  createHmac,
+  randomBytes,
+} from "node:crypto";
 import { safeEqual } from "./apiKey";
 import { store } from "./store";
 
@@ -22,7 +28,10 @@ export interface Caps {
   meetings?: boolean;
 }
 /** Réunions en ligne + transcriptions des réunions organisées par la personne. */
-export const MEETING_SCOPES = ["OnlineMeetings.Read", "OnlineMeetingTranscript.Read.All"];
+export const MEETING_SCOPES = [
+  "OnlineMeetings.Read",
+  "OnlineMeetingTranscript.Read.All",
+];
 const scopesOf = (c: Caps | boolean = {}) => {
   const caps = typeof c === "boolean" ? { send: c } : c;
   return [
@@ -67,16 +76,24 @@ export interface MailMessage {
 
 export class OutlookError extends Error {}
 
-export const outlookConfigured = () => !!(process.env.MS_CLIENT_ID?.trim() && process.env.MS_CLIENT_SECRET?.trim());
+export const outlookConfigured = () =>
+  !!(process.env.MS_CLIENT_ID?.trim() && process.env.MS_CLIENT_SECRET?.trim());
 const tenant = () => process.env.MS_TENANT_ID?.trim() || "common";
-const authBase = () => `https://login.microsoftonline.com/${encodeURIComponent(tenant())}/oauth2/v2.0`;
+const authBase = () =>
+  `https://login.microsoftonline.com/${encodeURIComponent(tenant())}/oauth2/v2.0`;
 const GRAPH = "https://graph.microsoft.com/v1.0";
 
 // --- Chiffrement du jeton ---
 
 function key() {
-  const base = process.env.MAIL_ENCRYPTION_KEY?.trim() || process.env.MS_CLIENT_SECRET?.trim() || "";
-  if (!base) throw new OutlookError("Connexion Outlook non configurée (MS_CLIENT_SECRET manquant sur Vercel).");
+  const base =
+    process.env.MAIL_ENCRYPTION_KEY?.trim() ||
+    process.env.MS_CLIENT_SECRET?.trim() ||
+    "";
+  if (!base)
+    throw new OutlookError(
+      "Connexion Outlook non configurée (MS_CLIENT_SECRET manquant sur Vercel).",
+    );
   return createHash("sha256").update(`netforce-mail-tokens:${base}`).digest();
 }
 export function seal(plain: string): string {
@@ -87,32 +104,83 @@ export function seal(plain: string): string {
 }
 export function unseal(box: string): string {
   const [v, iv, tag, data] = box.split(".");
-  if (v !== "v1" || !iv || !tag || !data) throw new OutlookError("Jeton illisible : reconnecte la boîte.");
+  if (v !== "v1" || !iv || !tag || !data)
+    throw new OutlookError("Jeton illisible : reconnecte la boîte.");
   try {
-    const d = createDecipheriv("aes-256-gcm", key(), Buffer.from(iv, "base64url"));
+    const d = createDecipheriv(
+      "aes-256-gcm",
+      key(),
+      Buffer.from(iv, "base64url"),
+    );
     d.setAuthTag(Buffer.from(tag, "base64url"));
-    return Buffer.concat([d.update(Buffer.from(data, "base64url")), d.final()]).toString("utf8");
+    return Buffer.concat([
+      d.update(Buffer.from(data, "base64url")),
+      d.final(),
+    ]).toString("utf8");
   } catch {
-    throw new OutlookError("Jeton illisible (clé changée ?) : reconnecte la boîte.");
+    throw new OutlookError(
+      "Jeton illisible (clé changée ?) : reconnecte la boîte.",
+    );
   }
 }
 
 // --- « state » OAuth signé : qui a lancé la connexion, valable 10 minutes ---
 
-export function signState(payload: { uid: string; email: string; back?: string; send?: boolean; files?: boolean; meetings?: boolean }): string {
-  const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 10 * 60_000, n: randomBytes(8).toString("hex") })).toString("base64url");
+export function signState(payload: {
+  uid: string;
+  email: string;
+  back?: string;
+  send?: boolean;
+  files?: boolean;
+  meetings?: boolean;
+}): string {
+  const body = Buffer.from(
+    JSON.stringify({
+      ...payload,
+      exp: Date.now() + 10 * 60_000,
+      n: randomBytes(8).toString("hex"),
+    }),
+  ).toString("base64url");
   const sig = createHmac("sha256", key()).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
-export function readState(state: string): { uid: string; email: string; back?: string; send?: boolean; files?: boolean; meetings?: boolean } {
+export function readState(state: string): {
+  uid: string;
+  email: string;
+  back?: string;
+  send?: boolean;
+  files?: boolean;
+  meetings?: boolean;
+} {
   const [body, sig] = state.split(".");
-  if (!body || !sig || !safeEqual(sig, createHmac("sha256", key()).update(body).digest("base64url"))) throw new OutlookError("Lien de connexion invalide.");
-  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { uid: string; email: string; back?: string; send?: boolean; files?: boolean; meetings?: boolean; exp: number };
-  if (!p.exp || p.exp < Date.now()) throw new OutlookError("Lien de connexion expiré : recommence.");
+  if (
+    !body ||
+    !sig ||
+    !safeEqual(
+      sig,
+      createHmac("sha256", key()).update(body).digest("base64url"),
+    )
+  )
+    throw new OutlookError("Lien de connexion invalide.");
+  const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as {
+    uid: string;
+    email: string;
+    back?: string;
+    send?: boolean;
+    files?: boolean;
+    meetings?: boolean;
+    exp: number;
+  };
+  if (!p.exp || p.exp < Date.now())
+    throw new OutlookError("Lien de connexion expiré : recommence.");
   return p;
 }
 
-export function authorizeUrl(redirectUri: string, state: string, caps: Caps | boolean = {}): string {
+export function authorizeUrl(
+  redirectUri: string,
+  state: string,
+  caps: Caps | boolean = {},
+): string {
   const u = new URL(`${authBase()}/authorize`);
   u.searchParams.set("client_id", process.env.MS_CLIENT_ID!.trim());
   u.searchParams.set("response_type", "code");
@@ -125,36 +193,89 @@ export function authorizeUrl(redirectUri: string, state: string, caps: Caps | bo
   return u.toString();
 }
 
-async function tokenRequest(params: Record<string, string>, caps: Caps | boolean = {}) {
+async function tokenRequest(
+  params: Record<string, string>,
+  caps: Caps | boolean = {},
+) {
   const r = await fetch(`${authBase()}/token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: process.env.MS_CLIENT_ID!.trim(), client_secret: process.env.MS_CLIENT_SECRET!.trim(), scope: scopesOf(caps).join(" "), ...params }),
+    body: new URLSearchParams({
+      client_id: process.env.MS_CLIENT_ID!.trim(),
+      client_secret: process.env.MS_CLIENT_SECRET!.trim(),
+      scope: scopesOf(caps).join(" "),
+      ...params,
+    }),
   });
-  const j = (await r.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; expires_in?: number; scope?: string; error?: string; error_description?: string };
-  if (!r.ok || !j.access_token) throw new OutlookError(`Microsoft a refusé l'accès${j.error ? ` (${j.error})` : ""} : reconnecte la boîte.`);
-  return j as { access_token: string; refresh_token?: string; expires_in?: number; scope?: string };
+  const j = (await r.json().catch(() => ({}))) as {
+    access_token?: string;
+    refresh_token?: string;
+    expires_in?: number;
+    scope?: string;
+    error?: string;
+    error_description?: string;
+  };
+  if (!r.ok || !j.access_token)
+    throw new OutlookError(
+      `Microsoft a refusé l'accès${j.error ? ` (${j.error})` : ""} : reconnecte la boîte.`,
+    );
+  return j as {
+    access_token: string;
+    refresh_token?: string;
+    expires_in?: number;
+    scope?: string;
+  };
 }
 
 /** Retour de la connexion Microsoft : enregistre la boîte (ou la met à jour si elle était déjà branchée). */
-export async function connectFromCode(code: string, redirectUri: string, by: string, capsIn: Caps | boolean = {}): Promise<MailAccountRecord> {
+export async function connectFromCode(
+  code: string,
+  redirectUri: string,
+  by: string,
+  capsIn: Caps | boolean = {},
+): Promise<MailAccountRecord> {
   const caps: Caps = typeof capsIn === "boolean" ? { send: capsIn } : capsIn;
   const send = !!caps.send;
-  const t = await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri }, caps);
-  const has = (sc: string) => new RegExp(`(^|\\s|/)${sc.replace(".", "\\.")}(\\s|$)`, "i").test(t.scope ?? "");
+  const t = await tokenRequest(
+    { grant_type: "authorization_code", code, redirect_uri: redirectUri },
+    caps,
+  );
+  const has = (sc: string) =>
+    new RegExp(`(^|\\s|/)${sc.replace(".", "\\.")}(\\s|$)`, "i").test(
+      t.scope ?? "",
+    );
   const canSend = send && has("Mail.Send");
-  if (send && !canSend) throw new OutlookError("Microsoft n'a pas accordé l'envoi de mails (Mail.Send) : ajoute cette autorisation à l'application Azure, puis recommence.");
+  if (send && !canSend)
+    throw new OutlookError(
+      "Microsoft n'a pas accordé l'envoi de mails (Mail.Send) : ajoute cette autorisation à l'application Azure, puis recommence.",
+    );
   const grantedFiles = !!caps.files && has("Files.Read.All");
-  if (caps.files && !grantedFiles) throw new OutlookError("Microsoft n'a pas accordé la lecture des fichiers (Files.Read.All) : ajoute cette autorisation à l'application Azure, puis recommence.");
-  const grantedMeetings = !!caps.meetings && has("OnlineMeetingTranscript.Read.All");
-  if (caps.meetings && !grantedMeetings) throw new OutlookError("Microsoft n'a pas accordé la lecture des transcriptions (OnlineMeetingTranscript.Read.All) : ajoute cette autorisation à l'application Azure et accorde le consentement administrateur, puis recommence.");
-  if (!t.refresh_token) throw new OutlookError("Microsoft n'a pas donné d'accès durable (offline_access) : vérifie les autorisations de l'application.");
-  const me = await graph<{ mail?: string; userPrincipalName?: string; displayName?: string }>(t.access_token, "/me?$select=mail,userPrincipalName,displayName");
+  if (caps.files && !grantedFiles)
+    throw new OutlookError(
+      "Microsoft n'a pas accordé la lecture des fichiers (Files.Read.All) : ajoute cette autorisation à l'application Azure, puis recommence.",
+    );
+  const grantedMeetings =
+    !!caps.meetings && has("OnlineMeetingTranscript.Read.All");
+  if (caps.meetings && !grantedMeetings)
+    throw new OutlookError(
+      "Microsoft n'a pas accordé la lecture des transcriptions (OnlineMeetingTranscript.Read.All) : ajoute cette autorisation à l'application Azure et accorde le consentement administrateur, puis recommence.",
+    );
+  if (!t.refresh_token)
+    throw new OutlookError(
+      "Microsoft n'a pas donné d'accès durable (offline_access) : vérifie les autorisations de l'application.",
+    );
+  const me = await graph<{
+    mail?: string;
+    userPrincipalName?: string;
+    displayName?: string;
+  }>(t.access_token, "/me?$select=mail,userPrincipalName,displayName");
   const email = String(me.mail || me.userPrincipalName || "").toLowerCase();
   if (!email) throw new OutlookError("Adresse de la boîte introuvable.");
   const id = createHash("sha256").update(email).digest("hex").slice(0, 24);
   // Une reconnexion garde les autorisations déjà accordées (envoi, fichiers) : Microsoft s'en souvient.
-  const prev = (await (await store()).get(MAIL_COLLECTION, id)) as unknown as MailAccountRecord | null;
+  const prev = (await (
+    await store()
+  ).get(MAIL_COLLECTION, id)) as unknown as MailAccountRecord | null;
   const rec: MailAccountRecord = {
     id,
     email,
@@ -168,13 +289,20 @@ export async function connectFromCode(code: string, redirectUri: string, by: str
     canFiles: grantedFiles || (!caps.files && !!prev?.canFiles),
     canMeetings: grantedMeetings || (!caps.meetings && !!prev?.canMeetings),
   };
-  await (await store()).set(MAIL_COLLECTION, id, rec as unknown as Record<string, unknown>);
-  tokens.set(id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
+  await (
+    await store()
+  ).set(MAIL_COLLECTION, id, rec as unknown as Record<string, unknown>);
+  tokens.set(id, {
+    token: t.access_token,
+    until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000,
+  });
   return rec;
 }
 
 export async function listAccounts(): Promise<MailAccountRecord[]> {
-  const rows = (await (await store()).list(MAIL_COLLECTION)) as unknown as MailAccountRecord[];
+  const rows = (await (
+    await store()
+  ).list(MAIL_COLLECTION)) as unknown as MailAccountRecord[];
   return rows.sort((a, b) => a.email.localeCompare(b.email));
 }
 
@@ -191,21 +319,49 @@ async function accessToken(acc: MailAccountRecord): Promise<string> {
   if (c && c.until > Date.now()) return c.token;
   const s = await store();
   try {
-    const t = await tokenRequest({ grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) }, { send: !!acc.canSend, files: !!acc.canFiles, meetings: !!acc.canMeetings });
-    tokens.set(acc.id, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
+    const t = await tokenRequest(
+      { grant_type: "refresh_token", refresh_token: unseal(acc.refreshToken) },
+      {
+        send: !!acc.canSend,
+        files: !!acc.canFiles,
+        meetings: !!acc.canMeetings,
+      },
+    );
+    tokens.set(acc.id, {
+      token: t.access_token,
+      until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000,
+    });
     // Microsoft renouvelle le jeton de renouvellement : on garde le dernier.
-    await s.update(MAIL_COLLECTION, acc.id, { ...(t.refresh_token ? { refreshToken: seal(t.refresh_token) } : {}), lastError: null, lastUsedAt: new Date().toISOString() });
+    await s.update(MAIL_COLLECTION, acc.id, {
+      ...(t.refresh_token ? { refreshToken: seal(t.refresh_token) } : {}),
+      lastError: null,
+      lastUsedAt: new Date().toISOString(),
+    });
     return t.access_token;
   } catch (e) {
-    await s.update(MAIL_COLLECTION, acc.id, { lastError: e instanceof Error ? e.message : String(e) }).catch(() => null);
+    await s
+      .update(MAIL_COLLECTION, acc.id, {
+        lastError: e instanceof Error ? e.message : String(e),
+      })
+      .catch(() => null);
     throw e;
   }
 }
 
 async function graph<T>(token: string, path: string): Promise<T> {
-  const r = await fetch(`${GRAPH}${path}`, { headers: { Authorization: `Bearer ${token}`, Prefer: 'outlook.body-content-type="text"' } });
-  const j = (await r.json().catch(() => ({}))) as T & { error?: { code?: string; message?: string } };
-  if (!r.ok) throw new OutlookError(`Outlook : ${j.error?.message ?? `erreur ${r.status}`}`);
+  const r = await fetch(`${GRAPH}${path}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Prefer: 'outlook.body-content-type="text"',
+    },
+  });
+  const j = (await r.json().catch(() => ({}))) as T & {
+    error?: { code?: string; message?: string };
+  };
+  if (!r.ok)
+    throw new OutlookError(
+      `Outlook : ${j.error?.message ?? `erreur ${r.status}`}`,
+    );
   return j;
 }
 
@@ -221,14 +377,17 @@ type GraphMsg = {
   body?: { content?: string };
   ccRecipients?: { emailAddress?: { address?: string } }[];
 };
-const SELECT = "id,subject,from,toRecipients,receivedDateTime,bodyPreview,webLink,hasAttachments";
+const SELECT =
+  "id,subject,from,toRecipients,receivedDateTime,bodyPreview,webLink,hasAttachments";
 const toMsg = (mailbox: string, m: GraphMsg): MailMessage => ({
   mailbox,
   id: m.id,
   subject: m.subject || "(sans objet)",
   from: (m.from?.emailAddress?.address ?? "").toLowerCase(),
   fromName: m.from?.emailAddress?.name ?? "",
-  to: (m.toRecipients ?? []).map((x) => (x.emailAddress?.address ?? "").toLowerCase()).filter(Boolean),
+  to: (m.toRecipients ?? [])
+    .map((x) => (x.emailAddress?.address ?? "").toLowerCase())
+    .filter(Boolean),
   date: m.receivedDateTime ?? "",
   preview: (m.bodyPreview ?? "").slice(0, 300),
   webLink: m.webLink ?? "",
@@ -242,10 +401,25 @@ const kql = (s: string) => s.replace(/["\\]/g, " ").trim();
  * Mails d'une ou de toutes les boîtes : recherche libre, échanges avec une adresse, ou les plus récents.
  * Les boîtes en erreur sont signalées sans bloquer les autres.
  */
-export async function searchMail(opts: { query?: string; participant?: string; mailbox?: string; limit?: number }) {
-  const accounts = (await listAccounts()).filter((a) => !opts.mailbox || a.email === opts.mailbox.toLowerCase() || a.id === opts.mailbox);
+export async function searchMail(opts: {
+  query?: string;
+  participant?: string;
+  mailbox?: string;
+  limit?: number;
+}) {
+  const accounts = (await listAccounts()).filter(
+    (a) =>
+      !opts.mailbox ||
+      a.email === opts.mailbox.toLowerCase() ||
+      a.id === opts.mailbox,
+  );
   const limit = Math.min(Math.max(opts.limit ?? 20, 1), 50);
-  const terms = [opts.participant ? `participants:${kql(opts.participant)}` : "", opts.query ? kql(opts.query) : ""].filter(Boolean).join(" ");
+  const terms = [
+    opts.participant ? `participants:${kql(opts.participant)}` : "",
+    opts.query ? kql(opts.query) : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const errors: { mailbox: string; error: string }[] = [];
   const results = await Promise.all(
     accounts.map(async (a) => {
@@ -257,7 +431,10 @@ export async function searchMail(opts: { query?: string; participant?: string; m
         const j = await graph<{ value?: GraphMsg[] }>(token, path);
         return (j.value ?? []).map((m) => toMsg(a.email, m));
       } catch (e) {
-        errors.push({ mailbox: a.email, error: e instanceof Error ? e.message : String(e) });
+        errors.push({
+          mailbox: a.email,
+          error: e instanceof Error ? e.message : String(e),
+        });
         return [];
       }
     }),
@@ -271,42 +448,86 @@ export async function searchMail(opts: { query?: string; participant?: string; m
 
 /** Un mail complet (texte brut). */
 export async function readMail(mailbox: string, id: string) {
-  const acc = (await listAccounts()).find((a) => a.email === mailbox.toLowerCase() || a.id === mailbox);
+  const acc = (await listAccounts()).find(
+    (a) => a.email === mailbox.toLowerCase() || a.id === mailbox,
+  );
   if (!acc) throw new OutlookError("Boîte mail inconnue.");
-  if (!/^[A-Za-z0-9_\-=+/]{10,400}$/.test(id)) throw new OutlookError("Identifiant de mail invalide.");
+  if (!/^[A-Za-z0-9_\-=+/]{10,400}$/.test(id))
+    throw new OutlookError("Identifiant de mail invalide.");
   const token = await accessToken(acc);
-  const m = await graph<GraphMsg>(token, `/me/messages/${encodeURIComponent(id)}?$select=${SELECT},body,ccRecipients`);
+  const m = await graph<GraphMsg>(
+    token,
+    `/me/messages/${encodeURIComponent(id)}?$select=${SELECT},body,ccRecipients`,
+  );
   return {
     ...toMsg(acc.email, m),
-    cc: (m.ccRecipients ?? []).map((x) => (x.emailAddress?.address ?? "").toLowerCase()).filter(Boolean),
-    body: (m.body?.content ?? "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 20000),
+    cc: (m.ccRecipients ?? [])
+      .map((x) => (x.emailAddress?.address ?? "").toLowerCase())
+      .filter(Boolean),
+    body: (m.body?.content ?? "")
+      .replace(/\r/g, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+      .slice(0, 20000),
   };
+}
+
+/** Messages reçus (boîte de réception) d'un compte depuis une date : pour l'ingestion automatique dans les fiches. */
+export async function inboxSince(
+  acc: MailAccountRecord,
+  sinceISO: string,
+  limit = 100,
+): Promise<MailMessage[]> {
+  const filter = encodeURIComponent(`receivedDateTime ge ${sinceISO}`);
+  const top = Math.min(Math.max(limit, 1), 200);
+  const path = `/me/mailFolders('inbox')/messages?$filter=${filter}&$orderby=receivedDateTime%20desc&$top=${top}&$select=${SELECT}`;
+  const j = await graphAs<{ value?: GraphMsg[] }>(acc, path);
+  return (j.value ?? []).map((m) => toMsg(acc.email, m));
 }
 
 // --- Envoi depuis la boîte d'envoi ---
 
 /** La boîte qui envoie les mails du CRM : celle de Laurent, si elle est branchée avec l'autorisation d'envoi. */
-export async function senderAccount(email: string): Promise<MailAccountRecord | null> {
+export async function senderAccount(
+  email: string,
+): Promise<MailAccountRecord | null> {
   if (!outlookConfigured()) return null;
-  const acc = (await listAccounts()).find((a) => a.email === email.toLowerCase());
+  const acc = (await listAccounts()).find(
+    (a) => a.email === email.toLowerCase(),
+  );
   return acc?.canSend ? acc : null;
 }
 
 /** Envoie un mail depuis la boîte (il apparaît dans ses « Éléments envoyés »). */
-export async function sendFromMailbox(acc: MailAccountRecord, m: { to: string; subject: string; html: string }): Promise<void> {
+export async function sendFromMailbox(
+  acc: MailAccountRecord,
+  m: { to: string; subject: string; html: string },
+): Promise<void> {
   const token = await accessToken(acc);
   const r = await fetch(`${GRAPH}/me/sendMail`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify({
-      message: { subject: m.subject, body: { contentType: "HTML", content: m.html }, toRecipients: [{ emailAddress: { address: m.to } }] },
+      message: {
+        subject: m.subject,
+        body: { contentType: "HTML", content: m.html },
+        toRecipients: [{ emailAddress: { address: m.to } }],
+      },
       saveToSentItems: true,
     }),
   });
   if (!r.ok) {
-    const j = (await r.json().catch(() => ({}))) as { error?: { message?: string } };
+    const j = (await r.json().catch(() => ({}))) as {
+      error?: { message?: string };
+    };
     const msg = `Envoi Outlook refusé : ${j.error?.message ?? `erreur ${r.status}`}`;
-    if (r.status === 401 || r.status === 403) await (await store()).update(MAIL_COLLECTION, acc.id, { lastError: msg }).catch(() => null);
+    if (r.status === 401 || r.status === 403)
+      await (await store())
+        .update(MAIL_COLLECTION, acc.id, { lastError: msg })
+        .catch(() => null);
     throw new OutlookError(msg);
   }
 }
@@ -316,7 +537,11 @@ export async function sendFromMailbox(acc: MailAccountRecord, m: { to: string; s
 /** Boîte connectée avec la lecture des fichiers. */
 export async function filesAccount(): Promise<MailAccountRecord | null> {
   if (!outlookConfigured()) return null;
-  return (await listAccounts()).find((a) => a.canFiles && !a.lastError) ?? (await listAccounts()).find((a) => a.canFiles) ?? null;
+  return (
+    (await listAccounts()).find((a) => a.canFiles && !a.lastError) ??
+    (await listAccounts()).find((a) => a.canFiles) ??
+    null
+  );
 }
 
 export interface DriveEntry {
@@ -333,54 +558,121 @@ async function graphAs<T>(acc: MailAccountRecord, path: string): Promise<T> {
   return graph<T>(await accessToken(acc), path);
 }
 
-type GItem = { id: string; name: string; size?: number; folder?: { childCount?: number }; file?: { mimeType?: string } };
+type GItem = {
+  id: string;
+  name: string;
+  size?: number;
+  folder?: { childCount?: number };
+  file?: { mimeType?: string };
+};
 const toEntry = (driveId: string, i: GItem): DriveEntry =>
   i.folder
-    ? { node: `item:${driveId}:${i.id}`, name: i.name, kind: "folder", childCount: i.folder.childCount ?? 0 }
-    : { node: `item:${driveId}:${i.id}`, name: i.name, kind: "file", size: i.size ?? 0, mime: i.file?.mimeType ?? "" };
+    ? {
+        node: `item:${driveId}:${i.id}`,
+        name: i.name,
+        kind: "folder",
+        childCount: i.folder.childCount ?? 0,
+      }
+    : {
+        node: `item:${driveId}:${i.id}`,
+        name: i.name,
+        kind: "file",
+        size: i.size ?? 0,
+        mime: i.file?.mimeType ?? "",
+      };
 
 const safeId = (v: string) => /^[A-Za-z0-9!._,~-]{1,300}$/.test(v);
 
 /** Contenu d'un nœud : « root » (OneDrive + sites), un site (ses bibliothèques), une bibliothèque ou un dossier. */
-export async function browseDrive(acc: MailAccountRecord, node: string): Promise<{ entries: DriveEntry[] }> {
+export async function browseDrive(
+  acc: MailAccountRecord,
+  node: string,
+): Promise<{ entries: DriveEntry[] }> {
   if (node === "root") {
     const [drive, sites] = await Promise.all([
       graphAs<{ id: string }>(acc, "/me/drive?$select=id").catch(() => null),
-      graphAs<{ value?: { id: string; displayName?: string; name?: string }[] }>(acc, "/sites?search=*&$top=50&$select=id,displayName,name").catch(() => ({ value: [] })),
+      graphAs<{
+        value?: { id: string; displayName?: string; name?: string }[];
+      }>(acc, "/sites?search=*&$top=50&$select=id,displayName,name").catch(
+        () => ({ value: [] }),
+      ),
     ]);
     const entries: DriveEntry[] = [];
-    if (drive?.id) entries.push({ node: `drive:${drive.id}`, name: "Mon OneDrive", kind: "drive" });
-    for (const s of sites.value ?? []) entries.push({ node: `site:${s.id}`, name: s.displayName || s.name || "Site", kind: "site" });
+    if (drive?.id)
+      entries.push({
+        node: `drive:${drive.id}`,
+        name: "Mon OneDrive",
+        kind: "drive",
+      });
+    for (const s of sites.value ?? [])
+      entries.push({
+        node: `site:${s.id}`,
+        name: s.displayName || s.name || "Site",
+        kind: "site",
+      });
     return { entries };
   }
   const [kind, a, b] = node.split(":");
   if (kind === "site" && a && /^[A-Za-z0-9.,-]{1,300}$/.test(node.slice(5))) {
     const id = node.slice(5);
-    const d = await graphAs<{ value?: { id: string; name: string }[] }>(acc, `/sites/${encodeURIComponent(id)}/drives?$select=id,name`);
-    return { entries: (d.value ?? []).map((x) => ({ node: `drive:${x.id}`, name: x.name, kind: "drive" as const })) };
+    const d = await graphAs<{ value?: { id: string; name: string }[] }>(
+      acc,
+      `/sites/${encodeURIComponent(id)}/drives?$select=id,name`,
+    );
+    return {
+      entries: (d.value ?? []).map((x) => ({
+        node: `drive:${x.id}`,
+        name: x.name,
+        kind: "drive" as const,
+      })),
+    };
   }
   const list = async (path: string, driveId: string) => {
     const out: DriveEntry[] = [];
-    let next: string | undefined = `${path}?$top=200&$select=id,name,size,folder,file`;
+    let next: string | undefined =
+      `${path}?$top=200&$select=id,name,size,folder,file`;
     for (let page = 0; next && page < 20; page++) {
-      const j: { value?: GItem[]; "@odata.nextLink"?: string } = await graphAs(acc, next);
+      const j: { value?: GItem[]; "@odata.nextLink"?: string } = await graphAs(
+        acc,
+        next,
+      );
       out.push(...(j.value ?? []).map((i) => toEntry(driveId, i)));
-      next = j["@odata.nextLink"]?.replace("https://graph.microsoft.com/v1.0", "");
+      next = j["@odata.nextLink"]?.replace(
+        "https://graph.microsoft.com/v1.0",
+        "",
+      );
     }
     return out;
   };
-  if (kind === "drive" && a && safeId(a)) return { entries: await list(`/drives/${encodeURIComponent(a)}/root/children`, a) };
-  if (kind === "item" && a && b && safeId(a) && safeId(b)) return { entries: await list(`/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/children`, a) };
+  if (kind === "drive" && a && safeId(a))
+    return {
+      entries: await list(`/drives/${encodeURIComponent(a)}/root/children`, a),
+    };
+  if (kind === "item" && a && b && safeId(a) && safeId(b))
+    return {
+      entries: await list(
+        `/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/children`,
+        a,
+      ),
+    };
   throw new OutlookError("Dossier introuvable.");
 }
 
 /** Contenu d'un fichier (flux) : le serveur le relaie au navigateur, sans limite de taille. */
-export async function driveFile(acc: MailAccountRecord, node: string): Promise<Response> {
+export async function driveFile(
+  acc: MailAccountRecord,
+  node: string,
+): Promise<Response> {
   const [kind, a, b] = node.split(":");
-  if (kind !== "item" || !a || !b || !safeId(a) || !safeId(b)) throw new OutlookError("Fichier introuvable.");
+  if (kind !== "item" || !a || !b || !safeId(a) || !safeId(b))
+    throw new OutlookError("Fichier introuvable.");
   const token = await accessToken(acc);
-  const r = await fetch(`${GRAPH}/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/content`, { headers: { Authorization: `Bearer ${token}` }, redirect: "follow" });
-  if (!r.ok || !r.body) throw new OutlookError(`SharePoint : erreur ${r.status}`);
+  const r = await fetch(
+    `${GRAPH}/drives/${encodeURIComponent(a)}/items/${encodeURIComponent(b)}/content`,
+    { headers: { Authorization: `Bearer ${token}` }, redirect: "follow" },
+  );
+  if (!r.ok || !r.body)
+    throw new OutlookError(`SharePoint : erreur ${r.status}`);
   return r;
 }
 
@@ -404,9 +696,13 @@ export interface TeamsTranscript {
  * Transcriptions des réunions organisées par la personne depuis `sinceISO`.
  * Graph : GET /me/onlineMeetings/getAllTranscripts() (jeton délégué OnlineMeetingTranscript.Read.All).
  */
-export async function listTranscripts(acc: MailAccountRecord, sinceISO: string): Promise<TeamsTranscript[]> {
+export async function listTranscripts(
+  acc: MailAccountRecord,
+  sinceISO: string,
+): Promise<TeamsTranscript[]> {
   const out: TeamsTranscript[] = [];
-  let next: string | undefined = `/me/onlineMeetings/getAllTranscripts()?$top=100`;
+  let next: string | undefined =
+    `/me/onlineMeetings/getAllTranscripts()?$top=100`;
   for (let page = 0; next && page < 10; page++) {
     const j: {
       value?: { id?: string; meetingId?: string; createdDateTime?: string }[];
@@ -415,16 +711,28 @@ export async function listTranscripts(acc: MailAccountRecord, sinceISO: string):
     for (const t of j.value ?? []) {
       if (!t.id || !t.meetingId || !t.createdDateTime) continue;
       if (t.createdDateTime < sinceISO) continue;
-      out.push({ meetingId: t.meetingId, transcriptId: t.id, createdDateTime: t.createdDateTime });
+      out.push({
+        meetingId: t.meetingId,
+        transcriptId: t.id,
+        createdDateTime: t.createdDateTime,
+      });
     }
-    next = j["@odata.nextLink"]?.replace("https://graph.microsoft.com/v1.0", "");
+    next = j["@odata.nextLink"]?.replace(
+      "https://graph.microsoft.com/v1.0",
+      "",
+    );
   }
   return out;
 }
 
 /** Contenu VTT d'une transcription (texte brut). */
-export async function transcriptText(acc: MailAccountRecord, meetingId: string, transcriptId: string): Promise<string> {
-  if (!safeId(meetingId) || !safeId(transcriptId)) throw new OutlookError("Transcription introuvable.");
+export async function transcriptText(
+  acc: MailAccountRecord,
+  meetingId: string,
+  transcriptId: string,
+): Promise<string> {
+  if (!safeId(meetingId) || !safeId(transcriptId))
+    throw new OutlookError("Transcription introuvable.");
   const token = await accessToken(acc);
   const r = await fetch(
     `${GRAPH}/me/onlineMeetings/${encodeURIComponent(meetingId)}/transcripts/${encodeURIComponent(transcriptId)}/content?$format=text/vtt`,
@@ -441,14 +749,32 @@ export interface TeamsMeetingInfo {
 }
 
 /** Sujet, début et participants d'une réunion en ligne. */
-export async function meetingInfo(acc: MailAccountRecord, meetingId: string): Promise<TeamsMeetingInfo> {
+export async function meetingInfo(
+  acc: MailAccountRecord,
+  meetingId: string,
+): Promise<TeamsMeetingInfo> {
   if (!safeId(meetingId)) throw new OutlookError("Réunion introuvable.");
   const m = await graphAs<{
     subject?: string;
     startDateTime?: string;
-    participants?: { attendees?: { upn?: string; identity?: { user?: { displayName?: string } } }[]; organizer?: { upn?: string; identity?: { user?: { displayName?: string } } } };
-  }>(acc, `/me/onlineMeetings/${encodeURIComponent(meetingId)}?$select=subject,startDateTime,participants`);
-  const people = [m.participants?.organizer, ...(m.participants?.attendees ?? [])].filter(Boolean) as {
+    participants?: {
+      attendees?: {
+        upn?: string;
+        identity?: { user?: { displayName?: string } };
+      }[];
+      organizer?: {
+        upn?: string;
+        identity?: { user?: { displayName?: string } };
+      };
+    };
+  }>(
+    acc,
+    `/me/onlineMeetings/${encodeURIComponent(meetingId)}?$select=subject,startDateTime,participants`,
+  );
+  const people = [
+    m.participants?.organizer,
+    ...(m.participants?.attendees ?? []),
+  ].filter(Boolean) as {
     upn?: string;
     identity?: { user?: { displayName?: string } };
   }[];
@@ -462,5 +788,9 @@ export async function meetingInfo(acc: MailAccountRecord, meetingId: string): Pr
     seen.add(key);
     participants.push({ name, email });
   }
-  return { subject: m.subject || "Réunion Teams", start: m.startDateTime || "", participants };
+  return {
+    subject: m.subject || "Réunion Teams",
+    start: m.startDateTime || "",
+    participants,
+  };
 }

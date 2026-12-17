@@ -10,7 +10,13 @@ import {
   ShieldAlert,
   Video,
 } from "lucide-react";
-import { collection, deleteDoc, doc, getCountFromServer, getDocs } from "firebase/firestore";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getCountFromServer,
+  getDocs,
+} from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { TeamAccess } from "@/components/settings/TeamAccess";
 import { RolesPermissions } from "@/components/settings/RolesPermissions";
@@ -21,6 +27,7 @@ import { RulesRepair } from "@/components/settings/RulesRepair";
 import { AiCheck } from "@/components/settings/AiCheck";
 import { WhatsAppAccess } from "@/components/settings/WhatsAppAccess";
 import { MailAccounts } from "@/components/settings/MailAccounts";
+import { InboundMail } from "@/components/settings/InboundMail";
 import { useAiAllowed } from "@/lib/ui/useAiAllowed";
 import { useCrmUser } from "@/lib/rapport";
 
@@ -47,11 +54,36 @@ interface Integration {
 }
 
 const INTEGRATIONS: Integration[] = [
-  { icon: Cloud, name: "Firebase — CRM", detail: "Projet crm-netforce · Firestore temps réel", status: "ok" },
-  { icon: Cloud, name: "Firebase — Rapport d'activité", detail: "Projet netforce-38edf · Auth + Firestore", status: "ok" },
-  { icon: Mail, name: "Google OAuth (Gmail)", detail: "Envoi direct des emails — à brancher", status: "todo" },
-  { icon: Video, name: "Google Meet", detail: "Liens visio sur les RDV — à brancher", status: "todo" },
-  { icon: Globe, name: "Hébergement IONOS", detail: "Déploiement de l'appli — à venir", status: "todo" },
+  {
+    icon: Cloud,
+    name: "Firebase — CRM",
+    detail: "Projet crm-netforce · Firestore temps réel",
+    status: "ok",
+  },
+  {
+    icon: Cloud,
+    name: "Firebase — Rapport d'activité",
+    detail: "Projet netforce-38edf · Auth + Firestore",
+    status: "ok",
+  },
+  {
+    icon: Mail,
+    name: "Google OAuth (Gmail)",
+    detail: "Envoi direct des emails — à brancher",
+    status: "todo",
+  },
+  {
+    icon: Video,
+    name: "Google Meet",
+    detail: "Liens visio sur les RDV — à brancher",
+    status: "todo",
+  },
+  {
+    icon: Globe,
+    name: "Hébergement IONOS",
+    detail: "Déploiement de l'appli — à venir",
+    status: "todo",
+  },
 ];
 
 export default function SettingsPage() {
@@ -68,7 +100,9 @@ export default function SettingsPage() {
     if (!isAdmin) return;
     for (const c of COLLECTIONS) {
       getCountFromServer(collection(db, c.id))
-        .then((snap) => setCounts((prev) => ({ ...prev, [c.id]: snap.data().count })))
+        .then((snap) =>
+          setCounts((prev) => ({ ...prev, [c.id]: snap.data().count })),
+        )
         .catch(() => setCounts((prev) => ({ ...prev, [c.id]: null })));
     }
   }, [isAdmin]);
@@ -81,7 +115,9 @@ export default function SettingsPage() {
         const snap = await getDocs(collection(db, c.id));
         backup[c.id] = snap.docs.map((d) => d.data());
       }
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(backup, null, 2)], {
+        type: "application/json",
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -116,14 +152,19 @@ export default function SettingsPage() {
     return (
       <div className="h-full">
         <div className="border-border bg-background/95 border-b px-4 py-4 backdrop-blur-sm sm:px-6 lg:px-8 lg:py-6">
-          <h1 className="text-foreground text-xl font-bold sm:text-2xl">Paramètres</h1>
+          <h1 className="text-foreground text-xl font-bold sm:text-2xl">
+            Paramètres
+          </h1>
         </div>
         {!userLoading && (
           <div className="mx-auto max-w-3xl p-4 sm:p-6 lg:p-8">
             <div className="border-border bg-card rounded-2xl border p-5 shadow-(--shadow-card)">
-              <p className="text-foreground text-sm font-semibold">Les réglages du CRM sont gérés par les admins.</p>
+              <p className="text-foreground text-sm font-semibold">
+                Les réglages du CRM sont gérés par les admins.
+              </p>
               <p className="text-muted-foreground mt-1 text-sm">
-                Pour un accès à une section, une boîte mail à brancher ou un changement dans l&apos;équipe, demande à Gérard ou à Laurent.
+                Pour un accès à une section, une boîte mail à brancher ou un
+                changement dans l&apos;équipe, demande à Gérard ou à Laurent.
               </p>
             </div>
           </div>
@@ -134,7 +175,9 @@ export default function SettingsPage() {
   return (
     <div className="h-full">
       <div className="border-border bg-background/95 border-b px-4 py-4 backdrop-blur-sm sm:px-6 lg:px-8 lg:py-6">
-        <h1 className="text-foreground text-xl font-bold sm:text-2xl">Paramètres</h1>
+        <h1 className="text-foreground text-xl font-bold sm:text-2xl">
+          Paramètres
+        </h1>
         <p className="text-muted-foreground mt-1 text-sm">
           Données, sauvegardes et intégrations du CRM
         </p>
@@ -161,6 +204,8 @@ export default function SettingsPage() {
 
         <MailAccounts />
 
+        <InboundMail />
+
         <FileStorage />
 
         <DuplicateFiles />
@@ -184,9 +229,16 @@ export default function SettingsPage() {
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {COLLECTIONS.map((c) => (
-              <div key={c.id} className="border-border bg-muted/40 rounded-lg border px-3 py-2">
+              <div
+                key={c.id}
+                className="border-border bg-muted/40 rounded-lg border px-3 py-2"
+              >
                 <p className="text-foreground text-lg font-bold">
-                  {counts[c.id] === undefined ? "…" : counts[c.id] === null ? "—" : counts[c.id]}
+                  {counts[c.id] === undefined
+                    ? "…"
+                    : counts[c.id] === null
+                      ? "—"
+                      : counts[c.id]}
                 </p>
                 <p className="text-muted-foreground text-[10px] font-semibold uppercase">
                   {c.label}
@@ -195,8 +247,9 @@ export default function SettingsPage() {
             ))}
           </div>
           <p className="text-muted-foreground mt-3 text-xs">
-            La sauvegarde JSON contient toutes les collections ci-dessus — garde-la précieusement
-            avant toute grosse manipulation. (Les fichiers de la Data Room ne sont pas inclus.)
+            La sauvegarde JSON contient toutes les collections ci-dessus —
+            garde-la précieusement avant toute grosse manipulation. (Les
+            fichiers de la Data Room ne sont pas inclus.)
           </p>
         </div>
 
@@ -208,11 +261,21 @@ export default function SettingsPage() {
           </h2>
           <div className="space-y-2">
             {INTEGRATIONS.map((i) => (
-              <div key={i.name} className="border-border flex items-center gap-3 rounded-lg border px-3 py-2.5">
-                <i.icon className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
+              <div
+                key={i.name}
+                className="border-border flex items-center gap-3 rounded-lg border px-3 py-2.5"
+              >
+                <i.icon
+                  className="h-4 w-4 shrink-0 text-gray-400"
+                  aria-hidden="true"
+                />
                 <div className="min-w-0 flex-1">
-                  <p className="text-foreground text-sm font-semibold">{i.name}</p>
-                  <p className="text-muted-foreground truncate text-xs">{i.detail}</p>
+                  <p className="text-foreground text-sm font-semibold">
+                    {i.name}
+                  </p>
+                  <p className="text-muted-foreground truncate text-xs">
+                    {i.detail}
+                  </p>
                 </div>
                 <span
                   className={
@@ -242,8 +305,13 @@ export default function SettingsPage() {
             {["emailQueue", "automationLog"].map((id) => {
               const label = COLLECTIONS.find((c) => c.id === id)?.label ?? id;
               return (
-                <div key={id} className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2.5">
-                  <p className="text-foreground text-sm font-medium">Vider « {label} »</p>
+                <div
+                  key={id}
+                  className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2.5"
+                >
+                  <p className="text-foreground text-sm font-medium">
+                    Vider « {label} »
+                  </p>
                   {confirmPurge === id ? (
                     <button
                       type="button"
