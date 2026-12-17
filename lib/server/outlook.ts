@@ -26,11 +26,18 @@ export interface Caps {
   files?: boolean;
   /** Lecture des réunions Teams et de leurs transcriptions (comptes rendus automatiques). */
   meetings?: boolean;
+  /** Créer des réunions Teams (enregistrement auto) et poser l'événement dans l'agenda. */
+  organize?: boolean;
 }
 /** Réunions en ligne + transcriptions des réunions organisées par la personne. */
 export const MEETING_SCOPES = [
   "OnlineMeetings.Read",
   "OnlineMeetingTranscript.Read.All",
+];
+/** Création de réunions Teams (avec enregistrement auto) + pose de l'événement dans l'agenda. */
+export const ORGANIZE_SCOPES = [
+  "OnlineMeetings.ReadWrite",
+  "Calendars.ReadWrite",
 ];
 const scopesOf = (c: Caps | boolean = {}) => {
   const caps = typeof c === "boolean" ? { send: c } : c;
@@ -39,6 +46,7 @@ const scopesOf = (c: Caps | boolean = {}) => {
     ...(caps.send ? ["Mail.Send"] : []),
     ...(caps.files ? ["Files.Read.All"] : []),
     ...(caps.meetings ? MEETING_SCOPES : []),
+    ...(caps.organize ? ORGANIZE_SCOPES : []),
   ];
 };
 
@@ -59,6 +67,8 @@ export interface MailAccountRecord {
   canFiles?: boolean;
   /** Autorisation de lire les réunions Teams et leurs transcriptions. */
   canMeetings?: boolean;
+  /** Autorisation de créer des réunions Teams (enregistrement auto) et des événements d'agenda. */
+  canOrganize?: boolean;
 }
 
 export interface MailMessage {
@@ -133,6 +143,7 @@ export function signState(payload: {
   send?: boolean;
   files?: boolean;
   meetings?: boolean;
+  organize?: boolean;
 }): string {
   const body = Buffer.from(
     JSON.stringify({
@@ -151,6 +162,7 @@ export function readState(state: string): {
   send?: boolean;
   files?: boolean;
   meetings?: boolean;
+  organize?: boolean;
 } {
   const [body, sig] = state.split(".");
   if (
@@ -169,6 +181,7 @@ export function readState(state: string): {
     send?: boolean;
     files?: boolean;
     meetings?: boolean;
+    organize?: boolean;
     exp: number;
   };
   if (!p.exp || p.exp < Date.now())
@@ -260,6 +273,14 @@ export async function connectFromCode(
     throw new OutlookError(
       "Microsoft n'a pas accordé la lecture des transcriptions (OnlineMeetingTranscript.Read.All) : ajoute cette autorisation à l'application Azure et accorde le consentement administrateur, puis recommence.",
     );
+  const grantedOrganize =
+    !!caps.organize &&
+    has("OnlineMeetings.ReadWrite") &&
+    has("Calendars.ReadWrite");
+  if (caps.organize && !grantedOrganize)
+    throw new OutlookError(
+      "Microsoft n'a pas accordé la création de réunions (OnlineMeetings.ReadWrite + Calendars.ReadWrite) : ajoute ces autorisations à l'application Azure, puis recommence.",
+    );
   if (!t.refresh_token)
     throw new OutlookError(
       "Microsoft n'a pas donné d'accès durable (offline_access) : vérifie les autorisations de l'application.",
@@ -288,6 +309,7 @@ export async function connectFromCode(
     canSend: canSend || (!send && !!prev?.canSend),
     canFiles: grantedFiles || (!caps.files && !!prev?.canFiles),
     canMeetings: grantedMeetings || (!caps.meetings && !!prev?.canMeetings),
+    canOrganize: grantedOrganize || (!caps.organize && !!prev?.canOrganize),
   };
   await (
     await store()
@@ -325,6 +347,7 @@ async function accessToken(acc: MailAccountRecord): Promise<string> {
         send: !!acc.canSend,
         files: !!acc.canFiles,
         meetings: !!acc.canMeetings,
+        organize: !!acc.canOrganize,
       },
     );
     tokens.set(acc.id, {
@@ -682,6 +705,105 @@ export async function driveFile(
 export async function meetingsAccounts(): Promise<MailAccountRecord[]> {
   if (!outlookConfigured()) return [];
   return (await listAccounts()).filter((a) => a.canMeetings);
+}
+
+/** Boîtes branchées avec le droit de créer des réunions Teams (enregistrement auto). */
+export async function organizeAccounts(): Promise<MailAccountRecord[]> {
+  if (!outlookConfigured()) return [];
+  return (await listAccounts()).filter((a) => a.canOrganize);
+}
+
+export interface NewTeamsMeeting {
+  subject: string;
+  /** Début et fin au format ISO 8601 UTC (…Z). */
+  startISO: string;
+  endISO: string;
+  /** Adresses des invités (facultatif) : ils reçoivent une invitation d'agenda. */
+  attendees?: string[];
+}
+export interface TeamsMeetingCreated {
+  joinUrl: string;
+  meetingId: string;
+  eventWebLink?: string;
+  organizer: string;
+}
+
+/**
+ * Crée une réunion Teams avec enregistrement + transcription automatiques (recordAutomatically),
+ * puis pose un événement d'agenda contenant le lien (et envoie les invitations aux destinataires).
+ * Nécessite une boîte branchée avec l'autorisation « organiser » (OnlineMeetings.ReadWrite + Calendars.ReadWrite)
+ * et la politique Teams d'auto-enregistrement activée côté administrateur.
+ */
+export async function createTeamsMeeting(
+  acc: MailAccountRecord,
+  input: NewTeamsMeeting,
+): Promise<TeamsMeetingCreated> {
+  const token = await accessToken(acc);
+  // 1. Réunion en ligne avec enregistrement automatique.
+  const mr = await fetch(`${GRAPH}/me/onlineMeetings`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      subject: input.subject,
+      startDateTime: input.startISO,
+      endDateTime: input.endISO,
+      recordAutomatically: true,
+    }),
+  });
+  const mj = (await mr.json().catch(() => ({}))) as {
+    id?: string;
+    joinWebUrl?: string;
+    joinUrl?: string;
+    error?: { message?: string };
+  };
+  const joinUrl = mj.joinWebUrl || mj.joinUrl || "";
+  if (!mr.ok || !joinUrl) {
+    const msg = `Création de la réunion Teams refusée : ${mj.error?.message ?? `erreur ${mr.status}`}`;
+    if (mr.status === 401 || mr.status === 403)
+      await (await store())
+        .update(MAIL_COLLECTION, acc.id, { lastError: msg })
+        .catch(() => null);
+    throw new OutlookError(msg);
+  }
+  // 2. Événement d'agenda avec le lien (et invitations). La réunion existe déjà : l'événement est un plus.
+  let eventWebLink: string | undefined;
+  const dt = (iso: string) => iso.replace(/Z$/, "");
+  try {
+    const ev = await fetch(`${GRAPH}/me/events`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        subject: input.subject,
+        start: { dateTime: dt(input.startISO), timeZone: "UTC" },
+        end: { dateTime: dt(input.endISO), timeZone: "UTC" },
+        location: { displayName: "Réunion Microsoft Teams" },
+        body: {
+          contentType: "HTML",
+          content: `Réunion Microsoft Teams (enregistrée et transcrite automatiquement).<br><br><a href="${joinUrl}">Rejoindre la réunion Teams</a>`,
+        },
+        attendees: (input.attendees ?? []).map((a) => ({
+          emailAddress: { address: a },
+          type: "required",
+        })),
+      }),
+    });
+    const ej = (await ev.json().catch(() => ({}))) as { webLink?: string };
+    if (ev.ok) eventWebLink = ej.webLink;
+  } catch {
+    // Pas grave : la réunion est créée, seul l'événement d'agenda a échoué.
+  }
+  return {
+    joinUrl,
+    meetingId: mj.id ?? "",
+    eventWebLink,
+    organizer: acc.email,
+  };
 }
 
 export interface TeamsTranscript {

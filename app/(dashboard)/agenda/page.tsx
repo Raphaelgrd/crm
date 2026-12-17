@@ -1,7 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Video, Calendar, Bookmark, ChevronLeft, ChevronRight, Check } from "lucide-react";
+import {
+  Video,
+  Calendar,
+  Bookmark,
+  ChevronLeft,
+  ChevronRight,
+  Check,
+} from "lucide-react";
 import {
   AgendaEvent,
   AgendaEventInput,
@@ -10,6 +17,7 @@ import {
   useAgenda,
 } from "@/lib/agenda";
 import EventModal from "@/components/agenda/EventModal";
+import TeamsMeetingButton from "@/components/agenda/TeamsMeetingButton";
 import { useNouveau } from "@/lib/ui/nouveau";
 
 const WEEKDAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -36,7 +44,9 @@ export default function AgendaPage() {
       map.set(e.date, list);
     }
     for (const list of map.values()) {
-      list.sort((a, b) => (a.startTime || "99").localeCompare(b.startTime || "99"));
+      list.sort((a, b) =>
+        (a.startTime || "99").localeCompare(b.startTime || "99"),
+      );
     }
     return map;
   }, [events]);
@@ -93,6 +103,7 @@ export default function AgendaPage() {
               </div>
             </div>
             <div className="hidden items-center gap-2 sm:flex">
+              <TeamsMeetingButton />
               <button
                 type="button"
                 onClick={() => openCreate({ type: "rdv", visio: true })}
@@ -120,6 +131,7 @@ export default function AgendaPage() {
             </div>
           </div>
           <div className="mt-3 flex items-center gap-2 sm:hidden">
+            <TeamsMeetingButton className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700" />
             <button
               type="button"
               onClick={() => openCreate({ type: "rdv", visio: true })}
@@ -145,7 +157,8 @@ export default function AgendaPage() {
             type="button"
             onClick={() => navigate(-1)}
             className="hover:bg-muted rounded-lg border border-gray-200 p-1.5 transition-colors"
-            aria-label="Mois précédent" title="Mois précédent"
+            aria-label="Mois précédent"
+            title="Mois précédent"
           >
             <ChevronLeft className="h-4 w-4 text-gray-500" aria-hidden="true" />
           </button>
@@ -153,9 +166,13 @@ export default function AgendaPage() {
             type="button"
             onClick={() => navigate(1)}
             className="hover:bg-muted rounded-lg border border-gray-200 p-1.5 transition-colors"
-            aria-label="Mois suivant" title="Mois suivant"
+            aria-label="Mois suivant"
+            title="Mois suivant"
           >
-            <ChevronRight className="h-4 w-4 text-gray-500" aria-hidden="true" />
+            <ChevronRight
+              className="h-4 w-4 text-gray-500"
+              aria-hidden="true"
+            />
           </button>
           <button
             type="button"
@@ -188,7 +205,9 @@ export default function AgendaPage() {
           </div>
           <div
             className="grid min-h-0 flex-1 grid-cols-7"
-            style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+            style={{
+              gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))`,
+            }}
           >
             {weeks.flat().map((day) => {
               const key = toDateKey(day);
@@ -229,13 +248,22 @@ export default function AgendaPage() {
                     </span>
                   </div>
                   {dayEvents.length > 0 && (
-                    <div className="flex flex-wrap justify-center gap-0.5 sm:hidden" aria-hidden="true">
+                    <div
+                      className="flex flex-wrap justify-center gap-0.5 sm:hidden"
+                      aria-hidden="true"
+                    >
                       {dayEvents.slice(0, 4).map((e) => (
                         <span
                           key={e.id}
                           className={
                             "h-1.5 w-1.5 rounded-full " +
-                            (e.type === "rdv" ? (e.visio ? "bg-green-500" : "bg-blue-500") : e.done ? "bg-gray-300" : "bg-amber-500")
+                            (e.type === "rdv"
+                              ? e.visio
+                                ? "bg-green-500"
+                                : "bg-blue-500"
+                              : e.done
+                                ? "bg-gray-300"
+                                : "bg-amber-500")
                           }
                         />
                       ))}
@@ -263,9 +291,14 @@ export default function AgendaPage() {
                         title={e.title}
                       >
                         {e.type === "tache" && e.done && (
-                          <Check className="mr-0.5 inline h-3 w-3" aria-hidden="true" />
+                          <Check
+                            className="mr-0.5 inline h-3 w-3"
+                            aria-hidden="true"
+                          />
                         )}
-                        {e.startTime && <span className="font-semibold">{e.startTime} </span>}
+                        {e.startTime && (
+                          <span className="font-semibold">{e.startTime} </span>
+                        )}
                         {e.title}
                       </button>
                     ))}
@@ -285,7 +318,11 @@ export default function AgendaPage() {
         <section className="mt-4 sm:hidden" aria-label="Jour sélectionné">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="text-foreground text-sm font-semibold capitalize">
-              {new Date(selectedDay + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
+              {new Date(selectedDay + "T12:00:00").toLocaleDateString("fr-FR", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+              })}
             </h2>
             <button
               type="button"
@@ -315,16 +352,28 @@ export default function AgendaPage() {
                     <span
                       className={
                         "h-2.5 w-2.5 shrink-0 rounded-full " +
-                        (e.type === "rdv" ? (e.visio ? "bg-green-500" : "bg-blue-500") : e.done ? "bg-gray-300" : "bg-amber-500")
+                        (e.type === "rdv"
+                          ? e.visio
+                            ? "bg-green-500"
+                            : "bg-blue-500"
+                          : e.done
+                            ? "bg-gray-300"
+                            : "bg-amber-500")
                       }
                       aria-hidden="true"
                     />
                     <span className="text-muted-foreground w-11 shrink-0 text-xs font-semibold tabular-nums">
                       {e.startTime || (e.type === "tache" ? "Tâche" : "")}
                     </span>
-                    <span className={`text-foreground min-w-0 flex-1 text-sm font-medium ${e.done ? "text-muted-foreground line-through" : ""}`}>
+                    <span
+                      className={`text-foreground min-w-0 flex-1 text-sm font-medium ${e.done ? "text-muted-foreground line-through" : ""}`}
+                    >
                       {e.title}
-                      {e.contactName && <span className="text-muted-foreground block truncate text-xs font-normal">{e.contactName}</span>}
+                      {e.contactName && (
+                        <span className="text-muted-foreground block truncate text-xs font-normal">
+                          {e.contactName}
+                        </span>
+                      )}
                     </span>
                   </button>
                 </li>
