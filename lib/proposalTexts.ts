@@ -8,14 +8,19 @@ export const FACT_SEP = " :: ";
 
 export interface ProposalTextsDoc {
   countryId: string;
-  lang: "fr" | "en";
+  lang: "fr" | "en" | "local";
   labels: Record<string, string>;
+  /** 3ᵉ langue seulement : étiquettes fixes du modèle (chrome) traduites dans la langue du pays. */
+  chrome?: Record<string, string>;
+  /** 3ᵉ langue : code ISO 639-1 (ex. « es ») et nom dans sa propre écriture (ex. « Español »). */
+  localLang?: string;
+  localName?: string;
   updatedAt?: string;
   updatedBy?: string;
   history?: { at: string; by: string; summary: string }[];
 }
 
-export const proposalDocId = (countryId: string, lang: "fr" | "en") => `${countryId}__${lang}`;
+export const proposalDocId = (countryId: string, lang: "fr" | "en" | "local") => `${countryId}__${lang}`;
 
 /** Textes remplacés, nettoyés : identifiants simples, textes non vides et bornés. */
 export function cleanLabels(raw: unknown): Record<string, string> {

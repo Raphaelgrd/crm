@@ -15,11 +15,13 @@ import { DossierView } from "@/components/pays/DossierView";
 // Proposition commerciale d'un pays (contrat 3 ans 10 / 30 / 60, options), prête à imprimer ou à enregistrer en PDF.
 // Ouvert depuis « Pays & distributeurs » : /proposition-pays?pays=<id>&lang=fr|en&pour=<distributeur>&options=<id1,id2>
 
+type PropTexts = { labels?: Record<string, string>; chrome?: Record<string, string>; localLang?: string | null; localName?: string | null };
+
 function Dossier() {
   const q = useSearchParams();
   const { user, loading } = useCrmUser();
   const id = q.get("pays") ?? "";
-  const lang: Lang = q.get("lang") === "en" ? "en" : "fr";
+  const [lang, setLang] = useState<Lang>(q.get("lang") === "en" ? "en" : q.get("lang") === "local" ? "local" : "fr");
   const recipient = (q.get("pour") ?? "").slice(0, 120);
   const optionIds = (q.get("options") ?? "")
     .split(",")
@@ -29,8 +31,18 @@ function Dossier() {
     country: MarketCountry;
     settings: ProposalSettings;
     labels: Record<string, string>;
+    chrome?: Record<string, string>;
+    localName?: string;
+    hasLocal: boolean;
   } | null>(null);
   const [error, setError] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const [genError, setGenError] = useState("");
+
+  const fetchTexts = (countryId: string, l: Lang) =>
+    authFetch(`/api/pays/proposition-textes?pays=${encodeURIComponent(countryId)}&lang=${l}`, { cache: "no-store" })
+      .then((x) => (x.ok ? (x.json() as Promise<PropTexts>) : ({} as PropTexts)))
+      .catch(() => ({}) as PropTexts);
 
   useEffect(() => {
     if (loading) return;
@@ -56,16 +68,43 @@ function Dossier() {
           throw new Error(
             "Pays introuvable : réimporte la fiche pays ou choisis un autre pays.",
           );
-        // Textes déjà modifiés pour ce pays et cette langue (sinon ceux du modèle).
-        const t = await authFetch(`/api/pays/proposition-textes?pays=${encodeURIComponent(country.id)}&lang=${lang}`, { cache: "no-store" })
-          .then((x) => (x.ok ? (x.json() as Promise<{ labels?: Record<string, string> }>) : {}))
-          .catch(() => ({}) as { labels?: Record<string, string> });
-        setData({ country, settings: cleanSettings(j.settings), labels: (t as { labels?: Record<string, string> }).labels ?? {} });
+        // Textes de la langue affichée + état de la 3ᵉ langue (pour le sélecteur). En « local », un seul appel suffit.
+        const t = await fetchTexts(country.id, lang);
+        const loc = lang === "local" ? t : await fetchTexts(country.id, "local");
+        setData({
+          country,
+          settings: cleanSettings(j.settings),
+          labels: t.labels ?? {},
+          chrome: loc.chrome,
+          localName: loc.localName ?? undefined,
+          hasLocal: !!loc.localName,
+        });
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       }
     })();
   }, [id, lang, user, loading]);
+
+  const generateLocal = async () => {
+    if (!data) return;
+    setGenerating(true);
+    setGenError("");
+    try {
+      const r = await authFetch("/api/pays/proposition-textes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pays: data.country.id }),
+      });
+      const j = (await r.json().catch(() => ({}))) as PropTexts & { error?: string };
+      if (!r.ok || !j.chrome) throw new Error(j.error ?? `Erreur ${r.status}`);
+      setData((d) => (d ? { ...d, labels: j.labels ?? {}, chrome: j.chrome, localName: j.localName ?? undefined, hasLocal: true } : d));
+      setLang("local");
+    } catch (e) {
+      setGenError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   if (error)
     return (
@@ -86,14 +125,30 @@ function Dossier() {
       </p>
     );
   return (
-    <DossierView
-      country={data.country}
-      settings={data.settings}
-      lang={lang}
-      labels={data.labels}
-      recipient={recipient}
-      optionIds={optionIds}
-    />
+    <>
+      {genError && (
+        <div style={{ position: "fixed", top: 8, left: "50%", transform: "translateX(-50%)", zIndex: 50, background: "#B42318", color: "#fff", padding: "8px 14px", borderRadius: 8, fontFamily: "system-ui, sans-serif", fontSize: 13, maxWidth: "90%" }}>
+          Traduction impossible : {genError}
+          <button type="button" onClick={() => setGenError("")} style={{ marginLeft: 10, background: "transparent", border: "1px solid rgba(255,255,255,.5)", color: "#fff", borderRadius: 6, cursor: "pointer", padding: "2px 8px" }}>
+            Fermer
+          </button>
+        </div>
+      )}
+      <DossierView
+        country={data.country}
+        settings={data.settings}
+        lang={lang}
+        labels={data.labels}
+        recipient={recipient}
+        optionIds={optionIds}
+        localChrome={lang === "local" ? data.chrome : undefined}
+        localName={data.localName}
+        onLang={setLang}
+        onGenerateLocal={() => void generateLocal()}
+        generatingLocal={generating}
+        hasLocal={data.hasLocal}
+      />
+    </>
   );
 }
 

@@ -12,6 +12,7 @@ import Link from "next/link";
 import {
   CONTINENT_EN,
   TEXTS,
+  buildLocalProposalChrome,
   computeProposal,
   countryIso,
   countryName,
@@ -43,6 +44,12 @@ export function DossierView({
   recipient,
   optionIds = [],
   labels: initialLabels = NO_LABELS,
+  localChrome,
+  localName,
+  onLang,
+  onGenerateLocal,
+  generatingLocal = false,
+  hasLocal = false,
 }: {
   country: MarketCountry;
   settings: ProposalSettings;
@@ -52,9 +59,20 @@ export function DossierView({
   optionIds?: string[];
   /** Textes déjà modifiés pour ce pays et cette langue (les autres sont ceux du modèle). */
   labels?: Record<string, string>;
+  /** 3ᵉ langue : étiquettes fixes traduites (utilisées seulement quand lang === "local"). */
+  localChrome?: Record<string, string> | null;
+  /** 3ᵉ langue : nom de la langue du pays (ex. « Español »). */
+  localName?: string;
+  /** Changer de langue (affiche le sélecteur FR / EN / langue du pays). */
+  onLang?: (l: Lang) => void;
+  /** Générer / retraduire la 3ᵉ langue. */
+  onGenerateLocal?: () => void;
+  generatingLocal?: boolean;
+  /** La 3ᵉ langue existe déjà pour ce pays. */
+  hasLocal?: boolean;
 }) {
-  // La 3ᵉ langue (contenu traduit du dossier) n'est pas encore branchée ici : repli sur le français.
-  const t = lang === "en" ? TEXTS.en : TEXTS.fr;
+  // 3ᵉ langue : étiquettes traduites + phrases calculées avec chiffres vivants ; sinon FR / EN.
+  const t = lang === "local" ? buildLocalProposalChrome(localChrome) : lang === "en" ? TEXTS.en : TEXTS.fr;
   const p = useMemo(() => computeProposal(c, s), [c, s]);
   const name = countryName(c, lang);
   const [copied, setCopied] = useState<"" | "ok" | "ko">("");
@@ -352,7 +370,7 @@ export function DossierView({
         <div className="bar edit-bar">
           <span className="ed-badge">Modification</span>
           <span style={{ fontWeight: 600 }}>
-            {name} · {lang === "fr" ? "version française" : "version anglaise"}
+            {name} · {lang === "fr" ? "version française" : lang === "en" ? "version anglaise" : `version ${localName || "langue du pays"}`}
           </span>
           <span style={{ fontSize: 13, color: dirty ? "#B36B00" : "#5B6680" }}>
             {dirty ? `● ${undo.length} modification${undo.length > 1 ? "s" : ""} non enregistrée${undo.length > 1 ? "s" : ""}` : "Aucune modification"}
@@ -378,16 +396,36 @@ export function DossierView({
             ← Retour
           </Link>
           <span>
-            {name} · {lang.toUpperCase()}
+            {name} · {lang === "local" ? localName || "Langue du pays" : lang.toUpperCase()}
             {recipient ? ` · ${recipient}` : ""}
           </span>
+          {onLang && (
+            <div role="group" aria-label="Langue" style={{ display: "flex", border: "1px solid rgba(255,255,255,.3)", borderRadius: 8, overflow: "hidden" }}>
+              {([{ l: "fr" as Lang, label: "FR" }, { l: "en" as Lang, label: "EN" }, ...(hasLocal ? [{ l: "local" as Lang, label: localName || "Pays" }] : [])]).map(({ l, label }) => (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={lang === l}
+                  onClick={() => onLang(l)}
+                  style={{ padding: "7px 12px", border: "none", borderLeft: l === "fr" ? "none" : "1px solid rgba(255,255,255,.3)", background: lang === l ? "#fff" : "transparent", color: lang === l ? NAVY : "#fff", fontWeight: 600, fontSize: 14, cursor: "pointer", borderRadius: 0 }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          {onLang && onGenerateLocal && !hasLocal && (
+            <button type="button" className="ghost" disabled={generatingLocal} onClick={onGenerateLocal} title="Claude traduit la proposition dans la langue principale du pays (FR et EN restent disponibles)">
+              {generatingLocal ? "Traduction…" : "+ Langue du pays"}
+            </button>
+          )}
           <button
             type="button"
             disabled={pdf === "busy"}
             onClick={async () => {
               setPdf("busy");
               try {
-                await downloadPdf(".dossier", `Proposition-commerciale-${name}-${lang.toUpperCase()}`);
+                await downloadPdf(".dossier", `Proposition-commerciale-${name}-${lang === "local" ? (localName || "LANGUE").replace(/[^A-Za-z0-9]/g, "").toUpperCase() || "LOC" : lang.toUpperCase()}`);
                 setPdf("");
               } catch (e) {
                 setPdf(e instanceof Error ? e.message : String(e));
@@ -431,7 +469,7 @@ export function DossierView({
           </button>
         </div>
       )}
-      {draft && (
+      {draft && lang !== "local" && (
         <div className="ed-assistant">
           <EditAssistant
             turns={turns}

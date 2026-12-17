@@ -471,6 +471,144 @@ export const TEXTS = {
   },
 };
 
+// --- 3ᵉ langue (langue du pays) pour la proposition commerciale ---
+// Même principe que pour l'analyse 360° : on part de l'anglais mis à plat (TEXTS.en), on fait traduire
+// ce dictionnaire dans la langue du pays, puis buildLocalProposalChrome reconstruit la forme de TEXTS.en
+// (fonctions calculées avec les chiffres vivants, listes redécoupées). Repli sur l'anglais si une
+// étiquette manque. Les chiffres restent toujours calculés par le CRM.
+const CHROME_LINE = "\n";
+const CHROME_FACT = " :: ";
+
+/** Dictionnaire anglais à plat de TEXTS : chaînes, gabarits à trous ({country} {rate} {years}) et listes (lignes séparées par des retours). */
+export const TEXTS_TPL_EN: Record<string, string> = {
+  docTitle: "Partnership proposal",
+  preparedFor: "Prepared for",
+  date: "Date",
+  confidential: "Confidential — not for distribution",
+  tagline: "HIGH-TECH TACTICAL GLOVE",
+  visionTitle: "Netforce and the E-StunGlove",
+  visionLead:
+    "Between inaction that puts officers at risk and force that causes irreversible harm, there was nothing. Netforce designed the E-StunGlove (G.I.E, electric impulse glove) to fill that gap: control a threat at contact range, with no projectile and no lethal force.",
+  facts: TEXTS.en.facts.map(([a, b]) => `${a}${CHROME_FACT}${b}`).join(CHROME_LINE),
+  visionClose: "Our ambition: make the E-StunGlove the standard for intermediate force at contact range, with a reference distributor in every country.",
+  marketTitle: "The market",
+  marketLead: "{country}: security forces and E-StunGlove potential.",
+  population: "Population",
+  police: "Law enforcement",
+  military: "Military",
+  security: "Private security staff",
+  forces: "Total security forces",
+  potential: "Market potential (pairs)",
+  potentialNote: "{rate}% of security forces equipped",
+  crime: "Crime index",
+  safety: "Safety index",
+  offerTitle: "Commercial proposal",
+  offerLead: "A 3-year distribution agreement with territorial exclusivity for {years} years, and a progressive volume ramp-up.",
+  year: "Year",
+  share: "Share of contract",
+  pairs: "Pairs",
+  amount: "Purchase amount",
+  total: "3-year total",
+  firstOrder: "First order (year 1)",
+  deposit: "Deposit with order ({rate}%)",
+  unitPrice: "Distributor purchase price",
+  resalePrice: "Recommended resale price",
+  perPair: "per pair",
+  turnover: "Distributor 3-year revenue",
+  margin: "Distributor 3-year gross margin",
+  marginRate: "a margin of",
+  basis: "Contract based on {rate}% of the country's security forces, in pairs of gloves.",
+  supportTitle: "What Netforce provides",
+  support: TEXTS.en.support.join(CHROME_LINE),
+  stepsTitle: "Next steps",
+  steps: TEXTS.en.steps.join(CHROME_LINE),
+  disclaimer: TEXTS.en.disclaimer,
+  contact: "Contact",
+  optionsTitle: "Options",
+  optionsLead: "In addition to the agreement, the following options are available to you.",
+  option: "Option",
+  price: "Price",
+  over3: "Over 3 years",
+  flat: "one-off",
+  included: "Included",
+};
+
+/** Nettoie un dictionnaire d'étiquettes 3ᵉ langue de la proposition (clés connues, textes bornés). */
+export function cleanProposalChrome(raw: unknown): Record<string, string> {
+  const r = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  const out: Record<string, string> = {};
+  for (const k of Object.keys(TEXTS_TPL_EN)) {
+    const v = r[k];
+    if (typeof v === "string" && v.trim()) out[k] = v.replace(/\r/g, "").trim().slice(0, 3000);
+  }
+  return out;
+}
+
+const fillProp = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);
+const splitLines = (s: string) => s.split(CHROME_LINE).map((x) => x.trim()).filter(Boolean);
+
+/** Chrome (étiquettes) de la proposition dans la 3ᵉ langue, de la même forme que TEXTS.en. Repli EN si manquant. */
+export function buildLocalProposalChrome(flat: Record<string, string> | null | undefined): typeof TEXTS.en {
+  const g = (k: string) => (flat && flat[k]) || TEXTS_TPL_EN[k] || "";
+  const factsRaw = (flat && flat.facts) || TEXTS_TPL_EN.facts;
+  const facts = splitLines(factsRaw).map((l) => {
+    const parts = l.split(CHROME_FACT);
+    return parts.length >= 2 ? [parts[0].trim(), parts.slice(1).join(CHROME_FACT).trim()] : [l, ""];
+  });
+  const support = splitLines((flat && flat.support) || TEXTS_TPL_EN.support);
+  const steps = splitLines((flat && flat.steps) || TEXTS_TPL_EN.steps);
+  return {
+    docTitle: g("docTitle"),
+    preparedFor: g("preparedFor"),
+    date: g("date"),
+    confidential: g("confidential"),
+    visionTitle: g("visionTitle"),
+    visionLead: g("visionLead"),
+    facts: facts.length ? facts : TEXTS.en.facts,
+    visionClose: g("visionClose"),
+    marketTitle: g("marketTitle"),
+    marketLead: (country: string) => fillProp(g("marketLead"), { country }),
+    population: g("population"),
+    police: g("police"),
+    military: g("military"),
+    security: g("security"),
+    forces: g("forces"),
+    potential: g("potential"),
+    potentialNote: (rate: number) => fillProp(g("potentialNote"), { rate: String(Math.round(rate * 100)) }),
+    crime: g("crime"),
+    safety: g("safety"),
+    offerTitle: g("offerTitle"),
+    offerLead: (years: number) => fillProp(g("offerLead"), { years: String(years) }),
+    year: g("year"),
+    share: g("share"),
+    pairs: g("pairs"),
+    amount: g("amount"),
+    total: g("total"),
+    firstOrder: g("firstOrder"),
+    deposit: (rate: number) => fillProp(g("deposit"), { rate: String(Math.round(rate * 100)) }),
+    unitPrice: g("unitPrice"),
+    resalePrice: g("resalePrice"),
+    perPair: g("perPair"),
+    turnover: g("turnover"),
+    margin: g("margin"),
+    marginRate: g("marginRate"),
+    basis: (rate: number) => fillProp(g("basis"), { rate: String(Math.round(rate * 100 * 10) / 10) }),
+    supportTitle: g("supportTitle"),
+    support: support.length ? support : TEXTS.en.support,
+    stepsTitle: g("stepsTitle"),
+    steps: steps.length ? steps : TEXTS.en.steps,
+    disclaimer: g("disclaimer"),
+    contact: g("contact"),
+    optionsTitle: g("optionsTitle"),
+    optionsLead: g("optionsLead"),
+    option: g("option"),
+    price: g("price"),
+    over3: g("over3"),
+    flat: g("flat"),
+    included: g("included"),
+  };
+}
+
 // --- Nom du pays dans la langue du dossier ---
 // La fiche est en français (avec quelques noms anglais) : on retrouve le code ISO du pays pour l'écrire
 // correctement en anglais (« China ») comme en français (« Inde » pour « India »).
